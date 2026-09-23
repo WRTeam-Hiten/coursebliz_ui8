@@ -27,4 +27,25 @@ class LabelKeys {
   static const String loginWithApple = 'login_with_apple';
   static const String loginWithGoogle = 'login_with_google';
   static const String loginSkipForNow = 'login_skip_for_now';
+
+  static const String createAccountTitle = 'create_account_title';
+  static const String createAccountSubtitle = 'create_account_subtitle';
+  static const String createAccountNameValue = 'create_account_name_value';
+  static const String createAccountEmailValue = 'create_account_email_value';
+  static const String createAccountPasswordHint =
+      'create_account_password_hint';
+  static const String createAccountConfirmPasswordHint =
+      'create_account_confirm_password_hint';
+  static const String createAccountCreateNow = 'create_account_create_now';
+  static const String createAccountHaveAccount =
+      'create_account_have_account';
+  static const String createAccountLoginNow = 'create_account_login_now';
+  static const String createAccountTermsAgreePrefix =
+      'create_account_terms_agree_prefix';
+  static const String createAccountTermsConditions =
+      'create_account_terms_conditions';
+  static const String createAccountAndConnector =
+      'create_account_and_connector';
+  static const String createAccountPrivacyPolicy =
+      'create_account_privacy_policy';
 }

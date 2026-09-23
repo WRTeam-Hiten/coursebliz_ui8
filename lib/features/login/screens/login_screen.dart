@@ -4,6 +4,7 @@
 // form, remember me / forget password, Login Now, social logins)
 // > Skip For Now button
 // ────────────────────────────────────────────────────────────────
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -36,6 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _emailFocusNode = FocusNode();
   final _passwordFocusNode = FocusNode();
+  final _createAccountTapRecognizer = TapGestureRecognizer();
   bool _obscurePassword = true;
 
   @override
@@ -43,6 +45,8 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
     _emailFocusNode.addListener(_onFocusChange);
     _passwordFocusNode.addListener(_onFocusChange);
+    _createAccountTapRecognizer.onTap = () =>
+        Get.toNamed(AppRoutes.createAccount);
   }
 
   void _onFocusChange() => setState(() {});
@@ -55,6 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordController.dispose();
     _emailFocusNode.dispose();
     _passwordFocusNode.dispose();
+    _createAccountTapRecognizer.dispose();
     super.dispose();
   }
 
@@ -241,6 +246,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         0xFF6E8CFB,
                                       ),
                                     ),
+                                    recognizer: _createAccountTapRecognizer,
                                   ),
                                 ],
                               ),

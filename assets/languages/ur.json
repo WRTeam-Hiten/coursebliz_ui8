@@ -22,5 +22,18 @@
   "login_create_account": "اکاؤنٹ بنائیں",
   "login_with_apple": "ایپل سے لاگ ان کریں",
   "login_with_google": "گوگل سے لاگ ان کریں",
-  "login_skip_for_now": "ابھی کے لیے چھوڑ دیں"
+  "login_skip_for_now": "ابھی کے لیے چھوڑ دیں",
+  "create_account_title": "اکاؤنٹ بنائیں",
+  "create_account_subtitle": "اپنے کورسز محفوظ کرنے اور سیکھنا شروع کرنے کے لیے اپنا اکاؤنٹ بنائیں",
+  "create_account_name_value": "Steven Stark",
+  "create_account_email_value": "design.wrteam@gmail.com",
+  "create_account_password_hint": "اپنا پاس ورڈ درج کریں",
+  "create_account_confirm_password_hint": "پاس ورڈ کی تصدیق کریں",
+  "create_account_create_now": "اکاؤنٹ بنائیں",
+  "create_account_have_account": "پہلے سے اکاؤنٹ ہے؟ ",
+  "create_account_login_now": "لاگ ان کریں",
+  "create_account_terms_agree_prefix": "اکاؤنٹ بنا کر آپ ہماری ",
+  "create_account_terms_conditions": "شرائط و ضوابط",
+  "create_account_and_connector": " اور ",
+  "create_account_privacy_policy": "پرائیویسی پالیسی سے اتفاق کرتے ہیں"
 }

@@ -22,5 +22,18 @@
   "login_create_account": "Create Account",
   "login_with_apple": "Login With Apple",
   "login_with_google": "Login With Google",
-  "login_skip_for_now": "Skip For Now"
+  "login_skip_for_now": "Skip For Now",
+  "create_account_title": "Create Account",
+  "create_account_subtitle": "Create your account to store your courses and Start learning",
+  "create_account_name_value": "Steven Stark",
+  "create_account_email_value": "design.wrteam@gmail.com",
+  "create_account_password_hint": "Enter Your Password",
+  "create_account_confirm_password_hint": "Confirm Password",
+  "create_account_create_now": "Create Now",
+  "create_account_have_account": "Already have an account? ",
+  "create_account_login_now": "Login Now",
+  "create_account_terms_agree_prefix": "By Creating Account you're agree with our ",
+  "create_account_terms_conditions": "Terms & Conditions",
+  "create_account_and_connector": " and ",
+  "create_account_privacy_policy": "Privacy Policy's"
 }

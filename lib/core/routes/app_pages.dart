@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/login/screens/login_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
@@ -13,6 +14,10 @@ class AppPages {
     GetPage(name: AppRoutes.splash, page: () => const SplashScreen()),
     GetPage(name: AppRoutes.onboarding, page: () => const OnboardingScreen()),
     GetPage(name: AppRoutes.login, page: () => const LoginScreen()),
+    GetPage(
+      name: AppRoutes.createAccount,
+      page: () => const CreateAccountScreen(),
+    ),
     GetPage(name: AppRoutes.home, page: () => const HomeScreen()),
   ];
 }
