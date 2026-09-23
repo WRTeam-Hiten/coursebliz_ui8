@@ -35,5 +35,10 @@
   "create_account_terms_agree_prefix": "By Creating Account you're agree with our ",
   "create_account_terms_conditions": "Terms & Conditions",
   "create_account_and_connector": " and ",
-  "create_account_privacy_policy": "Privacy Policy's"
+  "create_account_privacy_policy": "Privacy Policy's",
+  "forgot_password_title": "Forgot Password ?",
+  "forgot_password_subtitle": "Enter your registered email address to verify",
+  "forgot_password_email_value": "design.wrteam@gmail.com",
+  "forgot_password_clear": "Clear",
+  "forgot_password_apply": "Apply"
 }

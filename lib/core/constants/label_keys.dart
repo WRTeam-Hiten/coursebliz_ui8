@@ -48,4 +48,11 @@ class LabelKeys {
       'create_account_and_connector';
   static const String createAccountPrivacyPolicy =
       'create_account_privacy_policy';
+
+  static const String forgotPasswordTitle = 'forgot_password_title';
+  static const String forgotPasswordSubtitle = 'forgot_password_subtitle';
+  static const String forgotPasswordEmailValue =
+      'forgot_password_email_value';
+  static const String forgotPasswordClear = 'forgot_password_clear';
+  static const String forgotPasswordApply = 'forgot_password_apply';
 }

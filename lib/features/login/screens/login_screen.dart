@@ -14,6 +14,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../core/theme/color_tokens.dart';
+import '../widgets/forgot_password_sheet.dart';
 
 // Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
 // brand mode, not the app's default brand — see splash_screen.dart.
@@ -183,12 +184,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 const Spacer(),
-                                Text(
-                                  LabelKeys.loginForgetPassword.tr,
-                                  style: textTheme.labelLarge?.copyWith(
-                                    color: colorScheme.primary,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: colorScheme.primary,
+                                GestureDetector(
+                                  onTap: () =>
+                                      ForgotPasswordSheet.show(context),
+                                  child: Text(
+                                    LabelKeys.loginForgetPassword.tr,
+                                    style: textTheme.labelLarge?.copyWith(
+                                      color: colorScheme.primary,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: colorScheme.primary,
+                                    ),
                                   ),
                                 ),
                               ],
