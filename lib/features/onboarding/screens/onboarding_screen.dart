@@ -10,6 +10,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
+import '../../../core/routes/app_routes.dart';
+import '../../../core/theme/app_brand.dart';
+import '../../../core/theme/color_tokens.dart';
+
+// Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
+// brand mode, not the app's default brand — see splash_screen.dart.
+ColorScheme _onboardingColorScheme(BuildContext context) {
+  return Theme.of(context).brightness == Brightness.dark
+      ? ColorTokens.darkScheme(AppBrand.boby)
+      : ColorTokens.lightScheme(AppBrand.boby);
+}
 
 class _OnboardingPageData {
   const _OnboardingPageData({
@@ -82,9 +93,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = _onboardingColorScheme(context);
 
     return Scaffold(
+      backgroundColor: colorScheme.surfaceBright,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -128,7 +140,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   borderRadius: BorderRadius.circular(100),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(100),
-                    onTap: () {},
+                    onTap: () => Get.offNamed(AppRoutes.login),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
@@ -164,7 +176,7 @@ class _OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = _onboardingColorScheme(context);
     final textTheme = Theme.of(context).textTheme;
 
     return Column(

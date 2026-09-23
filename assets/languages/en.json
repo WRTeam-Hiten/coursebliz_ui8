@@ -10,5 +10,17 @@
   "onboarding_subtitle_2": "Access courses created by industry experts, collaborate with top instructors, and learn at your own pace.",
   "onboarding_title_3": "All Your Ideas & Learning\nSaved Securely",
   "onboarding_subtitle_3": "Stay motivated with learning streaks, certificates, progress tracking, and personalized learning paths.",
-  "onboarding_get_started": "Get Started"
+  "onboarding_get_started": "Get Started",
+  "login_welcome_back": "Welcome Back",
+  "login_subtitle": "Login with your account to access your courses and Start learning",
+  "login_email_value": "design.wrteam@gmail.com",
+  "login_password_hint": "Enter Your Password",
+  "login_remember_me": "Remember Me",
+  "login_forget_password": "Forget Password",
+  "login_now": "Login Now",
+  "login_no_account": "Don't have an account? ",
+  "login_create_account": "Create Account",
+  "login_with_apple": "Login With Apple",
+  "login_with_google": "Login With Google",
+  "login_skip_for_now": "Skip For Now"
 }
