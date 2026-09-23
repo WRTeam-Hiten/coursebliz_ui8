@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../core/theme/color_tokens.dart';
@@ -169,22 +170,29 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.inverseSurface,
+                    child: Material(
+                      color: colorScheme.inverseSurface,
+                      borderRadius: BorderRadius.circular(100),
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Text(
-                        LabelKeys.forgotPasswordApply.tr,
-                        textAlign: TextAlign.center,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.15,
-                          color: colorScheme.onInverseSurface,
+                        onTap: () {
+                          Get.back();
+                          Get.toNamed(AppRoutes.resetLinkSent);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
+                          child: Text(
+                            LabelKeys.forgotPasswordApply.tr,
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.15,
+                              color: colorScheme.onInverseSurface,
+                            ),
+                          ),
                         ),
                       ),
                     ),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/login/screens/login_screen.dart';
+import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import 'app_routes.dart';
@@ -17,6 +18,10 @@ class AppPages {
     GetPage(
       name: AppRoutes.createAccount,
       page: () => const CreateAccountScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.resetLinkSent,
+      page: () => const ResetLinkSentScreen(),
     ),
     GetPage(name: AppRoutes.home, page: () => const HomeScreen()),
   ];

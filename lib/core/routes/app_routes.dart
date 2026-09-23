@@ -5,5 +5,6 @@ class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String createAccount = '/create-account';
+  static const String resetLinkSent = '/reset-link-sent';
   static const String home = '/home';
 }

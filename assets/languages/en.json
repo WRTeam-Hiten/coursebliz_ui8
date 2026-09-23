@@ -40,5 +40,10 @@
   "forgot_password_subtitle": "Enter your registered email address to verify",
   "forgot_password_email_value": "design.wrteam@gmail.com",
   "forgot_password_clear": "Clear",
-  "forgot_password_apply": "Apply"
+  "forgot_password_apply": "Apply",
+  "reset_link_sent_title": "Reset Link Sent",
+  "reset_link_sent_subtitle": "We've sent you a password reset link to your email address please follow the link and reset your password",
+  "reset_link_sent_did_not_get_email": "Did Not Get Email? ",
+  "reset_link_sent_send_again": "Send Again",
+  "reset_link_sent_open_mail_app": "Open Mail App"
 }

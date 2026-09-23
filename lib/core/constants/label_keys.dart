@@ -55,4 +55,12 @@ class LabelKeys {
       'forgot_password_email_value';
   static const String forgotPasswordClear = 'forgot_password_clear';
   static const String forgotPasswordApply = 'forgot_password_apply';
+
+  static const String resetLinkSentTitle = 'reset_link_sent_title';
+  static const String resetLinkSentSubtitle = 'reset_link_sent_subtitle';
+  static const String resetLinkSentDidNotGetEmail =
+      'reset_link_sent_did_not_get_email';
+  static const String resetLinkSentSendAgain = 'reset_link_sent_send_again';
+  static const String resetLinkSentOpenMailApp =
+      'reset_link_sent_open_mail_app';
 }

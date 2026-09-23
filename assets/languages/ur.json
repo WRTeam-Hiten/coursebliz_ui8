@@ -40,5 +40,10 @@
   "forgot_password_subtitle": "تصدیق کے لیے اپنا رجسٹرڈ ای میل ایڈریس درج کریں",
   "forgot_password_email_value": "design.wrteam@gmail.com",
   "forgot_password_clear": "صاف کریں",
-  "forgot_password_apply": "لاگو کریں"
+  "forgot_password_apply": "لاگو کریں",
+  "reset_link_sent_title": "ری سیٹ لنک بھیج دیا گیا",
+  "reset_link_sent_subtitle": "ہم نے آپ کے ای میل ایڈریس پر پاس ورڈ ری سیٹ لنک بھیج دیا ہے، براہ کرم لنک پر عمل کریں اور اپنا پاس ورڈ ری سیٹ کریں",
+  "reset_link_sent_did_not_get_email": "ای میل موصول نہیں ہوا؟ ",
+  "reset_link_sent_send_again": "دوبارہ بھیجیں",
+  "reset_link_sent_open_mail_app": "میل ایپ کھولیں"
 }
