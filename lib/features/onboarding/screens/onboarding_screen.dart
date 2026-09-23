@@ -1,8 +1,10 @@
 // ────────────────────────────────────────────────────────────────
 // OnboardingScreen
 // PageView of 3 slides > illustration + info texts > dot indicator
-// > Get Started button
+// > Get Started button. Auto-advances between slides on a timer.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -47,11 +49,33 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
+  static const _autoScrollInterval = Duration(seconds: 3);
+
   final PageController _pageController = PageController();
   int _currentPage = 0;
+  Timer? _autoScrollTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleAutoScroll();
+  }
+
+  void _scheduleAutoScroll() {
+    _autoScrollTimer?.cancel();
+    _autoScrollTimer = Timer(_autoScrollInterval, () {
+      final nextPage = (_currentPage + 1) % _pages.length;
+      _pageController.animateToPage(
+        nextPage,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
 
   @override
   void dispose() {
+    _autoScrollTimer?.cancel();
     _pageController.dispose();
     super.dispose();
   }
@@ -71,8 +95,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: _pages.length,
-                  onPageChanged: (index) =>
-                      setState(() => _currentPage = index),
+                  onPageChanged: (index) {
+                    setState(() => _currentPage = index);
+                    _scheduleAutoScroll();
+                  },
                   itemBuilder: (context, index) =>
                       _OnboardingPage(data: _pages[index]),
                 ),
