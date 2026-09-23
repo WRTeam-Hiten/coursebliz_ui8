@@ -52,6 +52,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     _emailFocusNode.addListener(_onFocusChange);
     _passwordFocusNode.addListener(_onFocusChange);
     _confirmPasswordFocusNode.addListener(_onFocusChange);
+    _nameController.addListener(_onFocusChange);
+    _emailController.addListener(_onFocusChange);
+    _passwordController.addListener(_onFocusChange);
+    _confirmPasswordController.addListener(_onFocusChange);
     _loginNowTapRecognizer.onTap = () => Get.back();
   }
 
@@ -63,6 +67,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     _emailFocusNode.removeListener(_onFocusChange);
     _passwordFocusNode.removeListener(_onFocusChange);
     _confirmPasswordFocusNode.removeListener(_onFocusChange);
+    _nameController.removeListener(_onFocusChange);
+    _emailController.removeListener(_onFocusChange);
+    _passwordController.removeListener(_onFocusChange);
+    _confirmPasswordController.removeListener(_onFocusChange);
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -79,6 +87,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   Widget build(BuildContext context) {
     final colorScheme = _createAccountColorScheme(context);
     final textTheme = Theme.of(context).textTheme;
+    final isFormFilled =
+        _nameController.text.trim().isNotEmpty &&
+        _emailController.text.trim().isNotEmpty &&
+        _passwordController.text.isNotEmpty &&
+        _confirmPasswordController.text.isNotEmpty;
 
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
@@ -213,7 +226,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      // ── Create Now ──
+                      // ── Create Now (white when empty, fills once every field is entered) ──
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
@@ -221,8 +234,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           vertical: 16,
                         ),
                         decoration: BoxDecoration(
-                          color: colorScheme.inverseSurface,
+                          color: isFormFilled
+                              ? colorScheme.inverseSurface
+                              : colorScheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(100),
+                          border: isFormFilled
+                              ? null
+                              : Border.all(
+                                  color: context.appColorExtension.outlineDim,
+                                ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -232,7 +252,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               style: textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0.15,
-                                color: colorScheme.onInverseSurface,
+                                color: isFormFilled
+                                    ? colorScheme.onInverseSurface
+                                    : colorScheme.onSurfaceVariant,
                               ),
                             ),
                             const SizedBox(width: 12),
@@ -240,6 +262,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               'assets/images/create_account_arrow_right.svg',
                               width: 20,
                               height: 20,
+                              colorFilter: ColorFilter.mode(
+                                isFormFilled
+                                    ? colorScheme.onInverseSurface
+                                    : colorScheme.onSurfaceVariant,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           ],
                         ),

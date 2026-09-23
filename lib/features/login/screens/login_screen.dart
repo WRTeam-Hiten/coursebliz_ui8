@@ -46,6 +46,8 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
     _emailFocusNode.addListener(_onFocusChange);
     _passwordFocusNode.addListener(_onFocusChange);
+    _emailController.addListener(_onFocusChange);
+    _passwordController.addListener(_onFocusChange);
     _createAccountTapRecognizer.onTap = () =>
         Get.toNamed(AppRoutes.createAccount);
   }
@@ -56,6 +58,8 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _emailFocusNode.removeListener(_onFocusChange);
     _passwordFocusNode.removeListener(_onFocusChange);
+    _emailController.removeListener(_onFocusChange);
+    _passwordController.removeListener(_onFocusChange);
     _emailController.dispose();
     _passwordController.dispose();
     _emailFocusNode.dispose();
@@ -68,6 +72,9 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final colorScheme = _loginColorScheme(context);
     final textTheme = Theme.of(context).textTheme;
+    final isFormFilled =
+        _emailController.text.trim().isNotEmpty &&
+        _passwordController.text.isNotEmpty;
 
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
@@ -199,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                             const SizedBox(height: 16),
-                            // ── Login Now (matches the disabled state shown in the design) ──
+                            // ── Login Now (white when empty, fills once email & password are entered) ──
                             Container(
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(
@@ -207,8 +214,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 vertical: 16,
                               ),
                               decoration: BoxDecoration(
-                                color: colorScheme.surfaceDim,
+                                color: isFormFilled
+                                    ? colorScheme.inverseSurface
+                                    : colorScheme.surfaceContainerLowest,
                                 borderRadius: BorderRadius.circular(100),
+                                border: isFormFilled
+                                    ? null
+                                    : Border.all(
+                                        color: context
+                                            .appColorExtension
+                                            .outlineDim,
+                                      ),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -218,7 +234,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                     style: textTheme.titleSmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 0.15,
-                                      color: colorScheme.onSurfaceVariant,
+                                      color: isFormFilled
+                                          ? colorScheme.onInverseSurface
+                                          : colorScheme.onSurfaceVariant,
                                     ),
                                   ),
                                   const SizedBox(width: 12),
@@ -226,6 +244,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     'assets/images/login_arrow_right.svg',
                                     width: 20,
                                     height: 20,
+                                    colorFilter: ColorFilter.mode(
+                                      isFormFilled
+                                          ? colorScheme.onInverseSurface
+                                          : colorScheme.onSurfaceVariant,
+                                      BlendMode.srcIn,
+                                    ),
                                   ),
                                 ],
                               ),
