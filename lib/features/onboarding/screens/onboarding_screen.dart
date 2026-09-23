@@ -1,0 +1,196 @@
+// ────────────────────────────────────────────────────────────────
+// OnboardingScreen
+// PageView of 3 slides > illustration + info texts > dot indicator
+// > Get Started button
+// ────────────────────────────────────────────────────────────────
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+
+import '../../../core/constants/label_keys.dart';
+
+class _OnboardingPageData {
+  const _OnboardingPageData({
+    required this.image,
+    required this.titleKey,
+    required this.subtitleKey,
+  });
+
+  final String image;
+  final String titleKey;
+  final String subtitleKey;
+}
+
+const List<_OnboardingPageData> _pages = [
+  _OnboardingPageData(
+    image: 'assets/images/onboarding_1.svg',
+    titleKey: LabelKeys.onboardingTitle1,
+    subtitleKey: LabelKeys.onboardingSubtitle1,
+  ),
+  _OnboardingPageData(
+    image: 'assets/images/onboarding_2.svg',
+    titleKey: LabelKeys.onboardingTitle2,
+    subtitleKey: LabelKeys.onboardingSubtitle2,
+  ),
+  _OnboardingPageData(
+    image: 'assets/images/onboarding_3.svg',
+    titleKey: LabelKeys.onboardingTitle3,
+    subtitleKey: LabelKeys.onboardingSubtitle3,
+  ),
+];
+
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              // ── Slides ──
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: _pages.length,
+                  onPageChanged: (index) =>
+                      setState(() => _currentPage = index),
+                  itemBuilder: (context, index) =>
+                      _OnboardingPage(data: _pages[index]),
+                ),
+              ),
+              // ── Indicator ──
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    _pages.length,
+                    (index) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: _Dot(
+                        active: index == _currentPage,
+                        colorScheme: colorScheme,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // ── Button ──
+              SizedBox(
+                width: double.infinity,
+                child: Material(
+                  color: colorScheme.inverseSurface,
+                  borderRadius: BorderRadius.circular(100),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(100),
+                    onTap: () {},
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 16,
+                      ),
+                      child: Center(
+                        child: Text(
+                          LabelKeys.onboardingGetStarted.tr,
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.15,
+                                color: colorScheme.onInverseSurface,
+                              ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OnboardingPage extends StatelessWidget {
+  const _OnboardingPage({required this.data});
+
+  final _OnboardingPageData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AspectRatio(
+          aspectRatio: 1,
+          child: SvgPicture.asset(data.image, fit: BoxFit.contain),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              data.titleKey.tr,
+              textAlign: TextAlign.center,
+              style: textTheme.headlineMedium?.copyWith(
+                color: colorScheme.onSurface,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              data.subtitleKey.tr,
+              textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+                letterSpacing: 0.25,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot({required this.active, required this.colorScheme});
+
+  final bool active;
+  final ColorScheme colorScheme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: active ? 24 : 6,
+      height: 6,
+      decoration: BoxDecoration(
+        color: (active ? colorScheme.primary : colorScheme.primaryFixedDim)
+            .withValues(alpha: 0.8),
+        borderRadius: BorderRadius.circular(16),
+      ),
+    );
+  }
+}

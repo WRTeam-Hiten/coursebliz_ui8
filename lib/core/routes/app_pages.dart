@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../features/home/screens/home_screen.dart';
+import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import 'app_routes.dart';
 
@@ -9,6 +10,7 @@ class AppPages {
 
   static final List<GetPage> pages = [
     GetPage(name: AppRoutes.splash, page: () => const SplashScreen()),
+    GetPage(name: AppRoutes.onboarding, page: () => const OnboardingScreen()),
     GetPage(name: AppRoutes.home, page: () => const HomeScreen()),
   ];
 }
