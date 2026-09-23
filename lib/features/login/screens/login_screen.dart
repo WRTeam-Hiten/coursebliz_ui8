@@ -40,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordFocusNode = FocusNode();
   final _createAccountTapRecognizer = TapGestureRecognizer();
   bool _obscurePassword = true;
+  bool _rememberMe = false;
 
   @override
   void initState() {
@@ -178,10 +179,33 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 12),
                             Row(
                               children: [
-                                SvgPicture.asset(
-                                  'assets/images/login_tick_square.svg',
-                                  width: 24,
-                                  height: 24,
+                                GestureDetector(
+                                  onTap: () => setState(
+                                    () => _rememberMe = !_rememberMe,
+                                  ),
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      color: _rememberMe
+                                          ? colorScheme.primary
+                                          : Colors.transparent,
+                                      borderRadius: BorderRadius.circular(7),
+                                      border: Border.all(
+                                        color: _rememberMe
+                                            ? colorScheme.primary
+                                            : colorScheme.onSurfaceVariant,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: _rememberMe
+                                        ? Icon(
+                                            Icons.check_rounded,
+                                            size: 16,
+                                            color: colorScheme.onPrimary,
+                                          )
+                                        : null,
+                                  ),
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
