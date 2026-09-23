@@ -1,5 +1,7 @@
 {
   "app_name": "CourseBliz",
   "home_title": "Home",
-  "welcome_message": "Welcome to CourseBliz"
+  "welcome_message": "Welcome to CourseBliz",
+  "splash_brand_name": "Foxora",
+  "splash_footer_credit": "Made With ❤️ By WRTeam.Design"
 }

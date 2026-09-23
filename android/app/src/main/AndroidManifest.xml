@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="coursebliz_ui8"
+        android:label="Coursebliz"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

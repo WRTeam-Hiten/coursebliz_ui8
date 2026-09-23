@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       translations: AppTranslations(),
       locale: AppTranslations.enLocale,
       fallbackLocale: AppTranslations.enLocale,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.splash,
       getPages: AppPages.pages,
     );
   }
