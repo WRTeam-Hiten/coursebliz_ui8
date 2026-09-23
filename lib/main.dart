@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
-import 'core/theme/app_text_theme.dart';
+import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
 
 Future<void> main() async {
@@ -19,7 +19,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTextTheme.lightTheme,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       translations: AppTranslations(),
       locale: AppTranslations.enLocale,
       fallbackLocale: AppTranslations.enLocale,
