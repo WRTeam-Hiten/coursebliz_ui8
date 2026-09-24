@@ -81,4 +81,13 @@ class LabelKeys {
   static const String homeCategoryAi = 'home_category_ai';
   static const String homeCategoryFinance = 'home_category_finance';
   static const String homeCategoryBusiness = 'home_category_business';
+
+  static const String homeKeepItUp = 'home_keep_it_up';
+  static const String homeChaptersProgress = 'home_chapters_progress';
+  static const String homeHoursLeft = 'home_hours_left';
+  static const String homeChapterHaptics = 'home_chapter_haptics';
+  static const String homeChapterMotion = 'home_chapter_motion';
+  static const String homeLecturesCount = 'home_lectures_count';
+  static const String homeAssessmentCount = 'home_assessment_count';
+  static const String homeStartLearning = 'home_start_learning';
 }

@@ -61,5 +61,13 @@
   "home_category_design": "Art & Designing",
   "home_category_ai": "Artificial Intelligence",
   "home_category_finance": "Finance Accounting",
-  "home_category_business": "Business Management"
+  "home_category_business": "Business Management",
+  "home_keep_it_up": "Keep it Up",
+  "home_chapters_progress": "@current/@total Chapters",
+  "home_hours_left": "@count Hours left",
+  "home_chapter_haptics": "Introduction to Haptics",
+  "home_chapter_motion": "Motion Effects",
+  "home_lectures_count": "@count Lectures",
+  "home_assessment_count": "@count Assessment",
+  "home_start_learning": "Start Learning"
 }

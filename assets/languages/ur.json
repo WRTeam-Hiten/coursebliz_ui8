@@ -61,5 +61,13 @@
   "home_category_design": "آرٹ اور ڈیزائننگ",
   "home_category_ai": "مصنوعی ذہانت",
   "home_category_finance": "فنانس اکاؤنٹنگ",
-  "home_category_business": "بزنس مینجمنٹ"
+  "home_category_business": "بزنس مینجمنٹ",
+  "home_keep_it_up": "جاری رکھیں",
+  "home_chapters_progress": "@current/@total ابواب",
+  "home_hours_left": "@count گھنٹے باقی",
+  "home_chapter_haptics": "ہیپٹکس کا تعارف",
+  "home_chapter_motion": "موشن ایفیکٹس",
+  "home_lectures_count": "@count لیکچرز",
+  "home_assessment_count": "@count تشخیص",
+  "home_start_learning": "سیکھنا شروع کریں"
 }
