@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/input_field_icons.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
@@ -76,6 +77,11 @@ class _LoginScreenState extends State<LoginScreen> {
     final isFormFilled =
         _emailController.text.trim().isNotEmpty &&
         _passwordController.text.isNotEmpty;
+    // Figma: icons are on-surface once a field has a value, on-surface-var
+    // while it is still empty.
+    Color iconColor(TextEditingController controller) => controller.text.isEmpty
+        ? colorScheme.onSurfaceVariant
+        : colorScheme.onSurface;
 
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
@@ -146,10 +152,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               controller: _emailController,
                               focusNode: _emailFocusNode,
                               hintText: '',
-                              leading: Icon(
-                                Icons.mail_outline_rounded,
-                                size: 24,
-                                color: colorScheme.onSurfaceVariant,
+                              leading: InputEmailIcon(
+                                color: iconColor(_emailController),
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -158,21 +162,16 @@ class _LoginScreenState extends State<LoginScreen> {
                               focusNode: _passwordFocusNode,
                               hintText: LabelKeys.loginPasswordHint.tr,
                               obscureText: _obscurePassword,
-                              leading: Icon(
-                                Icons.lock_outline_rounded,
-                                size: 24,
-                                color: colorScheme.onSurfaceVariant,
+                              leading: InputFieldIcon.lock(
+                                color: iconColor(_passwordController),
                               ),
                               trailing: GestureDetector(
                                 onTap: () => setState(
                                   () => _obscurePassword = !_obscurePassword,
                                 ),
-                                child: Icon(
-                                  _obscurePassword
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  size: 24,
-                                  color: colorScheme.onSurfaceVariant,
+                                child: InputVisibilityIcon(
+                                  obscured: _obscurePassword,
+                                  color: iconColor(_passwordController),
                                 ),
                               ),
                             ),
@@ -295,9 +294,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       fontWeight: FontWeight.w500,
                                       color: const Color(0xFF6E8CFB),
                                       decoration: TextDecoration.underline,
-                                      decorationColor: const Color(
-                                        0xFF6E8CFB,
-                                      ),
+                                      decorationColor: const Color(0xFF6E8CFB),
                                     ),
                                     recognizer: _createAccountTapRecognizer,
                                   ),

@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/input_field_icons.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
@@ -45,6 +46,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
   void initState() {
     super.initState();
     _emailFocusNode.addListener(_onFocusChange);
+    _emailController.addListener(_onFocusChange);
   }
 
   void _onFocusChange() => setState(() {});
@@ -52,6 +54,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
   @override
   void dispose() {
     _emailFocusNode.removeListener(_onFocusChange);
+    _emailController.removeListener(_onFocusChange);
     _emailController.dispose();
     _emailFocusNode.dispose();
     super.dispose();
@@ -67,9 +70,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
       child: Container(
         decoration: BoxDecoration(
           color: colorScheme.surfaceBright,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(24),
-          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -129,10 +130,11 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
               child: _ForgotPasswordTextField(
                 controller: _emailController,
                 focusNode: _emailFocusNode,
-                leading: Icon(
-                  Icons.mail_outline_rounded,
-                  size: 24,
-                  color: colorScheme.onSurfaceVariant,
+                // Figma: on-surface once filled, on-surface-var while empty.
+                leading: InputEmailIcon(
+                  color: _emailController.text.isEmpty
+                      ? colorScheme.onSurfaceVariant
+                      : colorScheme.onSurface,
                 ),
               ),
             ),

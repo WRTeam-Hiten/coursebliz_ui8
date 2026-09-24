@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/input_field_icons.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
@@ -170,8 +171,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               controller: _nameController,
                               focusNode: _nameFocusNode,
                               hintText: '',
-                              leading: _FieldIcon(
-                                asset: 'assets/images/create_account_user.svg',
+                              leading: InputFieldIcon.user(
                                 color: iconColor(_nameController),
                               ),
                             ),
@@ -180,7 +180,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               controller: _emailController,
                               focusNode: _emailFocusNode,
                               hintText: '',
-                              leading: _EmailIcon(
+                              leading: InputEmailIcon(
                                 color: iconColor(_emailController),
                               ),
                             ),
@@ -190,15 +190,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               focusNode: _passwordFocusNode,
                               hintText: LabelKeys.createAccountPasswordHint.tr,
                               obscureText: _obscurePassword,
-                              leading: _FieldIcon(
-                                asset: 'assets/images/create_account_lock.svg',
+                              leading: InputFieldIcon.lock(
                                 color: iconColor(_passwordController),
                               ),
                               trailing: GestureDetector(
                                 onTap: () => setState(
                                   () => _obscurePassword = !_obscurePassword,
                                 ),
-                                child: _VisibilityIcon(
+                                child: InputVisibilityIcon(
                                   obscured: _obscurePassword,
                                   color: iconColor(_passwordController),
                                 ),
@@ -211,8 +210,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               hintText:
                                   LabelKeys.createAccountConfirmPasswordHint.tr,
                               obscureText: _obscureConfirmPassword,
-                              leading: _FieldIcon(
-                                asset: 'assets/images/create_account_lock.svg',
+                              leading: InputFieldIcon.lock(
                                 color: iconColor(_confirmPasswordController),
                               ),
                               trailing: GestureDetector(
@@ -220,7 +218,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                   () => _obscureConfirmPassword =
                                       !_obscureConfirmPassword,
                                 ),
-                                child: _VisibilityIcon(
+                                child: InputVisibilityIcon(
                                   obscured: _obscureConfirmPassword,
                                   color: iconColor(_confirmPasswordController),
                                 ),
@@ -351,80 +349,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
       ),
     );
-  }
-}
-
-// 24×24 Iconsax-style field icon exported from Figma, tinted per state.
-class _FieldIcon extends StatelessWidget {
-  const _FieldIcon({required this.asset, required this.color});
-
-  final String asset;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      asset,
-      width: 24,
-      height: 24,
-      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-    );
-  }
-}
-
-// Figma's "sms" icon is two vector layers (envelope + flap) inside a 24×24
-// frame, so they're placed at their exact Figma offsets.
-class _EmailIcon extends StatelessWidget {
-  const _EmailIcon({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorFilter = ColorFilter.mode(color, BlendMode.srcIn);
-    return SizedBox(
-      width: 24,
-      height: 24,
-      child: Stack(
-        children: [
-          Positioned(
-            left: 1.25,
-            top: 2.75,
-            child: SvgPicture.asset(
-              'assets/images/create_account_sms_body.svg',
-              colorFilter: colorFilter,
-            ),
-          ),
-          Positioned(
-            left: 6.25,
-            top: 9.25,
-            child: SvgPicture.asset(
-              'assets/images/create_account_sms_flap.svg',
-              colorFilter: colorFilter,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Figma only defines the hidden (eye-slash) state; the revealed state keeps
-// a Material eye until a matching Figma icon exists.
-class _VisibilityIcon extends StatelessWidget {
-  const _VisibilityIcon({required this.obscured, required this.color});
-
-  final bool obscured;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return obscured
-        ? _FieldIcon(
-            asset: 'assets/images/create_account_eye_slash.svg',
-            color: color,
-          )
-        : Icon(Icons.visibility_outlined, size: 24, color: color);
   }
 }
 
