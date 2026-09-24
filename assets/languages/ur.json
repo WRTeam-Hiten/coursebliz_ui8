@@ -45,5 +45,21 @@
   "reset_link_sent_subtitle": "ہم نے آپ کے ای میل ایڈریس پر پاس ورڈ ری سیٹ لنک بھیج دیا ہے، براہ کرم لنک پر عمل کریں اور اپنا پاس ورڈ ری سیٹ کریں",
   "reset_link_sent_did_not_get_email": "ای میل موصول نہیں ہوا؟ ",
   "reset_link_sent_send_again": "دوبارہ بھیجیں",
-  "reset_link_sent_open_mail_app": "میل ایپ کھولیں"
+  "reset_link_sent_open_mail_app": "میل ایپ کھولیں",
+  "home_greeting": "صبح بخیر",
+  "home_user_name": "Jimmy Logen",
+  "home_hero_title": "ماہرین کے ساتھ آرٹ کلاسز میں گہرائی سے سیکھیں",
+  "home_course_art_design": "آرٹ ڈیزائن کی بنیادی باتیں | ابتدائی افراد کے لیے",
+  "home_course_marketing": "ایڈوانس مارکیٹنگ اور سوشل انگیجمنٹ کی مہارتیں",
+  "home_course_illustrations": "السٹریشن ڈیزائن کی بنیادی باتیں | کریش کورس",
+  "home_duration_days": "@count دن",
+  "home_enroll_now": "ابھی داخلہ لیں",
+  "home_view_all": "سب دیکھیں",
+  "home_category_heading": "اپنی تعلیم شروع کریں",
+  "home_category_language": "زبان سیکھنا",
+  "home_category_programming": "پروگرامنگ اور کوڈنگ",
+  "home_category_design": "آرٹ اور ڈیزائننگ",
+  "home_category_ai": "مصنوعی ذہانت",
+  "home_category_finance": "فنانس اکاؤنٹنگ",
+  "home_category_business": "بزنس مینجمنٹ"
 }

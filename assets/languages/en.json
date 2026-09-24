@@ -45,5 +45,21 @@
   "reset_link_sent_subtitle": "We've sent you a password reset link to your email address please follow the link and reset your password",
   "reset_link_sent_did_not_get_email": "Did Not Get Email? ",
   "reset_link_sent_send_again": "Send Again",
-  "reset_link_sent_open_mail_app": "Open Mail App"
+  "reset_link_sent_open_mail_app": "Open Mail App",
+  "home_greeting": "Good Morning",
+  "home_user_name": "Jimmy Logen",
+  "home_hero_title": "Deep Dive into the Art Classes by Masters",
+  "home_course_art_design": "Basic of Art Design | Beginner Friendly",
+  "home_course_marketing": "Advance Marketing and Social Engagement Skills",
+  "home_course_illustrations": "Basic of Illustrations Design | Crash-Course",
+  "home_duration_days": "@count Day’s",
+  "home_enroll_now": "Enroll Now",
+  "home_view_all": "View All",
+  "home_category_heading": "Start your learning",
+  "home_category_language": "Language Learning",
+  "home_category_programming": "Programing & Coding",
+  "home_category_design": "Art & Designing",
+  "home_category_ai": "Artificial Intelligence",
+  "home_category_finance": "Finance Accounting",
+  "home_category_business": "Business Management"
 }
