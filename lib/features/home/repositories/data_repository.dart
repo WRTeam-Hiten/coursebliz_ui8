@@ -1,0 +1,129 @@
+// ────────────────────────────────────────────────────────────────
+// HomeRepository
+// Dummy Home data, taken from the Figma design. Swapping in a real API
+// only changes this file — the methods keep returning the same models.
+// ────────────────────────────────────────────────────────────────
+import '../../../core/constants/assets_constants.dart';
+import '../models/home_category.dart';
+import '../models/home_course.dart';
+import '../models/home_running_course.dart';
+import '../models/home_user.dart';
+
+class HomeRepository {
+  const HomeRepository();
+
+  HomeUser getUser() => const HomeUser(
+    name: 'Jimmy Logen',
+    avatarAsset: AssetsConstants.homeAvatar,
+    streakDays: 23,
+  );
+
+  List<HomeCourse> getFeaturedCourses() => const [
+    HomeCourse(
+      imageAsset: AssetsConstants.homeFeatured1,
+      title: 'Basic of Art Design | Beginner Friendly',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 49.99,
+      originalPrice: 99.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeFeatured2,
+      title: 'Advance Marketing and Social Engagement Skills',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeFeatured3,
+      title: 'Basic of Illustrations Design | Crash-Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+  ];
+
+  List<HomeCategory> getCategories() => const [
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatLanguage,
+      name: 'Language Learning',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatProgramming,
+      name: 'Programing & Coding',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatDesign,
+      name: 'Art & Designing',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatAi,
+      name: 'Artificial Intelligence',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatFinance,
+      name: 'Finance Accounting',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatBusiness,
+      name: 'Business Management',
+    ),
+  ];
+
+  HomeRunningCourse getRunningCourse() => const HomeRunningCourse(
+    imageAsset: AssetsConstants.homeRunningCourse,
+    title: 'Basic of Illustrations Design | Crash-Course',
+    completedChapters: 2,
+    totalChapters: 4,
+    hoursLeft: 21,
+    chapters: [
+      HomeChapter(
+        title: 'Introduction to Haptics',
+        lectures: 12,
+        assessments: 3,
+        isActive: true,
+      ),
+      HomeChapter(
+        title: 'Motion Effects',
+        lectures: 7,
+        assessments: 3,
+        isActive: false,
+      ),
+    ],
+  );
+
+  List<HomeCourse> getCourses() => const [
+    HomeCourse(
+      imageAsset: AssetsConstants.homeCourseIllustrations,
+      title: 'Basic of Illustrations Design | Crash-Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeCourseFigma,
+      title: 'Basic of Figma Design | Crash-Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeCourseLogo,
+      title: 'Basic of Logo Design | Crash-Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+  ];
+}

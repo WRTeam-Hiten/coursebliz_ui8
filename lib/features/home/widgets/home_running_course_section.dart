@@ -6,160 +6,61 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
-import '../../../core/theme/app_color_extension.dart';
-import 'home_style.dart';
+import '../../../core/constants/theme_constants.dart';
+import '../constants/home_constants.dart';
+import '../models/home_running_course.dart';
+import 'home_card.dart';
+import 'home_icon_label.dart';
+import 'home_section.dart';
+import 'home_svg_icon.dart';
+import 'home_text_action.dart';
+import 'home_thumbnail.dart';
 
 class HomeRunningCourseSection extends StatelessWidget {
-  const HomeRunningCourseSection({super.key});
+  const HomeRunningCourseSection({super.key, required this.course});
+
+  final HomeRunningCourse course;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = homeColorScheme(context);
-
-    return ColoredBox(
-      color: colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            HomeSectionHeading(
-              title: LabelKeys.homeKeepItUp.tr,
-              showViewAll: false,
-            ),
-            const SizedBox(height: 14),
-            const _RunningCourseCard(),
-          ],
-        ),
-      ),
+    return HomeSection(
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      title: LabelKeys.homeKeepItUp.tr,
+      showViewAll: false,
+      child: _RunningCourseCard(course: course),
     );
   }
 }
 
 class _RunningCourseCard extends StatelessWidget {
-  const _RunningCourseCard();
+  const _RunningCourseCard({required this.course});
+
+  final HomeRunningCourse course;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = homeColorScheme(context);
-    final outlineDim = context.appColorExtension.outlineDim;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16),
-      ),
+    return HomeCard(
+      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: ThemeConstants.spacing16,
         children: [
-          // ── Info ──
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  'assets/images/home_running_course.png',
-                  width: 60,
-                  height: 60,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      LabelKeys.homeCourseIllustrations.tr,
-                      style: HomeTextStyles.titleSmall.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const HomeSvgIcon(
-                          'assets/images/home_book.svg',
-                          size: 16,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          LabelKeys.homeChaptersProgress.trParams({
-                            'current': '2',
-                            'total': '4',
-                          }),
-                          style: HomeTextStyles.labelMedium.copyWith(
-                            color: colorScheme.onSurface,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        SizedBox(
-                          width: 1,
-                          height: 16,
-                          child: ColoredBox(color: outlineDim),
-                        ),
-                        const SizedBox(width: 12),
-                        const HomeSvgIcon(
-                          'assets/images/home_small_timer.svg',
-                          size: 16,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          LabelKeys.homeHoursLeft.trParams({'count': '21'}),
-                          style: HomeTextStyles.labelMedium.copyWith(
-                            color: colorScheme.onSurface,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          SizedBox(height: 0.5, child: ColoredBox(color: outlineDim)),
-          const SizedBox(height: 16),
-          // ── Chapters ──
+          _CourseInfo(course: course),
+          const _Hairline(),
           Column(
             children: [
-              _ChapterRow(
-                active: true,
-                title: LabelKeys.homeChapterHaptics.tr,
-                lectures: 12,
-                assessments: 3,
-              ),
-              const _ProgressConnector(),
-              _ChapterRow(
-                active: false,
-                title: LabelKeys.homeChapterMotion.tr,
-                lectures: 7,
-                assessments: 3,
-              ),
+              for (final (index, chapter) in course.chapters.indexed) ...[
+                if (index > 0) const _ProgressConnector(),
+                _ChapterRow(chapter: chapter),
+              ],
             ],
           ),
-          const SizedBox(height: 16),
-          SizedBox(height: 0.5, child: ColoredBox(color: outlineDim)),
-          const SizedBox(height: 16),
-          // ── Start Learning ──
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                LabelKeys.homeStartLearning.tr,
-                style: HomeTextStyles.labelLarge.copyWith(
-                  color: colorScheme.onSurface,
-                ),
-              ),
-              const SizedBox(width: 10),
-              const HomeSvgIcon(
-                'assets/images/home_start_learning_arrow.svg',
-                size: 18,
-              ),
-            ],
+          const _Hairline(),
+          HomeTextAction(
+            label: LabelKeys.homeStartLearning.tr,
+            icon: AssetsConstants.homeStartLearningArrow,
           ),
         ],
       ),
@@ -167,66 +68,149 @@ class _RunningCourseCard extends StatelessWidget {
   }
 }
 
-class _ChapterRow extends StatelessWidget {
-  const _ChapterRow({
-    required this.active,
-    required this.title,
-    required this.lectures,
-    required this.assessments,
-  });
-
-  final bool active;
-  final String title;
-  final int lectures;
-  final int assessments;
+class _Hairline extends StatelessWidget {
+  const _Hairline();
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = homeColorScheme(context);
-    final outlineDim = context.appColorExtension.outlineDim;
-    final statStyle = HomeTextStyles.labelMedium.copyWith(
-      color: colorScheme.onSurfaceVariant,
+    return const Divider(
+      height: ThemeConstants.hairlineThickness,
+      thickness: ThemeConstants.hairlineThickness,
+    );
+  }
+}
+
+class _StepDivider extends StatelessWidget {
+  const _StepDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: HomeConstants.stepDividerHeight,
+      child: VerticalDivider(
+        width: ThemeConstants.dividerThickness,
+        thickness: ThemeConstants.dividerThickness,
+      ),
+    );
+  }
+}
+
+class _CourseInfo extends StatelessWidget {
+  const _CourseInfo({required this.course});
+
+  final HomeRunningCourse course;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final statStyle = textTheme.labelMedium?.copyWith(
+      color: colorScheme.onSurface,
     );
 
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: ThemeConstants.spacing16,
       children: [
-        HomeSvgIcon(
-          active
-              ? 'assets/images/home_status_active.svg'
-              : 'assets/images/home_status_idle.svg',
-          size: 24,
+        HomeThumbnail(
+          asset: course.imageAsset,
+          size: HomeConstants.runningThumbSize,
         ),
-        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: ThemeConstants.spacing8,
             children: [
               Text(
-                title,
-                style: HomeTextStyles.titleSmall.copyWith(
+                course.title,
+                style: textTheme.titleSmall?.copyWith(
                   color: colorScheme.onSurface,
                 ),
               ),
-              const SizedBox(height: 6),
+              // Fits as drawn on phones from 360dp; a narrower one scales it
+              // down rather than overflowing.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  spacing: ThemeConstants.spacing12,
+                  children: [
+                    HomeIconLabel(
+                      icon: AssetsConstants.homeBook,
+                      label: LabelKeys.homeChaptersProgress.trParams({
+                        'current': '${course.completedChapters}',
+                        'total': '${course.totalChapters}',
+                      }),
+                      style: statStyle,
+                      spacing: ThemeConstants.spacing6,
+                    ),
+                    const _StepDivider(),
+                    HomeIconLabel(
+                      icon: AssetsConstants.homeSmallTimer,
+                      label: LabelKeys.homeHoursLeft.trParams({
+                        'count': '${course.hoursLeft}',
+                      }),
+                      style: statStyle,
+                      spacing: ThemeConstants.spacing6,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChapterRow extends StatelessWidget {
+  const _ChapterRow({required this.chapter});
+
+  final HomeChapter chapter;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final statStyle = textTheme.labelMedium?.copyWith(
+      color: colorScheme.onSurfaceVariant,
+    );
+    final active = chapter.isActive;
+
+    return Row(
+      spacing: ThemeConstants.spacing12,
+      children: [
+        HomeSvgIcon(
+          active
+              ? AssetsConstants.homeStatusActive
+              : AssetsConstants.homeStatusIdle,
+          size: HomeConstants.chapterStatusIconSize,
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: ThemeConstants.spacing6,
+            children: [
+              Text(
+                chapter.title,
+                style: textTheme.titleSmall?.copyWith(
+                  color: colorScheme.onSurface,
+                ),
+              ),
               Row(
+                spacing: ThemeConstants.spacing10,
                 children: [
                   Text(
                     LabelKeys.homeLecturesCount.trParams({
-                      'count': '$lectures',
+                      'count': '${chapter.lectures}',
                     }),
                     style: statStyle,
                   ),
-                  const SizedBox(width: 10),
-                  SizedBox(
-                    width: 1,
-                    height: 16,
-                    child: ColoredBox(color: outlineDim),
-                  ),
-                  const SizedBox(width: 10),
+                  const _StepDivider(),
                   Text(
                     LabelKeys.homeAssessmentCount.trParams({
-                      'count': '$assessments',
+                      'count': '${chapter.assessments}',
                     }),
                     style: statStyle,
                   ),
@@ -235,20 +219,23 @@ class _ChapterRow extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 12),
-        Container(
-          padding: const EdgeInsets.all(8),
+        DecoratedBox(
           decoration: BoxDecoration(
             color: active
                 ? colorScheme.primary
                 : colorScheme.surfaceContainerLow,
             shape: BoxShape.circle,
           ),
-          child: HomeSvgIcon(
-            active
-                ? 'assets/images/home_chapter_play.svg'
-                : 'assets/images/home_chapter_locked.svg',
-            size: 18,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(
+              HomeConstants.chapterActionPadding,
+            ),
+            child: HomeSvgIcon(
+              active
+                  ? AssetsConstants.homeChapterPlay
+                  : AssetsConstants.homeChapterLocked,
+              size: HomeConstants.chapterActionIconSize,
+            ),
           ),
         ),
       ],
@@ -263,33 +250,34 @@ class _ProgressConnector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = homeColorScheme(context);
-    final outlineDim = context.appColorExtension.outlineDim;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return SizedBox(
-      height: 32,
+      height: HomeConstants.connectorHeight,
       child: Row(
         children: [
           SizedBox(
-            width: 24,
+            width: HomeConstants.chapterStatusIconSize,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                for (var i = 0; i < 5; i++)
-                  Container(
-                    width: 2,
-                    height: 4.8,
+                for (var i = 0; i < HomeConstants.connectorBarCount; i++)
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       color: colorScheme.primary,
-                      borderRadius: BorderRadius.circular(1),
+                      borderRadius: BorderRadius.circular(
+                        HomeConstants.connectorBarRadius,
+                      ),
+                    ),
+                    child: const SizedBox(
+                      width: HomeConstants.connectorBarWidth,
+                      height: HomeConstants.connectorBarHeight,
                     ),
                   ),
               ],
             ),
           ),
-          Expanded(
-            child: SizedBox(height: 0.5, child: ColoredBox(color: outlineDim)),
-          ),
+          const Expanded(child: _Hairline()),
         ],
       ),
     );

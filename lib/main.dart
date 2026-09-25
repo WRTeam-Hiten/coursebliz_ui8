@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
+import 'core/theme/app_brand.dart';
 import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
 
@@ -19,8 +20,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      // Every Figma screen is built on the Boby brand mode.
+      theme: AppTheme.light(AppBrand.boby),
+      darkTheme: AppTheme.dark(AppBrand.boby),
       themeMode: ThemeMode.system,
       translations: AppTranslations(),
       locale: AppTranslations.enLocale,

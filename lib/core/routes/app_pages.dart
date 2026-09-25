@@ -6,6 +6,7 @@ import '../../features/login/screens/login_screen.dart';
 import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
+import '../constants/theme_constants.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -23,6 +24,11 @@ class AppPages {
       name: AppRoutes.resetLinkSent,
       page: () => const ResetLinkSentScreen(),
     ),
-    GetPage(name: AppRoutes.home, page: () => const HomeScreen()),
+    GetPage(
+      name: AppRoutes.home,
+      page: () => const HomeScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
   ];
 }

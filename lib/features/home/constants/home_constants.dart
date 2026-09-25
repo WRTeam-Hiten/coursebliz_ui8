@@ -1,0 +1,72 @@
+// ────────────────────────────────────────────────────────────────
+// Home constants
+// Geometry that only the Home screen uses (the shared spacing scale is in
+// core/constants/theme_constants.dart).
+// ────────────────────────────────────────────────────────────────
+
+class HomeConstants {
+  HomeConstants._();
+
+  // ── Blue header ──
+  // Figma reserves 56 for the status bar; it grows on taller insets.
+  static const double statusBarMinHeight = 56;
+  static const double headerHeight = 72;
+  static const double headingHeight = 112;
+  static const double heroHeadingHeight = 60;
+  static const double avatarSize = 48;
+  static const double streakChipEndPadding = 14;
+
+  // ── Featured carousel ──
+  // The card width is solved for from the available width so the next card
+  // always peeks in by `featuredCardPeek` (see home_featured_carousel.dart).
+  static const double featuredCardGap = 16;
+  static const double featuredCardPeek = 30;
+  static const double featuredCardMinWidth = 240;
+  static const double featuredCardMaxWidth = 420;
+  static const double featuredCardBottomPadding = 14;
+  static const double featuredCardHeaderInset = 28;
+  static const double featuredThumbSize = 88;
+  static const double featuredShadowAlpha = 0.04;
+  static const double featuredShadowOffsetY = 8;
+  static const double featuredShadowBlur = 42;
+
+  // Gaps between the featured stats row's three groups, as Figma draws them.
+  static const List<double> featuredStatGaps = [12, 11, 12];
+  static const double featuredStatMinGapTotal = 12;
+
+  // ── Category grid ──
+  static const int categoryColumns = 3;
+  static const double categoryGap = 12;
+  static const double categoryTilePadding = 12;
+  static const double categoryTileIconGap = 11;
+  static const double categoryMinScale = 0.6;
+  static const double categoryWordBuffer = 4;
+
+  // ── Page indicator ──
+  static const double dotActiveWidth = 24;
+  static const double dotIdleWidth = 6;
+  static const double dotHeight = 6;
+  static const double dotAlpha = 0.8;
+
+  // ── Running course ──
+  static const double runningThumbSize = 60;
+  static const double chapterStatusIconSize = 24;
+  static const double chapterActionPadding = 8;
+  static const double chapterActionIconSize = 18;
+  static const double connectorHeight = 32;
+  static const int connectorBarCount = 5;
+  static const double connectorBarWidth = 2;
+  static const double connectorBarHeight = 4.8;
+  static const double connectorBarRadius = 1;
+  static const double stepDividerHeight = 16;
+
+  // ── Course list ──
+  // Figma's 358-wide card leaves the text column 182 — the width its stats
+  // row, price and buttons are laid out to.
+  static const double courseThumbSize = 140;
+  static const double courseThumbMinSize = 64;
+  static const double courseTextColumnWidth = 182;
+  static const double courseTwoColumnMinWidth = 600;
+  static const int courseTwoColumns = 2;
+  static const double courseButtonHorizontalPadding = 16;
+}

@@ -65,33 +65,22 @@ class LabelKeys {
       'reset_link_sent_open_mail_app';
 
   static const String homeGreeting = 'home_greeting';
-  static const String homeUserName = 'home_user_name';
   static const String homeHeroTitle = 'home_hero_title';
-  static const String homeCourseArtDesign = 'home_course_art_design';
-  static const String homeCourseMarketing = 'home_course_marketing';
-  static const String homeCourseIllustrations = 'home_course_illustrations';
   static const String homeDurationDays = 'home_duration_days';
   static const String homeEnrollNow = 'home_enroll_now';
   static const String homeViewAll = 'home_view_all';
 
   static const String homeCategoryHeading = 'home_category_heading';
-  static const String homeCategoryLanguage = 'home_category_language';
-  static const String homeCategoryProgramming = 'home_category_programming';
-  static const String homeCategoryDesign = 'home_category_design';
-  static const String homeCategoryAi = 'home_category_ai';
-  static const String homeCategoryFinance = 'home_category_finance';
-  static const String homeCategoryBusiness = 'home_category_business';
 
   static const String homeKeepItUp = 'home_keep_it_up';
   static const String homeChaptersProgress = 'home_chapters_progress';
   static const String homeHoursLeft = 'home_hours_left';
-  static const String homeChapterHaptics = 'home_chapter_haptics';
-  static const String homeChapterMotion = 'home_chapter_motion';
   static const String homeLecturesCount = 'home_lectures_count';
   static const String homeAssessmentCount = 'home_assessment_count';
   static const String homeStartLearning = 'home_start_learning';
 
   static const String homeCoursesHeading = 'home_courses_heading';
-  static const String homeCourseFigma = 'home_course_figma';
-  static const String homeCourseLogo = 'home_course_logo';
+
+  static const String compactThousands = 'compact_thousands';
+  static const String priceFormat = 'price_format';
 }

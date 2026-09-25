@@ -1,0 +1,47 @@
+// ────────────────────────────────────────────────────────────────
+// Theme constants
+// The spacing / radius / icon-size scale the Figma file is built on, plus
+// shared motion and layout values. Feature-only geometry belongs in that
+// feature's own constants file (e.g. home_constants.dart).
+// ────────────────────────────────────────────────────────────────
+import 'package:flutter/animation.dart';
+
+class ThemeConstants {
+  ThemeConstants._();
+
+  // ── Spacing (Figma small/medium spacing tokens) ──
+  static const double spacing2 = 2;
+  static const double spacing4 = 4;
+  static const double spacing6 = 6;
+  static const double spacing8 = 8;
+  static const double spacing10 = 10;
+  static const double spacing12 = 12;
+  static const double spacing14 = 14;
+  static const double spacing16 = 16;
+  static const double spacing24 = 24;
+
+  // ── Corner radii ──
+  static const double radius8 = 8;
+  static const double radius12 = 12;
+  static const double radius14 = 14;
+  static const double radius16 = 16;
+
+  // ── Icon sizes ──
+  static const double iconSize16 = 16;
+  static const double iconSize18 = 18;
+  static const double iconSize24 = 24;
+
+  // ── Strokes ──
+  static const double hairlineThickness = 0.5;
+  static const double dividerThickness = 1;
+
+  // ── Layout ──
+  // Content stops growing past this width on tablets and stays centered.
+  static const double contentMaxWidth = 720;
+
+  // ── Motion ──
+  static const Duration pageTransitionDuration = Duration(milliseconds: 350);
+  static const Duration entranceDuration = Duration(milliseconds: 400);
+  static const Curve entranceCurve = Curves.easeOutCubic;
+  static const double entranceOffset = 16;
+}

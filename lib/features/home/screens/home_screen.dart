@@ -1,50 +1,68 @@
 // ────────────────────────────────────────────────────────────────
 // HomeScreen
 // A ListView of Home's sections — blue header/featured courses,
-// category grid, running course, and (as they're built) the rest.
-// ListView rather than SingleChildScrollView+Column so each new
+// category grid, running course, course list, and (as they're built)
+// the rest. ListView rather than SingleChildScrollView+Column so each new
 // section is just one more list item, and offscreen sections are
 // unmounted as the page grows instead of all staying resident.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../commons/widgets/fade_slide_in.dart';
+import '../../../commons/widgets/figma_text_theme.dart';
+import '../repositories/data_repository.dart';
 import '../widgets/home_category_section.dart';
 import '../widgets/home_course_list_section.dart';
 import '../widgets/home_running_course_section.dart';
-import '../widgets/home_style.dart';
 import '../widgets/home_top_section.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  static const HomeRepository _repository = HomeRepository();
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = homeColorScheme(context);
-
     // White status bar icons over the blue header.
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-      ),
-      child: Scaffold(
-        backgroundColor: colorScheme.primaryFixed,
-        body: ListView(
-          // ListView pads itself for MediaQuery's top inset by default (to
-          // keep content clear of the status bar) — but HomeTopSection
-          // already draws its blue background behind the status bar and
-          // adds that same inset itself, so the default would double it.
-          // Only the bottom inset is kept, so the last section scrolls
-          // clear of the system navigation bar.
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.paddingOf(context).bottom,
+    return FigmaTextTheme(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: Colors.transparent,
+        ),
+        child: Scaffold(
+          // Home sits on Primary/Fixed, not the theme's plain surface.
+          backgroundColor: Theme.of(context).colorScheme.primaryFixed,
+          body: ListView(
+            // ListView pads itself for MediaQuery's top inset by default (to
+            // keep content clear of the status bar) — but HomeTopSection
+            // already draws its blue background behind the status bar and
+            // adds that same inset itself, so the default would double it.
+            // Only the bottom inset is kept, so the last section scrolls
+            // clear of the system navigation bar.
+            padding: EdgeInsetsDirectional.only(
+              bottom: MediaQuery.paddingOf(context).bottom,
+            ),
+            children: [
+              HomeTopSection(
+                user: _repository.getUser(),
+                featuredCourses: _repository.getFeaturedCourses(),
+              ),
+              FadeSlideIn(
+                child: HomeCategorySection(
+                  categories: _repository.getCategories(),
+                ),
+              ),
+              FadeSlideIn(
+                child: HomeRunningCourseSection(
+                  course: _repository.getRunningCourse(),
+                ),
+              ),
+              FadeSlideIn(
+                child: HomeCourseListSection(courses: _repository.getCourses()),
+              ),
+            ],
           ),
-          children: const [
-            HomeTopSection(),
-            HomeCategorySection(),
-            HomeRunningCourseSection(),
-            HomeCourseListSection(),
-          ],
         ),
       ),
     );
