@@ -63,6 +63,12 @@
   "home_instructor_courses": "@count Courses",
   "home_instructor_students": "@count+ Students",
   "home_recommended_heading": "Recommended for you",
+  "home_footer_tagline": "Learn, Grow  Faster than Speed of Light",
+  "home_footer_version": "V@version",
+  "home_nav_home": "Home",
+  "home_nav_explore": "Explore",
+  "home_nav_my_learning": "My Learning",
+  "home_nav_profile": "Profile",
   "compact_thousands": "@countk",
   "price_format": "$@amount"
 }

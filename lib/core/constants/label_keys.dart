@@ -87,6 +87,14 @@ class LabelKeys {
 
   static const String homeRecommendedHeading = 'home_recommended_heading';
 
+  static const String homeFooterTagline = 'home_footer_tagline';
+  static const String homeFooterVersion = 'home_footer_version';
+
+  static const String homeNavHome = 'home_nav_home';
+  static const String homeNavExplore = 'home_nav_explore';
+  static const String homeNavMyLearning = 'home_nav_my_learning';
+  static const String homeNavProfile = 'home_nav_profile';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
 }

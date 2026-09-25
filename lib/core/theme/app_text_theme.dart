@@ -30,6 +30,7 @@ class AppTextTheme {
   /// they're kept apart and layered on with `FigmaTextTheme` for screens
   /// built from the Figma type scale instead of replacing the app-wide one.
   static final TextTheme figmaTextTheme = TextTheme(
+    headlineMedium: _figmaStyle(size: 28, weight: FontWeight.w700),
     headlineSmall: _figmaStyle(size: 24, weight: FontWeight.w700),
     titleMedium: _figmaStyle(
       size: 16,
@@ -49,6 +50,7 @@ class AppTextTheme {
     bodySmall: _figmaStyle(size: 12, weight: FontWeight.w400),
     labelLarge: _figmaStyle(size: 14, weight: FontWeight.w500),
     labelMedium: _figmaStyle(size: 12, weight: FontWeight.w500),
+    labelSmall: _figmaStyle(size: 11, weight: FontWeight.w500),
   );
 
   // `opsz` follows the font size, as Figma's "Auto" optical size does —

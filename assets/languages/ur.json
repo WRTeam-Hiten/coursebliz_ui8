@@ -63,6 +63,12 @@
   "home_instructor_courses": "@count کورسز",
   "home_instructor_students": "@count+ طلباء",
   "home_recommended_heading": "آپ کے لیے تجویز کردہ",
+  "home_footer_tagline": "سیکھیں، آگے بڑھیں، روشنی کی رفتار سے بھی تیز",
+  "home_footer_version": "V@version",
+  "home_nav_home": "ہوم",
+  "home_nav_explore": "دریافت",
+  "home_nav_my_learning": "میری تعلیم",
+  "home_nav_profile": "پروفائل",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

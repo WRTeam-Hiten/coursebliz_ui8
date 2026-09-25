@@ -61,4 +61,21 @@ class AssetsConstants {
   static const String homeRecommended1 = '$_images/home_recommended_1.png';
   static const String homeRecommended2 = '$_images/home_recommended_2.png';
   static const String homeRecommended3 = '$_images/home_recommended_3.png';
+
+  // ── Home: footer ──
+  // The 24px logo is seven single-color pieces, placed by Figma's insets
+  // (see home_footer_logo.dart).
+  static const String homeFooterLogo1 = '$_images/home_footer_logo_1.svg';
+  static const String homeFooterLogo2 = '$_images/home_footer_logo_2.svg';
+  static const String homeFooterLogo3 = '$_images/home_footer_logo_3.svg';
+  static const String homeFooterLogo4 = '$_images/home_footer_logo_4.svg';
+  static const String homeFooterLogo5 = '$_images/home_footer_logo_5.svg';
+  static const String homeFooterLogo6 = '$_images/home_footer_logo_6.svg';
+  static const String homeFooterLogo7 = '$_images/home_footer_logo_7.svg';
+
+  // ── Home: bottom navigation ──
+  static const String homeNavHome = '$_images/home_nav_home.svg';
+  static const String homeNavExplore = '$_images/home_nav_explore.svg';
+  static const String homeNavMyLearning = '$_images/home_nav_my_learning.svg';
+  static const String homeNavProfile = '$_images/home_nav_profile.svg';
 }

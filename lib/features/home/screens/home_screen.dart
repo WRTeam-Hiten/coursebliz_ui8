@@ -2,9 +2,10 @@
 // HomeScreen
 // A ListView of Home's sections — blue header/featured courses,
 // category grid, running course, course list, top instructors, recommended
-// courses, and (as they're built) the rest. ListView rather than SingleChildScrollView+Column so each new
-// section is just one more list item, and offscreen sections are
-// unmounted as the page grows instead of all staying resident.
+// courses and the footer — above the bottom navigation bar. ListView rather
+// than SingleChildScrollView+Column so each new section is just one more list
+// item, and offscreen sections are unmounted as the page grows instead of all
+// staying resident.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,8 +13,10 @@ import 'package:flutter/services.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../repositories/data_repository.dart';
+import '../widgets/home_bottom_nav_bar.dart';
 import '../widgets/home_category_section.dart';
 import '../widgets/home_course_list_section.dart';
+import '../widgets/home_footer.dart';
 import '../widgets/home_instructor_section.dart';
 import '../widgets/home_recommended_section.dart';
 import '../widgets/home_running_course_section.dart';
@@ -35,16 +38,15 @@ class HomeScreen extends StatelessWidget {
         child: Scaffold(
           // Home sits on Primary/Fixed, not the theme's plain surface.
           backgroundColor: Theme.of(context).colorScheme.primaryFixed,
+          bottomNavigationBar: const HomeBottomNavBar(),
           body: ListView(
             // ListView pads itself for MediaQuery's top inset by default (to
             // keep content clear of the status bar) — but HomeTopSection
             // already draws its blue background behind the status bar and
             // adds that same inset itself, so the default would double it.
-            // Only the bottom inset is kept, so the last section scrolls
-            // clear of the system navigation bar.
-            padding: EdgeInsetsDirectional.only(
-              bottom: MediaQuery.paddingOf(context).bottom,
-            ),
+            // No bottom padding either: the bottom bar takes the system
+            // navigation inset, and the Scaffold removes it from the body.
+            padding: EdgeInsets.zero,
             children: [
               HomeTopSection(
                 user: _repository.getUser(),
@@ -73,6 +75,7 @@ class HomeScreen extends StatelessWidget {
                   courses: _repository.getRecommendedCourses(),
                 ),
               ),
+              const FadeSlideIn(child: HomeFooter()),
             ],
           ),
         ),

@@ -41,6 +41,12 @@ class HomeSvgIcon extends StatelessWidget {
 }
 
 // Colors not in the map (e.g. the amber rating star) are kept as exported.
+//
+// flutter_svg keys its parsed-picture cache on this mapper, so it needs a
+// real value hashCode: every build makes a new instance, and one whose hash
+// changed per instance would add a fresh cache entry each time an icon is
+// mounted (scrolling a ListView does that constantly) until the 100-entry
+// cache overflows and asserts.
 @immutable
 class _FigmaColorMapper extends ColorMapper {
   const _FigmaColorMapper(this.substitutions);
@@ -62,6 +68,11 @@ class _FigmaColorMapper extends ColorMapper {
       other is _FigmaColorMapper &&
       mapEquals(other.substitutions, substitutions);
 
+  // Hashes each key/value pair, not the MapEntry objects: `entries` builds
+  // new ones on every call and MapEntry hashes by identity.
   @override
-  int get hashCode => Object.hashAll(substitutions.entries);
+  int get hashCode => Object.hashAllUnordered([
+    for (final entry in substitutions.entries)
+      Object.hash(entry.key, entry.value),
+  ]);
 }

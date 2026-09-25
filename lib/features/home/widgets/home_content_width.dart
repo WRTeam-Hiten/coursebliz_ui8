@@ -10,9 +10,17 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/theme_constants.dart';
 
 class HomeContentWidth extends StatelessWidget {
-  const HomeContentWidth({super.key, required this.child});
+  const HomeContentWidth({
+    super.key,
+    required this.child,
+    this.shrinkWrapHeight = false,
+  });
 
   final Widget child;
+
+  // A Scaffold's bottom bar is offered the whole screen height, which the
+  // Center below would fill; the bar asks to wrap its content instead.
+  final bool shrinkWrapHeight;
 
   // Gap between the screen edge and this centered column. A strip that
   // scrolls edge to edge adds it to its padding so its first card lines up
@@ -23,6 +31,7 @@ class HomeContentWidth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
+      heightFactor: shrinkWrapHeight ? 1 : null,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: ThemeConstants.contentMaxWidth,

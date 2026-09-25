@@ -83,4 +83,22 @@ class HomeConstants {
   static const double recommendedCardWidth = 218;
   static const double recommendedImageSize =
       recommendedCardWidth - 2 * ThemeConstants.spacing14;
+
+  // ── Footer ──
+  // Figma's 72 bottom padding keeps the footer's content clear of the bar
+  // that sits under it.
+  static const double footerBottomPadding = 72;
+  // Shown as "V1.0.0"; a real build would read this from the package.
+  static const String appVersion = '1.0.0';
+
+  // ── Bottom navigation bar ──
+  // Each tab's pill is 77.5 wide on Figma's 390 canvas (its 1/4 share of the
+  // row); it stops growing there so tablets don't get a stretched pill.
+  static const double navPillWidth = 77.5;
+  static const double navPillRadius = 100;
+  static const double navBottomPadding = ThemeConstants.spacing14;
+  // Figma's upward drop shadow.
+  static const double navShadowAlpha = 0.04;
+  static const double navShadowOffsetY = -8;
+  static const double navShadowBlur = 21;
 }
