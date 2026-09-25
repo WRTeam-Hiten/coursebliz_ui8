@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../widgets/home_category_section.dart';
+import '../widgets/home_course_list_section.dart';
 import '../widgets/home_running_course_section.dart';
 import '../widgets/home_style.dart';
 import '../widgets/home_top_section.dart';
@@ -33,11 +34,16 @@ class HomeScreen extends StatelessWidget {
           // keep content clear of the status bar) — but HomeTopSection
           // already draws its blue background behind the status bar and
           // adds that same inset itself, so the default would double it.
-          padding: EdgeInsets.zero,
+          // Only the bottom inset is kept, so the last section scrolls
+          // clear of the system navigation bar.
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.paddingOf(context).bottom,
+          ),
           children: const [
             HomeTopSection(),
             HomeCategorySection(),
             HomeRunningCourseSection(),
+            HomeCourseListSection(),
           ],
         ),
       ),

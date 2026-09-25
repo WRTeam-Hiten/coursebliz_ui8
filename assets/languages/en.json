@@ -69,5 +69,8 @@
   "home_chapter_motion": "Motion Effects",
   "home_lectures_count": "@count Lectures",
   "home_assessment_count": "@count Assessment",
-  "home_start_learning": "Start Learning"
+  "home_start_learning": "Start Learning",
+  "home_courses_heading": "Start your learning",
+  "home_course_figma": "Basic of Figma Design | Crash-Course",
+  "home_course_logo": "Basic of Logo Design | Crash-Course"
 }

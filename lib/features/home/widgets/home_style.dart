@@ -119,17 +119,21 @@ class HomeTextStyles {
 
 // Figma "Category Heading": a section title + optional "View All" link,
 // reused above every section on Home (category grid, course lists,
-// instructors, recommendations, ...).
+// instructors, recommendations, ...). Figma draws the link's arrow in the
+// brand color on some sections and in plain on-surface on others, hence
+// `viewAllIcon`.
 class HomeSectionHeading extends StatelessWidget {
   const HomeSectionHeading({
     super.key,
     required this.title,
     this.showViewAll = true,
+    this.viewAllIcon = 'assets/images/home_arrow_right.svg',
     this.onViewAll,
   });
 
   final String title;
   final bool showViewAll;
+  final String viewAllIcon;
   final VoidCallback? onViewAll;
 
   @override
@@ -159,10 +163,7 @@ class HomeSectionHeading extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                const HomeSvgIcon(
-                  'assets/images/home_arrow_right.svg',
-                  size: 18,
-                ),
+                HomeSvgIcon(viewAllIcon, size: 18),
               ],
             ),
           ),

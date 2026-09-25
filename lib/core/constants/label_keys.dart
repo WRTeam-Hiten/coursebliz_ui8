@@ -90,4 +90,8 @@ class LabelKeys {
   static const String homeLecturesCount = 'home_lectures_count';
   static const String homeAssessmentCount = 'home_assessment_count';
   static const String homeStartLearning = 'home_start_learning';
+
+  static const String homeCoursesHeading = 'home_courses_heading';
+  static const String homeCourseFigma = 'home_course_figma';
+  static const String homeCourseLogo = 'home_course_logo';
 }
