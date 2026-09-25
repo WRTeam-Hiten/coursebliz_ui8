@@ -24,11 +24,12 @@ class HomeFooter extends StatelessWidget {
       color: colorScheme.surfaceContainerLowest,
       child: HomeContentWidth(
         child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing24,
-            ThemeConstants.spacing16,
-            HomeConstants.footerBottomPadding,
+          // Figma pads the bottom by 72 so the content clears the nav bar drawn
+          // over the footer; here the bar sits below the list, so it matches
+          // the top padding instead.
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: ThemeConstants.spacing16,
+            vertical: ThemeConstants.spacing24,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

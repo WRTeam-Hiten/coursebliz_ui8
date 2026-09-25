@@ -85,9 +85,6 @@ class HomeConstants {
       recommendedCardWidth - 2 * ThemeConstants.spacing14;
 
   // ── Footer ──
-  // Figma's 72 bottom padding keeps the footer's content clear of the bar
-  // that sits under it.
-  static const double footerBottomPadding = 72;
   // Shown as "V1.0.0"; a real build would read this from the package.
   static const String appVersion = '1.0.0';
 
