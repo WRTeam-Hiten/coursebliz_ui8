@@ -22,6 +22,7 @@ class HomeSection extends StatelessWidget {
     this.showViewAll = true,
     this.viewAllIcon = AssetsConstants.homeArrowRight,
     this.onViewAll,
+    this.fullBleedChild = false,
   });
 
   final Color color;
@@ -34,28 +35,57 @@ class HomeSection extends StatelessWidget {
   final String viewAllIcon;
   final VoidCallback? onViewAll;
 
+  // For a child that scrolls edge to edge (a horizontal strip): it gets the
+  // section's full width and insets itself, while the heading keeps the 16
+  // padding.
+  final bool fullBleedChild;
+
   @override
   Widget build(BuildContext context) {
+    final heading = _SectionHeading(
+      title: title,
+      showViewAll: showViewAll,
+      viewAllIcon: viewAllIcon,
+      onViewAll: onViewAll,
+    );
+
     return ColoredBox(
       color: color,
-      child: HomeContentWidth(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing14,
-            children: [
-              _SectionHeading(
-                title: title,
-                showViewAll: showViewAll,
-                viewAllIcon: viewAllIcon,
-                onViewAll: onViewAll,
+      child: fullBleedChild
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: ThemeConstants.spacing14,
+              children: [
+                HomeContentWidth(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: ThemeConstants.spacing16,
+                      top: ThemeConstants.spacing16,
+                      end: ThemeConstants.spacing16,
+                    ),
+                    child: heading,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: ThemeConstants.spacing16,
+                  ),
+                  child: child,
+                ),
+              ],
+            )
+          : HomeContentWidth(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(
+                  ThemeConstants.spacing16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: ThemeConstants.spacing14,
+                  children: [heading, child],
+                ),
               ),
-              child,
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }

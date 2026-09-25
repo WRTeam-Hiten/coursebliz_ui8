@@ -81,6 +81,10 @@ class LabelKeys {
 
   static const String homeCoursesHeading = 'home_courses_heading';
 
+  static const String homeInstructorsHeading = 'home_instructors_heading';
+  static const String homeInstructorCourses = 'home_instructor_courses';
+  static const String homeInstructorStudents = 'home_instructor_students';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
 }

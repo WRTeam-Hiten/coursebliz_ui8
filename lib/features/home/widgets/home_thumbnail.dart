@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeThumbnail
-// Square course image with Figma's 12 corner radius; `bordered` adds the
-// 1px surface-colored edge the featured cards draw around it.
+// Square course image with Figma's 12 corner radius (8 on the instructor
+// photos, via `radius`); `bordered` adds the 1px surface-colored edge the
+// featured cards draw around it.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
@@ -13,17 +14,19 @@ class HomeThumbnail extends StatelessWidget {
     required this.asset,
     required this.size,
     this.bordered = false,
+    this.radius = ThemeConstants.radius12,
   });
 
   final String asset;
   final double size;
   final bool bordered;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(ThemeConstants.radius12);
+    final borderRadius = BorderRadius.circular(radius);
     final image = ClipRRect(
-      borderRadius: radius,
+      borderRadius: borderRadius,
       child: Image.asset(asset, width: size, height: size, fit: BoxFit.cover),
     );
     if (!bordered) return image;
@@ -31,7 +34,7 @@ class HomeThumbnail extends StatelessWidget {
     return DecoratedBox(
       position: DecorationPosition.foreground,
       decoration: BoxDecoration(
-        borderRadius: radius,
+        borderRadius: borderRadius,
         border: Border.all(color: Theme.of(context).colorScheme.surface),
       ),
       child: image,

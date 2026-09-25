@@ -69,4 +69,10 @@ class HomeConstants {
   static const double courseTwoColumnMinWidth = 600;
   static const int courseTwoColumns = 2;
   static const double courseButtonHorizontalPadding = 16;
+
+  // ── Top instructors ──
+  // Figma's 254 card = 12 padding + 74 photo + 12 gap + 144 details + 12
+  // padding; the photo is square at the details column's 74 height.
+  static const double instructorCardWidth = 254;
+  static const double instructorImageSize = 74;
 }

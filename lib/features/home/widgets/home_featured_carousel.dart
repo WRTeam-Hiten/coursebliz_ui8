@@ -3,8 +3,6 @@
 // Horizontal row of featured course cards, the next one peeking in at the
 // edge, overlapping the blue header's bottom edge.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,6 +13,7 @@ import '../../../utils/number_formatters.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import 'home_card.dart';
+import 'home_content_width.dart';
 import 'home_featured_stats_row.dart';
 import 'home_price_row.dart';
 import 'home_text_action.dart';
@@ -49,10 +48,7 @@ class HomeFeaturedCarousel extends StatelessWidget {
                 );
         // On tablets the content column is centered; line the first card up
         // with it while the strip itself scrolls edge to edge.
-        final contentInset = math.max(
-          0.0,
-          (constraints.maxWidth - ThemeConstants.contentMaxWidth) / 2,
-        );
+        final contentInset = HomeContentWidth.sideInset(constraints.maxWidth);
 
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,

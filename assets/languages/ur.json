@@ -59,6 +59,9 @@
   "home_assessment_count": "@count تشخیص",
   "home_start_learning": "سیکھنا شروع کریں",
   "home_courses_heading": "اپنی تعلیم شروع کریں",
+  "home_instructors_heading": "ہمارے سرفہرست اساتذہ",
+  "home_instructor_courses": "@count کورسز",
+  "home_instructor_students": "@count+ طلباء",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

@@ -6,6 +6,7 @@
 import '../../../core/constants/assets_constants.dart';
 import '../models/home_category.dart';
 import '../models/home_course.dart';
+import '../models/home_instructor.dart';
 import '../models/home_running_course.dart';
 import '../models/home_user.dart';
 
@@ -124,6 +125,34 @@ class HomeRepository {
       students: 12300,
       price: 39.99,
       originalPrice: 60.99,
+    ),
+  ];
+
+  // Figma's second and third cards carry the same instructor.
+  List<HomeInstructor> getInstructors() => const [
+    HomeInstructor(
+      imageAsset: AssetsConstants.homeInstructor1,
+      name: 'Mark Kevinson',
+      role: 'Data Analytics and Cyber Security Head IBM and Google',
+      rating: 4.5,
+      courses: 18,
+      students: 3000,
+    ),
+    HomeInstructor(
+      imageAsset: AssetsConstants.homeInstructor2,
+      name: 'Dr. Smith Johnsen',
+      role: 'Bio Tech & Mechanical Engineer | Oxford University',
+      rating: 4.5,
+      courses: 18,
+      students: 3000,
+    ),
+    HomeInstructor(
+      imageAsset: AssetsConstants.homeInstructor2,
+      name: 'Dr. Smith Johnsen',
+      role: 'Bio Tech & Mechanical Engineer | Oxford University',
+      rating: 4.5,
+      courses: 18,
+      students: 3000,
     ),
   ];
 }

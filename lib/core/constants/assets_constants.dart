@@ -47,4 +47,12 @@ class AssetsConstants {
   static const String homeChapterLocked = '$_images/home_chapter_locked.svg';
   static const String homeStartLearningArrow =
       '$_images/home_start_learning_arrow.svg';
+
+  // ── Home: instructors ──
+  static const String homeInstructor1 = '$_images/home_instructor_1.png';
+  static const String homeInstructor2 = '$_images/home_instructor_2.png';
+  static const String homeInstructorCourses =
+      '$_images/home_instructor_courses.svg';
+  static const String homeInstructorStudents =
+      '$_images/home_instructor_students.svg';
 }

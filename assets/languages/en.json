@@ -59,6 +59,9 @@
   "home_assessment_count": "@count Assessment",
   "home_start_learning": "Start Learning",
   "home_courses_heading": "Start your learning",
+  "home_instructors_heading": "Our Top Instructors",
+  "home_instructor_courses": "@count Courses",
+  "home_instructor_students": "@count+ Students",
   "compact_thousands": "@countk",
   "price_format": "$@amount"
 }
