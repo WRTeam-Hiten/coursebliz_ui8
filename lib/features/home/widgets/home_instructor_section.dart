@@ -14,7 +14,7 @@ import '../../../utils/number_formatters.dart';
 import '../constants/home_constants.dart';
 import '../models/home_instructor.dart';
 import 'home_card.dart';
-import 'home_content_width.dart';
+import 'home_horizontal_strip.dart';
 import 'home_icon_label.dart';
 import 'home_section.dart';
 import 'home_thumbnail.dart';
@@ -30,40 +30,12 @@ class HomeInstructorSection extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       title: LabelKeys.homeInstructorsHeading.tr,
       fullBleedChild: true,
-      child: _InstructorStrip(instructors: instructors),
-    );
-  }
-}
-
-class _InstructorStrip extends StatelessWidget {
-  const _InstructorStrip({required this.instructors});
-
-  final List<HomeInstructor> instructors;
-
-  @override
-  Widget build(BuildContext context) {
-    // Figma's 358-wide container holds 3 cards of 254, so it overflows and
-    // scrolls. On tablets the content column is centered; line the first
-    // card up with it while the strip itself scrolls edge to edge.
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final inset =
-            ThemeConstants.spacing16 +
-            HomeContentWidth.sideInset(constraints.maxWidth);
-
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsetsDirectional.symmetric(horizontal: inset),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing16,
-            children: [
-              for (final instructor in instructors)
-                _InstructorCard(instructor: instructor),
-            ],
-          ),
-        );
-      },
+      child: HomeHorizontalStrip(
+        children: [
+          for (final instructor in instructors)
+            _InstructorCard(instructor: instructor),
+        ],
+      ),
     );
   }
 }

@@ -1,8 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeScreen
 // A ListView of Home's sections — blue header/featured courses,
-// category grid, running course, course list, top instructors, and (as
-// they're built) the rest. ListView rather than SingleChildScrollView+Column so each new
+// category grid, running course, course list, top instructors, recommended
+// courses, and (as they're built) the rest. ListView rather than SingleChildScrollView+Column so each new
 // section is just one more list item, and offscreen sections are
 // unmounted as the page grows instead of all staying resident.
 // ────────────────────────────────────────────────────────────────
@@ -15,6 +15,7 @@ import '../repositories/data_repository.dart';
 import '../widgets/home_category_section.dart';
 import '../widgets/home_course_list_section.dart';
 import '../widgets/home_instructor_section.dart';
+import '../widgets/home_recommended_section.dart';
 import '../widgets/home_running_course_section.dart';
 import '../widgets/home_top_section.dart';
 
@@ -65,6 +66,11 @@ class HomeScreen extends StatelessWidget {
               FadeSlideIn(
                 child: HomeInstructorSection(
                   instructors: _repository.getInstructors(),
+                ),
+              ),
+              FadeSlideIn(
+                child: HomeRecommendedSection(
+                  courses: _repository.getRecommendedCourses(),
                 ),
               ),
             ],

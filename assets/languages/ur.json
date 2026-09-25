@@ -62,6 +62,7 @@
   "home_instructors_heading": "ہمارے سرفہرست اساتذہ",
   "home_instructor_courses": "@count کورسز",
   "home_instructor_students": "@count+ طلباء",
+  "home_recommended_heading": "آپ کے لیے تجویز کردہ",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

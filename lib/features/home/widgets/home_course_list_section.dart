@@ -11,14 +11,13 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../../utils/number_formatters.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import 'home_card.dart';
-import 'home_icon_label.dart';
+import 'home_course_buttons.dart';
+import 'home_course_stats_row.dart';
 import 'home_price_row.dart';
 import 'home_section.dart';
-import 'home_svg_icon.dart';
 import 'home_thumbnail.dart';
 
 class HomeCourseListSection extends StatelessWidget {
@@ -118,9 +117,6 @@ class _CourseInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final statStyle = textTheme.labelMedium?.copyWith(
-      color: colorScheme.onSurfaceVariant,
-    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,32 +132,7 @@ class _CourseInfo extends StatelessWidget {
                 color: colorScheme.onSurface,
               ),
             ),
-            Row(
-              spacing: ThemeConstants.spacing10,
-              children: [
-                Expanded(
-                  child: HomeIconLabel(
-                    icon: AssetsConstants.homeStar,
-                    label: NumberFormatters.rating(course.rating),
-                    style: textTheme.labelMedium?.copyWith(
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-                HomeIconLabel(
-                  icon: AssetsConstants.homeTimer,
-                  label: LabelKeys.homeDurationDays.trParams({
-                    'count': '${course.durationDays}',
-                  }),
-                  style: statStyle,
-                ),
-                HomeIconLabel(
-                  icon: AssetsConstants.homeUsers,
-                  label: NumberFormatters.compactCount(course.students),
-                  style: statStyle,
-                ),
-              ],
-            ),
+            HomeCourseStatsRow(course: course),
           ],
         ),
         Column(
@@ -174,78 +145,10 @@ class _CourseInfo extends StatelessWidget {
               priceStyle: textTheme.bodyMedium,
               originalPriceStyle: textTheme.bodySmall,
             ),
-            const _CourseButtons(),
+            const HomeCourseButtons(),
           ],
         ),
       ],
-    );
-  }
-}
-
-class _CourseButtons extends StatelessWidget {
-  const _CourseButtons();
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing12,
-      children: [
-        _ButtonSurface(
-          color: colorScheme.surfaceContainerLow,
-          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-          child: const HomeSvgIcon(
-            AssetsConstants.homeHeart,
-            size: ThemeConstants.iconSize18,
-          ),
-        ),
-        Expanded(
-          child: _ButtonSurface(
-            color: colorScheme.primaryContainer,
-            padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: HomeConstants.courseButtonHorizontalPadding,
-              vertical: ThemeConstants.spacing12,
-            ),
-            child: Center(
-              child: Text(
-                LabelKeys.homeEnrollNow.tr,
-                maxLines: 1,
-                softWrap: false,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(color: colorScheme.primary),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// Figma's 8-radius filled button shell shared by the like and Enroll Now
-// buttons.
-class _ButtonSurface extends StatelessWidget {
-  const _ButtonSurface({
-    required this.color,
-    required this.padding,
-    required this.child,
-  });
-
-  final Color color;
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-      ),
-      child: Padding(padding: padding, child: child),
     );
   }
 }

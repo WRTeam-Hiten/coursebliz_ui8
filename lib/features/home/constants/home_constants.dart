@@ -3,6 +3,7 @@
 // Geometry that only the Home screen uses (the shared spacing scale is in
 // core/constants/theme_constants.dart).
 // ────────────────────────────────────────────────────────────────
+import '../../../core/constants/theme_constants.dart';
 
 class HomeConstants {
   HomeConstants._();
@@ -75,4 +76,11 @@ class HomeConstants {
   // padding; the photo is square at the details column's 74 height.
   static const double instructorCardWidth = 254;
   static const double instructorImageSize = 74;
+
+  // ── Recommended ──
+  // Figma's 218 card holds a square image the width of its 14 padding's
+  // inside (190).
+  static const double recommendedCardWidth = 218;
+  static const double recommendedImageSize =
+      recommendedCardWidth - 2 * ThemeConstants.spacing14;
 }

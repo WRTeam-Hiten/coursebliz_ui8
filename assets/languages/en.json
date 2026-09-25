@@ -62,6 +62,7 @@
   "home_instructors_heading": "Our Top Instructors",
   "home_instructor_courses": "@count Courses",
   "home_instructor_students": "@count+ Students",
+  "home_recommended_heading": "Recommended for you",
   "compact_thousands": "@countk",
   "price_format": "$@amount"
 }

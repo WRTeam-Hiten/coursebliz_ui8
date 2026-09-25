@@ -128,6 +128,46 @@ class HomeRepository {
     ),
   ];
 
+  // The fourth card reuses the third featured course's image.
+  List<HomeCourse> getRecommendedCourses() => const [
+    HomeCourse(
+      imageAsset: AssetsConstants.homeRecommended1,
+      title: 'Advance UX Design Crash Course | Figma',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeRecommended2,
+      title: 'Basic Of Graphics and Assets Design',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeRecommended3,
+      title: 'Product Design Basics',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+    HomeCourse(
+      imageAsset: AssetsConstants.homeFeatured3,
+      title: 'Advance Graphic Design Crash Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+    ),
+  ];
+
   // Figma's second and third cards carry the same instructor.
   List<HomeInstructor> getInstructors() => const [
     HomeInstructor(

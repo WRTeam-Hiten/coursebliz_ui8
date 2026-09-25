@@ -55,4 +55,10 @@ class AssetsConstants {
       '$_images/home_instructor_courses.svg';
   static const String homeInstructorStudents =
       '$_images/home_instructor_students.svg';
+
+  // ── Home: recommended ──
+  // Figma's fourth card reuses homeFeatured3 (byte-identical image).
+  static const String homeRecommended1 = '$_images/home_recommended_1.png';
+  static const String homeRecommended2 = '$_images/home_recommended_2.png';
+  static const String homeRecommended3 = '$_images/home_recommended_3.png';
 }
