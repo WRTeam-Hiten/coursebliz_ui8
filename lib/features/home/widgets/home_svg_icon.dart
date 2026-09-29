@@ -11,10 +11,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_colors.dart';
 
 class HomeSvgIcon extends StatelessWidget {
-  const HomeSvgIcon(this.asset, {super.key, required this.size});
+  const HomeSvgIcon(this.asset, {super.key, required this.size, this.height});
 
   final String asset;
   final double size;
+
+  // Only for icons that are not square (their `size` is then the width).
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class HomeSvgIcon extends StatelessWidget {
     return SvgPicture.asset(
       asset,
       width: size,
-      height: size,
+      height: height ?? size,
       colorMapper: _FigmaColorMapper({
         AppColorsDefault.primary50: colorScheme.primary,
         AppColorsBoby.primary50: colorScheme.primary,

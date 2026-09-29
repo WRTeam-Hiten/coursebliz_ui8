@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../utils/number_formatters.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
@@ -122,6 +123,7 @@ class _FeaturedCourseCard extends StatelessWidget {
             HomeTextAction(
               label: LabelKeys.homeEnrollNow.tr,
               icon: AssetsConstants.homeArrowRight,
+              onTap: () => Get.toNamed(AppRoutes.checkout, arguments: course),
             ),
           ],
         ),

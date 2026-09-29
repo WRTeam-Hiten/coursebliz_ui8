@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../features/all_categories/screens/all_categories_screen.dart';
 import '../../features/category_courses/screens/category_courses_screen.dart';
+import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/login/screens/login_screen.dart';
@@ -42,6 +43,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.allCategories,
       page: () => const AllCategoriesScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.checkout,
+      page: () => const CheckoutScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

@@ -100,6 +100,21 @@ class LabelKeys {
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 
+  static const String checkoutTitle = 'checkout_title';
+  static const String checkoutBillingDetails = 'checkout_billing_details';
+  static const String checkoutEdit = 'checkout_edit';
+  static const String checkoutYourName = 'checkout_your_name';
+  static const String checkoutAddress = 'checkout_address';
+  static const String checkoutMobileNumber = 'checkout_mobile_number';
+  static const String checkoutCountry = 'checkout_country';
+  static const String checkoutPaymentOption = 'checkout_payment_option';
+  static const String checkoutOrderSummary = 'checkout_order_summary';
+  static const String checkoutCoursePrice = 'checkout_course_price';
+  static const String checkoutDiscount = 'checkout_discount';
+  static const String checkoutTax = 'checkout_tax';
+  static const String checkoutGrandTotal = 'checkout_grand_total';
+  static const String checkoutPayNow = 'checkout_pay_now';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
 }

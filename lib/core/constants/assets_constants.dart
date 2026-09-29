@@ -90,4 +90,16 @@ class AssetsConstants {
       '$_images/category_courses_search.svg';
   static const String categoryCoursesFilter =
       '$_images/category_courses_filter.svg';
+
+  // ── Checkout ──
+  static const String checkoutEdit = '$_images/checkout_edit.svg';
+  static const String checkoutReceipt = '$_images/checkout_receipt.svg';
+  static const String checkoutRadio = '$_images/checkout_radio.svg';
+  static const String checkoutRadioSelected =
+      '$_images/checkout_radio_selected.svg';
+  static const String checkoutSlideIndicator =
+      '$_images/checkout_slide_indicator.svg';
+  static const String checkoutGooglePay = '$_images/checkout_google_pay.png';
+  static const String checkoutPaytm = '$_images/checkout_paytm.png';
+  static const String checkoutPhonePe = '$_images/checkout_phone_pe.png';
 }

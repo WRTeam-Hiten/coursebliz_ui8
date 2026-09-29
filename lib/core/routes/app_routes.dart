@@ -9,4 +9,5 @@ class AppRoutes {
   static const String home = '/home';
   static const String categoryCourses = '/category-courses';
   static const String allCategories = '/all-categories';
+  static const String checkout = '/checkout';
 }

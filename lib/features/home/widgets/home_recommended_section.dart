@@ -110,7 +110,7 @@ class _RecommendedDetails extends StatelessWidget {
               priceStyle: textTheme.bodyMedium,
               originalPriceStyle: textTheme.bodySmall,
             ),
-            const HomeCourseButtons(),
+            HomeCourseButtons(course: course),
           ],
         ),
       ],

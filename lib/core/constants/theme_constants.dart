@@ -25,6 +25,7 @@ class ThemeConstants {
   static const double radius12 = 12;
   static const double radius14 = 14;
   static const double radius16 = 16;
+  static const double radius24 = 24;
   static const double radiusPill = 100;
 
   // ── Icon sizes ──
@@ -43,6 +44,7 @@ class ThemeConstants {
   // ── Motion ──
   static const Duration pageTransitionDuration = Duration(milliseconds: 350);
   static const Duration entranceDuration = Duration(milliseconds: 400);
+  static const Duration selectionDuration = Duration(milliseconds: 200);
   static const Curve entranceCurve = Curves.easeOutCubic;
   static const double entranceOffset = 16;
 }
