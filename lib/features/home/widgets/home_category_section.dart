@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../constants/home_constants.dart';
 import '../models/home_category.dart';
@@ -23,6 +24,7 @@ class HomeCategorySection extends StatelessWidget {
     return HomeSection(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       title: LabelKeys.homeCategoryHeading.tr,
+      onViewAll: () => Get.toNamed(AppRoutes.allCategories),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ThemeConstants.spacing14,

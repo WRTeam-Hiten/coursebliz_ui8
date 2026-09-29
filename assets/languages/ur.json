@@ -71,6 +71,8 @@
   "home_nav_profile": "پروفائل",
   "category_courses_search_hint": "تلاش کریں",
   "category_courses_filter": "فلٹر",
+  "all_categories_title": "تمام زمرے",
+  "all_categories_course_count": "@count+ کورسز",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

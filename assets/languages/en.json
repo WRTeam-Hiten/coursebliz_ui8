@@ -71,6 +71,8 @@
   "home_nav_profile": "Profile",
   "category_courses_search_hint": "Search",
   "category_courses_filter": "Filter",
+  "all_categories_title": "All Categories",
+  "all_categories_course_count": "@count+ Courses",
   "compact_thousands": "@countk",
   "price_format": "$@amount"
 }

@@ -37,8 +37,7 @@ class LabelKeys {
   static const String createAccountConfirmPasswordHint =
       'create_account_confirm_password_hint';
   static const String createAccountCreateNow = 'create_account_create_now';
-  static const String createAccountHaveAccount =
-      'create_account_have_account';
+  static const String createAccountHaveAccount = 'create_account_have_account';
   static const String createAccountLoginNow = 'create_account_login_now';
   static const String createAccountTermsAgreePrefix =
       'create_account_terms_agree_prefix';
@@ -51,8 +50,7 @@ class LabelKeys {
 
   static const String forgotPasswordTitle = 'forgot_password_title';
   static const String forgotPasswordSubtitle = 'forgot_password_subtitle';
-  static const String forgotPasswordEmailValue =
-      'forgot_password_email_value';
+  static const String forgotPasswordEmailValue = 'forgot_password_email_value';
   static const String forgotPasswordClear = 'forgot_password_clear';
   static const String forgotPasswordApply = 'forgot_password_apply';
 
@@ -98,6 +96,9 @@ class LabelKeys {
   static const String categoryCoursesSearchHint =
       'category_courses_search_hint';
   static const String categoryCoursesFilter = 'category_courses_filter';
+
+  static const String allCategoriesTitle = 'all_categories_title';
+  static const String allCategoriesCourseCount = 'all_categories_course_count';
 
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';

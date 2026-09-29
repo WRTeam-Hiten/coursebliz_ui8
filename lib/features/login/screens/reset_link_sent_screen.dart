@@ -129,9 +129,7 @@ class ResetLinkSentScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w500,
                                       color: const Color(0xFF6E8CFB),
                                       decoration: TextDecoration.underline,
-                                      decorationColor: const Color(
-                                        0xFF6E8CFB,
-                                      ),
+                                      decorationColor: const Color(0xFF6E8CFB),
                                     ),
                                   ),
                                 ],
