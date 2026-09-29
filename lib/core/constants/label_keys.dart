@@ -95,6 +95,10 @@ class LabelKeys {
   static const String homeNavMyLearning = 'home_nav_my_learning';
   static const String homeNavProfile = 'home_nav_profile';
 
+  static const String categoryCoursesSearchHint =
+      'category_courses_search_hint';
+  static const String categoryCoursesFilter = 'category_courses_filter';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
 }

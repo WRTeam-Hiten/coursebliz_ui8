@@ -4,6 +4,7 @@
 // only changes this file — the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../models/home_category.dart';
 import '../models/home_course.dart';
 import '../models/home_instructor.dart';
@@ -61,6 +62,7 @@ class HomeRepository {
     HomeCategory(
       iconAsset: AssetsConstants.homeCatDesign,
       name: 'Art & Designing',
+      route: AppRoutes.categoryCourses,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatAi,

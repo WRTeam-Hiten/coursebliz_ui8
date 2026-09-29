@@ -69,6 +69,8 @@
   "home_nav_explore": "دریافت",
   "home_nav_my_learning": "میری تعلیم",
   "home_nav_profile": "پروفائل",
+  "category_courses_search_hint": "تلاش کریں",
+  "category_courses_filter": "فلٹر",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

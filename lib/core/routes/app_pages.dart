@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../features/category_courses/screens/category_courses_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/login/screens/login_screen.dart';
@@ -28,6 +29,13 @@ class AppPages {
       name: AppRoutes.home,
       page: () => const HomeScreen(),
       transition: Transition.fadeIn,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    // Cupertino's slide follows the text direction, so it mirrors in RTL.
+    GetPage(
+      name: AppRoutes.categoryCourses,
+      page: () => const CategoryCoursesScreen(),
+      transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),
   ];

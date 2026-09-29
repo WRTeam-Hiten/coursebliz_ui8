@@ -78,4 +78,16 @@ class AssetsConstants {
   static const String homeNavExplore = '$_images/home_nav_explore.svg';
   static const String homeNavMyLearning = '$_images/home_nav_my_learning.svg';
   static const String homeNavProfile = '$_images/home_nav_profile.svg';
+
+  // ── Category courses ──
+  // The 24px back arrow is two pieces (chevron + shaft), placed by Figma's
+  // insets (see category_courses_back_arrow.dart).
+  static const String categoryCoursesBackChevron =
+      '$_images/category_courses_back_chevron.svg';
+  static const String categoryCoursesBackShaft =
+      '$_images/category_courses_back_shaft.svg';
+  static const String categoryCoursesSearch =
+      '$_images/category_courses_search.svg';
+  static const String categoryCoursesFilter =
+      '$_images/category_courses_filter.svg';
 }

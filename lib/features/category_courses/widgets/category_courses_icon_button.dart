@@ -1,0 +1,63 @@
+// ────────────────────────────────────────────────────────────────
+// CategoryCoursesIconButton
+// Figma's round 40px icon button (8 padding around a 24 icon): a low-surface
+// fill, a surface-dim outline and a soft drop shadow. Used for both the back
+// arrow and the filter.
+// ────────────────────────────────────────────────────────────────
+import 'package:flutter/material.dart';
+
+import '../../../core/constants/theme_constants.dart';
+import '../constants/category_courses_constants.dart';
+
+class CategoryCoursesIconButton extends StatelessWidget {
+  const CategoryCoursesIconButton({
+    super.key,
+    required this.tooltip,
+    required this.child,
+    this.onPressed,
+  });
+
+  final String tooltip;
+  final Widget child;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Tooltip(
+      message: tooltip,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: colorScheme.surfaceContainerLow,
+          border: Border.all(color: colorScheme.surfaceDim),
+          boxShadow: [
+            BoxShadow(
+              color: colorScheme.shadow.withValues(
+                alpha: CategoryCoursesConstants.iconButtonShadowAlpha,
+              ),
+              offset: const Offset(
+                0,
+                CategoryCoursesConstants.iconButtonShadowOffsetY,
+              ),
+              blurRadius: CategoryCoursesConstants.iconButtonShadowBlur,
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

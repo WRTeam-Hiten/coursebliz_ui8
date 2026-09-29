@@ -116,29 +116,33 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final route = category.route;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius14),
-      ),
-      child: Padding(
-        padding: EdgeInsetsDirectional.all(padding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: HomeConstants.categoryTileIconGap,
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                category.name,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: colorScheme.onSurface),
+    // A tile with no screen yet has no onTap, so it shows no ripple either.
+    return Material(
+      color: colorScheme.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(ThemeConstants.radius14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: route == null ? null : () => Get.toNamed(route),
+        child: Padding(
+          padding: EdgeInsetsDirectional.all(padding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: HomeConstants.categoryTileIconGap,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  category.name,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: colorScheme.onSurface,
+                  ),
+                ),
               ),
-            ),
-            HomeSvgIcon(category.iconAsset, size: ThemeConstants.iconSize24),
-          ],
+              HomeSvgIcon(category.iconAsset, size: ThemeConstants.iconSize24),
+            ],
+          ),
         ),
       ),
     );
