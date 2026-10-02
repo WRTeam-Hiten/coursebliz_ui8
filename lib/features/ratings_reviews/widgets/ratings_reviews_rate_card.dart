@@ -1,9 +1,10 @@
 // ────────────────────────────────────────────────────────────────
 // RatingsReviewsRateCard
 // Figma's "Rate Instructor Container": a flat white radius-16 card with the
-// instructor's photo, name and role, the five rating stars (three picked, as
-// drawn), the comment box and the black Submit pill. Display only, as in
-// Figma — the stars and Submit take no taps yet.
+// instructor's photo, name and role, the five rating stars (three picked to
+// start, as drawn; tapping one picks that many), the comment box and the black
+// Submit pill. The picked rating lives in the star row; Submit takes no taps
+// yet.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -97,9 +98,16 @@ class _InstructorInfo extends StatelessWidget {
 
 // Figma's "Rating Slider": five equal buttons 12 apart, the picked ones on
 // the warning tint with an amber star, the rest on a low surface with a grey
-// one.
-class _StarPicker extends StatelessWidget {
+// one. Tapping a star picks that many.
+class _StarPicker extends StatefulWidget {
   const _StarPicker();
+
+  @override
+  State<_StarPicker> createState() => _StarPickerState();
+}
+
+class _StarPickerState extends State<_StarPicker> {
+  int _rating = RatingsReviewsConstants.initialStarCount;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +117,9 @@ class _StarPicker extends StatelessWidget {
         for (var i = 0; i < RatingsReviewsConstants.starCount; i++)
           Expanded(
             child: _StarButton(
-              selected: i < RatingsReviewsConstants.selectedStarCount,
+              stars: i + 1,
+              selected: i < _rating,
+              onTap: () => setState(() => _rating = i + 1),
             ),
           ),
       ],
@@ -118,27 +128,56 @@ class _StarPicker extends StatelessWidget {
 }
 
 class _StarButton extends StatelessWidget {
-  const _StarButton({required this.selected});
+  const _StarButton({
+    required this.stars,
+    required this.selected,
+    required this.onTap,
+  });
 
+  // The rating this button picks (1 to 5).
+  final int stars;
   final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: selected
-            ? context.appColorExtension.warningContainer
-            : Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: Center(
-          child: HomeSvgIcon(
-            selected
-                ? AssetsConstants.courseDetailsRatingStar
-                : AssetsConstants.ratingsReviewsStarEmpty,
-            size: RatingsReviewsConstants.starIconSize,
+    final borderRadius = BorderRadius.circular(ThemeConstants.radius12);
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '$stars',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: ThemeConstants.selectionDuration,
+        decoration: BoxDecoration(
+          color: selected
+              ? context.appColorExtension.warningContainer
+              : Theme.of(context).colorScheme.surfaceContainerLow,
+          borderRadius: borderRadius,
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          shape: RoundedRectangleBorder(borderRadius: borderRadius),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+              child: Center(
+                child: AnimatedSwitcher(
+                  duration: ThemeConstants.selectionDuration,
+                  child: HomeSvgIcon(
+                    selected
+                        ? AssetsConstants.courseDetailsRatingStar
+                        : AssetsConstants.ratingsReviewsStarEmpty,
+                    key: ValueKey(selected),
+                    size: RatingsReviewsConstants.starIconSize,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

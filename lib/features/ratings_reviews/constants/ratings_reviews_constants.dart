@@ -18,9 +18,10 @@ class RatingsReviewsConstants {
   static const double instructorImageSize = 50;
   static const int instructorRoleMaxLines = 2;
 
-  // Figma draws five stars with the first three picked.
+  // Figma draws five stars with the first three picked; that is where the
+  // picker starts.
   static const int starCount = 5;
-  static const int selectedStarCount = 3;
+  static const int initialStarCount = 3;
   static const double starIconSize = 24;
   static const double commentFieldHeight = 100;
 }
