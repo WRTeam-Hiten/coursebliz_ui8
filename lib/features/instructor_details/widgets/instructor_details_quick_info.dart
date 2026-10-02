@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // InstructorDetailsQuickInfo
 // Figma's "Instructor Quick Info Container": a white radius-16 card with the
-// photo beside rating > name > role, then the Courses / About tab strip.
+// photo beside rating > name > role, then the Courses / About tab strip, whose
+// tabs report a tap so the screen can swap the content below.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,11 +14,19 @@ import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_card.dart';
 import '../constants/instructor_details_constants.dart';
 import '../models/instructor_details.dart';
+import '../models/instructor_details_tab.dart';
 
 class InstructorDetailsQuickInfo extends StatelessWidget {
-  const InstructorDetailsQuickInfo({super.key, required this.details});
+  const InstructorDetailsQuickInfo({
+    super.key,
+    required this.details,
+    required this.selectedTab,
+    required this.onTabSelected,
+  });
 
   final InstructorDetails details;
+  final InstructorDetailsTab selectedTab;
+  final ValueChanged<InstructorDetailsTab> onTabSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +41,9 @@ class InstructorDetailsQuickInfo extends StatelessWidget {
               LabelKeys.instructorDetailsTabCourses.tr,
               LabelKeys.instructorDetailsTabAbout.tr,
             ],
-            selectedIndex: InstructorDetailsConstants.selectedTabIndex,
+            selectedIndex: selectedTab.index,
+            onSelected: (index) =>
+                onTabSelected(InstructorDetailsTab.values[index]),
           ),
         ],
       ),

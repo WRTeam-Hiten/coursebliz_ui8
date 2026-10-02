@@ -103,6 +103,17 @@ class AssetsConstants {
   static const String allInstructorsPlay = '$_images/all_instructors_play.svg';
   static const String allInstructorsStar = '$_images/all_instructors_star.svg';
 
+  // ── Instructor details ──
+  // The About tab's 24px courses / students icons are their own exports
+  // (Home's are 16 and blue); its tick, stars, arrow, reviewer photo and the
+  // instructor photo reuse courseDetailsTick / courseDetailsRatingStar /
+  // homeStar / allInstructorsStar / homeArrowRight / courseDetailsReviewer /
+  // homeInstructor1 (identical exports).
+  static const String instructorDetailsStatCourses =
+      '$_images/instructor_details_stat_courses.svg';
+  static const String instructorDetailsStatStudents =
+      '$_images/instructor_details_stat_students.svg';
+
   // ── Checkout ──
   static const String checkoutEdit = '$_images/checkout_edit.svg';
   static const String checkoutReceipt = '$_images/checkout_receipt.svg';

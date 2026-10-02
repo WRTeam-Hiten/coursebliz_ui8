@@ -3,7 +3,8 @@
 // What an instructor card on the All Instructors listing opens: the status-bar
 // strip (which stays put), then a scrolling page of the instructor's preview
 // image with the quick-info card and their course cards laid over its bottom
-// edge, on the Primary/Fixed page background.
+// edge, on the Primary/Fixed page background. The quick-info card's Courses /
+// About tabs swap the content under it.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,7 +18,9 @@ import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
 import '../constants/instructor_details_constants.dart';
 import '../models/instructor_details.dart';
+import '../models/instructor_details_tab.dart';
 import '../repositories/data_repository.dart';
+import '../widgets/instructor_details_about_tab.dart';
 import '../widgets/instructor_details_cover.dart';
 import '../widgets/instructor_details_quick_info.dart';
 import '../widgets/instructor_details_status_bar.dart';
@@ -69,13 +72,23 @@ class InstructorDetailsScreen extends StatelessWidget {
 }
 
 // The cover with the cards laid over its bottom edge.
-class _InstructorDetailsBody extends StatelessWidget {
+class _InstructorDetailsBody extends StatefulWidget {
   const _InstructorDetailsBody({required this.details});
 
   final InstructorDetails details;
 
   @override
+  State<_InstructorDetailsBody> createState() => _InstructorDetailsBodyState();
+}
+
+class _InstructorDetailsBodyState extends State<_InstructorDetailsBody> {
+  // The instructor's courses are what the screen opens on; About is one tap
+  // away.
+  InstructorDetailsTab _tab = InstructorDetailsTab.courses;
+
+  @override
   Widget build(BuildContext context) {
+    final details = widget.details;
     // No bottom bar here, so the list scrolls clear of the system navigation
     // inset instead of ending under it.
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
@@ -107,10 +120,23 @@ class _InstructorDetailsBody extends StatelessWidget {
                   spacing: ThemeConstants.spacing16,
                   children: [
                     FadeSlideIn(
-                      child: InstructorDetailsQuickInfo(details: details),
+                      child: InstructorDetailsQuickInfo(
+                        details: details,
+                        selectedTab: _tab,
+                        onTabSelected: (tab) => setState(() => _tab = tab),
+                      ),
                     ),
+                    // Keyed by tab so each one fades in as it is opened.
                     FadeSlideIn(
-                      child: HomeCourseList(courses: details.courses),
+                      key: ValueKey(_tab),
+                      child: switch (_tab) {
+                        InstructorDetailsTab.courses => HomeCourseList(
+                          courses: details.courses,
+                        ),
+                        InstructorDetailsTab.about => InstructorDetailsAboutTab(
+                          details: details,
+                        ),
+                      },
                     ),
                   ],
                 ),

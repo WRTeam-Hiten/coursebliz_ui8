@@ -25,7 +25,4 @@ class InstructorDetailsConstants {
   // stretched: measuring the column with a photo that has no intrinsic width
   // under-counts the role's lines on phones wider than Figma's 390.
   static const double photoSize = 78;
-
-  // The tab drawn selected in Figma.
-  static const int selectedTabIndex = 0;
 }

@@ -7,10 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/segmented_tabs.dart';
-import '../../../core/constants/assets_constants.dart';
+import '../../../commons/widgets/tick_list_item.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
 import '../constants/course_details_constants.dart';
 import 'course_details_card.dart';
 
@@ -36,37 +35,12 @@ class CourseDetailsOutcomesCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: ThemeConstants.spacing8,
-            children: [for (final outcome in outcomes) _Outcome(text: outcome)],
+            children: [
+              for (final outcome in outcomes) TickListItem(text: outcome),
+            ],
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Outcome extends StatelessWidget {
-  const _Outcome({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      spacing: ThemeConstants.spacing10,
-      children: [
-        const HomeSvgIcon(
-          AssetsConstants.courseDetailsTick,
-          size: ThemeConstants.iconSize24,
-        ),
-        Expanded(
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

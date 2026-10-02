@@ -2,8 +2,9 @@
 // CourseDetailsReviewsCard
 // Figma's "Rating & Reviews" card: the heading, the average score beside the
 // per-star breakdown, a bordered preview of a review with its page dots (the
-// first review, static as in Figma), and "View All Reviews", which opens the
-// Ratings & Reviews screen for this course.
+// first review, static as in Figma), and "View All Reviews". Shared by Course
+// Details, where "View All Reviews" opens the Ratings & Reviews screen for the
+// course, and the Instructor Details About tab.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,20 +12,30 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../home/widgets/home_text_action.dart';
 import '../constants/course_details_constants.dart';
-import '../models/course_details.dart';
+import '../models/course_details_rating_bar.dart';
 import '../models/course_details_review.dart';
 import 'course_details_card.dart';
 import 'course_details_rating_summary.dart';
 import 'course_details_review_tile.dart';
 
 class CourseDetailsReviewsCard extends StatelessWidget {
-  const CourseDetailsReviewsCard({super.key, required this.details});
+  const CourseDetailsReviewsCard({
+    super.key,
+    required this.rating,
+    required this.reviewsCount,
+    required this.ratingBars,
+    required this.reviews,
+    this.onViewAll,
+  });
 
-  final CourseDetails details;
+  final double rating;
+  final int reviewsCount;
+  final List<CourseDetailsRatingBar> ratingBars;
+  final List<CourseDetailsReview> reviews;
+  final VoidCallback? onViewAll;
 
   @override
   Widget build(BuildContext context) {
@@ -40,16 +51,15 @@ class CourseDetailsReviewsCard extends StatelessWidget {
             ),
           ),
           CourseDetailsRatingSummary(
-            rating: details.rating,
-            reviewsCount: details.reviewsCount,
-            bars: details.ratingBars,
+            rating: rating,
+            reviewsCount: reviewsCount,
+            bars: ratingBars,
           ),
-          _ReviewPreview(reviews: details.reviews),
+          _ReviewPreview(reviews: reviews),
           HomeTextAction(
             label: LabelKeys.courseDetailsViewAllReviews.tr,
             icon: AssetsConstants.homeArrowRight,
-            onTap: () =>
-                Get.toNamed(AppRoutes.ratingsReviews, arguments: details),
+            onTap: onViewAll,
           ),
         ],
       ),

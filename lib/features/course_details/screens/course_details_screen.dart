@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../my_course/widgets/my_course_status_bar.dart';
@@ -131,7 +132,16 @@ class _CourseDetailsBody extends StatelessWidget {
                       ),
                     ),
                     FadeSlideIn(
-                      child: CourseDetailsReviewsCard(details: details),
+                      child: CourseDetailsReviewsCard(
+                        rating: details.rating,
+                        reviewsCount: details.reviewsCount,
+                        ratingBars: details.ratingBars,
+                        reviews: details.reviews,
+                        onViewAll: () => Get.toNamed(
+                          AppRoutes.ratingsReviews,
+                          arguments: details,
+                        ),
+                      ),
                     ),
                   ],
                 ),
