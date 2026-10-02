@@ -29,12 +29,18 @@ class HomeCourseStatsRow extends StatelessWidget {
     return Row(
       spacing: ThemeConstants.spacing10,
       children: [
+        // The rating gets what the other two leave; the FittedBox only steps
+        // in when a larger text size makes them take more than that.
         Expanded(
-          child: HomeIconLabel(
-            icon: AssetsConstants.homeStar,
-            label: NumberFormatters.rating(course.rating),
-            style: textTheme.labelMedium?.copyWith(
-              color: colorScheme.onSurface,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: HomeIconLabel(
+              icon: AssetsConstants.homeStar,
+              label: NumberFormatters.rating(course.rating),
+              style: textTheme.labelMedium?.copyWith(
+                color: colorScheme.onSurface,
+              ),
             ),
           ),
         ),
