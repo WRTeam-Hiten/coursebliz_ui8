@@ -160,4 +160,17 @@ class AssetsConstants {
       '$_images/course_details_rating_star.svg';
   static const String courseDetailsReviewer =
       '$_images/course_details_reviewer.png';
+
+  // ── Ratings & Reviews ──
+  // The instructor photo, the amber 24px / 16px stars and the back arrow
+  // reuse the course's Home instructor image / courseDetailsRatingStar /
+  // homeStar / the category-courses pieces (identical exports); the first
+  // reviewer reuses courseDetailsReviewer. The grey star and the other two
+  // reviewers are their own exports.
+  static const String ratingsReviewsStarEmpty =
+      '$_images/ratings_reviews_star_empty.svg';
+  static const String ratingsReviewsReviewer2 =
+      '$_images/ratings_reviews_reviewer_2.png';
+  static const String ratingsReviewsReviewer3 =
+      '$_images/ratings_reviews_reviewer_3.png';
 }

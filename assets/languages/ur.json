@@ -112,6 +112,13 @@
   "course_details_days_ago": "@count دن پہلے",
   "course_details_view_all_reviews": "تمام جائزے دیکھیں",
   "course_details_free_preview": "مفت پیش نظارہ",
+  "course_details_months_ago": "@count ماہ پہلے",
+  "ratings_reviews_title": "ریٹنگ اور جائزے",
+  "ratings_reviews_comment_hint": "اس کورس کے بارے میں اپنے خیالات بتائیں",
+  "ratings_reviews_submit": "جمع کرائیں",
+  "ratings_reviews_overall_rating": "مجموعی ریٹنگ",
+  "ratings_reviews_list_heading": "ریٹنگ اور جائزے",
+  "ratings_reviews_no_more": "مزید کوئی جائزہ نہیں ⭐",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount",
   "percent_format": "@count%"

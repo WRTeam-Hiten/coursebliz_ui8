@@ -112,6 +112,13 @@
   "course_details_days_ago": "@count Day’s ago",
   "course_details_view_all_reviews": "View All Reviews",
   "course_details_free_preview": "Free Preview",
+  "course_details_months_ago": "@count Month ago",
+  "ratings_reviews_title": "Ratings & Reviews",
+  "ratings_reviews_comment_hint": "Share your thoughts about this course",
+  "ratings_reviews_submit": "Submit",
+  "ratings_reviews_overall_rating": "Overall Rating",
+  "ratings_reviews_list_heading": "Rating & Reviews",
+  "ratings_reviews_no_more": "No More Reviews ⭐",
   "compact_thousands": "@countk",
   "price_format": "$@amount",
   "percent_format": "@count%"

@@ -14,6 +14,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../constants/course_details_constants.dart';
+import 'course_details_pill.dart';
 
 class CourseDetailsBottomBar extends StatelessWidget {
   const CourseDetailsBottomBar({super.key});
@@ -51,7 +52,7 @@ class CourseDetailsBottomBar extends StatelessWidget {
             spacing: ThemeConstants.spacing12,
             children: [
               Expanded(
-                child: _Pill(
+                child: CourseDetailsPill(
                   label: LabelKeys.courseDetailsFreePreview.tr,
                   color: colorScheme.surfaceContainerLow,
                   labelColor: colorScheme.onSurface,
@@ -59,58 +60,13 @@ class CourseDetailsBottomBar extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: _Pill(
+                child: CourseDetailsPill(
                   label: LabelKeys.homeEnrollNow.tr,
                   color: colorScheme.inverseSurface,
                   labelColor: colorScheme.onInverseSurface,
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({
-    required this.label,
-    required this.color,
-    required this.labelColor,
-    this.borderColor,
-  });
-
-  final String label;
-  final Color color;
-  final Color labelColor;
-  final Color? borderColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final borderColor = this.borderColor;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
-        border: borderColor == null ? null : Border.all(color: borderColor),
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing24,
-          vertical: ThemeConstants.spacing16,
-        ),
-        // A label that does not fit (a narrow phone, a large text size)
-        // scales down instead of being cut off.
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            label,
-            maxLines: 1,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(color: labelColor),
           ),
         ),
       ),

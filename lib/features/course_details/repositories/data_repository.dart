@@ -109,18 +109,23 @@ class CourseDetailsRepository {
           comment: "Such a great course I've attended ever",
         ),
         CourseDetailsReview(
-          reviewerName: 'Emily Carter',
-          avatarAsset: AssetsConstants.courseDetailsReviewer,
-          daysAgo: 14,
-          rating: 5,
-          comment: 'The Figma tips alone were worth the price',
+          reviewerName: 'Henna Garfield',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer2,
+          daysAgo: 12,
+          rating: 3,
+          comment:
+              'The Ultimate Course for Figma Advance understanding of '
+              'Designers to understand the core design engineering and '
+              'phycology fundamentals\n\n'
+              'This Course brings you lots of advance skils tip tricks and '
+              'master stroke',
         ),
         CourseDetailsReview(
-          reviewerName: 'Daniel Brooks',
-          avatarAsset: AssetsConstants.courseDetailsReviewer,
-          daysAgo: 21,
+          reviewerName: 'Neena Maximoff',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer3,
+          daysAgo: 30,
           rating: 4,
-          comment: 'Clear lessons and real project work',
+          comment: 'Nice Course to learn figma',
         ),
       ],
     ),

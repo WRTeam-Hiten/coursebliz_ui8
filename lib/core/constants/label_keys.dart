@@ -151,6 +151,17 @@ class LabelKeys {
   static const String courseDetailsViewAllReviews =
       'course_details_view_all_reviews';
   static const String courseDetailsFreePreview = 'course_details_free_preview';
+  static const String courseDetailsMonthsAgo = 'course_details_months_ago';
+
+  static const String ratingsReviewsTitle = 'ratings_reviews_title';
+  static const String ratingsReviewsCommentHint =
+      'ratings_reviews_comment_hint';
+  static const String ratingsReviewsSubmit = 'ratings_reviews_submit';
+  static const String ratingsReviewsOverallRating =
+      'ratings_reviews_overall_rating';
+  static const String ratingsReviewsListHeading =
+      'ratings_reviews_list_heading';
+  static const String ratingsReviewsNoMore = 'ratings_reviews_no_more';
 
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';

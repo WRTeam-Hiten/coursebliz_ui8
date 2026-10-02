@@ -66,6 +66,8 @@ class CourseDetailsConstants {
   static const double ratingStarSize = 24;
   static const double ratingBarHeight = 5;
   static const double reviewerAvatarSize = 33;
+  // A review this old or older reads "N Month ago" instead of "N Day's ago".
+  static const int daysPerMonth = 30;
 
   // ── Review dots ──
   static const double dotActiveWidth = 24;

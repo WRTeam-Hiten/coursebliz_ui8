@@ -48,7 +48,8 @@ class CourseDetails {
   final String certificateTitle;
   final List<String> outcomes;
 
-  // The full review count; `reviews` holds the ones the card previews.
+  // The full review count; `reviews` holds the ones the Ratings & Reviews
+  // screen lists, and the Course Details card previews the first.
   final int reviewsCount;
   final List<CourseDetailsRatingBar> ratingBars;
   final List<CourseDetailsReview> reviews;
