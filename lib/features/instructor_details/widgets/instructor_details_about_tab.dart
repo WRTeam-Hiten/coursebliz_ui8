@@ -2,11 +2,14 @@
 // InstructorDetailsAboutTab
 // What the About tab shows under the quick-info card: the stats, the
 // introduction, the top skills and the Rating & Reviews card, one under the
-// other.
+// other. The card's "View All Reviews" opens the Ratings & Reviews screen for
+// this instructor.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../course_details/widgets/course_details_reviews_card.dart';
 import '../models/instructor_details.dart';
 import 'instructor_details_about_card.dart';
@@ -32,6 +35,8 @@ class InstructorDetailsAboutTab extends StatelessWidget {
           reviewsCount: details.reviewsCount,
           ratingBars: details.ratingBars,
           reviews: details.reviews,
+          onViewAll: () =>
+              Get.toNamed(AppRoutes.ratingsReviews, arguments: details),
         ),
       ],
     );

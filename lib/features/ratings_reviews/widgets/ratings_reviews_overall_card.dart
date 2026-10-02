@@ -8,14 +8,14 @@ import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../course_details/models/course_details.dart';
 import '../../course_details/widgets/course_details_card.dart';
 import '../../course_details/widgets/course_details_rating_summary.dart';
+import '../../instructor_details/models/instructor_details.dart';
 
 class RatingsReviewsOverallCard extends StatelessWidget {
   const RatingsReviewsOverallCard({super.key, required this.details});
 
-  final CourseDetails details;
+  final InstructorDetails details;
 
   @override
   Widget build(BuildContext context) {

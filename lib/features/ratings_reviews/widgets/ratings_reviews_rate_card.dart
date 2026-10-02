@@ -14,16 +14,16 @@ import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/models/home_instructor.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../../home/widgets/home_thumbnail.dart';
+import '../../instructor_details/models/instructor_details.dart';
 import '../constants/ratings_reviews_constants.dart';
 
 class RatingsReviewsRateCard extends StatelessWidget {
   const RatingsReviewsRateCard({super.key, required this.instructor});
 
-  final HomeInstructor instructor;
+  final InstructorDetails instructor;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class RatingsReviewsRateCard extends StatelessWidget {
 class _InstructorInfo extends StatelessWidget {
   const _InstructorInfo({required this.instructor});
 
-  final HomeInstructor instructor;
+  final InstructorDetails instructor;
 
   @override
   Widget build(BuildContext context) {

@@ -1,10 +1,10 @@
 // ────────────────────────────────────────────────────────────────
 // RatingsReviewsScreen
-// What Course Details' "View All Reviews" opens: a pinned white top bar above
-// a scrolling page of the rate-the-instructor card, the overall rating, every
-// review and the "No More Reviews" footer, on the Primary/Fixed page
-// background. It shows the course that was passed in (see
-// CourseDetailsReviewsCard).
+// What the Instructor Details About tab's "View All Reviews" opens: a pinned
+// white top bar above a scrolling page of the rate-the-instructor card, the
+// overall rating, every review and the "No More Reviews" footer, on the
+// Primary/Fixed page background. It shows the instructor that was passed in
+// (see InstructorDetailsAboutTab).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,9 +14,9 @@ import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../course_details/models/course_details.dart';
-import '../../course_details/repositories/data_repository.dart';
 import '../../home/widgets/home_content_width.dart';
+import '../../instructor_details/models/instructor_details.dart';
+import '../../instructor_details/repositories/data_repository.dart';
 import '../widgets/ratings_reviews_list_card.dart';
 import '../widgets/ratings_reviews_overall_card.dart';
 import '../widgets/ratings_reviews_rate_card.dart';
@@ -25,17 +25,18 @@ import '../widgets/ratings_reviews_top_section.dart';
 class RatingsReviewsScreen extends StatelessWidget {
   const RatingsReviewsScreen({super.key});
 
-  static const CourseDetailsRepository _repository = CourseDetailsRepository();
+  static const InstructorDetailsRepository _repository =
+      InstructorDetailsRepository();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // The course whose reviews were opened; the default only covers opening
-    // the route without one.
+    // The instructor whose reviews were opened; the default only covers
+    // opening the route without one.
     final arguments = Get.arguments;
-    final details = arguments is CourseDetails
+    final details = arguments is InstructorDetails
         ? arguments
-        : _repository.getCourseDetails(null);
+        : _repository.getInstructorDetails(null);
     // Dark status bar icons over the white top bar (light ones in dark mode,
     // where that bar is dark).
     final overlayStyle = theme.brightness == Brightness.dark
@@ -65,7 +66,7 @@ class RatingsReviewsScreen extends StatelessWidget {
 class _Body extends StatelessWidget {
   const _Body({required this.details});
 
-  final CourseDetails details;
+  final InstructorDetails details;
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +87,7 @@ class _Body extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: ThemeConstants.spacing14,
             children: [
-              FadeSlideIn(
-                child: RatingsReviewsRateCard(instructor: details.instructor),
-              ),
+              FadeSlideIn(child: RatingsReviewsRateCard(instructor: details)),
               FadeSlideIn(child: RatingsReviewsOverallCard(details: details)),
               FadeSlideIn(
                 child: RatingsReviewsListCard(reviews: details.reviews),
