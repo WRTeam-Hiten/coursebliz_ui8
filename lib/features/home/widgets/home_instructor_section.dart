@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../utils/number_formatters.dart';
 import '../constants/home_constants.dart';
 import '../models/home_instructor.dart';
@@ -29,6 +30,7 @@ class HomeInstructorSection extends StatelessWidget {
     return HomeSection(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       title: LabelKeys.homeInstructorsHeading.tr,
+      onViewAll: () => Get.toNamed(AppRoutes.allInstructors),
       fullBleedChild: true,
       child: HomeHorizontalStrip(
         children: [

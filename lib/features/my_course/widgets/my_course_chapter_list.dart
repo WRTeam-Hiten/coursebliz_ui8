@@ -15,7 +15,7 @@ import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_course_constants.dart';
 import '../models/my_course_chapter.dart';
 import 'my_course_check_icon.dart';
-import 'my_course_hairline.dart';
+import '../../../commons/widgets/hairline.dart';
 
 class MyCourseChapterList extends StatelessWidget {
   const MyCourseChapterList({super.key, required this.chapters});
@@ -196,7 +196,7 @@ class _Connector extends StatelessWidget {
               ],
             ),
           ),
-          const Expanded(child: MyCourseHairline()),
+          const Expanded(child: Hairline()),
         ],
       ),
     );

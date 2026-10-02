@@ -14,7 +14,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_course_actions_row.dart';
-import '../widgets/my_course_hairline.dart';
+import '../../../commons/widgets/hairline.dart';
 import '../widgets/my_course_now_playing_section.dart';
 import '../widgets/my_course_player_view.dart';
 import '../widgets/my_course_progress_panel.dart';
@@ -65,7 +65,7 @@ class MyCourseScreen extends StatelessWidget {
                                   spacing: ThemeConstants.spacing16,
                                   children: [
                                     const MyCourseActionsRow(),
-                                    const MyCourseHairline(),
+                                    const Hairline(),
                                     MyCourseNowPlayingSection(
                                       nowPlaying: _repository.getNowPlaying(),
                                     ),

@@ -91,6 +91,18 @@ class AssetsConstants {
   static const String categoryCoursesFilter =
       '$_images/category_courses_filter.svg';
 
+  // ── All instructors ──
+  // The profile photos, the students / courses icons and the filter reuse the
+  // Home instructor and category-courses exports (byte-identical); the back
+  // arrow reuses the category-courses pieces. The play glyph is the black
+  // twin of myCoursePlay, and the 18px star is its own export (Home's is 16).
+  static const String allInstructorsPreview1 =
+      '$_images/all_instructors_preview_1.png';
+  static const String allInstructorsPreview2 =
+      '$_images/all_instructors_preview_2.jpg';
+  static const String allInstructorsPlay = '$_images/all_instructors_play.svg';
+  static const String allInstructorsStar = '$_images/all_instructors_star.svg';
+
   // ── Checkout ──
   static const String checkoutEdit = '$_images/checkout_edit.svg';
   static const String checkoutReceipt = '$_images/checkout_receipt.svg';

@@ -15,7 +15,7 @@ import '../constants/my_course_constants.dart';
 import '../models/my_course_lesson.dart';
 import '../models/my_course_now_playing.dart';
 import 'my_course_check_icon.dart';
-import 'my_course_hairline.dart';
+import '../../../commons/widgets/hairline.dart';
 
 class MyCourseNowPlayingSection extends StatelessWidget {
   const MyCourseNowPlayingSection({super.key, required this.nowPlaying});
@@ -123,7 +123,7 @@ class _LessonsCard extends StatelessWidget {
           spacing: ThemeConstants.spacing12,
           children: [
             for (final (index, lesson) in lessons.indexed) ...[
-              if (index > 0) const MyCourseHairline(),
+              if (index > 0) const Hairline(),
               _LessonRow(lesson: lesson),
             ],
           ],
