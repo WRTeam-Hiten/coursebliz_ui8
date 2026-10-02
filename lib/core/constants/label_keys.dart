@@ -102,6 +102,11 @@ class LabelKeys {
 
   static const String allInstructorsTitle = 'all_instructors_title';
 
+  static const String instructorDetailsTabCourses =
+      'instructor_details_tab_courses';
+  static const String instructorDetailsTabAbout =
+      'instructor_details_tab_about';
+
   static const String checkoutTitle = 'checkout_title';
   static const String checkoutBillingDetails = 'checkout_billing_details';
   static const String checkoutEdit = 'checkout_edit';

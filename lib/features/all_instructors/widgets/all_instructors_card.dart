@@ -11,6 +11,7 @@ import '../../../commons/widgets/hairline.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../utils/number_formatters.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_icon_label.dart';
@@ -30,6 +31,8 @@ class AllInstructorsCard extends StatelessWidget {
 
     return HomeCard(
       radius: ThemeConstants.radius24,
+      onTap: () =>
+          Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ThemeConstants.spacing12,

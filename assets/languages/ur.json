@@ -74,6 +74,8 @@
   "all_categories_title": "تمام زمرے",
   "all_categories_course_count": "@count+ کورسز",
   "all_instructors_title": "ہمارے سرفہرست اساتذہ",
+  "instructor_details_tab_courses": "کورسز",
+  "instructor_details_tab_about": "تعارف",
   "checkout_title": "چیک آؤٹ",
   "checkout_billing_details": "بلنگ کی تفصیلات",
   "checkout_edit": "ترمیم",
