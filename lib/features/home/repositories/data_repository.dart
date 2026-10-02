@@ -4,6 +4,7 @@
 // only changes this file — the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
+import '../../../core/constants/course_ids.dart';
 import '../../../core/routes/app_routes.dart';
 import '../models/home_category.dart';
 import '../models/home_course.dart';
@@ -134,6 +135,7 @@ class HomeRepository {
   List<HomeCourse> getRecommendedCourses() => const [
     HomeCourse(
       imageAsset: AssetsConstants.homeRecommended1,
+      id: CourseIds.advanceUxDesign,
       title: 'Advance UX Design Crash Course | Figma',
       rating: 4.5,
       durationDays: 12,
@@ -143,6 +145,7 @@ class HomeRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeRecommended2,
+      id: CourseIds.graphicsAssetsDesign,
       title: 'Basic Of Graphics and Assets Design',
       rating: 4.5,
       durationDays: 12,
@@ -152,6 +155,7 @@ class HomeRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeRecommended3,
+      id: CourseIds.productDesignBasics,
       title: 'Product Design Basics',
       rating: 4.5,
       durationDays: 12,
@@ -161,6 +165,7 @@ class HomeRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeFeatured3,
+      id: CourseIds.advanceGraphicDesign,
       title: 'Advance Graphic Design Crash Course',
       rating: 4.5,
       durationDays: 12,

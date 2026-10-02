@@ -27,6 +27,7 @@ class ThemeConstants {
   static const double radius12 = 12;
   static const double radius14 = 14;
   static const double radius16 = 16;
+  static const double radius20 = 20;
   static const double radius24 = 24;
   static const double radiusPill = 100;
 

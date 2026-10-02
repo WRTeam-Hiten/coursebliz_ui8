@@ -125,6 +125,34 @@ class LabelKeys {
   static const String myCourseTabCourseInfo = 'my_course_tab_course_info';
   static const String myCourseFooter = 'my_course_footer';
 
+  static const String courseDetailsCountPlus = 'course_details_count_plus';
+  static const String courseDetailsShare = 'course_details_share';
+  static const String courseDetailsStatChapters =
+      'course_details_stat_chapters';
+  static const String courseDetailsStatMilestones =
+      'course_details_stat_milestones';
+  static const String courseDetailsStatLectures =
+      'course_details_stat_lectures';
+  static const String courseDetailsStatLevel = 'course_details_stat_level';
+  static const String courseDetailsHeading = 'course_details_heading';
+  static const String courseDetailsChaptersCount =
+      'course_details_chapters_count';
+  static const String courseDetailsHoursCount = 'course_details_hours_count';
+  static const String courseDetailsCertificateHeading =
+      'course_details_certificate_heading';
+  static const String courseDetailsTabOutcomes = 'course_details_tab_outcomes';
+  static const String courseDetailsTabRequirements =
+      'course_details_tab_requirements';
+  static const String courseDetailsReviewsHeading =
+      'course_details_reviews_heading';
+  static const String courseDetailsReviewsCount =
+      'course_details_reviews_count';
+  static const String courseDetailsDaysAgo = 'course_details_days_ago';
+  static const String courseDetailsViewAllReviews =
+      'course_details_view_all_reviews';
+  static const String courseDetailsFreePreview = 'course_details_free_preview';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
+  static const String percentFormat = 'percent_format';
 }

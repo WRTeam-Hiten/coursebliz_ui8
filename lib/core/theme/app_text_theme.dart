@@ -32,6 +32,7 @@ class AppTextTheme {
   static final TextTheme figmaTextTheme = TextTheme(
     headlineMedium: _figmaStyle(size: 28, weight: FontWeight.w700),
     headlineSmall: _figmaStyle(size: 24, weight: FontWeight.w700),
+    titleLarge: _figmaStyle(size: 22, weight: FontWeight.w700),
     titleMedium: _figmaStyle(
       size: 16,
       weight: FontWeight.w700,

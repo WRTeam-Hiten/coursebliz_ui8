@@ -8,6 +8,7 @@ class NumberFormatters {
   static const int _thousand = 1000;
   static const int _ratingDecimals = 1;
   static const int _priceDecimals = 2;
+  static const int _groupSize = 3;
 
   static String rating(double value) => value.toStringAsFixed(_ratingDecimals);
 
@@ -24,4 +25,19 @@ class NumberFormatters {
   static String price(double value) => LabelKeys.priceFormat.trParams({
     'amount': value.toStringAsFixed(_priceDecimals),
   });
+
+  // 1256 -> "1,256", 1234567 -> "1,234,567".
+  static String grouped(int value) {
+    final digits = '$value';
+    final buffer = StringBuffer();
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % _groupSize == 0) buffer.write(',');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  // 90 -> "90%".
+  static String percent(int value) =>
+      LabelKeys.percentFormat.trParams({'count': '$value'});
 }

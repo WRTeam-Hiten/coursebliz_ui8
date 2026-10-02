@@ -2,13 +2,14 @@
 // HomeRecommendedSection
 // Tinted panel: "Recommended for you" heading > a horizontal strip of tall
 // course cards (image, stats, title, price, like + Enroll Now) that scrolls
-// edge to edge.
+// edge to edge. A card opens that course's Course Details.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import 'home_card.dart';
@@ -53,6 +54,7 @@ class _RecommendedCard extends StatelessWidget {
       width: HomeConstants.recommendedCardWidth,
       child: HomeCard(
         padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing14),
+        onTap: () => Get.toNamed(AppRoutes.courseDetails, arguments: course),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: ThemeConstants.spacing12,

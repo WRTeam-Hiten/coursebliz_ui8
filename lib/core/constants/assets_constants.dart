@@ -136,4 +136,28 @@ class AssetsConstants {
   static const String myCourseCheckSmall = '$_images/my_course_check_small.svg';
   static const String myCourseCheck = '$_images/my_course_check.svg';
   static const String myCourseLock = '$_images/my_course_lock.svg';
+
+  // ── Course Details ──
+  // The cover is the course's own Home image; the 18px star, share, heart,
+  // 16px book / timer, chapter dots, play / lock buttons and the arrow reuse
+  // allInstructorsStar / myCourseShare / homeHeart / homeBook /
+  // homeSmallTimer / homeStatusActive / homeStatusIdle / homeChapterPlay /
+  // myCourseLock / homeArrowRight (identical exports); the back arrow reuses
+  // the category-courses pieces. The 24px rating star is its own export
+  // (Home's is 16).
+  static const String courseDetailsStatChapters =
+      '$_images/course_details_stat_chapters.svg';
+  static const String courseDetailsStatMilestones =
+      '$_images/course_details_stat_milestones.svg';
+  static const String courseDetailsStatLectures =
+      '$_images/course_details_stat_lectures.svg';
+  static const String courseDetailsStatLevel =
+      '$_images/course_details_stat_level.svg';
+  static const String courseDetailsCertificate =
+      '$_images/course_details_certificate.svg';
+  static const String courseDetailsTick = '$_images/course_details_tick.svg';
+  static const String courseDetailsRatingStar =
+      '$_images/course_details_rating_star.svg';
+  static const String courseDetailsReviewer =
+      '$_images/course_details_reviewer.png';
 }

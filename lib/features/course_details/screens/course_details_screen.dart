@@ -1,0 +1,145 @@
+// ────────────────────────────────────────────────────────────────
+// CourseDetailsScreen
+// What a Recommended course card opens: the status-bar strip (which stays
+// put), then a scrolling page of the course cover and its cards — summary,
+// stats, instructor, chapters, certificate, outcomes, rating & reviews — with
+// the Free Preview / Enroll Now bar fixed to the bottom, on the Primary/Fixed
+// page background. Each course shows its own details (see
+// CourseDetailsRepository).
+// ────────────────────────────────────────────────────────────────
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+
+import '../../../commons/widgets/fade_slide_in.dart';
+import '../../../commons/widgets/figma_text_theme.dart';
+import '../../../core/constants/theme_constants.dart';
+import '../../home/models/home_course.dart';
+import '../../home/widgets/home_content_width.dart';
+import '../../my_course/widgets/my_course_status_bar.dart';
+import '../constants/course_details_constants.dart';
+import '../models/course_details.dart';
+import '../repositories/data_repository.dart';
+import '../widgets/course_details_bottom_bar.dart';
+import '../widgets/course_details_certificate.dart';
+import '../widgets/course_details_chapters_card.dart';
+import '../widgets/course_details_cover.dart';
+import '../widgets/course_details_instructor_card.dart';
+import '../widgets/course_details_outcomes_card.dart';
+import '../widgets/course_details_reviews_card.dart';
+import '../widgets/course_details_stats_card.dart';
+import '../widgets/course_details_summary_card.dart';
+
+class CourseDetailsScreen extends StatelessWidget {
+  const CourseDetailsScreen({super.key});
+
+  static const CourseDetailsRepository _repository = CourseDetailsRepository();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // The course card that was tapped; the default only covers opening the
+    // route without one.
+    final arguments = Get.arguments;
+    final details = _repository.getCourseDetails(
+      arguments is HomeCourse ? arguments.id : null,
+    );
+    // Dark status bar icons over the bright strip (light ones in dark mode,
+    // where that strip is dark).
+    final overlayStyle = theme.brightness == Brightness.dark
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark;
+
+    return FigmaTextTheme(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
+        child: Scaffold(
+          // Sits on Primary/Fixed, not the theme's plain surface.
+          backgroundColor: theme.colorScheme.primaryFixed,
+          bottomNavigationBar: const CourseDetailsBottomBar(),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const MyCourseStatusBar(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: HomeContentWidth(
+                    child: _CourseDetailsBody(details: details),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// The cover with the cards laid over its bottom edge.
+class _CourseDetailsBody extends StatelessWidget {
+  const _CourseDetailsBody({required this.details});
+
+  final CourseDetails details;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final coverSize = constraints.maxWidth;
+
+        return Stack(
+          children: [
+            CourseDetailsCover(imageAsset: details.imageAsset, size: coverSize),
+            Padding(
+              padding: EdgeInsetsDirectional.only(
+                top: coverSize - CourseDetailsConstants.coverOverlap,
+              ),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(
+                  ThemeConstants.spacing16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: ThemeConstants.spacing12,
+                  children: [
+                    FadeSlideIn(
+                      child: CourseDetailsSummaryCard(details: details),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsStatsCard(details: details),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsInstructorCard(
+                        instructor: details.instructor,
+                      ),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsChaptersCard(
+                        chapters: details.chapters,
+                        durationHours: details.durationHours,
+                      ),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsCertificate(
+                        title: details.certificateTitle,
+                      ),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsOutcomesCard(
+                        outcomes: details.outcomes,
+                      ),
+                    ),
+                    FadeSlideIn(
+                      child: CourseDetailsReviewsCard(details: details),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

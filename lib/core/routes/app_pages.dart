@@ -4,6 +4,7 @@ import '../../features/all_categories/screens/all_categories_screen.dart';
 import '../../features/all_instructors/screens/all_instructors_screen.dart';
 import '../../features/category_courses/screens/category_courses_screen.dart';
 import '../../features/checkout/screens/checkout_screen.dart';
+import '../../features/course_details/screens/course_details_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/login/screens/login_screen.dart';
@@ -63,6 +64,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.myCourse,
       page: () => const MyCourseScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.courseDetails,
+      page: () => const CourseDetailsScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

@@ -1,8 +1,9 @@
 // ────────────────────────────────────────────────────────────────
 // CategoryCoursesIconButton
 // Figma's round 40px icon button (8 padding around a 24 icon): a low-surface
-// fill, a surface-dim outline and a soft drop shadow. Used for both the back
-// arrow and the filter.
+// fill (or `color`, e.g. the white one over Course Details' cover), a
+// surface-dim outline and a soft drop shadow. Used for both the back arrow
+// and the filter.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
@@ -15,11 +16,15 @@ class CategoryCoursesIconButton extends StatelessWidget {
     required this.tooltip,
     required this.child,
     this.onPressed,
+    this.color,
   });
 
   final String tooltip;
   final Widget child;
   final VoidCallback? onPressed;
+
+  // null fills with surfaceContainerLow.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class CategoryCoursesIconButton extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.surfaceContainerLow,
+          color: color ?? colorScheme.surfaceContainerLow,
           border: Border.all(color: colorScheme.surfaceDim),
           boxShadow: [
             BoxShadow(

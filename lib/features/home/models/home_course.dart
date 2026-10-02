@@ -7,6 +7,7 @@ class HomeCourse {
     required this.students,
     required this.price,
     required this.originalPrice,
+    this.id,
   });
 
   final String imageAsset;
@@ -16,4 +17,8 @@ class HomeCourse {
   final int students;
   final double price;
   final double originalPrice;
+
+  // Only the courses that open their own Course Details carry one (see
+  // CourseIds); the rest of the dummy lists have no details behind them yet.
+  final String? id;
 }
