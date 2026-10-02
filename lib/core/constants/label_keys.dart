@@ -115,6 +115,14 @@ class LabelKeys {
   static const String checkoutGrandTotal = 'checkout_grand_total';
   static const String checkoutPayNow = 'checkout_pay_now';
 
+  static const String myCourseNote = 'my_course_note';
+  static const String myCoursePlayingNow = 'my_course_playing_now';
+  static const String myCourseUpNext = 'my_course_up_next';
+  static const String myCourseTabProgress = 'my_course_tab_progress';
+  static const String myCourseTabDiscussion = 'my_course_tab_discussion';
+  static const String myCourseTabCourseInfo = 'my_course_tab_course_info';
+  static const String myCourseFooter = 'my_course_footer';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
 }

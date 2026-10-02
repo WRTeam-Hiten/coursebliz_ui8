@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../repositories/data_repository.dart';
@@ -25,6 +26,11 @@ class CheckoutScreen extends StatelessWidget {
   const CheckoutScreen({super.key});
 
   static const CheckoutRepository _repository = CheckoutRepository();
+
+  // Runs once the Pay Now slider has been slid all the way across.
+  static void _openMyCourse() {
+    Get.toNamed(AppRoutes.myCourse);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +52,7 @@ class CheckoutScreen extends StatelessWidget {
         child: Scaffold(
           // Sits on Primary/Fixed, not the theme's plain surface.
           backgroundColor: theme.colorScheme.primaryFixed,
-          bottomNavigationBar: const CheckoutPayBar(),
+          bottomNavigationBar: const CheckoutPayBar(onPay: _openMyCourse),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

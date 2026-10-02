@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Asessment Icon">
+<rect width="34" height="34" rx="17" fill="#6E8CFB"/>
+<g id="Assessment Icon">
+<path id="Vector" d="M17.7575 10.1901L22.1825 12.1551C23.4575 12.7176 23.4575 13.6476 22.1825 14.2101L17.7575 16.1751C17.255 16.4001 16.43 16.4001 15.9275 16.1751L11.5025 14.2101C10.2275 13.6476 10.2275 12.7176 11.5025 12.1551L15.9275 10.1901C16.43 9.96505 17.255 9.96505 17.7575 10.1901Z" stroke="#F4EEFB" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M10.25 16.25C10.25 16.88 10.7225 17.6075 11.3 17.8625L16.3925 20.1275C16.7825 20.3 17.225 20.3 17.6075 20.1275L22.7 17.8625C23.2775 17.6075 23.75 16.88 23.75 16.25" stroke="#F4EEFB" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M10.25 20C10.25 20.6975 10.6625 21.3275 11.3 21.6125L16.3925 23.8775C16.7825 24.05 17.225 24.05 17.6075 23.8775L22.7 21.6125C23.3375 21.3275 23.75 20.6975 23.75 20" stroke="#F4EEFB" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle id="Ellipse 3" cx="30" cy="4" r="4" fill="#FF0000"/>
+</g>
+</svg>

@@ -18,6 +18,7 @@ class ThemeConstants {
   static const double spacing12 = 12;
   static const double spacing14 = 14;
   static const double spacing16 = 16;
+  static const double spacing20 = 20;
   static const double spacing24 = 24;
 
   // ── Corner radii ──

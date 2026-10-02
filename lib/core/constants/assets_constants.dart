@@ -102,4 +102,26 @@ class AssetsConstants {
   static const String checkoutGooglePay = '$_images/checkout_google_pay.png';
   static const String checkoutPaytm = '$_images/checkout_paytm.png';
   static const String checkoutPhonePe = '$_images/checkout_phone_pe.png';
+
+  // ── My Course ──
+  // The timer beside each lesson, the chapter status dots and the chapter
+  // play button reuse homeTimer / homeStatusActive / homeStatusIdle /
+  // homeChapterPlay (byte-identical exports); the back arrow reuses the
+  // category-courses pieces.
+  static const String myCourseVideoPreview =
+      '$_images/my_course_video_preview.png';
+  static const String myCourseFullscreen = '$_images/my_course_fullscreen.svg';
+  static const String myCourseCaptions = '$_images/my_course_captions.svg';
+  static const String myCourseSettings = '$_images/my_course_settings.svg';
+  static const String myCoursePlay = '$_images/my_course_play.svg';
+  static const String myCourseLike = '$_images/my_course_like.svg';
+  static const String myCourseShare = '$_images/my_course_share.svg';
+  static const String myCourseNote = '$_images/my_course_note.svg';
+  static const String myCourseAssessment = '$_images/my_course_assessment.svg';
+  static const String myCoursePlayingTimer =
+      '$_images/my_course_playing_timer.svg';
+  static const String myCourseChevronUp = '$_images/my_course_chevron_up.svg';
+  static const String myCourseCheckSmall = '$_images/my_course_check_small.svg';
+  static const String myCourseCheck = '$_images/my_course_check.svg';
+  static const String myCourseLock = '$_images/my_course_lock.svg';
 }

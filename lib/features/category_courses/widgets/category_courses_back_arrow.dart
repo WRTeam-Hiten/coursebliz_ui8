@@ -16,12 +16,16 @@ import '../../../core/constants/theme_constants.dart';
 import '../constants/category_courses_constants.dart';
 
 class CategoryCoursesBackArrow extends StatelessWidget {
-  const CategoryCoursesBackArrow({super.key});
+  const CategoryCoursesBackArrow({super.key, this.color});
+
+  // For an arrow that sits on something that does not follow the theme (a
+  // video); null tints with onSurface.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final tint = ColorFilter.mode(
-      Theme.of(context).colorScheme.onSurface,
+      color ?? Theme.of(context).colorScheme.onSurface,
       BlendMode.srcIn,
     );
 

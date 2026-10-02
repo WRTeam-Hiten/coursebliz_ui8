@@ -87,6 +87,13 @@
   "checkout_tax": "ٹیکس (USDT)",
   "checkout_grand_total": "کل رقم",
   "checkout_pay_now": "ابھی ادائیگی کریں",
+  "my_course_note": "نوٹ",
+  "my_course_playing_now": "ابھی چل رہا ہے",
+  "my_course_up_next": "اگلا",
+  "my_course_tab_progress": "میری پیش رفت",
+  "my_course_tab_discussion": "گفتگو",
+  "my_course_tab_course_info": "کورس کی معلومات",
+  "my_course_footer": "🪔 خوش تعلیمی 📖",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount"
 }

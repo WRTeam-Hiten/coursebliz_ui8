@@ -87,6 +87,13 @@
   "checkout_tax": "State Text (USDT)",
   "checkout_grand_total": "Grand Total",
   "checkout_pay_now": "Pay Now",
+  "my_course_note": "Note",
+  "my_course_playing_now": "Playing Now",
+  "my_course_up_next": "Up-Next",
+  "my_course_tab_progress": "My Progress",
+  "my_course_tab_discussion": "Discussion",
+  "my_course_tab_course_info": "Course Info",
+  "my_course_footer": "🪔 Happy Learning 📖",
   "compact_thousands": "@countk",
   "price_format": "$@amount"
 }
