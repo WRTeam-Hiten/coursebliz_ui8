@@ -1,10 +1,11 @@
 // ────────────────────────────────────────────────────────────────
 // RatingsReviewsScreen
-// What the Instructor Details About tab's "View All Reviews" opens: a pinned
-// white top bar above a scrolling page of the rate-the-instructor card, the
+// What "View All Reviews" opens, on Course Details and on the Instructor
+// Details About tab: a pinned white top bar above a scrolling page of the
 // overall rating, every review and the "No More Reviews" footer, on the
-// Primary/Fixed page background. It shows the instructor that was passed in
-// (see InstructorDetailsAboutTab).
+// Primary/Fixed page background. It shows the course or instructor that was
+// passed in; an instructor's page also starts with the card for rating them
+// (see CourseDetailsScreen and InstructorDetailsAboutTab).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,9 +15,11 @@ import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../course_details/models/course_details.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../instructor_details/models/instructor_details.dart';
 import '../../instructor_details/repositories/data_repository.dart';
+import '../models/ratings_reviews_content.dart';
 import '../widgets/ratings_reviews_list_card.dart';
 import '../widgets/ratings_reviews_overall_card.dart';
 import '../widgets/ratings_reviews_rate_card.dart';
@@ -28,15 +31,22 @@ class RatingsReviewsScreen extends StatelessWidget {
   static const InstructorDetailsRepository _repository =
       InstructorDetailsRepository();
 
+  // The course or instructor whose reviews were opened; the default
+  // instructor only covers opening the route without either.
+  static RatingsReviewsContent _contentFor(Object? arguments) {
+    if (arguments is CourseDetails) {
+      return RatingsReviewsContent.fromCourse(arguments);
+    }
+    return RatingsReviewsContent.fromInstructor(
+      arguments is InstructorDetails
+          ? arguments
+          : _repository.getInstructorDetails(null),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // The instructor whose reviews were opened; the default only covers
-    // opening the route without one.
-    final arguments = Get.arguments;
-    final details = arguments is InstructorDetails
-        ? arguments
-        : _repository.getInstructorDetails(null);
     // Dark status bar icons over the white top bar (light ones in dark mode,
     // where that bar is dark).
     final overlayStyle = theme.brightness == Brightness.dark
@@ -53,7 +63,7 @@ class RatingsReviewsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const RatingsReviewsTopSection(),
-              Expanded(child: _Body(details: details)),
+              Expanded(child: _Body(content: _contentFor(Get.arguments))),
             ],
           ),
         ),
@@ -64,15 +74,16 @@ class RatingsReviewsScreen extends StatelessWidget {
 
 // Figma's "Body": 16 padding all round, the cards and footer 14 apart.
 class _Body extends StatelessWidget {
-  const _Body({required this.details});
+  const _Body({required this.content});
 
-  final InstructorDetails details;
+  final RatingsReviewsContent content;
 
   @override
   Widget build(BuildContext context) {
     // No bottom bar here, so the page scrolls clear of the system navigation
     // inset instead of ending under it.
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+    final instructor = content.instructor;
 
     return SingleChildScrollView(
       child: HomeContentWidth(
@@ -87,10 +98,13 @@ class _Body extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: ThemeConstants.spacing14,
             children: [
-              FadeSlideIn(child: RatingsReviewsRateCard(instructor: details)),
-              FadeSlideIn(child: RatingsReviewsOverallCard(details: details)),
+              if (instructor != null)
+                FadeSlideIn(
+                  child: RatingsReviewsRateCard(instructor: instructor),
+                ),
+              FadeSlideIn(child: RatingsReviewsOverallCard(content: content)),
               FadeSlideIn(
-                child: RatingsReviewsListCard(reviews: details.reviews),
+                child: RatingsReviewsListCard(reviews: content.reviews),
               ),
               const _Footer(),
             ],

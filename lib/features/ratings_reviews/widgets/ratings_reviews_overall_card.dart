@@ -10,12 +10,12 @@ import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../course_details/widgets/course_details_card.dart';
 import '../../course_details/widgets/course_details_rating_summary.dart';
-import '../../instructor_details/models/instructor_details.dart';
+import '../models/ratings_reviews_content.dart';
 
 class RatingsReviewsOverallCard extends StatelessWidget {
-  const RatingsReviewsOverallCard({super.key, required this.details});
+  const RatingsReviewsOverallCard({super.key, required this.content});
 
-  final InstructorDetails details;
+  final RatingsReviewsContent content;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +33,9 @@ class RatingsReviewsOverallCard extends StatelessWidget {
             ),
           ),
           CourseDetailsRatingSummary(
-            rating: details.rating,
-            reviewsCount: details.reviewsCount,
-            bars: details.ratingBars,
+            rating: content.rating,
+            reviewsCount: content.reviewsCount,
+            bars: content.ratingBars,
           ),
         ],
       ),

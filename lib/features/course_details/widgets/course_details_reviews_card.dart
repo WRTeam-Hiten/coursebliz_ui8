@@ -3,8 +3,8 @@
 // Figma's "Rating & Reviews" card: the heading, the average score beside the
 // per-star breakdown, a bordered preview of a review with its page dots (the
 // first review, static as in Figma), and "View All Reviews", which takes a tap
-// only where `onViewAll` is given. Shared by Course Details (display-only) and
-// the Instructor Details About tab, which opens the Ratings & Reviews screen.
+// only where `onViewAll` is given. Shared by Course Details and the Instructor
+// Details About tab, which both open the Ratings & Reviews screen with it.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

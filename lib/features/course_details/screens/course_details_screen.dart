@@ -5,7 +5,8 @@
 // stats, instructor, chapters, certificate, outcomes, rating & reviews — with
 // the Free Preview / Enroll Now bar fixed to the bottom, on the Primary/Fixed
 // page background. Each course shows its own details (see
-// CourseDetailsRepository).
+// CourseDetailsRepository). The reviews card's "View All Reviews" opens the
+// Ratings & Reviews screen for the course.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +15,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../my_course/widgets/my_course_status_bar.dart';
@@ -136,6 +138,10 @@ class _CourseDetailsBody extends StatelessWidget {
                         reviewsCount: details.reviewsCount,
                         ratingBars: details.ratingBars,
                         reviews: details.reviews,
+                        onViewAll: () => Get.toNamed(
+                          AppRoutes.ratingsReviews,
+                          arguments: details,
+                        ),
                       ),
                     ),
                   ],
