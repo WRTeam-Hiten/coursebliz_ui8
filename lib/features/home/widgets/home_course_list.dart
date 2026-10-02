@@ -56,19 +56,17 @@ class _CourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The text column has no slack at Figma's 182 (rating + duration +
-    // students + their gaps fill it, and "Enroll Now" needs the button's
-    // full width). On a phone narrower than Figma's 390 canvas the fixed
-    // 140 thumbnail would squeeze that column below what its content needs,
-    // so the thumbnail gives up the difference instead — it is exactly 140
-    // whenever the card is at least Figma's 358 wide.
+    // The thumbnail keeps Figma's 140 (and so the card its 164 height) down to
+    // a 366 phone, where the text column has narrowed to the least that still
+    // sets a title on two lines. Only a phone narrower than that takes the
+    // difference out of the thumbnail instead.
     return LayoutBuilder(
       builder: (context, constraints) {
         final imageSize =
             (constraints.maxWidth -
                     2 * ThemeConstants.spacing12 -
                     ThemeConstants.spacing12 -
-                    HomeConstants.courseTextColumnWidth)
+                    HomeConstants.courseTextColumnMinWidth)
                 .clamp(
                   HomeConstants.courseThumbMinSize,
                   HomeConstants.courseThumbSize,

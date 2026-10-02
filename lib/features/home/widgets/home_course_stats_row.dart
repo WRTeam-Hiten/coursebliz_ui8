@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/scale_down_to_width.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -26,37 +27,42 @@ class HomeCourseStatsRow extends StatelessWidget {
       color: colorScheme.onSurfaceVariant,
     );
 
-    return Row(
-      spacing: ThemeConstants.spacing10,
-      children: [
-        // The rating gets what the other two leave; the FittedBox only steps
-        // in when a larger text size makes them take more than that.
-        Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: HomeIconLabel(
-              icon: AssetsConstants.homeStar,
-              label: NumberFormatters.rating(course.rating),
-              style: textTheme.labelMedium?.copyWith(
-                color: colorScheme.onSurface,
+    // The rating gets what the other two leave. When the column is narrower
+    // than the three groups need (a 360 phone, or larger text), the whole row
+    // scales down to fit rather than overflowing; IntrinsicWidth gives the
+    // Expanded a finite natural width to measure the row by. ScaleDownToWidth
+    // rather than a LayoutBuilder + FittedBox, because the recommended cards
+    // sit in an IntrinsicHeight strip, which a LayoutBuilder cannot be
+    // measured by.
+    return ScaleDownToWidth(
+      child: IntrinsicWidth(
+        child: Row(
+          spacing: ThemeConstants.spacing10,
+          children: [
+            Expanded(
+              child: HomeIconLabel(
+                icon: AssetsConstants.homeStar,
+                label: NumberFormatters.rating(course.rating),
+                style: textTheme.labelMedium?.copyWith(
+                  color: colorScheme.onSurface,
+                ),
               ),
             ),
-          ),
+            HomeIconLabel(
+              icon: AssetsConstants.homeTimer,
+              label: LabelKeys.homeDurationDays.trParams({
+                'count': '${course.durationDays}',
+              }),
+              style: statStyle,
+            ),
+            HomeIconLabel(
+              icon: AssetsConstants.homeUsers,
+              label: NumberFormatters.compactCount(course.students),
+              style: statStyle,
+            ),
+          ],
         ),
-        HomeIconLabel(
-          icon: AssetsConstants.homeTimer,
-          label: LabelKeys.homeDurationDays.trParams({
-            'count': '${course.durationDays}',
-          }),
-          style: statStyle,
-        ),
-        HomeIconLabel(
-          icon: AssetsConstants.homeUsers,
-          label: NumberFormatters.compactCount(course.students),
-          style: statStyle,
-        ),
-      ],
+      ),
     );
   }
 }

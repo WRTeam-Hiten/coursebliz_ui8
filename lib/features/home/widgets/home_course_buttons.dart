@@ -45,13 +45,18 @@ class HomeCourseButtons extends StatelessWidget {
               vertical: ThemeConstants.spacing12,
             ),
             child: Center(
-              child: Text(
-                LabelKeys.homeEnrollNow.tr,
-                maxLines: 1,
-                softWrap: false,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(color: colorScheme.primary),
+              // Scales down if a narrow card or larger text leaves the button
+              // less than the label and its 16 padding need.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  LabelKeys.homeEnrollNow.tr,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: colorScheme.primary),
+                ),
               ),
             ),
           ),

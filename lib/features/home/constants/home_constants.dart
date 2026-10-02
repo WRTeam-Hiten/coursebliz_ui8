@@ -62,11 +62,14 @@ class HomeConstants {
   static const double stepDividerHeight = 16;
 
   // ── Course list ──
-  // Figma's 358-wide card leaves the text column 182 — the width its stats
-  // row, price and buttons are laid out to.
+  // The thumbnail is Figma's 140 on every phone from 366 up. The text column
+  // beside it (182 on Figma's 358-wide card) may narrow to 158 — the least that
+  // still sets the longest title on two lines, as Figma does — with the stats
+  // row scaling down to fit; a phone narrower than that shrinks the thumbnail
+  // instead.
   static const double courseThumbSize = 140;
   static const double courseThumbMinSize = 64;
-  static const double courseTextColumnWidth = 182;
+  static const double courseTextColumnMinWidth = 158;
   static const double courseTwoColumnMinWidth = 600;
   static const int courseTwoColumns = 2;
   static const double courseButtonHorizontalPadding = 16;
