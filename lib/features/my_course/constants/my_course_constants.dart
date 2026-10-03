@@ -31,6 +31,10 @@ class MyCourseConstants {
 
   // ── Lessons ──
   static const double assessmentIconSize = 34;
+  // The red dot on the badge's top end corner (Figma's 8px "Ellipse 3"). Its
+  // red is Figma's own, not the theme's error color.
+  static const double assessmentDotSize = 8;
+  static const Color assessmentDot = Color(0xFFFF0000);
   static const double playingTimerWidth = 16;
   static const double playingTimerHeight = 14;
 
@@ -57,7 +61,13 @@ class MyCourseConstants {
   static const double connectorBarWidth = 2;
   static const double connectorBarHeight = 4.8;
 
-  // ── Tabs ──
-  // The tab that is drawn selected in Figma.
-  static const int selectedTabIndex = 0;
+  // ── Discussion ──
+  // Figma sets the message text in a 218 wide box inside 16 of padding a side
+  // (250). Its longest line measures 217.9 there but 218.2 here, so half a
+  // pixel of slack keeps Figma's line breaks. The own message's bottom end
+  // corner is rounder than the 12 the others use.
+  static const double messageBubbleMaxWidth = 250.5;
+  static const double ownMessageCornerRadius = 32;
+  static const double messageLineThickness = 1;
+  static const double messageInputHeight = 48;
 }

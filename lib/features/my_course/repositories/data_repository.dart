@@ -6,6 +6,10 @@
 import '../../../core/constants/assets_constants.dart';
 import '../models/my_course_chapter.dart';
 import '../models/my_course_lesson.dart';
+import '../models/my_course_message.dart';
+import '../models/my_course_message_day.dart';
+import '../models/my_course_message_group.dart';
+import '../models/my_course_message_part.dart';
 import '../models/my_course_now_playing.dart';
 import '../models/my_course_player.dart';
 
@@ -62,6 +66,55 @@ class MyCourseRepository {
       lectures: 12,
       assessments: 3,
       status: MyCourseChapterStatus.locked,
+    ),
+  ];
+
+  List<MyCourseMessageDay> getMessageDays() => const [
+    MyCourseMessageDay(
+      label: '2 Days Ago',
+      groups: [
+        MyCourseMessageGroup(
+          sender: 'Dynel (Instructor)',
+          time: '12:20 PM',
+          messages: [
+            MyCourseMessage(
+              parts: [
+                MyCourseMessagePart('Hello,'),
+                MyCourseMessagePart('@All', isMention: true),
+                MyCourseMessagePart('Good Morning'),
+              ],
+            ),
+            MyCourseMessage(
+              parts: [
+                MyCourseMessagePart(
+                  'Requesting all the students '
+                  'Please Do not use AI for making effect cornets',
+                ),
+              ],
+            ),
+          ],
+        ),
+        MyCourseMessageGroup(
+          sender: 'Meera Sam',
+          time: '12:45 PM',
+          messages: [
+            MyCourseMessage(parts: [MyCourseMessagePart('Okay Sir')]),
+          ],
+        ),
+      ],
+    ),
+    MyCourseMessageDay(
+      label: 'Today',
+      isToday: true,
+      groups: [
+        MyCourseMessageGroup(
+          time: '12:20 PM',
+          isOwn: true,
+          messages: [
+            MyCourseMessage(parts: [MyCourseMessagePart('Yes Sir')]),
+          ],
+        ),
+      ],
     ),
   ];
 }

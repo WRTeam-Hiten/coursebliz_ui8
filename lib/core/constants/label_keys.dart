@@ -137,6 +137,7 @@ class LabelKeys {
   static const String myCourseTabDiscussion = 'my_course_tab_discussion';
   static const String myCourseTabCourseInfo = 'my_course_tab_course_info';
   static const String myCourseFooter = 'my_course_footer';
+  static const String myCourseTypeMessage = 'my_course_type_message';
 
   static const String courseDetailsCountPlus = 'course_details_count_plus';
   static const String courseDetailsShare = 'course_details_share';

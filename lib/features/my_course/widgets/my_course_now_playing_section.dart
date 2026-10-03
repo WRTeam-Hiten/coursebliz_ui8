@@ -2,7 +2,9 @@
 // MyCourseNowPlayingSection
 // Figma's "Info Container": the playing lesson's header (assessment badge,
 // title, "Playing Now", round expand button) over a low-surface card that
-// lists the lessons, the first one marked "Up-Next".
+// lists the lessons, the first one marked "Up-Next". Collapsed (the Discussion
+// tab) it is the header alone, its button pointing down and its badge's red dot
+// gone.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,27 +20,44 @@ import 'my_course_check_icon.dart';
 import '../../../commons/widgets/hairline.dart';
 
 class MyCourseNowPlayingSection extends StatelessWidget {
-  const MyCourseNowPlayingSection({super.key, required this.nowPlaying});
+  const MyCourseNowPlayingSection({
+    super.key,
+    required this.nowPlaying,
+    this.isExpanded = true,
+  });
 
   final MyCourseNowPlaying nowPlaying;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing14,
       children: [
-        _Header(title: nowPlaying.title),
-        _LessonsCard(lessons: nowPlaying.lessons),
+        _Header(title: nowPlaying.title, isExpanded: isExpanded),
+        // The 14 gap travels with the card, so it goes when the card does.
+        AnimatedSize(
+          duration: ThemeConstants.selectionDuration,
+          alignment: AlignmentDirectional.topStart,
+          child: isExpanded
+              ? Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    top: ThemeConstants.spacing14,
+                  ),
+                  child: _LessonsCard(lessons: nowPlaying.lessons),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
       ],
     );
   }
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title});
+  const _Header({required this.title, required this.isExpanded});
 
   final String title;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -48,10 +67,7 @@ class _Header extends StatelessWidget {
     return Row(
       spacing: ThemeConstants.spacing12,
       children: [
-        const HomeSvgIcon(
-          AssetsConstants.myCourseAssessment,
-          size: MyCourseConstants.assessmentIconSize,
-        ),
+        _AssessmentBadge(showDot: isExpanded),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,15 +104,61 @@ class _Header extends StatelessWidget {
             shape: BoxShape.circle,
             color: colorScheme.surfaceContainerLow,
           ),
-          child: const Padding(
-            padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-            child: HomeSvgIcon(
-              AssetsConstants.myCourseChevronUp,
-              size: ThemeConstants.iconSize18,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+            child: AnimatedSwitcher(
+              duration: ThemeConstants.selectionDuration,
+              child: HomeSvgIcon(
+                isExpanded
+                    ? AssetsConstants.myCourseChevronUp
+                    : AssetsConstants.myCourseChevronDown,
+                key: ValueKey(isExpanded),
+                size: ThemeConstants.iconSize18,
+              ),
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+// The assessment badge with its red dot on the top end corner. Figma's
+// collapsed header hides the dot, so it fades out with the lesson list.
+class _AssessmentBadge extends StatelessWidget {
+  const _AssessmentBadge({required this.showDot});
+
+  final bool showDot;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: MyCourseConstants.assessmentIconSize,
+      child: Stack(
+        children: [
+          const HomeSvgIcon(
+            AssetsConstants.myCourseAssessment,
+            size: MyCourseConstants.assessmentIconSize,
+          ),
+          PositionedDirectional(
+            top: 0,
+            end: 0,
+            child: AnimatedOpacity(
+              opacity: showDot ? 1 : 0,
+              duration: ThemeConstants.selectionDuration,
+              child: const SizedBox.square(
+                dimension: MyCourseConstants.assessmentDotSize,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: MyCourseConstants.assessmentDot,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

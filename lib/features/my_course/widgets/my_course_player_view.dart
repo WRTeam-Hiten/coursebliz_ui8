@@ -5,7 +5,8 @@
 // middle and the timeline (elapsed time > track > total time) at the bottom.
 //
 // Everything over the video is white whatever the theme, so none of it reads
-// from the ColorScheme except the scrim.
+// from the ColorScheme except the scrim. With the controls hidden (the
+// Discussion tab) the video shows plain, with no scrim either.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,9 +20,14 @@ import '../models/my_course_player.dart';
 import 'my_course_glass.dart';
 
 class MyCoursePlayerView extends StatelessWidget {
-  const MyCoursePlayerView({super.key, required this.player});
+  const MyCoursePlayerView({
+    super.key,
+    required this.player,
+    this.showControls = true,
+  });
 
   final MyCoursePlayer player;
+  final bool showControls;
 
   @override
   Widget build(BuildContext context) {
@@ -41,17 +47,28 @@ class MyCoursePlayerView extends StatelessWidget {
               child: Image.asset(player.previewAsset, fit: BoxFit.cover),
             ),
           ),
-          ColoredBox(
-            color: Theme.of(
-              context,
-            ).colorScheme.scrim.withValues(alpha: MyCourseConstants.scrimAlpha),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const _TopControls(),
-                const _PlayButton(),
-                _Timeline(player: player),
-              ],
+          // Hidden controls fade out and stop taking taps or semantics.
+          IgnorePointer(
+            ignoring: !showControls,
+            child: ExcludeSemantics(
+              excluding: !showControls,
+              child: AnimatedOpacity(
+                opacity: showControls ? 1 : 0,
+                duration: ThemeConstants.selectionDuration,
+                child: ColoredBox(
+                  color: Theme.of(context).colorScheme.scrim.withValues(
+                    alpha: MyCourseConstants.scrimAlpha,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const _TopControls(),
+                      const _PlayButton(),
+                      _Timeline(player: player),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ],

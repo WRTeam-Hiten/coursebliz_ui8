@@ -6,6 +6,5 @@
 <path id="Vector_2" d="M10.25 16.25C10.25 16.88 10.7225 17.6075 11.3 17.8625L16.3925 20.1275C16.7825 20.3 17.225 20.3 17.6075 20.1275L22.7 17.8625C23.2775 17.6075 23.75 16.88 23.75 16.25" stroke="#F4EEFB" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
 <path id="Vector_3" d="M10.25 20C10.25 20.6975 10.6625 21.3275 11.3 21.6125L16.3925 23.8775C16.7825 24.05 17.225 24.05 17.6075 23.8775L22.7 21.6125C23.3375 21.3275 23.75 20.6975 23.75 20" stroke="#F4EEFB" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<circle id="Ellipse 3" cx="30" cy="4" r="4" fill="#FF0000"/>
 </g>
 </svg>

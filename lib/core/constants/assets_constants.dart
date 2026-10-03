@@ -140,10 +140,14 @@ class AssetsConstants {
   static const String myCourseLike = '$_images/my_course_like.svg';
   static const String myCourseShare = '$_images/my_course_share.svg';
   static const String myCourseNote = '$_images/my_course_note.svg';
+  // The badge only; its red dot is drawn in Flutter (my_course_now_playing).
   static const String myCourseAssessment = '$_images/my_course_assessment.svg';
   static const String myCoursePlayingTimer =
       '$_images/my_course_playing_timer.svg';
   static const String myCourseChevronUp = '$_images/my_course_chevron_up.svg';
+  static const String myCourseChevronDown =
+      '$_images/my_course_chevron_down.svg';
+  static const String myCourseSend = '$_images/my_course_send.svg';
   static const String myCourseCheckSmall = '$_images/my_course_check_small.svg';
   static const String myCourseCheck = '$_images/my_course_check.svg';
   static const String myCourseLock = '$_images/my_course_lock.svg';
