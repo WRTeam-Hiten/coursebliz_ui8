@@ -5,6 +5,7 @@
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
 import '../models/my_course_chapter.dart';
+import '../models/my_course_info.dart';
 import '../models/my_course_lesson.dart';
 import '../models/my_course_message.dart';
 import '../models/my_course_message_day.dart';
@@ -40,6 +41,15 @@ class MyCourseRepository {
         duration: '00:20:13',
       ),
     ],
+  );
+
+  MyCourseInfo getInfo() => const MyCourseInfo(
+    imageAsset: AssetsConstants.homeCourseIllustrations,
+    title: 'Basic of Illustrations Design | Crash-Course',
+    rating: 4.5,
+    ratingsCount: 1200,
+    durationDays: 12,
+    students: 12300,
   );
 
   List<MyCourseChapter> getChapters() => const [

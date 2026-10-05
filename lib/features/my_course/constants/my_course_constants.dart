@@ -61,6 +61,11 @@ class MyCourseConstants {
   static const double connectorBarWidth = 2;
   static const double connectorBarHeight = 4.8;
 
+  // ── Course Info ──
+  // The course card's thumbnail is 90 square and its text column is 90 tall
+  // (it grows past that only when the title needs more lines).
+  static const double infoCardContentHeight = 90;
+
   // ── Discussion ──
   // Figma sets the message text in a 218 wide box inside 16 of padding a side
   // (250). Its longest line measures 217.9 there but 218.2 here, so half a

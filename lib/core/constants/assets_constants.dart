@@ -151,6 +151,16 @@ class AssetsConstants {
   static const String myCourseCheckSmall = '$_images/my_course_check_small.svg';
   static const String myCourseCheck = '$_images/my_course_check.svg';
   static const String myCourseLock = '$_images/my_course_lock.svg';
+  // The Course Info tab: its course card reuses homeCourseIllustrations /
+  // homeTimer / homeUsers / allInstructorsStar (identical exports); the 16px
+  // grey arrow and the four 24px action icons are their own exports.
+  static const String myCourseArrowRight = '$_images/my_course_arrow_right.svg';
+  static const String myCourseResources = '$_images/my_course_resources.svg';
+  static const String myCourseCertificates =
+      '$_images/my_course_certificates.svg';
+  static const String myCourseShareCourse =
+      '$_images/my_course_share_course.svg';
+  static const String myCourseRate = '$_images/my_course_rate.svg';
 
   // ── Course Details ──
   // The cover is the course's own Home image; the 18px star, share, heart,

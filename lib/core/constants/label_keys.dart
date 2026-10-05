@@ -138,6 +138,12 @@ class LabelKeys {
   static const String myCourseTabCourseInfo = 'my_course_tab_course_info';
   static const String myCourseFooter = 'my_course_footer';
   static const String myCourseTypeMessage = 'my_course_type_message';
+  static const String myCourseInfoMore = 'my_course_info_more';
+  static const String myCourseInfoResources = 'my_course_info_resources';
+  static const String myCourseInfoCertificates = 'my_course_info_certificates';
+  static const String myCourseInfoShare = 'my_course_info_share';
+  static const String myCourseInfoRate = 'my_course_info_rate';
+  static const String myCourseInfoFooter = 'my_course_info_footer';
 
   static const String courseDetailsCountPlus = 'course_details_count_plus';
   static const String courseDetailsShare = 'course_details_share';

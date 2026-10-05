@@ -10,6 +10,7 @@ import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../models/my_course_chapter.dart';
 import 'my_course_chapter_list.dart';
+import 'my_course_footer.dart';
 
 class MyCourseProgressTab extends StatelessWidget {
   const MyCourseProgressTab({super.key, required this.chapters});
@@ -25,30 +26,8 @@ class MyCourseProgressTab extends StatelessWidget {
         spacing: ThemeConstants.spacing20,
         children: [
           MyCourseChapterList(chapters: chapters),
-          const _Footer(),
+          MyCourseFooter(label: LabelKeys.myCourseFooter.tr),
         ],
-      ),
-    );
-  }
-}
-
-class _Footer extends StatelessWidget {
-  const _Footer();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        vertical: ThemeConstants.spacing16,
-      ),
-      child: Text(
-        LabelKeys.myCourseFooter.tr,
-        textAlign: TextAlign.center,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
       ),
     );
   }

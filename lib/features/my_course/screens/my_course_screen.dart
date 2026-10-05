@@ -7,7 +7,8 @@
 // The panel's tabs swap what is under them. My Progress shows the chapter
 // progress with the video controls and the lesson list open; Discussion shows
 // the chat with the video plain, the lesson list closed and the message bar
-// pinned to the bottom.
+// pinned to the bottom; Course Info shows the course card and its actions with
+// the video plain and the lesson list closed, and no message bar.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,7 @@ import '../models/my_course_tab.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_course_actions_row.dart';
 import '../widgets/my_course_discussion_tab.dart';
+import '../widgets/my_course_info_tab.dart';
 import '../widgets/my_course_message_box.dart';
 import '../widgets/my_course_now_playing_section.dart';
 import '../widgets/my_course_panel.dart';
@@ -44,6 +46,7 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isProgress = _tab == MyCourseTab.progress;
     final isDiscussion = _tab == MyCourseTab.discussion;
     // Dark status bar icons over the bright strip (light ones in dark mode,
     // where that strip is dark).
@@ -78,7 +81,7 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                             children: [
                               MyCoursePlayerView(
                                 player: _repository.getPlayer(),
-                                showControls: !isDiscussion,
+                                showControls: isProgress,
                               ),
                               FadeSlideIn(
                                 child: Padding(
@@ -94,7 +97,7 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                                       const Hairline(),
                                       MyCourseNowPlayingSection(
                                         nowPlaying: _repository.getNowPlaying(),
-                                        isExpanded: !isDiscussion,
+                                        isExpanded: isProgress,
                                       ),
                                     ],
                                   ),
@@ -113,6 +116,9 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                               ),
                               MyCourseTab.discussion => MyCourseDiscussionTab(
                                 days: _repository.getMessageDays(),
+                              ),
+                              MyCourseTab.courseInfo => MyCourseInfoTab(
+                                info: _repository.getInfo(),
                               ),
                             },
                           ),
