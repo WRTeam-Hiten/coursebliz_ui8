@@ -7,6 +7,7 @@
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/course_ids.dart';
+import '../../home/models/home_course.dart';
 import '../../home/models/home_instructor.dart';
 import '../models/course_details.dart';
 import '../models/course_details_chapter.dart';
@@ -16,11 +17,20 @@ import '../models/course_details_review.dart';
 class CourseDetailsRepository {
   const CourseDetailsRepository();
 
-  // The course shown when the screen is opened without a known course.
+  // The details every course without its own entry below is built on, and the
+  // ones shown when the screen is opened without a course.
   static const String _defaultCourseId = CourseIds.advanceUxDesign;
 
-  CourseDetails getCourseDetails(String? courseId) =>
-      _courses[courseId] ?? _courses[_defaultCourseId]!;
+  // A course with its own entry gets it; any other (the Featured and course
+  // list cards a user can still buy) gets the default content under its own
+  // image, title, rating and prices, so it stays the course that was tapped.
+  CourseDetails getCourseDetails(HomeCourse? course) {
+    final known = _courses[course?.id];
+    if (known != null) return known;
+
+    final fallback = _courses[_defaultCourseId]!;
+    return course == null ? fallback : fallback.forCourse(course);
+  }
 
   static const HomeInstructor _markKevinson = HomeInstructor(
     imageAsset: AssetsConstants.homeInstructor1,

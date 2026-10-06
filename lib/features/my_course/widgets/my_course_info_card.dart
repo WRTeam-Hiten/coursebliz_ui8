@@ -2,7 +2,8 @@
 // MyCourseInfoCard
 // Figma's "Course Card" on the Course Info tab: an outlined radius-16 card with
 // the 90 square thumbnail beside the title, the duration / students line and,
-// at the bottom, the rating with its review count and a "More" action.
+// at the bottom, the rating with its review count and a "More" action. The
+// whole card is a button that opens the Course Info page of the same course.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,6 +13,7 @@ import '../../../commons/widgets/scale_down_to_width.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../utils/number_formatters.dart';
 import '../../home/widgets/home_card.dart';
@@ -32,6 +34,7 @@ class MyCourseInfoCard extends StatelessWidget {
 
     return HomeCard(
       borderColor: context.appColorExtension.outlineDim,
+      onTap: () => Get.toNamed(AppRoutes.courseInfo, arguments: info.details),
       child: Row(
         spacing: ThemeConstants.spacing14,
         children: [

@@ -4,6 +4,8 @@
 // only changes this file — the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
+import '../../course_details/repositories/data_repository.dart';
+import '../../home/models/home_course.dart';
 import '../models/my_course_chapter.dart';
 import '../models/my_course_info.dart';
 import '../models/my_course_lesson.dart';
@@ -43,14 +45,33 @@ class MyCourseRepository {
     ],
   );
 
-  MyCourseInfo getInfo() => const MyCourseInfo(
+  // The course Figma draws on the Course Info tab, for opening My Course
+  // without the course that was bought.
+  static const HomeCourse _defaultCourse = HomeCourse(
     imageAsset: AssetsConstants.homeCourseIllustrations,
     title: 'Basic of Illustrations Design | Crash-Course',
     rating: 4.5,
-    ratingsCount: 1200,
     durationDays: 12,
     students: 12300,
+    price: 39.99,
+    originalPrice: 60.99,
   );
+
+  static const CourseDetailsRepository _courseDetails =
+      CourseDetailsRepository();
+
+  // The Course Info tab's card for the course that was bought: its details
+  // come from the same place Course Info reads them, and the days and students
+  // from the course card it was bought on.
+  MyCourseInfo getInfo(HomeCourse? course) {
+    final purchased = course ?? _defaultCourse;
+
+    return MyCourseInfo(
+      details: _courseDetails.getCourseDetails(purchased),
+      durationDays: purchased.durationDays,
+      students: purchased.students,
+    );
+  }
 
   List<MyCourseChapter> getChapters() => const [
     MyCourseChapter(

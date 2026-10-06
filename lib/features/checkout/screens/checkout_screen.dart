@@ -27,9 +27,10 @@ class CheckoutScreen extends StatelessWidget {
 
   static const CheckoutRepository _repository = CheckoutRepository();
 
-  // Runs once the Pay Now slider has been slid all the way across.
-  static void _openMyCourse() {
-    Get.toNamed(AppRoutes.myCourse);
+  // Runs once the Pay Now slider has been slid all the way across; My Course
+  // opens on the course that was just bought.
+  static void _openMyCourse(HomeCourse course) {
+    Get.toNamed(AppRoutes.myCourse, arguments: course);
   }
 
   @override
@@ -52,7 +53,9 @@ class CheckoutScreen extends StatelessWidget {
         child: Scaffold(
           // Sits on Primary/Fixed, not the theme's plain surface.
           backgroundColor: theme.colorScheme.primaryFixed,
-          bottomNavigationBar: const CheckoutPayBar(onPay: _openMyCourse),
+          bottomNavigationBar: CheckoutPayBar(
+            onPay: () => _openMyCourse(course),
+          ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

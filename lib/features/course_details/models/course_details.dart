@@ -1,3 +1,4 @@
+import '../../home/models/home_course.dart';
 import '../../home/models/home_instructor.dart';
 import 'course_details_chapter.dart';
 import 'course_details_rating_bar.dart';
@@ -53,4 +54,29 @@ class CourseDetails {
   final int reviewsCount;
   final List<CourseDetailsRatingBar> ratingBars;
   final List<CourseDetailsReview> reviews;
+
+  // These details wearing `course`'s own card: its image, title, rating and
+  // prices over this one's content. For a course that has no details of its
+  // own yet, so what it opens still reads as that course.
+  CourseDetails forCourse(HomeCourse course) => CourseDetails(
+    imageAsset: course.imageAsset,
+    title: course.title,
+    rating: course.rating,
+    ratingsCount: ratingsCount,
+    price: course.price,
+    originalPrice: course.originalPrice,
+    description: description,
+    category: category,
+    milestones: milestones,
+    lectures: lectures,
+    level: level,
+    instructor: instructor,
+    durationHours: durationHours,
+    chapters: chapters,
+    certificateTitle: certificateTitle,
+    outcomes: outcomes,
+    reviewsCount: reviewsCount,
+    ratingBars: ratingBars,
+    reviews: reviews,
+  );
 }

@@ -2,7 +2,8 @@
 // CourseDetailsSummaryCard
 // Figma's "Course Container" (radius 20): rating > title > price, the
 // description between two hairlines, then the category chip with the Share
-// and like buttons.
+// and like buttons. Course Info's version has neither the price nor the like
+// button (`hasPrice`, `hasLike`).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,9 +20,16 @@ import '../models/course_details.dart';
 import 'course_details_card.dart';
 
 class CourseDetailsSummaryCard extends StatelessWidget {
-  const CourseDetailsSummaryCard({super.key, required this.details});
+  const CourseDetailsSummaryCard({
+    super.key,
+    required this.details,
+    this.hasPrice = true,
+    this.hasLike = true,
+  });
 
   final CourseDetails details;
+  final bool hasPrice;
+  final bool hasLike;
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +61,14 @@ class CourseDetailsSummaryCard extends StatelessWidget {
                   ),
                 ],
               ),
-              HomePriceRow(
-                price: details.price,
-                originalPrice: details.originalPrice,
-                priceStyle: textTheme.labelLarge,
-                originalPriceStyle: textTheme.labelMedium,
-                spacing: ThemeConstants.spacing8,
-              ),
+              if (hasPrice)
+                HomePriceRow(
+                  price: details.price,
+                  originalPrice: details.originalPrice,
+                  priceStyle: textTheme.labelLarge,
+                  originalPriceStyle: textTheme.labelMedium,
+                  spacing: ThemeConstants.spacing8,
+                ),
             ],
           ),
           const Hairline(),
@@ -70,7 +79,7 @@ class CourseDetailsSummaryCard extends StatelessWidget {
             ),
           ),
           const Hairline(),
-          _Actions(category: details.category),
+          _Actions(category: details.category, hasLike: hasLike),
         ],
       ),
     );
@@ -78,9 +87,10 @@ class CourseDetailsSummaryCard extends StatelessWidget {
 }
 
 class _Actions extends StatelessWidget {
-  const _Actions({required this.category});
+  const _Actions({required this.category, required this.hasLike});
 
   final String category;
+  final bool hasLike;
 
   @override
   Widget build(BuildContext context) {
@@ -143,13 +153,14 @@ class _Actions extends StatelessWidget {
                 ],
               ),
             ),
-            const _OutlinedPill(
-              padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-              child: HomeSvgIcon(
-                AssetsConstants.homeHeart,
-                size: ThemeConstants.iconSize18,
+            if (hasLike)
+              const _OutlinedPill(
+                padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+                child: HomeSvgIcon(
+                  AssetsConstants.homeHeart,
+                  size: ThemeConstants.iconSize18,
+                ),
               ),
-            ),
           ],
         ),
       ],

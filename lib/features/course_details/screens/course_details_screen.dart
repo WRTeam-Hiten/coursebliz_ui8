@@ -44,7 +44,7 @@ class CourseDetailsScreen extends StatelessWidget {
     // route without one.
     final arguments = Get.arguments;
     final details = _repository.getCourseDetails(
-      arguments is HomeCourse ? arguments.id : null,
+      arguments is HomeCourse ? arguments : null,
     );
     // Dark status bar icons over the bright strip (light ones in dark mode,
     // where that strip is dark).

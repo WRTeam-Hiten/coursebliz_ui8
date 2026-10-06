@@ -6,6 +6,7 @@ import '../../features/assignments_quizzes/screens/assignments_quizzes_screen.da
 import '../../features/category_courses/screens/category_courses_screen.dart';
 import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/course_details/screens/course_details_screen.dart';
+import '../../features/course_info/screens/course_info_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/instructor_details/screens/instructor_details_screen.dart';
@@ -80,6 +81,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.courseDetails,
       page: () => const CourseDetailsScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.courseInfo,
+      page: () => const CourseInfoScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

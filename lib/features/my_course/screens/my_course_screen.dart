@@ -7,19 +7,23 @@
 // The panel's tabs swap what is under them. My Progress shows the chapter
 // progress with the video controls and the lesson list open; Discussion shows
 // the chat with the video plain, the lesson list closed and the message bar
-// pinned to the bottom; Course Info shows the course card and its actions with
-// the video plain and the lesson list closed, and no message bar. The lesson
-// list starts that way on each tab, and the round button beside the playing
-// lesson opens or closes it from there.
+// pinned to the bottom; Course Info shows the card of the course that was
+// bought (tapping it opens that course's Course Info page) and its actions
+// with the video plain and the lesson list closed, and no message bar. The
+// lesson list starts that way on each tab, and the round button beside the
+// playing lesson opens or closes it from there.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/hairline.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
+import '../models/my_course_info.dart';
 import '../models/my_course_tab.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_course_actions_row.dart';
@@ -45,6 +49,17 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
   // Progress is what the screen opens on; Discussion is one tap away.
   MyCourseTab _tab = MyCourseTab.progress;
   bool _isLessonsExpanded = true;
+
+  // The course that was bought, read once on opening: the route's arguments
+  // would be the next screen's while it covers this one.
+  late final MyCourseInfo _info;
+
+  @override
+  void initState() {
+    super.initState();
+    final arguments = Get.arguments;
+    _info = _repository.getInfo(arguments is HomeCourse ? arguments : null);
+  }
 
   // Each tab opens with the lesson list as Figma shows it (open on Progress,
   // closed on the others); the user's own toggle holds until the next switch.
@@ -134,7 +149,7 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                                 days: _repository.getMessageDays(),
                               ),
                               MyCourseTab.courseInfo => MyCourseInfoTab(
-                                info: _repository.getInfo(),
+                                info: _info,
                               ),
                             },
                           ),

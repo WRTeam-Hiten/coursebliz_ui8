@@ -14,6 +14,7 @@ class AppRoutes {
   static const String checkout = '/checkout';
   static const String myCourse = '/my-course';
   static const String courseDetails = '/course-details';
+  static const String courseInfo = '/course-info';
   static const String ratingsReviews = '/ratings-reviews';
   static const String assignmentsQuizzes = '/assignments-quizzes';
   static const String resources = '/resources';

@@ -209,6 +209,8 @@ class LabelKeys {
   static const String resourcesChapterOrdinal = 'resources_chapter_ordinal';
   static const String resourcesFooter = 'resources_footer';
 
+  static const String courseInfoTitle = 'course_info_title';
+
   static const String courseCertificatesTitle = 'course_certificates_title';
   static const String courseCertificatesUnlock = 'course_certificates_unlock';
 
