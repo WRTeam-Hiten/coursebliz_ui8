@@ -29,9 +29,6 @@ class AssignmentsQuizzesConstants {
   // own height and the area between them takes the rest.
   static const double sheetHeight = 520;
 
-  // The cross in the close button is 18, with 8 of padding around it.
-  static const double closeIconSize = 18;
-
   static const double titleFieldHeight = 48;
   static const double uploadBoxHeight = 100;
 

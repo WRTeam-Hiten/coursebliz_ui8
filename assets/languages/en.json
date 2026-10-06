@@ -148,6 +148,8 @@
   "resources_current_chapter": "Current Chapter",
   "resources_chapter_ordinal": "@ordinal Chapter",
   "resources_footer": "Great Going Champ 🏆",
+  "course_certificates_title": "Get Certificates",
+  "course_certificates_unlock": "Complete Lesson to Unlock",
   "compact_thousands": "@countk",
   "price_format": "$@amount",
   "percent_format": "@count%"

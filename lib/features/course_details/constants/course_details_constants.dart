@@ -54,6 +54,9 @@ class CourseDetailsConstants {
   static const double certificateFrontSheetTop = 35;
   static const double certificateFrontSheetWidth = 294;
   static const double certificateFrontSheetHeight = 145;
+  // Figma puts the back sheet and the caption at 50% + 0.5, half a pixel past
+  // the exact middle (the front sheet, the art and the lock are centered).
+  static const double certificateCenterNudge = 0.5;
   static const double certificateLockTop = 64.5;
   static const double certificateTextBottom = 24;
   static const double certificateTextWidth = 215;

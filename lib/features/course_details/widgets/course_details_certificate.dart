@@ -36,6 +36,7 @@ class CourseDetailsCertificate extends StatelessWidget {
                 width: CourseDetailsConstants.certificateBackSheetWidth,
                 height: CourseDetailsConstants.certificateBackSheetHeight,
                 color: CourseDetailsConstants.certificateSheetBack,
+                nudge: CourseDetailsConstants.certificateCenterNudge,
               ),
               const _Sheet(
                 top: CourseDetailsConstants.certificateFrontSheetTop,
@@ -54,26 +55,29 @@ class CourseDetailsCertificate extends StatelessWidget {
   }
 }
 
-// A rounded sheet centered at `top`.
+// A rounded sheet centered at `top`, `nudge` past the exact middle (toward the
+// end side).
 class _Sheet extends StatelessWidget {
   const _Sheet({
     required this.top,
     required this.width,
     required this.height,
     required this.color,
+    this.nudge = 0,
   });
 
   final double top;
   final double width;
   final double height;
   final Color color;
+  final double nudge;
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
+    return PositionedDirectional(
       top: top,
-      left: 0,
-      right: 0,
+      start: nudge,
+      end: -nudge,
       child: Center(
         child: SizedBox(
           width: width,
@@ -123,10 +127,11 @@ class _Caption extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Positioned(
+    // Figma sets the caption half a pixel past the middle, like the back sheet.
+    return PositionedDirectional(
       bottom: CourseDetailsConstants.certificateTextBottom,
-      left: 0,
-      right: 0,
+      start: CourseDetailsConstants.certificateCenterNudge,
+      end: -CourseDetailsConstants.certificateCenterNudge,
       child: Center(
         child: SizedBox(
           width: CourseDetailsConstants.certificateTextWidth,

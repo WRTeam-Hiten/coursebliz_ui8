@@ -3,8 +3,8 @@
 // Figma's "Outcomes or Requirements" list on the Course Info tab: four
 // low-surface rows (Resources, Course Certificates, Share this course, Rate
 // this course), each a 24px icon beside a line of body text, 12 apart. Only
-// the rows that have a page to open are tappable (Resources, for now); the
-// rest are drawn static, as in Figma.
+// the rows that have somewhere to go are tappable (Resources opens its page,
+// Course Certificates its sheet); the rest are drawn static, as in Figma.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,33 +13,37 @@ import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../course_certificates/widgets/course_certificates_sheet.dart';
 import '../../home/widgets/home_svg_icon.dart';
+
+void _openResources() => Get.toNamed(AppRoutes.resources);
 
 class MyCourseInfoActions extends StatelessWidget {
   const MyCourseInfoActions({super.key});
 
-  // In the order the list draws them; a null route is a row with nowhere to go
+  // In the order the list draws them; a null onTap is a row with nowhere to go
   // yet.
-  static const List<({String icon, String label, String? route})> _actions = [
+  static const List<({String icon, String label, VoidCallback? onTap})>
+  _actions = [
     (
       icon: AssetsConstants.myCourseResources,
       label: LabelKeys.myCourseInfoResources,
-      route: AppRoutes.resources,
+      onTap: _openResources,
     ),
     (
       icon: AssetsConstants.myCourseCertificates,
       label: LabelKeys.myCourseInfoCertificates,
-      route: null,
+      onTap: CourseCertificatesSheet.show,
     ),
     (
       icon: AssetsConstants.myCourseShareCourse,
       label: LabelKeys.myCourseInfoShare,
-      route: null,
+      onTap: null,
     ),
     (
       icon: AssetsConstants.myCourseRate,
       label: LabelKeys.myCourseInfoRate,
-      route: null,
+      onTap: null,
     ),
   ];
 
@@ -53,9 +57,7 @@ class MyCourseInfoActions extends StatelessWidget {
           _ActionRow(
             icon: action.icon,
             label: action.label.tr,
-            onTap: action.route == null
-                ? null
-                : () => Get.toNamed(action.route!),
+            onTap: action.onTap,
           ),
       ],
     );

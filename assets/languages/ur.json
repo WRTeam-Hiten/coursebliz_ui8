@@ -148,6 +148,8 @@
   "resources_current_chapter": "موجودہ باب",
   "resources_chapter_ordinal": "@ordinal باب",
   "resources_footer": "شاباش چیمپ 🏆",
+  "course_certificates_title": "سرٹیفکیٹس حاصل کریں",
+  "course_certificates_unlock": "کھولنے کے لیے سبق مکمل کریں",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount",
   "percent_format": "@count%"

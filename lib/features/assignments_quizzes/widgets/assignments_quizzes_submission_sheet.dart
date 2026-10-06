@@ -11,6 +11,8 @@ import 'package:get/get.dart';
 
 import '../../../commons/widgets/dashed_border.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
+import '../../../commons/widgets/sheet_bottom_action.dart';
+import '../../../commons/widgets/sheet_close_button.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -81,7 +83,7 @@ class _Frame extends StatelessWidget {
           children: [
             _Heading(submission: submission),
             const Expanded(child: _Body()),
-            _BottomAction(bottomInset: bottomInset),
+            const _BottomAction(),
           ],
         ),
       ),
@@ -121,7 +123,7 @@ class _Heading extends StatelessWidget {
               ],
             ),
           ),
-          const _CloseButton(),
+          const SheetCloseButton(),
         ],
       ),
     );
@@ -161,30 +163,6 @@ class _Status extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-// Figma's "Close Button": an 18 cross on a round surface, 8 of padding.
-class _CloseButton extends StatelessWidget {
-  const _CloseButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.surface,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: Get.back,
-        child: const Padding(
-          padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-          child: HomeSvgIcon(
-            AssetsConstants.assignmentsQuizzesClose,
-            size: AssignmentsQuizzesConstants.closeIconSize,
-          ),
-        ),
       ),
     );
   }
@@ -293,36 +271,19 @@ class _UploadBox extends StatelessWidget {
   }
 }
 
-// Figma's "Bottom Action": the "Submit" pill on the lowest surface under a 1px
-// top line, 16 round it. Grayed out, as in Figma.
+// Figma's "Bottom Action": the "Submit" pill, grayed out as in Figma.
 class _BottomAction extends StatelessWidget {
-  const _BottomAction({required this.bottomInset});
-
-  final double bottomInset;
+  const _BottomAction();
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        border: BorderDirectional(
-          top: BorderSide(color: context.appColorExtension.outlineDim),
-        ),
-      ),
-      child: Padding(
-        padding: EdgeInsetsDirectional.only(
-          start: ThemeConstants.spacing16,
-          top: ThemeConstants.spacing16,
-          end: ThemeConstants.spacing16,
-          bottom: ThemeConstants.spacing16 + bottomInset,
-        ),
-        child: CourseDetailsPill(
-          label: LabelKeys.assignmentsQuizzesSheetSubmit.tr,
-          color: colorScheme.surfaceDim,
-          labelColor: colorScheme.onSurfaceVariant,
-        ),
+    return SheetBottomAction(
+      child: CourseDetailsPill(
+        label: LabelKeys.assignmentsQuizzesSheetSubmit.tr,
+        color: colorScheme.surfaceDim,
+        labelColor: colorScheme.onSurfaceVariant,
       ),
     );
   }
