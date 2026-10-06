@@ -249,4 +249,23 @@ class AssetsConstants {
   static const String myLearningLinkedin = '$_images/my_learning_linkedin.svg';
   static const String myLearningInstagram =
       '$_images/my_learning_instagram.svg';
+
+  // ── Profile ──
+  // The menu's heart, file icons and the share button reuse homeHeart /
+  // myCourseResources / myCourseShare (identical exports; the heart is the
+  // 18px export, scaled). The photo is the same one as courseDetailsReviewer
+  // but exported at 128px (that one is 66px, soft at Figma's 64).
+  static const String profilePhoto = '$_images/profile_photo.png';
+  static const String profileEdit = '$_images/profile_edit.svg';
+  static const String profileStreak = '$_images/profile_streak.svg';
+  static const String profileGift = '$_images/profile_gift.svg';
+  static const String profileBilling = '$_images/profile_billing.svg';
+  static const String profileNotifications =
+      '$_images/profile_notifications.svg';
+  static const String profileLanguage = '$_images/profile_language.svg';
+  static const String profileDarkMode = '$_images/profile_dark_mode.svg';
+  static const String profileShield = '$_images/profile_shield.svg';
+  static const String profileLogout = '$_images/profile_logout.svg';
+  static const String profileDelete = '$_images/profile_delete.svg';
+  static const String profileToggle = '$_images/profile_toggle.svg';
 }

@@ -1,0 +1,87 @@
+// ────────────────────────────────────────────────────────────────
+// ProfileRepository
+// Dummy Profile data, taken from the Figma design. Swapping in a real API
+// only changes this file — the methods keep returning the same models.
+// ────────────────────────────────────────────────────────────────
+import '../../../core/constants/assets_constants.dart';
+import '../../../core/constants/label_keys.dart';
+import '../models/profile_menu_item.dart';
+import '../models/profile_menu_section.dart';
+import '../models/profile_user.dart';
+
+class ProfileRepository {
+  const ProfileRepository();
+
+  ProfileUser getUser() => const ProfileUser(
+    name: 'Noah Thompson',
+    email: 'steavermn234@gmail.com',
+    photoAsset: AssetsConstants.profilePhoto,
+    completedCourses: 4,
+    totalCourses: 6,
+    certificates: 2,
+    streakDays: 12,
+    rewards: 12,
+  );
+
+  List<ProfileMenuSection> getMenuSections() => const [
+    ProfileMenuSection(
+      items: [
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.homeHeart,
+          labelKey: LabelKeys.profileFavorites,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileBilling,
+          labelKey: LabelKeys.profileBillingDetails,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileNotifications,
+          labelKey: LabelKeys.profileNotifications,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.myCourseResources,
+          labelKey: LabelKeys.profilePurchaseHistory,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileLanguage,
+          labelKey: LabelKeys.profileSystemLanguage,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileDarkMode,
+          labelKey: LabelKeys.profileDarkMode,
+          hasToggle: true,
+        ),
+      ],
+    ),
+    // Figma's third row here is a second "Billing Details" (with the file
+    // icon, not the receipt of the first card), kept as drawn.
+    ProfileMenuSection(
+      items: [
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileShield,
+          labelKey: LabelKeys.profileHelpCenter,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileShield,
+          labelKey: LabelKeys.profilePrivacyPolicy,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.myCourseResources,
+          labelKey: LabelKeys.profileBillingDetails,
+        ),
+      ],
+    ),
+    ProfileMenuSection(
+      items: [
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileLogout,
+          labelKey: LabelKeys.profileLogout,
+        ),
+        ProfileMenuItem(
+          iconAsset: AssetsConstants.profileDelete,
+          labelKey: LabelKeys.profileDeleteAccount,
+        ),
+      ],
+    ),
+  ];
+}

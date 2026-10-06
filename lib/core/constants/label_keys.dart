@@ -98,8 +98,7 @@ class LabelKeys {
   static const String categoryCoursesFilter = 'category_courses_filter';
 
   static const String exploreTitle = 'explore_title';
-  static const String exploreRecommendedHeading =
-      'explore_recommended_heading';
+  static const String exploreRecommendedHeading = 'explore_recommended_heading';
 
   static const String exploreFilterTitle = 'explore_filter_title';
   static const String exploreFilterTabCategories =
@@ -123,6 +122,24 @@ class LabelKeys {
   static const String myLearningShareOn = 'my_learning_share_on';
   static const String myLearningDownload = 'my_learning_download';
   static const String myLearningLater = 'my_learning_later';
+
+  static const String profileTitle = 'profile_title';
+  static const String profileCourses = 'profile_courses';
+  static const String profileCertificates = 'profile_certificates';
+  static const String profileStreak = 'profile_streak';
+  static const String profileStreakDays = 'profile_streak_days';
+  static const String profileRewards = 'profile_rewards';
+  static const String profileFavorites = 'profile_favorites';
+  static const String profileBillingDetails = 'profile_billing_details';
+  static const String profileNotifications = 'profile_notifications';
+  static const String profilePurchaseHistory = 'profile_purchase_history';
+  static const String profileSystemLanguage = 'profile_system_language';
+  static const String profileDarkMode = 'profile_dark_mode';
+  static const String profileHelpCenter = 'profile_help_center';
+  static const String profilePrivacyPolicy = 'profile_privacy_policy';
+  static const String profileLogout = 'profile_logout';
+  static const String profileDeleteAccount = 'profile_delete_account';
+  static const String profileAppName = 'profile_app_name';
 
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';

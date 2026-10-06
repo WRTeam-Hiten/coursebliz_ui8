@@ -1,9 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeBottomNavBar
 // Figma's bottom bar: Home / Explore / My Learning / Profile, the `selected`
-// tab's icon in the brand color on a pill. Home, Explore and My Learning open
-// their screens (replacing the current tab, so the stack stays flat); Profile
-// has no screen yet, so that tab is display-only.
+// tab's icon in the brand color on a pill. Every tab opens its screen
+// (replacing the current tab, so the stack stays flat).
 //
 // Each tab has one stroke-only icon that the bar tints (brand when selected,
 // on-surface otherwise), so a tab needs no second asset for its other state.
@@ -52,6 +51,7 @@ class HomeBottomNavBar extends StatelessWidget {
       tab: HomeNavTab.profile,
       icon: AssetsConstants.homeNavProfile,
       label: LabelKeys.homeNavProfile,
+      route: AppRoutes.profile,
     ),
   ];
 
@@ -104,15 +104,14 @@ class _NavTab {
     required this.tab,
     required this.icon,
     required this.label,
-    this.route,
+    required this.route,
   });
 
   final HomeNavTab tab;
   final String icon;
   final String label;
 
-  // null for a tab whose screen does not exist yet.
-  final String? route;
+  final String route;
 }
 
 class _NavItem extends StatelessWidget {
@@ -124,11 +123,10 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final route = tab.route;
-    // Tapping the tab you are on, or one with no screen yet, does nothing.
-    final VoidCallback? onTap = route == null || isSelected
+    // Tapping the tab you are on does nothing.
+    final VoidCallback? onTap = isSelected
         ? null
-        : () => Get.offNamed(route);
+        : () => Get.offNamed(tab.route);
 
     // The whole item (label included) takes the tap; the ripple is the pill's.
     // min: the bar is offered the Scaffold's whole height, which a default
