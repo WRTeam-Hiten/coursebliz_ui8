@@ -144,6 +144,10 @@
   "assignments_quizzes_sheet_title_hint": "اسائنمنٹ کا عنوان",
   "assignments_quizzes_sheet_upload_file": "اسائنمنٹ اپ لوڈ کریں",
   "assignments_quizzes_sheet_submit": "جمع کرائیں",
+  "resources_title": "وسائل",
+  "resources_current_chapter": "موجودہ باب",
+  "resources_chapter_ordinal": "@ordinal باب",
+  "resources_footer": "شاباش چیمپ 🏆",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount",
   "percent_format": "@count%"

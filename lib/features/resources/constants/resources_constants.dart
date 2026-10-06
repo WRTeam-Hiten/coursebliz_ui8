@@ -1,0 +1,21 @@
+// ────────────────────────────────────────────────────────────────
+// Resources constants
+// Geometry that only the Resources screen uses (the shared spacing scale is in
+// core/constants/theme_constants.dart).
+// ────────────────────────────────────────────────────────────────
+
+class ResourcesConstants {
+  ResourcesConstants._();
+
+  // ── Top section ──
+  // Figma reserves 58 for the status bar; it grows on taller insets.
+  static const double statusBarMinHeight = 58;
+
+  // 12 padding around the 40 back button.
+  static const double appBarHeight = 64;
+
+  // ── Chapter card ──
+  // The note icon beside the chapter's label is 16 x 14.
+  static const double chapterIconWidth = 16;
+  static const double chapterIconHeight = 14;
+}

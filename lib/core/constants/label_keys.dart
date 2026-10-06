@@ -204,6 +204,11 @@ class LabelKeys {
   static const String assignmentsQuizzesSheetSubmit =
       'assignments_quizzes_sheet_submit';
 
+  static const String resourcesTitle = 'resources_title';
+  static const String resourcesCurrentChapter = 'resources_current_chapter';
+  static const String resourcesChapterOrdinal = 'resources_chapter_ordinal';
+  static const String resourcesFooter = 'resources_footer';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
   static const String percentFormat = 'percent_format';

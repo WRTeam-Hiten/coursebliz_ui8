@@ -14,6 +14,7 @@ import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/my_course/screens/my_course_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
+import '../../features/resources/screens/resources_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import '../constants/theme_constants.dart';
 import 'app_routes.dart';
@@ -91,6 +92,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.assignmentsQuizzes,
       page: () => const AssignmentsQuizzesScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.resources,
+      page: () => const ResourcesScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),
