@@ -4,6 +4,11 @@
 // the scrolling filter chips, "Most Recommended" strip and category course
 // cards, on the Primary/Fixed page background, with the bottom navigation bar
 // below.
+//
+// Searching swaps both ends. Focusing the search field (or having text in it)
+// gives the top section its search layout and hides the bottom bar; once there
+// is a query the body becomes the matching courses, or the "couldn't find
+// anything" state when none match. Back clears the search.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,48 +27,133 @@ import '../../home/widgets/home_course_list.dart';
 import '../../home/widgets/home_recommended_strip.dart';
 import '../../home/widgets/home_section_heading.dart';
 import '../repositories/data_repository.dart';
+import '../widgets/explore_no_results.dart';
+import '../widgets/explore_search_results.dart';
 import '../widgets/explore_top_section.dart';
 
-class ExploreScreen extends StatelessWidget {
+// Which body is showing; also the key that lets the switcher cross-fade them.
+enum _ExploreBody { browse, results, noResults }
+
+class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
+  @override
+  State<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
   static const ExploreRepository _repository = ExploreRepository();
+
+  final TextEditingController _controller = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onSearchChanged);
+    _focusNode.addListener(_onSearchChanged);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged() => setState(() {});
+
+  void _exitSearch() {
+    _controller.clear();
+    _focusNode.unfocus();
+  }
+
+  String get _query => _controller.text.trim();
+
+  // The top section and bottom bar follow the field's focus too, so the layout
+  // changes as the keyboard opens rather than after the first letter.
+  bool get _searchLayout => _focusNode.hasFocus || _query.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final searchLayout = _searchLayout;
     // Dark status bar icons over the white top section (light ones in dark
     // mode, where that section is dark).
     final overlayStyle = theme.brightness == Brightness.dark
         ? SystemUiOverlayStyle.light
         : SystemUiOverlayStyle.dark;
 
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          bottomNavigationBar: const HomeBottomNavBar(
-            selected: HomeNavTab.explore,
-          ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ExploreTopSection(title: LabelKeys.exploreTitle.tr),
-              Expanded(
-                child: _Content(
-                  filters: _repository.getFilters(),
-                  recommendedCourses: _repository.getRecommendedCourses(),
-                  categoryTitle: _repository.getCategoryTitle(),
-                  categoryCourses: _repository.getCategoryCourses(),
+    // The system back gesture leaves the search before it leaves the screen.
+    return PopScope(
+      canPop: !searchLayout,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _exitSearch();
+      },
+      child: FigmaTextTheme(
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
+          child: Scaffold(
+            // Sits on Primary/Fixed, not the theme's plain surface.
+            backgroundColor: theme.colorScheme.primaryFixed,
+            bottomNavigationBar: searchLayout
+                ? null
+                : const HomeBottomNavBar(selected: HomeNavTab.explore),
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ExploreTopSection(
+                  title: LabelKeys.exploreTitle.tr,
+                  searchLayout: searchLayout,
+                  controller: _controller,
+                  focusNode: _focusNode,
+                  onBack: _exitSearch,
                 ),
-              ),
-            ],
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: ThemeConstants.selectionDuration,
+                    layoutBuilder: _fillLayout,
+                    child: _buildBody(),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildBody() {
+    if (_query.isEmpty) {
+      return _Content(
+        key: const ValueKey(_ExploreBody.browse),
+        filters: _repository.getFilters(),
+        recommendedCourses: _repository.getRecommendedCourses(),
+        categoryTitle: _repository.getCategoryTitle(),
+        categoryCourses: _repository.getCategoryCourses(),
+      );
+    }
+
+    final results = _repository.searchCourses(_query);
+    if (results.isEmpty) {
+      return ExploreNoResults(
+        key: const ValueKey(_ExploreBody.noResults),
+        title: _repository.getNoResultsTitle(),
+        message: _repository.getNoResultsMessage(),
+      );
+    }
+    return ExploreSearchResults(
+      key: const ValueKey(_ExploreBody.results),
+      heading: _repository.getSearchResultsHeading(),
+      courses: results,
+    );
+  }
+
+  // Each body fills the area under the header (the default layout would let
+  // it shrink to its content), while the outgoing one fades out beneath.
+  static Widget _fillLayout(Widget? current, List<Widget> previous) {
+    return Stack(fit: StackFit.expand, children: [...previous, ?current]);
   }
 }
 
@@ -72,6 +162,7 @@ class ExploreScreen extends StatelessWidget {
 // the headings and the course cards sit inside the 16 side padding.
 class _Content extends StatelessWidget {
   const _Content({
+    super.key,
     required this.filters,
     required this.recommendedCourses,
     required this.categoryTitle,
@@ -86,19 +177,19 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      // No bottom inset: the bottom bar takes the system navigation inset,
-      // and the Scaffold removes it from the body.
-      padding: const EdgeInsetsDirectional.symmetric(
-        vertical: ThemeConstants.spacing16,
+      // With the bottom bar showing it takes the system navigation inset and
+      // the Scaffold removes it from the body (0 here); in the search layout
+      // there is no bar, so the content ends clear of the inset itself.
+      padding: EdgeInsetsDirectional.only(
+        top: ThemeConstants.spacing16,
+        bottom: ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ThemeConstants.spacing14,
         children: [
           FadeSlideIn(child: CategoryCoursesFilterChips(filters: filters)),
-          FadeSlideIn(
-            child: _RecommendedSection(courses: recommendedCourses),
-          ),
+          FadeSlideIn(child: _RecommendedSection(courses: recommendedCourses)),
           FadeSlideIn(
             child: _CategorySection(
               title: categoryTitle,

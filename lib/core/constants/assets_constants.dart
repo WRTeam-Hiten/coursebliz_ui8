@@ -91,6 +91,12 @@ class AssetsConstants {
   static const String categoryCoursesFilter =
       '$_images/category_courses_filter.svg';
 
+  // ── Explore ──
+  // The "no results" illustration is Figma's "Image" node exported as one SVG,
+  // with the Figma canvas it was exported inside (background and section
+  // outline) removed; the artwork's own paths are untouched.
+  static const String exploreNoResults = '$_images/explore_no_results.svg';
+
   // ── All instructors ──
   // The profile photos, the students / courses icons and the filter reuse the
   // Home instructor and category-courses exports (byte-identical); the back

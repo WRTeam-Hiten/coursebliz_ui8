@@ -3,6 +3,9 @@
 // White header pinned above the scrolling content: status-bar space > app bar
 // (the title alone, as Explore is a bottom-bar tab with nothing to go back
 // to) > search field with the round filter button.
+//
+// While searching (`searchLayout`) the app bar goes and the search bar takes
+// its search layout: a back button, then the active field, then the filter.
 // ────────────────────────────────────────────────────────────────
 import 'dart:math' as math;
 
@@ -15,9 +18,24 @@ import '../../home/widgets/home_content_width.dart';
 import '../constants/explore_constants.dart';
 
 class ExploreTopSection extends StatelessWidget {
-  const ExploreTopSection({super.key, required this.title});
+  const ExploreTopSection({
+    super.key,
+    required this.title,
+    required this.searchLayout,
+    required this.controller,
+    required this.focusNode,
+    required this.onBack,
+  });
 
   final String title;
+  final bool searchLayout;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final VoidCallback onBack;
+
+  // Keyed so the search bar (and the field's focus in it) survives the app bar
+  // above it coming and going.
+  static const _searchBarKey = ValueKey('explore-search-bar');
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +51,15 @@ class ExploreTopSection extends StatelessWidget {
         child: HomeContentWidth(
           child: Column(
             children: [
-              _AppBar(title: title),
+              if (!searchLayout) _AppBar(title: title),
               // Explore's round filter button is 48 (12 around the icon).
-              const CategoryCoursesSearchBar(
+              CategoryCoursesSearchBar(
+                key: _searchBarKey,
                 filterPadding: ThemeConstants.spacing12,
+                controller: controller,
+                focusNode: focusNode,
+                active: searchLayout,
+                onBack: searchLayout ? onBack : null,
               ),
             ],
           ),
