@@ -48,6 +48,7 @@ class AssignmentsQuizzesRepository {
                 'phycology fundamentals\n\n'
                 'This Course brings you lots of advance skils tip tricks and '
                 'master stroke',
+            dueDate: '32st July 2024',
           ),
         ),
         AssignmentsQuizzesTask(

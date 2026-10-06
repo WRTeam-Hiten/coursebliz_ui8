@@ -14,6 +14,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/assignments_quizzes_constants.dart';
 import '../models/assignments_quizzes_task.dart';
+import 'assignments_quizzes_info_divider.dart';
 import 'assignments_quizzes_submission_card.dart';
 
 class AssignmentsQuizzesTaskTile extends StatelessWidget {
@@ -138,7 +139,7 @@ class _Info extends StatelessWidget {
               }),
               style: style,
             ),
-            const _InfoDivider(),
+            const AssignmentsQuizzesInfoDivider(),
             Text(
               LabelKeys.assignmentsQuizzesDueDate.trParams({
                 'date': task.dueDate,
@@ -146,26 +147,6 @@ class _Info extends StatelessWidget {
               style: style,
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// Figma's rotated divider takes no width: the 1px line sits on the middle of
-// the 10 + 10 gap, like Hairline's zero-height line does.
-class _InfoDivider extends StatelessWidget {
-  const _InfoDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox(
-      width: 0,
-      child: OverflowBox(
-        maxWidth: ThemeConstants.dividerThickness,
-        child: VerticalDivider(
-          width: ThemeConstants.dividerThickness,
-          thickness: ThemeConstants.dividerThickness,
         ),
       ),
     );

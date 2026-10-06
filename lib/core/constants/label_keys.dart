@@ -193,6 +193,16 @@ class LabelKeys {
       'assignments_quizzes_due_date';
   static const String assignmentsQuizzesUpload = 'assignments_quizzes_upload';
   static const String assignmentsQuizzesFooter = 'assignments_quizzes_footer';
+  static const String assignmentsQuizzesSheetTitle =
+      'assignments_quizzes_sheet_title';
+  static const String assignmentsQuizzesSheetStatusPending =
+      'assignments_quizzes_sheet_status_pending';
+  static const String assignmentsQuizzesSheetTitleHint =
+      'assignments_quizzes_sheet_title_hint';
+  static const String assignmentsQuizzesSheetUploadFile =
+      'assignments_quizzes_sheet_upload_file';
+  static const String assignmentsQuizzesSheetSubmit =
+      'assignments_quizzes_sheet_submit';
 
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';

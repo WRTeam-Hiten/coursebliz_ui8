@@ -214,4 +214,11 @@ class AssetsConstants {
       '$_images/assignments_quizzes_quiz.svg';
   static const String assignmentsQuizzesView =
       '$_images/assignments_quizzes_view.svg';
+
+  // The "My Submission" sheet: its 18px cross and the 24px upload arrow
+  // (Figma's "Tick Icon") are new exports, neither is anywhere else yet.
+  static const String assignmentsQuizzesClose =
+      '$_images/assignments_quizzes_close.svg';
+  static const String assignmentsQuizzesUpload =
+      '$_images/assignments_quizzes_upload.svg';
 }

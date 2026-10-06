@@ -139,6 +139,11 @@
   "assignments_quizzes_due_date": "Due Date - @date",
   "assignments_quizzes_upload": "Upload Your Submission",
   "assignments_quizzes_footer": "Great Going Champ 🏆",
+  "assignments_quizzes_sheet_title": "My Submission",
+  "assignments_quizzes_sheet_status_pending": "Pending",
+  "assignments_quizzes_sheet_title_hint": "Assignment Title",
+  "assignments_quizzes_sheet_upload_file": "Upload Assignment",
+  "assignments_quizzes_sheet_submit": "Submit",
   "compact_thousands": "@countk",
   "price_format": "$@amount",
   "percent_format": "@count%"

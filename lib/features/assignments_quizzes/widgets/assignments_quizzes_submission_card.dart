@@ -2,7 +2,8 @@
 // AssignmentsQuizzesSubmissionCard
 // Figma's "Task Info Container", under an open assignment: a low-surface card
 // holding the resource file (icon, name, size, eye), the instructions and the
-// "Upload Your Submission" button, 12 apart. Drawn static, as in Figma.
+// "Upload Your Submission" button, 12 apart. Drawn static, as in Figma, apart
+// from the button, which opens the "My Submission" sheet.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../models/assignments_quizzes_task.dart';
+import 'assignments_quizzes_submission_sheet.dart';
 
 class AssignmentsQuizzesSubmissionCard extends StatelessWidget {
   const AssignmentsQuizzesSubmissionCard({super.key, required this.submission});
@@ -44,7 +46,7 @@ class AssignmentsQuizzesSubmissionCard extends StatelessWidget {
                 color: theme.colorScheme.onSurface,
               ),
             ),
-            const _UploadButton(),
+            _UploadButton(submission: submission),
           ],
         ),
       ),
@@ -119,30 +121,45 @@ class _FileTile extends StatelessWidget {
 }
 
 // Figma's "Submit Button": white with a 1px outline, drawn inside its padding
-// like the file tile's.
+// like the file tile's. Opens the "My Submission" sheet.
 class _UploadButton extends StatelessWidget {
-  const _UploadButton();
+  const _UploadButton({required this.submission});
+
+  final AssignmentsQuizzesSubmission submission;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-        border: Border.all(color: context.appColorExtension.outlineDim),
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing16,
-          vertical: ThemeConstants.spacing12,
+    return Semantics(
+      button: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+          border: Border.all(color: context.appColorExtension.outlineDim),
         ),
-        child: Text(
-          LabelKeys.assignmentsQuizzesUpload.tr,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.labelLarge?.copyWith(
-            color: theme.colorScheme.onSurface,
+        child: Material(
+          type: MaterialType.transparency,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => AssignmentsQuizzesSubmissionSheet.show(submission),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: ThemeConstants.spacing16,
+                vertical: ThemeConstants.spacing12,
+              ),
+              child: Text(
+                LabelKeys.assignmentsQuizzesUpload.tr,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
           ),
         ),
       ),

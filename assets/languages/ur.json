@@ -139,6 +139,11 @@
   "assignments_quizzes_due_date": "آخری تاریخ - @date",
   "assignments_quizzes_upload": "اپنی سبمشن اپ لوڈ کریں",
   "assignments_quizzes_footer": "شاباش چیمپ 🏆",
+  "assignments_quizzes_sheet_title": "میری سبمشن",
+  "assignments_quizzes_sheet_status_pending": "زیر التوا",
+  "assignments_quizzes_sheet_title_hint": "اسائنمنٹ کا عنوان",
+  "assignments_quizzes_sheet_upload_file": "اسائنمنٹ اپ لوڈ کریں",
+  "assignments_quizzes_sheet_submit": "جمع کرائیں",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount",
   "percent_format": "@count%"
