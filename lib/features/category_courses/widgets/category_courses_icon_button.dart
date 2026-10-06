@@ -1,6 +1,7 @@
 // ────────────────────────────────────────────────────────────────
 // CategoryCoursesIconButton
-// Figma's round 40px icon button (8 padding around a 24 icon): a low-surface
+// Figma's round 40px icon button (8 padding around a 24 icon, or `padding`
+// when a screen draws it larger, e.g. Explore's 48px filter): a low-surface
 // fill (or `color`, e.g. the white one over Course Details' cover), a
 // surface-dim outline and a soft drop shadow. Used for both the back arrow
 // and the filter.
@@ -17,11 +18,13 @@ class CategoryCoursesIconButton extends StatelessWidget {
     required this.child,
     this.onPressed,
     this.color,
+    this.padding = ThemeConstants.spacing8,
   });
 
   final String tooltip;
   final Widget child;
   final VoidCallback? onPressed;
+  final double padding;
 
   // null fills with surfaceContainerLow.
   final Color? color;
@@ -57,7 +60,7 @@ class CategoryCoursesIconButton extends StatelessWidget {
           child: InkWell(
             onTap: onPressed,
             child: Padding(
-              padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+              padding: EdgeInsetsDirectional.all(padding),
               child: child,
             ),
           ),

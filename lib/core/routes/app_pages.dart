@@ -8,6 +8,7 @@ import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/course_details/screens/course_details_screen.dart';
 import '../../features/course_info/screens/course_info_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
+import '../../features/explore/screens/explore_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/instructor_details/screens/instructor_details_screen.dart';
 import '../../features/login/screens/login_screen.dart';
@@ -38,6 +39,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.home,
       page: () => const HomeScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    // A bottom-bar tab, so it fades in like Home rather than sliding.
+    GetPage(
+      name: AppRoutes.explore,
+      page: () => const ExploreScreen(),
       transition: Transition.fadeIn,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

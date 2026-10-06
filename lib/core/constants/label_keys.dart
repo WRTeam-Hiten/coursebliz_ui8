@@ -97,6 +97,10 @@ class LabelKeys {
       'category_courses_search_hint';
   static const String categoryCoursesFilter = 'category_courses_filter';
 
+  static const String exploreTitle = 'explore_title';
+  static const String exploreRecommendedHeading =
+      'explore_recommended_heading';
+
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 
