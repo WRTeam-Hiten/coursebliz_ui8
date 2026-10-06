@@ -97,6 +97,11 @@ class AssetsConstants {
   // outline) removed; the artwork's own paths are untouched.
   static const String exploreNoResults = '$_images/explore_no_results.svg';
 
+  // The filter sheet reuses the category-courses filter icon, Home's category
+  // icons and the checkout radios (identical exports). Its 18px tick is its
+  // own export, drawn dark; a ticked row tints it with the brand container.
+  static const String exploreFilterCheck = '$_images/explore_filter_check.svg';
+
   // ── All instructors ──
   // The profile photos, the students / courses icons and the filter reuse the
   // Home instructor and category-courses exports (byte-identical); the back

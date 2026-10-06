@@ -11,9 +11,12 @@ import '../../core/constants/theme_constants.dart';
 import '../../core/theme/app_color_extension.dart';
 
 class SheetBottomAction extends StatelessWidget {
-  const SheetBottomAction({super.key, required this.child});
+  const SheetBottomAction({super.key, required this.child, this.boxShadow});
 
   final Widget child;
+
+  // The soft shadow some sheets cast up over their content (null: none).
+  final List<BoxShadow>? boxShadow;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +28,7 @@ class SheetBottomAction extends StatelessWidget {
         border: BorderDirectional(
           top: BorderSide(color: context.appColorExtension.outlineDim),
         ),
+        boxShadow: boxShadow,
       ),
       child: Padding(
         padding: EdgeInsetsDirectional.only(

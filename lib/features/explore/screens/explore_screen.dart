@@ -20,6 +20,7 @@ import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/widgets/category_courses_filter_chips.dart';
+import '../../explore_filter/widgets/explore_filter_sheet.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_bottom_nav_bar.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -108,6 +109,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   controller: _controller,
                   focusNode: _focusNode,
                   onBack: _exitSearch,
+                  onFilter: ExploreFilterSheet.show,
                 ),
                 Expanded(
                   child: AnimatedSwitcher(

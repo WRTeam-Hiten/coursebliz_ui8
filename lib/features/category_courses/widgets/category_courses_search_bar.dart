@@ -28,6 +28,7 @@ class CategoryCoursesSearchBar extends StatelessWidget {
     this.focusNode,
     this.active = false,
     this.onBack,
+    this.onFilterPressed,
   });
 
   final double filterPadding;
@@ -37,6 +38,9 @@ class CategoryCoursesSearchBar extends StatelessWidget {
 
   // Non-null adds the back button before the field.
   final VoidCallback? onBack;
+
+  // What the round filter button opens (null: it does nothing yet).
+  final VoidCallback? onFilterPressed;
 
   // The field's place in the row is keyed so it keeps its focus and text when
   // the back button appears beside it.
@@ -75,6 +79,7 @@ class CategoryCoursesSearchBar extends StatelessWidget {
           ),
           CategoryCoursesIconButton(
             tooltip: LabelKeys.categoryCoursesFilter.tr,
+            onPressed: onFilterPressed,
             padding: filterPadding,
             child: const HomeSvgIcon(
               AssetsConstants.categoryCoursesFilter,

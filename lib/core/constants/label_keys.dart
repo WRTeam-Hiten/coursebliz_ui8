@@ -101,6 +101,18 @@ class LabelKeys {
   static const String exploreRecommendedHeading =
       'explore_recommended_heading';
 
+  static const String exploreFilterTitle = 'explore_filter_title';
+  static const String exploreFilterTabCategories =
+      'explore_filter_tab_categories';
+  static const String exploreFilterTabPrice = 'explore_filter_tab_price';
+  static const String exploreFilterTabLearningLevel =
+      'explore_filter_tab_learning_level';
+  static const String exploreFilterTabLanguages =
+      'explore_filter_tab_languages';
+  static const String exploreFilterTabDuration = 'explore_filter_tab_duration';
+  static const String exploreFilterClear = 'explore_filter_clear';
+  static const String exploreFilterApply = 'explore_filter_apply';
+
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 

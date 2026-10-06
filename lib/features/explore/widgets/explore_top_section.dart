@@ -25,6 +25,7 @@ class ExploreTopSection extends StatelessWidget {
     required this.controller,
     required this.focusNode,
     required this.onBack,
+    required this.onFilter,
   });
 
   final String title;
@@ -32,6 +33,7 @@ class ExploreTopSection extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final VoidCallback onBack;
+  final VoidCallback onFilter;
 
   // Keyed so the search bar (and the field's focus in it) survives the app bar
   // above it coming and going.
@@ -60,6 +62,7 @@ class ExploreTopSection extends StatelessWidget {
                 focusNode: focusNode,
                 active: searchLayout,
                 onBack: searchLayout ? onBack : null,
+                onFilterPressed: onFilter,
               ),
             ],
           ),
