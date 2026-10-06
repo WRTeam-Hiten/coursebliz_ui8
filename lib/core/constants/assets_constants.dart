@@ -267,5 +267,8 @@ class AssetsConstants {
   static const String profileShield = '$_images/profile_shield.svg';
   static const String profileLogout = '$_images/profile_logout.svg';
   static const String profileDelete = '$_images/profile_delete.svg';
+  // The Dark Mode switch's two states: off (grey track, hollow thumb) and on
+  // (brand track, light thumb).
   static const String profileToggle = '$_images/profile_toggle.svg';
+  static const String profileToggleOn = '$_images/profile_toggle_on.svg';
 }

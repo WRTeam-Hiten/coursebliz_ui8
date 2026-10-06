@@ -89,7 +89,11 @@ class ColorTokens {
       onPrimary: p.primary90,
       primaryContainer: p.primary10,
       onPrimaryContainer: p.primary90,
-      primaryFixed: p.primary90,
+      // The pages (and their full-width panels) sit on Primary/Fixed. Figma's
+      // tokens keep that role the light tint, which in a dark app left a pale
+      // page behind dark cards, so here it is the page black, under the
+      // lighter near-black cards.
+      primaryFixed: AppColors.neutral0,
       primaryFixedDim: p.primary20,
       onPrimaryFixed: p.primary90,
       onPrimaryFixedVariant: p.primary80,
