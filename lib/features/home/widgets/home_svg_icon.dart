@@ -11,7 +11,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_colors.dart';
 
 class HomeSvgIcon extends StatelessWidget {
-  const HomeSvgIcon(this.asset, {super.key, required this.size, this.height});
+  const HomeSvgIcon(
+    this.asset, {
+    super.key,
+    required this.size,
+    this.height,
+    this.color,
+  });
 
   final String asset;
   final double size;
@@ -19,14 +25,23 @@ class HomeSvgIcon extends StatelessWidget {
   // Only for icons that are not square (their `size` is then the width).
   final double? height;
 
+  // Draws a stroke-only icon in this color whatever it was exported in, so one
+  // asset serves a design that shows the same shape in two colors. Null keeps
+  // the exported colors, mapped to the theme.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final tint = color;
 
     return SvgPicture.asset(
       asset,
       width: size,
       height: height ?? size,
+      colorFilter: tint == null
+          ? null
+          : ColorFilter.mode(tint, BlendMode.srcIn),
       colorMapper: _FigmaColorMapper({
         AppColorsDefault.primary50: colorScheme.primary,
         AppColorsBoby.primary50: colorScheme.primary,

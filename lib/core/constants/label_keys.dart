@@ -183,6 +183,17 @@ class LabelKeys {
       'ratings_reviews_list_heading';
   static const String ratingsReviewsNoMore = 'ratings_reviews_no_more';
 
+  static const String assignmentsQuizzesTitle = 'assignments_quizzes_title';
+  static const String assignmentsQuizzesCurrentChapter =
+      'assignments_quizzes_current_chapter';
+  static const String assignmentsQuizzesChapterNumber =
+      'assignments_quizzes_chapter_number';
+  static const String assignmentsQuizzesPoints = 'assignments_quizzes_points';
+  static const String assignmentsQuizzesDueDate =
+      'assignments_quizzes_due_date';
+  static const String assignmentsQuizzesUpload = 'assignments_quizzes_upload';
+  static const String assignmentsQuizzesFooter = 'assignments_quizzes_footer';
+
   static const String compactThousands = 'compact_thousands';
   static const String priceFormat = 'price_format';
   static const String percentFormat = 'percent_format';

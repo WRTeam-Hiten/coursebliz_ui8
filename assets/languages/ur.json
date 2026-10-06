@@ -132,6 +132,13 @@
   "ratings_reviews_overall_rating": "مجموعی ریٹنگ",
   "ratings_reviews_list_heading": "ریٹنگ اور جائزے",
   "ratings_reviews_no_more": "مزید کوئی جائزہ نہیں ⭐",
+  "assignments_quizzes_title": "اسائنمنٹس اور کوئز",
+  "assignments_quizzes_current_chapter": "موجودہ باب",
+  "assignments_quizzes_chapter_number": "باب -@number",
+  "assignments_quizzes_points": "@count پوائنٹس",
+  "assignments_quizzes_due_date": "آخری تاریخ - @date",
+  "assignments_quizzes_upload": "اپنی سبمشن اپ لوڈ کریں",
+  "assignments_quizzes_footer": "شاباش چیمپ 🏆",
   "compact_thousands": "@count ہزار",
   "price_format": "$@amount",
   "percent_format": "@count%"

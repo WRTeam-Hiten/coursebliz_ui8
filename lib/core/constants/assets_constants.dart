@@ -198,4 +198,20 @@ class AssetsConstants {
       '$_images/ratings_reviews_reviewer_2.png';
   static const String ratingsReviewsReviewer3 =
       '$_images/ratings_reviews_reviewer_3.png';
+
+  // ── Assignments & Quizzes ──
+  // The quiz's play button reuses allInstructorsPlay, the file icon
+  // myCourseResources and the back arrow the category-courses pieces
+  // (identical exports). The assignment icon is myCourseNote (same shape,
+  // exported in the brand's primary, so it is tinted) and the task chevron is
+  // myCourseChevronDown scaled from 18 to 24 (same shape, color and, once
+  // scaled, stroke); the "up" chevron is that one turned half a turn. The
+  // chapter icon is one export drawn in primary for the current chapter and in
+  // on-surface for the rest.
+  static const String assignmentsQuizzesChapter =
+      '$_images/assignments_quizzes_chapter.svg';
+  static const String assignmentsQuizzesQuiz =
+      '$_images/assignments_quizzes_quiz.svg';
+  static const String assignmentsQuizzesView =
+      '$_images/assignments_quizzes_view.svg';
 }

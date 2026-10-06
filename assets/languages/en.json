@@ -132,6 +132,13 @@
   "ratings_reviews_overall_rating": "Overall Rating",
   "ratings_reviews_list_heading": "Rating & Reviews",
   "ratings_reviews_no_more": "No More Reviews ⭐",
+  "assignments_quizzes_title": "Assignments & Quizzes",
+  "assignments_quizzes_current_chapter": "Current Chapter",
+  "assignments_quizzes_chapter_number": "Chapter -@number",
+  "assignments_quizzes_points": "@count Points",
+  "assignments_quizzes_due_date": "Due Date - @date",
+  "assignments_quizzes_upload": "Upload Your Submission",
+  "assignments_quizzes_footer": "Great Going Champ 🏆",
   "compact_thousands": "@countk",
   "price_format": "$@amount",
   "percent_format": "@count%"

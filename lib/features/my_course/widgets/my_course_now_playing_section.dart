@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_course_constants.dart';
 import '../models/my_course_lesson.dart';
@@ -186,8 +187,9 @@ class _ToggleButton extends StatelessWidget {
   }
 }
 
-// The assessment badge with its red dot on the top end corner. Figma's
-// collapsed header hides the dot, so it fades out with the lesson list.
+// The assessment badge with its red dot on the top end corner. Tapping it
+// opens Assignments & Quizzes. Figma's collapsed header hides the dot, so it
+// fades out with the lesson list.
 class _AssessmentBadge extends StatelessWidget {
   const _AssessmentBadge({required this.showDot});
 
@@ -195,33 +197,51 @@ class _AssessmentBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: MyCourseConstants.assessmentIconSize,
-      child: Stack(
-        children: [
-          const HomeSvgIcon(
-            AssetsConstants.myCourseAssessment,
-            size: MyCourseConstants.assessmentIconSize,
-          ),
-          PositionedDirectional(
-            top: 0,
-            end: 0,
-            child: AnimatedOpacity(
-              opacity: showDot ? 1 : 0,
-              duration: ThemeConstants.expandDuration,
-              curve: ThemeConstants.expandCurve,
-              child: const SizedBox.square(
-                dimension: MyCourseConstants.assessmentDotSize,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: MyCourseConstants.assessmentDot,
+    return Tooltip(
+      message: LabelKeys.assignmentsQuizzesTitle.tr,
+      child: SizedBox.square(
+        dimension: MyCourseConstants.assessmentIconSize,
+        child: Stack(
+          children: [
+            const HomeSvgIcon(
+              AssetsConstants.myCourseAssessment,
+              size: MyCourseConstants.assessmentIconSize,
+            ),
+            // Over the badge, not under it: its own fill would hide a ripple
+            // drawn beneath.
+            Positioned.fill(
+              child: Material(
+                type: MaterialType.transparency,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Get.toNamed(AppRoutes.assignmentsQuizzes),
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              top: 0,
+              end: 0,
+              // The dot is part of the badge, so a tap on it opens the page.
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: showDot ? 1 : 0,
+                  duration: ThemeConstants.expandDuration,
+                  curve: ThemeConstants.expandCurve,
+                  child: const SizedBox.square(
+                    dimension: MyCourseConstants.assessmentDotSize,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: MyCourseConstants.assessmentDot,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
