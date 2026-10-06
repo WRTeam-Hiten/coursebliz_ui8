@@ -34,6 +34,7 @@ class ThemeConstants {
   // ── Icon sizes ──
   static const double iconSize16 = 16;
   static const double iconSize18 = 18;
+  static const double iconSize20 = 20;
   static const double iconSize24 = 24;
 
   // ── Strokes ──

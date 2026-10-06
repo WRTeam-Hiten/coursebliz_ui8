@@ -108,22 +108,7 @@ class _DashedBorderPainter extends CustomPainter {
         ..arcToPoint(Offset(line.left + c, line.top), radius: corner),
     ];
     for (final segment in segments) {
-      _dash(canvas, segment, paint);
-    }
-  }
-
-  // A dash is centered on each end of the segment and on every period in
-  // between, so a dash straddles each corner (half on the edge, half on the
-  // arc) and the middle of an odd-numbered edge is a gap.
-  void _dash(Canvas canvas, Path segment, Paint paint) {
-    for (final metric in segment.computeMetrics()) {
-      final count = math.max(1, (metric.length / (dash * 2)).round());
-      final period = metric.length / count;
-      for (var i = 0; i <= count; i++) {
-        final from = math.max(0.0, i * period - period / 4);
-        final to = math.min(metric.length, i * period + period / 4);
-        canvas.drawPath(metric.extractPath(from, to), paint);
-      }
+      paintFittedDashes(canvas, segment, paint, dash);
     }
   }
 
@@ -133,4 +118,21 @@ class _DashedBorderPainter extends CustomPainter {
       old.radius != radius ||
       old.dash != dash ||
       old.fill != fill;
+}
+
+// Strokes `segment` in dashes of length `dash` the way Figma fits them: the
+// pattern is stretched a hair so a whole number of dashes fills the segment, a
+// dash is centered on each end and on every period in between, so the middle
+// of an odd-numbered segment is a gap. Shared by the dashed border and the
+// dashed line.
+void paintFittedDashes(Canvas canvas, Path segment, Paint paint, double dash) {
+  for (final metric in segment.computeMetrics()) {
+    final count = math.max(1, (metric.length / (dash * 2)).round());
+    final period = metric.length / count;
+    for (var i = 0; i <= count; i++) {
+      final from = math.max(0.0, i * period - period / 4);
+      final to = math.min(metric.length, i * period + period / 4);
+      canvas.drawPath(metric.extractPath(from, to), paint);
+    }
+  }
 }

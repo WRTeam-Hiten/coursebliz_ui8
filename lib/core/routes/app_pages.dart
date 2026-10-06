@@ -14,6 +14,7 @@ import '../../features/instructor_details/screens/instructor_details_screen.dart
 import '../../features/login/screens/login_screen.dart';
 import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/my_course/screens/my_course_screen.dart';
+import '../../features/my_learning/screens/my_learning_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
 import '../../features/resources/screens/resources_screen.dart';
@@ -42,10 +43,16 @@ class AppPages {
       transition: Transition.fadeIn,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),
-    // A bottom-bar tab, so it fades in like Home rather than sliding.
+    // Bottom-bar tabs, so they fade in like Home rather than sliding.
     GetPage(
       name: AppRoutes.explore,
       page: () => const ExploreScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.myLearning,
+      page: () => const MyLearningScreen(),
       transition: Transition.fadeIn,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

@@ -12,6 +12,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
+import 'home_button_surface.dart';
 import 'home_svg_icon.dart';
 
 class HomeCourseButtons extends StatelessWidget {
@@ -28,7 +29,7 @@ class HomeCourseButtons extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: ThemeConstants.spacing12,
       children: [
-        _ButtonSurface(
+        HomeButtonSurface(
           color: colorScheme.surfaceContainerLow,
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
           child: const HomeSvgIcon(
@@ -37,7 +38,7 @@ class HomeCourseButtons extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: _ButtonSurface(
+          child: HomeButtonSurface(
             color: colorScheme.primaryContainer,
             onTap: () => Get.toNamed(AppRoutes.checkout, arguments: course),
             padding: const EdgeInsetsDirectional.symmetric(
@@ -62,35 +63,6 @@ class HomeCourseButtons extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-// Figma's 8-radius filled button shell shared by the like and Enroll Now
-// buttons.
-class _ButtonSurface extends StatelessWidget {
-  const _ButtonSurface({
-    required this.color,
-    required this.padding,
-    required this.child,
-    this.onTap,
-  });
-
-  final Color color;
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(padding: padding, child: child),
-      ),
     );
   }
 }

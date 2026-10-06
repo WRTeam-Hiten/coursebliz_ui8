@@ -232,4 +232,21 @@ class AssetsConstants {
       '$_images/assignments_quizzes_close.svg';
   static const String assignmentsQuizzesUpload =
       '$_images/assignments_quizzes_upload.svg';
+
+  // ── My Learning ──
+  // The course thumbnail, book / timer, status dot, play button and share
+  // icon reuse homeRunningCourse / homeBook / homeSmallTimer /
+  // homeStatusActive / homeChapterPlay / myCourseShare, and the sheet's
+  // "I'll Do it later" arrow homeArrowRight (identical exports). The card's
+  // 18px star is the outline of the star the reviews draw filled
+  // (allInstructorsStar, ratingsReviewsStarEmpty), so it is its own export.
+  // The certificate sheet's preview, download tray and the two share logos
+  // are not anywhere else yet.
+  static const String myLearningStar = '$_images/my_learning_star.svg';
+  static const String myLearningCertificate =
+      '$_images/my_learning_certificate.png';
+  static const String myLearningDownload = '$_images/my_learning_download.svg';
+  static const String myLearningLinkedin = '$_images/my_learning_linkedin.svg';
+  static const String myLearningInstagram =
+      '$_images/my_learning_instagram.svg';
 }

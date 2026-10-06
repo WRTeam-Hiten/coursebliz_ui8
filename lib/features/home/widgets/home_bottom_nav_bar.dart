@@ -1,9 +1,9 @@
 // ────────────────────────────────────────────────────────────────
 // HomeBottomNavBar
 // Figma's bottom bar: Home / Explore / My Learning / Profile, the `selected`
-// tab's icon in the brand color on a pill. Home and Explore open their
-// screens (replacing the current tab, so the stack stays flat); My Learning
-// and Profile have no screens yet, so those tabs are display-only.
+// tab's icon in the brand color on a pill. Home, Explore and My Learning open
+// their screens (replacing the current tab, so the stack stays flat); Profile
+// has no screen yet, so that tab is display-only.
 //
 // Each tab has one stroke-only icon that the bar tints (brand when selected,
 // on-surface otherwise), so a tab needs no second asset for its other state.
@@ -46,6 +46,7 @@ class HomeBottomNavBar extends StatelessWidget {
       tab: HomeNavTab.myLearning,
       icon: AssetsConstants.homeNavMyLearning,
       label: LabelKeys.homeNavMyLearning,
+      route: AppRoutes.myLearning,
     ),
     _NavTab(
       tab: HomeNavTab.profile,

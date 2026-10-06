@@ -113,6 +113,17 @@ class LabelKeys {
   static const String exploreFilterClear = 'explore_filter_clear';
   static const String exploreFilterApply = 'explore_filter_apply';
 
+  static const String myLearningTitle = 'my_learning_title';
+  static const String myLearningTabRunning = 'my_learning_tab_running';
+  static const String myLearningTabCompleted = 'my_learning_tab_completed';
+  static const String myLearningClaimCertificate =
+      'my_learning_claim_certificate';
+  static const String myLearningEditReview = 'my_learning_edit_review';
+  static const String myLearningRateNow = 'my_learning_rate_now';
+  static const String myLearningShareOn = 'my_learning_share_on';
+  static const String myLearningDownload = 'my_learning_download';
+  static const String myLearningLater = 'my_learning_later';
+
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 

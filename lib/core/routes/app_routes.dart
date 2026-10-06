@@ -8,6 +8,7 @@ class AppRoutes {
   static const String resetLinkSent = '/reset-link-sent';
   static const String home = '/home';
   static const String explore = '/explore';
+  static const String myLearning = '/my-learning';
   static const String categoryCourses = '/category-courses';
   static const String allCategories = '/all-categories';
   static const String allInstructors = '/all-instructors';

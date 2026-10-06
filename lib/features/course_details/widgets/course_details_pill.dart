@@ -1,7 +1,7 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsPill
-// Figma's full-width pill button: 24 / 16 padding, bold 16 label, optionally
-// outlined. Used by the Course Details bottom bar (Free Preview, Enroll Now)
+// Figma's full-width pill button: 24 / 16 padding, bold 16 label (optionally
+// followed by an icon), optionally outlined. Used by the Course Details bottom bar (Free Preview, Enroll Now)
 // and the Ratings & Reviews "Submit". Drawn static unless `onTap` is given.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ class CourseDetailsPill extends StatelessWidget {
     required this.color,
     required this.labelColor,
     this.borderColor,
+    this.trailing,
     this.onTap,
   });
 
@@ -22,12 +23,23 @@ class CourseDetailsPill extends StatelessWidget {
   final Color color;
   final Color labelColor;
   final Color? borderColor;
+
+  // An icon 12 after the label (Figma's Download pill).
+  final Widget? trailing;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final borderColor = this.borderColor;
+    final trailing = this.trailing;
     final onTap = this.onTap;
+    final text = Text(
+      label,
+      maxLines: 1,
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(color: labelColor),
+    );
 
     final content = Padding(
       padding: const EdgeInsetsDirectional.symmetric(
@@ -38,13 +50,13 @@ class CourseDetailsPill extends StatelessWidget {
       // scales down instead of being cut off.
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(
-          label,
-          maxLines: 1,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(color: labelColor),
-        ),
+        child: trailing == null
+            ? text
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: ThemeConstants.spacing12,
+                children: [text, trailing],
+              ),
       ),
     );
 
