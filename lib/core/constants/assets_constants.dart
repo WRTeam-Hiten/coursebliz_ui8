@@ -144,7 +144,7 @@ class AssetsConstants {
   static const String myCourseAssessment = '$_images/my_course_assessment.svg';
   static const String myCoursePlayingTimer =
       '$_images/my_course_playing_timer.svg';
-  static const String myCourseChevronUp = '$_images/my_course_chevron_up.svg';
+  // Points down; the expand button turns it half a turn to point up.
   static const String myCourseChevronDown =
       '$_images/my_course_chevron_down.svg';
   static const String myCourseSend = '$_images/my_course_send.svg';

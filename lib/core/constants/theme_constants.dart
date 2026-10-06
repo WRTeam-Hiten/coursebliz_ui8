@@ -48,6 +48,10 @@ class ThemeConstants {
   static const Duration pageTransitionDuration = Duration(milliseconds: 350);
   static const Duration entranceDuration = Duration(milliseconds: 400);
   static const Duration selectionDuration = Duration(milliseconds: 200);
+  // A section opening or closing, and the chevron that turns with it: one
+  // duration and curve so the two move as one.
+  static const Duration expandDuration = Duration(milliseconds: 300);
+  static const Curve expandCurve = Curves.easeInOutCubic;
   static const Curve entranceCurve = Curves.easeOutCubic;
   static const double entranceOffset = 16;
 }

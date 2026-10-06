@@ -8,7 +8,9 @@
 // progress with the video controls and the lesson list open; Discussion shows
 // the chat with the video plain, the lesson list closed and the message bar
 // pinned to the bottom; Course Info shows the course card and its actions with
-// the video plain and the lesson list closed, and no message bar.
+// the video plain and the lesson list closed, and no message bar. The lesson
+// list starts that way on each tab, and the round button beside the playing
+// lesson opens or closes it from there.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -42,6 +44,19 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
 
   // Progress is what the screen opens on; Discussion is one tap away.
   MyCourseTab _tab = MyCourseTab.progress;
+  bool _isLessonsExpanded = true;
+
+  // Each tab opens with the lesson list as Figma shows it (open on Progress,
+  // closed on the others); the user's own toggle holds until the next switch.
+  void _selectTab(MyCourseTab tab) {
+    setState(() {
+      _tab = tab;
+      _isLessonsExpanded = tab == MyCourseTab.progress;
+    });
+  }
+
+  void _toggleLessons() =>
+      setState(() => _isLessonsExpanded = !_isLessonsExpanded);
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +112,8 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                                       const Hairline(),
                                       MyCourseNowPlayingSection(
                                         nowPlaying: _repository.getNowPlaying(),
-                                        isExpanded: isProgress,
+                                        isExpanded: _isLessonsExpanded,
+                                        onToggle: _toggleLessons,
                                       ),
                                     ],
                                   ),
@@ -109,7 +125,7 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                         FadeSlideIn(
                           child: MyCoursePanel(
                             selectedTab: _tab,
-                            onTabSelected: (tab) => setState(() => _tab = tab),
+                            onTabSelected: _selectTab,
                             child: switch (_tab) {
                               MyCourseTab.progress => MyCourseProgressTab(
                                 chapters: _repository.getChapters(),

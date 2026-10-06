@@ -2,9 +2,9 @@
 // MyCourseNowPlayingSection
 // Figma's "Info Container": the playing lesson's header (assessment badge,
 // title, "Playing Now", round expand button) over a low-surface card that
-// lists the lessons, the first one marked "Up-Next". Collapsed (the Discussion
-// tab) it is the header alone, its button pointing down and its badge's red dot
-// gone.
+// lists the lessons, the first one marked "Up-Next". Collapsed it is the header
+// alone, its button pointing down and its badge's red dot gone. The round
+// button toggles between the two.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,10 +23,12 @@ class MyCourseNowPlayingSection extends StatelessWidget {
   const MyCourseNowPlayingSection({
     super.key,
     required this.nowPlaying,
+    required this.onToggle,
     this.isExpanded = true,
   });
 
   final MyCourseNowPlaying nowPlaying;
+  final VoidCallback onToggle;
   final bool isExpanded;
 
   @override
@@ -34,30 +36,67 @@ class MyCourseNowPlayingSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(title: nowPlaying.title, isExpanded: isExpanded),
+        _Header(
+          title: nowPlaying.title,
+          isExpanded: isExpanded,
+          onToggle: onToggle,
+        ),
         // The 14 gap travels with the card, so it goes when the card does.
-        AnimatedSize(
-          duration: ThemeConstants.selectionDuration,
-          alignment: AlignmentDirectional.topStart,
-          child: isExpanded
-              ? Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    top: ThemeConstants.spacing14,
-                  ),
-                  child: _LessonsCard(lessons: nowPlaying.lessons),
-                )
-              : const SizedBox(width: double.infinity),
+        _Collapsible(
+          isExpanded: isExpanded,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(
+              top: ThemeConstants.spacing14,
+            ),
+            child: _LessonsCard(lessons: nowPlaying.lessons),
+          ),
         ),
       ],
     );
   }
 }
 
+// Wipes its child open and shut from the top edge, so the card stays in view
+// all the way down instead of vanishing before the space under it has closed.
+// Once shut the child leaves the tree.
+class _Collapsible extends StatelessWidget {
+  const _Collapsible({required this.isExpanded, required this.child});
+
+  final bool isExpanded;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: isExpanded ? 1 : 0),
+      duration: ThemeConstants.expandDuration,
+      curve: ThemeConstants.expandCurve,
+      child: child,
+      builder: (context, openness, child) {
+        if (openness == 0) return const SizedBox(width: double.infinity);
+
+        return ClipRect(
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            heightFactor: openness,
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.isExpanded});
+  const _Header({
+    required this.title,
+    required this.isExpanded,
+    required this.onToggle,
+  });
 
   final String title;
   final bool isExpanded;
+  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -99,26 +138,50 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: colorScheme.surfaceContainerLow,
-          ),
+        _ToggleButton(isExpanded: isExpanded, onTap: onToggle),
+      ],
+    );
+  }
+}
+
+// The round button: the chevron points up while the lessons are open and down
+// while they are closed. It turns half a turn as the list opens or shuts, on the
+// list's own duration and curve; a turn, not a flip over its axis, so the arrow
+// never goes edge-on and vanishes half way.
+class _ToggleButton extends StatelessWidget {
+  const _ToggleButton({required this.isExpanded, required this.onTap});
+
+  final bool isExpanded;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = MaterialLocalizations.of(context);
+
+    return Tooltip(
+      message: isExpanded
+          ? localizations.expandedIconTapHint
+          : localizations.collapsedIconTapHint,
+      child: Material(
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-            child: AnimatedSwitcher(
-              duration: ThemeConstants.selectionDuration,
-              child: HomeSvgIcon(
-                isExpanded
-                    ? AssetsConstants.myCourseChevronUp
-                    : AssetsConstants.myCourseChevronDown,
-                key: ValueKey(isExpanded),
+            child: AnimatedRotation(
+              turns: isExpanded ? 0.5 : 0,
+              duration: ThemeConstants.expandDuration,
+              curve: ThemeConstants.expandCurve,
+              child: const HomeSvgIcon(
+                AssetsConstants.myCourseChevronDown,
                 size: ThemeConstants.iconSize18,
               ),
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -145,7 +208,8 @@ class _AssessmentBadge extends StatelessWidget {
             end: 0,
             child: AnimatedOpacity(
               opacity: showDot ? 1 : 0,
-              duration: ThemeConstants.selectionDuration,
+              duration: ThemeConstants.expandDuration,
+              curve: ThemeConstants.expandCurve,
               child: const SizedBox.square(
                 dimension: MyCourseConstants.assessmentDotSize,
                 child: DecoratedBox(
