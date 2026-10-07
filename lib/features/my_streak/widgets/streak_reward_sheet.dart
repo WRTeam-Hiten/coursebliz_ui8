@@ -24,6 +24,7 @@ import '../../../core/theme/app_color_extension.dart';
 import '../../course_details/widgets/course_details_pill.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_price_row.dart';
+import '../constants/my_streak_constants.dart';
 import '../models/streak_reward_details.dart';
 
 class StreakRewardSheet extends StatelessWidget {
@@ -31,11 +32,54 @@ class StreakRewardSheet extends StatelessWidget {
 
   final StreakRewardDetails details;
 
+  // Fades in while rising a short way, instead of Get.bottomSheet's slide up
+  // from below the screen, which is a long way to travel for a sheet this tall.
+  // Still attached to the bottom edge at full width; the barrier closes it.
   static void show(StreakRewardDetails details) {
-    Get.bottomSheet(
-      StreakRewardSheet(details: details),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+    Get.generalDialog<void>(
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(
+        Get.context!,
+      ).modalBarrierDismissLabel,
+      barrierColor: Get.theme.colorScheme.scrim.withValues(
+        alpha: MyStreakConstants.rewardSheetScrimAlpha,
+      ),
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+      pageBuilder: (context, animation, secondaryAnimation) {
+        // A dialog route gives no Material, which the pills' text style needs.
+        return Material(
+          type: MaterialType.transparency,
+          child: SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: AlignmentDirectional.bottomCenter,
+              child: StreakRewardSheet(details: details),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        // The same curve both ways: closing plays it backwards, so the sheet
+        // eases out on the way in and eases in on the way out.
+        final eased = animation.drive(
+          CurveTween(curve: ThemeConstants.entranceCurve),
+        );
+
+        return FadeTransition(
+          opacity: eased,
+          child: AnimatedBuilder(
+            animation: eased,
+            child: child,
+            builder: (context, child) => Transform.translate(
+              offset: Offset(
+                0,
+                (1 - eased.value) * MyStreakConstants.rewardSheetRise,
+              ),
+              child: child,
+            ),
+          ),
+        );
+      },
     );
   }
 

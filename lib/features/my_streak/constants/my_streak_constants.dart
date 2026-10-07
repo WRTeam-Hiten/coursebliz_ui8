@@ -47,6 +47,12 @@ class MyStreakConstants {
     _illustrationYellow: AppColors.warning50,
   };
 
+  // ── Reward sheet ──
+  // It rises this many logical pixels while fading in (the same on any screen
+  // height), and the scrim dims as much as Material's own sheet barrier.
+  static const double rewardSheetRise = 32;
+  static const double rewardSheetScrimAlpha = 0.54;
+
   // ── Reward indicators ──
   static const double indicatorHeight = 4;
   static const double indicatorWidth = 12;
