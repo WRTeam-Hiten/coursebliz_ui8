@@ -42,6 +42,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileNotifications,
           labelKey: LabelKeys.profileNotifications,
+          route: AppRoutes.notifications,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.myCourseResources,

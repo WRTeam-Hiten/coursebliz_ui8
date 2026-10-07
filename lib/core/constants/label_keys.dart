@@ -144,6 +144,8 @@ class LabelKeys {
 
   static const String favoriteCoursesTitle = 'favorite_courses_title';
 
+  static const String notificationsTitle = 'notifications_title';
+
   static const String billingDetailsSubtitle = 'billing_details_subtitle';
 
   static const String systemLanguageTitle = 'system_language_title';
