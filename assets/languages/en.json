@@ -109,6 +109,8 @@
   "profile_delete_account": "Delete Account",
   "profile_app_name": "Foxora",
   "favorite_courses_title": "Favorite Courses",
+  "favorite_add": "Add to favorites",
+  "favorite_remove": "Remove from favorites",
   "notifications_title": "Notifications",
   "purchase_history_title": "Purchase History",
   "purchase_history_status_pending": "Pending",

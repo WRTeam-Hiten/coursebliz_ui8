@@ -7,10 +7,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/favorite_heart_icon.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../favorite_courses/controllers/favorites_controller.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import 'home_button_surface.dart';
@@ -33,13 +35,16 @@ class HomeCourseButtons extends StatelessWidget {
       children: [
         HomeButtonSurface(
           color: colorScheme.surfaceContainerLow,
+          onTap: isEnrolled
+              ? null
+              : () => FavoritesController.to.toggle(course.favoriteKey),
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-          child: HomeSvgIcon(
-            isEnrolled
-                ? AssetsConstants.allInstructorsPlay
-                : AssetsConstants.homeHeart,
-            size: ThemeConstants.iconSize18,
-          ),
+          child: isEnrolled
+              ? const HomeSvgIcon(
+                  AssetsConstants.allInstructorsPlay,
+                  size: ThemeConstants.iconSize18,
+                )
+              : FavoriteHeartIcon(favoriteKey: course.favoriteKey),
         ),
         Expanded(
           child: HomeButtonSurface(

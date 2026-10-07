@@ -26,4 +26,8 @@ class HomeCourse {
   // A course the user already has: its card shows a play button and View Course
   // where the others show the like button and Enroll Now.
   final bool isEnrolled;
+
+  // What the favorites are kept by: the same course on two cards (Home and
+  // Explore, or a card and its Course Details) is one favorite.
+  String get favoriteKey => id ?? title;
 }

@@ -109,7 +109,6 @@ class _Body extends StatelessWidget {
                           child: CourseDetailsSummaryCard(
                             details: details,
                             hasPrice: false,
-                            hasLike: false,
                           ),
                         ),
                         FadeSlideIn(

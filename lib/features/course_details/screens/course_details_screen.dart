@@ -43,9 +43,8 @@ class CourseDetailsScreen extends StatelessWidget {
     // The course card that was tapped; the default only covers opening the
     // route without one.
     final arguments = Get.arguments;
-    final details = _repository.getCourseDetails(
-      arguments is HomeCourse ? arguments : null,
-    );
+    final course = arguments is HomeCourse ? arguments : null;
+    final details = _repository.getCourseDetails(course);
     // Dark status bar icons over the bright strip (light ones in dark mode,
     // where that strip is dark).
     final overlayStyle = theme.brightness == Brightness.dark
@@ -66,7 +65,10 @@ class CourseDetailsScreen extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   child: HomeContentWidth(
-                    child: _CourseDetailsBody(details: details),
+                    child: _CourseDetailsBody(
+                      details: details,
+                      favoriteKey: course?.favoriteKey ?? details.title,
+                    ),
                   ),
                 ),
               ),
@@ -80,9 +82,10 @@ class CourseDetailsScreen extends StatelessWidget {
 
 // The cover with the cards laid over its bottom edge.
 class _CourseDetailsBody extends StatelessWidget {
-  const _CourseDetailsBody({required this.details});
+  const _CourseDetailsBody({required this.details, required this.favoriteKey});
 
   final CourseDetails details;
+  final String favoriteKey;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +109,10 @@ class _CourseDetailsBody extends StatelessWidget {
                   spacing: ThemeConstants.spacing12,
                   children: [
                     FadeSlideIn(
-                      child: CourseDetailsSummaryCard(details: details),
+                      child: CourseDetailsSummaryCard(
+                        details: details,
+                        favoriteKey: favoriteKey,
+                      ),
                     ),
                     FadeSlideIn(
                       child: CourseDetailsStatsCard(details: details),

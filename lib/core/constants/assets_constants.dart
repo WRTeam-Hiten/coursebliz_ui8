@@ -24,6 +24,9 @@ class AssetsConstants {
   static const String homeTimer = '$_images/home_timer.svg';
   static const String homeUsers = '$_images/home_users.svg';
   static const String homeHeart = '$_images/home_heart.svg';
+  // The same heart filled in (a favorited course); not in Figma, which only
+  // draws the outline.
+  static const String homeHeartFilled = '$_images/home_heart_filled.svg';
 
   // ── Home: shared arrows ──
   static const String homeArrowRight = '$_images/home_arrow_right.svg';

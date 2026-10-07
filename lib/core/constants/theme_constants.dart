@@ -66,6 +66,8 @@ class ThemeConstants {
   static const Duration entranceDuration = Duration(milliseconds: 400);
   static const Duration selectionDuration = Duration(milliseconds: 200);
   static const Curve selectionCurve = Curves.easeInOut;
+  // A control that overshoots a little as it appears (the favorite heart).
+  static const Curve popCurve = Curves.easeOutBack;
   // A section opening or closing, and the chevron that turns with it: one
   // duration and curve so the two move as one.
   static const Duration expandDuration = Duration(milliseconds: 300);

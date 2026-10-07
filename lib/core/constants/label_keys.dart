@@ -143,6 +143,8 @@ class LabelKeys {
   static const String profileAppName = 'profile_app_name';
 
   static const String favoriteCoursesTitle = 'favorite_courses_title';
+  static const String favoriteAdd = 'favorite_add';
+  static const String favoriteRemove = 'favorite_remove';
 
   static const String notificationsTitle = 'notifications_title';
 
