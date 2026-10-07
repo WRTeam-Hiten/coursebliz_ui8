@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────────
-// AssignmentsQuizzesInfoDivider
+// InfoDivider
 // The thin line between two facts on one row ("12 Points | Due Date - ...",
 // "Pending | Due Date - ..."), stretching to the row's height.
 // Figma's rotated divider takes no width: the 1px line sits on the middle of
@@ -7,10 +7,10 @@
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/theme_constants.dart';
+import '../../core/constants/theme_constants.dart';
 
-class AssignmentsQuizzesInfoDivider extends StatelessWidget {
-  const AssignmentsQuizzesInfoDivider({super.key});
+class InfoDivider extends StatelessWidget {
+  const InfoDivider({super.key});
 
   @override
   Widget build(BuildContext context) {

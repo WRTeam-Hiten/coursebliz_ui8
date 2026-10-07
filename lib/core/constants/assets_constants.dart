@@ -271,4 +271,18 @@ class AssetsConstants {
   // (brand track, light thumb).
   static const String profileToggle = '$_images/profile_toggle.svg';
   static const String profileToggleOn = '$_images/profile_toggle_on.svg';
+
+  // ── System language sheet ──
+  // The five round flags, exported at 128px (a 24px icon stays sharp on a 3x
+  // screen). Its radios are the checkout ones (identical exports).
+  static const String systemLanguageFrench =
+      '$_images/system_language_french.png';
+  static const String systemLanguageEnglish =
+      '$_images/system_language_english.png';
+  static const String systemLanguageChinese =
+      '$_images/system_language_chinese.png';
+  static const String systemLanguageGerman =
+      '$_images/system_language_german.png';
+  static const String systemLanguageHindi =
+      '$_images/system_language_hindi.png';
 }

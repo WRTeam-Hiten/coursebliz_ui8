@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/info_field.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -25,13 +26,13 @@ class CheckoutBillingCard extends StatelessWidget {
       title: LabelKeys.checkoutBillingDetails.tr,
       trailing: const _EditAction(),
       children: [
-        _InfoField(label: LabelKeys.checkoutYourName.tr, value: info.name),
-        _InfoField(label: LabelKeys.checkoutAddress.tr, value: info.address),
-        _InfoField(
+        InfoField(label: LabelKeys.checkoutYourName.tr, value: info.name),
+        InfoField(label: LabelKeys.checkoutAddress.tr, value: info.address),
+        InfoField(
           label: LabelKeys.checkoutMobileNumber.tr,
           value: info.mobileNumber,
         ),
-        _InfoField(label: LabelKeys.checkoutCountry.tr, value: info.country),
+        InfoField(label: LabelKeys.checkoutCountry.tr, value: info.country),
       ],
     );
   }
@@ -56,36 +57,6 @@ class _EditAction extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: Theme.of(context).colorScheme.onSurface,
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class _InfoField extends StatelessWidget {
-  const _InfoField({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing6,
-      children: [
-        Text(
-          label,
-          style: textTheme.labelMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-          ),
-        ),
-        Text(
-          value,
-          style: textTheme.labelLarge?.copyWith(color: colorScheme.onSurface),
         ),
       ],
     );

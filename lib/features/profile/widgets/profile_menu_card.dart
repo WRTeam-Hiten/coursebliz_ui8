@@ -33,7 +33,9 @@ class ProfileMenuCard extends StatelessWidget {
             if (item.hasToggle)
               _ThemeMenuRow(item: item)
             else if (item.route case final route?)
-              _RouteMenuRow(item: item, route: route)
+              _TapMenuRow(item: item, onTap: () => Get.toNamed(route))
+            else if (item.onTap case final onTap?)
+              _TapMenuRow(item: item, onTap: onTap)
             else
               _MenuRow(item: item),
           ],
@@ -71,13 +73,13 @@ class _MenuRow extends StatelessWidget {
   }
 }
 
-// A row that opens its screen: a tap anywhere on it navigates. Figma draws no
-// pressed state on a row, so there is no ink.
-class _RouteMenuRow extends StatelessWidget {
-  const _RouteMenuRow({required this.item, required this.route});
+// A row that opens a screen or a sheet: a tap anywhere on it does. Figma draws
+// no pressed state on a row, so there is no ink.
+class _TapMenuRow extends StatelessWidget {
+  const _TapMenuRow({required this.item, required this.onTap});
 
   final ProfileMenuItem item;
-  final String route;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +87,7 @@ class _RouteMenuRow extends StatelessWidget {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Get.toNamed(route),
+        onTap: onTap,
         child: _MenuRow(item: item),
       ),
     );

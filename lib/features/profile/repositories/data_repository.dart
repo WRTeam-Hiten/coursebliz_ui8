@@ -6,6 +6,8 @@
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../billing_details/widgets/billing_details_sheet.dart';
+import '../../system_language/widgets/system_language_sheet.dart';
 import '../models/profile_menu_item.dart';
 import '../models/profile_menu_section.dart';
 import '../models/profile_user.dart';
@@ -35,6 +37,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileBilling,
           labelKey: LabelKeys.profileBillingDetails,
+          onTap: BillingDetailsSheet.show,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileNotifications,
@@ -47,6 +50,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileLanguage,
           labelKey: LabelKeys.profileSystemLanguage,
+          onTap: SystemLanguageSheet.show,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileDarkMode,
@@ -56,7 +60,8 @@ class ProfileRepository {
       ],
     ),
     // Figma's third row here is a second "Billing Details" (with the file
-    // icon, not the receipt of the first card), kept as drawn.
+    // icon, not the receipt of the first card), kept as drawn; it opens the
+    // same sheet.
     ProfileMenuSection(
       items: [
         ProfileMenuItem(
@@ -70,6 +75,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.myCourseResources,
           labelKey: LabelKeys.profileBillingDetails,
+          onTap: BillingDetailsSheet.show,
         ),
       ],
     ),

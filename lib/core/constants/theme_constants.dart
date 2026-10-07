@@ -45,6 +45,17 @@ class ThemeConstants {
   // Content stops growing past this width on tablets and stays centered.
   static const double contentMaxWidth = 720;
 
+  // ── Bottom sheets ──
+  // Figma's sheet frame is 520 high; the heading and the bottom action keep
+  // their own height and the area between them takes the rest.
+  static const double sheetHeight = 520;
+
+  // Figma's "Shadow - L", mirrored above the bottom action (blur 42 is
+  // already Flutter's blurRadius).
+  static const double sheetShadowAlpha = 0.04;
+  static const double sheetShadowOffsetY = 8;
+  static const double sheetShadowBlur = 42;
+
   // ── Motion ──
   static const Duration pageTransitionDuration = Duration(milliseconds: 350);
   static const Duration entranceDuration = Duration(milliseconds: 400);

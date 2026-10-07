@@ -8,13 +8,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/info_divider.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/assignments_quizzes_constants.dart';
 import '../models/assignments_quizzes_task.dart';
-import 'assignments_quizzes_info_divider.dart';
 import 'assignments_quizzes_submission_card.dart';
 
 class AssignmentsQuizzesTaskTile extends StatelessWidget {
@@ -139,7 +139,7 @@ class _Info extends StatelessWidget {
               }),
               style: style,
             ),
-            const AssignmentsQuizzesInfoDivider(),
+            const InfoDivider(),
             Text(
               LabelKeys.assignmentsQuizzesDueDate.trParams({
                 'date': task.dueDate,

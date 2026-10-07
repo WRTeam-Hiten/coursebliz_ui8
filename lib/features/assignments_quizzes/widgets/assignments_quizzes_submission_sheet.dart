@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 
 import '../../../commons/widgets/dashed_border.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
+import '../../../commons/widgets/info_divider.dart';
 import '../../../commons/widgets/sheet_bottom_action.dart';
 import '../../../commons/widgets/sheet_close_button.dart';
 import '../../../core/constants/assets_constants.dart';
@@ -22,7 +23,6 @@ import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/assignments_quizzes_constants.dart';
 import '../models/assignments_quizzes_task.dart';
-import 'assignments_quizzes_info_divider.dart';
 
 class AssignmentsQuizzesSubmissionSheet extends StatelessWidget {
   const AssignmentsQuizzesSubmissionSheet({
@@ -153,7 +153,7 @@ class _Status extends StatelessWidget {
               color: context.appColorExtension.warning,
             ),
           ),
-          const AssignmentsQuizzesInfoDivider(),
+          const InfoDivider(),
           Expanded(
             child: Text(
               LabelKeys.assignmentsQuizzesDueDate.trParams({'date': dueDate}),
