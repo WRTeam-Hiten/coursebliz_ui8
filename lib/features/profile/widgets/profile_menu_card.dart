@@ -30,13 +30,43 @@ class ProfileMenuCard extends StatelessWidget {
         children: [
           for (final (index, item) in section.items.indexed) ...[
             if (index > 0) const Hairline(),
-            if (item.route case final route?)
+            if (item.hasToggle)
+              _ThemeMenuRow(item: item)
+            else if (item.route case final route?)
               _RouteMenuRow(item: item, route: route)
             else
               _MenuRow(item: item),
           ],
         ],
       ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.item, this.trailing});
+
+  final ProfileMenuItem item;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      spacing: ThemeConstants.spacing12,
+      children: [
+        HomeSvgIcon(item.iconAsset, size: ThemeConstants.iconSize24),
+        Expanded(
+          child: Text(
+            item.labelKey.tr,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+        ?trailing,
+      ],
     );
   }
 }
@@ -62,42 +92,25 @@ class _RouteMenuRow extends StatelessWidget {
   }
 }
 
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({required this.item});
+// The whole Dark Mode row is the switch: a tap anywhere on it changes the
+// app's theme. Figma draws no pressed state on the row, so there is no ink.
+class _ThemeMenuRow extends StatelessWidget {
+  const _ThemeMenuRow({required this.item});
 
   final ProfileMenuItem item;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final row = Row(
-      spacing: ThemeConstants.spacing12,
-      children: [
-        HomeSvgIcon(item.iconAsset, size: ThemeConstants.iconSize24),
-        Expanded(
-          child: Text(
-            item.labelKey.tr,
-            style: Theme.of(
-              context,
-            ).textTheme.labelLarge?.copyWith(color: colorScheme.onSurface),
-          ),
-        ),
-        if (item.hasToggle) const ProfileThemeSwitch(),
-      ],
-    );
-    if (!item.hasToggle) return row;
-
-    // The whole Dark Mode row is the switch: a tap anywhere on it changes the
-    // app's theme. The ink sits inside the card, over its white fill.
-    return Semantics(
-      toggled: ProfileThemeSwitch.isDark(context),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+    return ThemeModeBuilder(
+      builder: (context, dark) => Semantics(
+        toggled: dark,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: () => ProfileThemeSwitch.toggle(context),
-          child: row,
+          child: _MenuRow(
+            item: item,
+            trailing: ProfileThemeSwitch(dark: dark),
+          ),
         ),
       ),
     );
