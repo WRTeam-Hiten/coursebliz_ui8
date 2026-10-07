@@ -4,10 +4,11 @@
 // when a screen draws it larger, e.g. Explore's 48px filter): a low-surface
 // fill (or `color`, e.g. the white one over Course Details' cover), a
 // surface-dim outline and a soft drop shadow. Used for both the back arrow
-// and the filter.
+// and the filter. It squeezes while pressed (SpringPress).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../constants/category_courses_constants.dart';
 
@@ -35,24 +36,9 @@ class CategoryCoursesIconButton extends StatelessWidget {
 
     return Tooltip(
       message: tooltip,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: color ?? colorScheme.surfaceContainerLow,
-          border: Border.all(color: colorScheme.surfaceDim),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.shadow.withValues(
-                alpha: CategoryCoursesConstants.iconButtonShadowAlpha,
-              ),
-              offset: const Offset(
-                0,
-                CategoryCoursesConstants.iconButtonShadowOffsetY,
-              ),
-              blurRadius: CategoryCoursesConstants.iconButtonShadowBlur,
-            ),
-          ],
-        ),
+      child: SpringPress.builder(
+        pressedScale: ThemeConstants.pressScaleRound,
+        enabled: onPressed != null,
         child: Material(
           type: MaterialType.transparency,
           shape: const CircleBorder(),
@@ -64,6 +50,29 @@ class CategoryCoursesIconButton extends StatelessWidget {
               child: child,
             ),
           ),
+        ),
+        builder: (context, pressAmount, ink) => DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: SpringPress.pressedFill(
+              color ?? colorScheme.surfaceContainerLow,
+              pressAmount,
+            ),
+            border: Border.all(color: colorScheme.surfaceDim),
+            boxShadow: [
+              BoxShadow(
+                color: colorScheme.shadow.withValues(
+                  alpha: CategoryCoursesConstants.iconButtonShadowAlpha,
+                ),
+                offset: const Offset(
+                  0,
+                  CategoryCoursesConstants.iconButtonShadowOffsetY,
+                ),
+                blurRadius: CategoryCoursesConstants.iconButtonShadowBlur,
+              ),
+            ],
+          ),
+          child: ink,
         ),
       ),
     );

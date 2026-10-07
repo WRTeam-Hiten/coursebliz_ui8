@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/input_field_icons.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
@@ -105,9 +107,8 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  Material(
-                    color: colorScheme.surface,
-                    shape: const CircleBorder(),
+                  SpringPress.builder(
+                    pressedScale: ThemeConstants.pressScaleRound,
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => Get.back(),
@@ -119,6 +120,15 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                           color: colorScheme.onSurface,
                         ),
                       ),
+                    ),
+                    builder: (context, pressAmount, inkWell) => Material(
+                      color: SpringPress.pressedFill(
+                        colorScheme.surface,
+                        pressAmount,
+                      ),
+                      animationDuration: Duration.zero,
+                      shape: const CircleBorder(),
+                      child: inkWell,
                     ),
                   ),
                 ],
@@ -172,9 +182,8 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Material(
-                      color: colorScheme.inverseSurface,
-                      borderRadius: BorderRadius.circular(100),
+                    child: SpringPress.builder(
+                      pressedScale: ThemeConstants.pressScaleWide,
                       child: InkWell(
                         borderRadius: BorderRadius.circular(100),
                         onTap: () {
@@ -196,6 +205,15 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                             ),
                           ),
                         ),
+                      ),
+                      builder: (context, pressAmount, inkWell) => Material(
+                        color: SpringPress.pressedFill(
+                          colorScheme.inverseSurface,
+                          pressAmount,
+                        ),
+                        animationDuration: Duration.zero,
+                        borderRadius: BorderRadius.circular(100),
+                        child: inkWell,
                       ),
                     ),
                   ),

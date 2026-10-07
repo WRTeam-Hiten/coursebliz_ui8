@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/color_tokens.dart';
@@ -135,9 +137,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               // ── Button ──
               SizedBox(
                 width: double.infinity,
-                child: Material(
-                  color: colorScheme.inverseSurface,
-                  borderRadius: BorderRadius.circular(100),
+                child: SpringPress.builder(
+                  pressedScale: ThemeConstants.pressScaleWide,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(100),
                     onTap: () => Get.offNamed(AppRoutes.login),
@@ -158,6 +159,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                     ),
+                  ),
+                  builder: (context, pressAmount, inkWell) => Material(
+                    color: SpringPress.pressedFill(
+                      colorScheme.inverseSurface,
+                      pressAmount,
+                    ),
+                    animationDuration: Duration.zero,
+                    borderRadius: BorderRadius.circular(100),
+                    child: inkWell,
                   ),
                 ),
               ),

@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
@@ -147,11 +148,7 @@ class _StreakChip extends StatelessWidget {
 
     final borderRadius = BorderRadius.circular(ThemeConstants.radius12);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        borderRadius: borderRadius,
-      ),
+    return SpringPress.builder(
       // The ripple sits inside the fill, so the chip keeps its exact size.
       child: Material(
         type: MaterialType.transparency,
@@ -184,6 +181,16 @@ class _StreakChip extends StatelessWidget {
             ),
           ),
         ),
+      ),
+      builder: (context, pressAmount, ink) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: SpringPress.pressedFill(
+            colorScheme.surfaceContainerLowest,
+            pressAmount,
+          ),
+          borderRadius: borderRadius,
+        ),
+        child: ink,
       ),
     );
   }

@@ -73,6 +73,23 @@ class ThemeConstants {
   static const Curve entranceCurve = Curves.easeOutCubic;
   static const double entranceOffset = 16;
 
+  // ── Press feedback (springs: see SpringConstants) ──
+  // A pressed button squeezes to this share of its size and springs back with
+  // a small rebound: a regular button, a round icon button, and a full-width
+  // pill (which squeezes less, since a few percent of 300 is already a lot).
+  static const double pressScale = 0.93;
+  static const double pressScaleRound = 0.86;
+  static const double pressScaleWide = 0.97;
+  // The corners of an 8-radius button while it is held.
+  static const double pressRadius = 18;
+  // The speed, in scale per second, the rebound is given on letting go.
+  static const double pressReboundSpeed = 5;
+  // The layer a held button's fill takes (Material's pressed state layer):
+  // lighter on a dark fill, darker on a light one, so a button that almost
+  // matches its background (the dark theme's near-black buttons) shows its shape
+  // while it is pressed.
+  static const double pressLayerAlpha = 0.16;
+
   // ── Favorite heart motion (springs: see SpringConstants) ──
   // Favoriting starts the heart small and kicks it, so it pops past full size
   // and settles; un-favoriting only dips it (a negative kick) and lets it back.

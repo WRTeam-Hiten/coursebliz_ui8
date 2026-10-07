@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/favorite_heart_icon.dart';
 import '../../../commons/widgets/hairline.dart';
 import '../../../commons/widgets/rating_count_row.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -187,12 +188,8 @@ class _OutlinedPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(ThemeConstants.radiusPill);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: borderRadius,
-        border: Border.all(color: context.appColorExtension.outlineDim),
-      ),
+    return SpringPress.builder(
+      enabled: onTap != null,
       // The ripple needs a Material of its own above the fill, or it paints
       // under it.
       child: Material(
@@ -202,6 +199,17 @@ class _OutlinedPill extends StatelessWidget {
           borderRadius: borderRadius,
           child: Padding(padding: padding, child: child),
         ),
+      ),
+      builder: (context, pressAmount, ink) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: SpringPress.pressedFill(
+            Theme.of(context).colorScheme.surfaceContainerLow,
+            pressAmount,
+          ),
+          borderRadius: borderRadius,
+          border: Border.all(color: context.appColorExtension.outlineDim),
+        ),
+        child: ink,
       ),
     );
   }

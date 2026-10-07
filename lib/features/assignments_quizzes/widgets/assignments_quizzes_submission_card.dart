@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -133,12 +134,8 @@ class _UploadButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-          border: Border.all(color: context.appColorExtension.outlineDim),
-        ),
+      child: SpringPress.builder(
+        pressedScale: ThemeConstants.pressScaleWide,
         child: Material(
           type: MaterialType.transparency,
           shape: RoundedRectangleBorder(
@@ -161,6 +158,17 @@ class _UploadButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
+        builder: (context, pressAmount, ink) => DecoratedBox(
+          decoration: BoxDecoration(
+            color: SpringPress.pressedFill(
+              theme.colorScheme.surfaceContainerLowest,
+              pressAmount,
+            ),
+            borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+            border: Border.all(color: context.appColorExtension.outlineDim),
+          ),
+          child: ink,
         ),
       ),
     );

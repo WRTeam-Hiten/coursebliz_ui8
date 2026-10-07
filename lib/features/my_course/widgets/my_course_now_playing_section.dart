@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -163,10 +164,8 @@ class _ToggleButton extends StatelessWidget {
       message: isExpanded
           ? localizations.expandedIconTapHint
           : localizations.collapsedIconTapHint,
-      child: Material(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        shape: const CircleBorder(),
-        clipBehavior: Clip.antiAlias,
+      child: SpringPress.builder(
+        pressedScale: ThemeConstants.pressScaleRound,
         child: InkWell(
           onTap: onTap,
           child: Padding(
@@ -181,6 +180,16 @@ class _ToggleButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
+        builder: (context, pressAmount, inkWell) => Material(
+          color: SpringPress.pressedFill(
+            Theme.of(context).colorScheme.surfaceContainerLow,
+            pressAmount,
+          ),
+          animationDuration: Duration.zero,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: inkWell,
         ),
       ),
     );
@@ -199,48 +208,51 @@ class _AssessmentBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: LabelKeys.assignmentsQuizzesTitle.tr,
-      child: SizedBox.square(
-        dimension: MyCourseConstants.assessmentIconSize,
-        child: Stack(
-          children: [
-            const HomeSvgIcon(
-              AssetsConstants.myCourseAssessment,
-              size: MyCourseConstants.assessmentIconSize,
-            ),
-            // Over the badge, not under it: its own fill would hide a ripple
-            // drawn beneath.
-            Positioned.fill(
-              child: Material(
-                type: MaterialType.transparency,
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => Get.toNamed(AppRoutes.assignmentsQuizzes),
+      child: SpringPress(
+        pressedScale: ThemeConstants.pressScaleRound,
+        child: SizedBox.square(
+          dimension: MyCourseConstants.assessmentIconSize,
+          child: Stack(
+            children: [
+              const HomeSvgIcon(
+                AssetsConstants.myCourseAssessment,
+                size: MyCourseConstants.assessmentIconSize,
+              ),
+              // Over the badge, not under it: its own fill would hide a ripple
+              // drawn beneath.
+              Positioned.fill(
+                child: Material(
+                  type: MaterialType.transparency,
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => Get.toNamed(AppRoutes.assignmentsQuizzes),
+                  ),
                 ),
               ),
-            ),
-            PositionedDirectional(
-              top: 0,
-              end: 0,
-              // The dot is part of the badge, so a tap on it opens the page.
-              child: IgnorePointer(
-                child: AnimatedOpacity(
-                  opacity: showDot ? 1 : 0,
-                  duration: ThemeConstants.expandDuration,
-                  curve: ThemeConstants.expandCurve,
-                  child: const SizedBox.square(
-                    dimension: MyCourseConstants.assessmentDotSize,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: MyCourseConstants.assessmentDot,
+              PositionedDirectional(
+                top: 0,
+                end: 0,
+                // The dot is part of the badge, so a tap on it opens the page.
+                child: IgnorePointer(
+                  child: AnimatedOpacity(
+                    opacity: showDot ? 1 : 0,
+                    duration: ThemeConstants.expandDuration,
+                    curve: ThemeConstants.expandCurve,
+                    child: const SizedBox.square(
+                      dimension: MyCourseConstants.assessmentDotSize,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: MyCourseConstants.assessmentDot,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

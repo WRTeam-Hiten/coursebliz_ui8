@@ -10,7 +10,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/input_field_icons.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
@@ -328,9 +330,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               // ── Skip For Now ──
-              Material(
-                color: colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(100),
+              SpringPress.builder(
+                pressedScale: ThemeConstants.pressScaleWide,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(100),
                   onTap: () => Get.offAllNamed(AppRoutes.home),
@@ -350,6 +351,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
+                ),
+                builder: (context, pressAmount, inkWell) => Material(
+                  color: SpringPress.pressedFill(
+                    colorScheme.primaryContainer,
+                    pressAmount,
+                  ),
+                  animationDuration: Duration.zero,
+                  borderRadius: BorderRadius.circular(100),
+                  child: inkWell,
                 ),
               ),
             ],
