@@ -42,5 +42,67 @@ class AllCategoriesRepository {
       name: 'Business Management',
       courseCount: 12,
     ),
+    // The same pages 2 and 3 as Home's category grid, so "View All" lists
+    // every category the grid pages through.
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatAi,
+      name: 'Data Science',
+      courseCount: 9,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatProgramming,
+      name: 'Web & Mobile Apps',
+      courseCount: 14,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatDesign,
+      name: 'UI & UX Design',
+      courseCount: 10,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatBusiness,
+      name: 'Digital Marketing',
+      courseCount: 11,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatFinance,
+      name: 'Stock Trading',
+      courseCount: 8,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatLanguage,
+      name: 'Spoken English',
+      courseCount: 13,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatAi,
+      name: 'Machine Learning',
+      courseCount: 7,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatProgramming,
+      name: 'Game Coding',
+      courseCount: 6,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatDesign,
+      name: 'Photo & Video',
+      courseCount: 10,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatBusiness,
+      name: 'Sales & Startups',
+      courseCount: 9,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatFinance,
+      name: 'Personal Finance',
+      courseCount: 11,
+    ),
+    AllCategory(
+      iconAsset: AssetsConstants.homeCatLanguage,
+      name: 'World Languages',
+      courseCount: 15,
+    ),
   ];
 }

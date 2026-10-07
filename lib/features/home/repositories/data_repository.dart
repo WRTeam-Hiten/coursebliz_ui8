@@ -77,6 +77,53 @@ class HomeRepository {
       iconAsset: AssetsConstants.homeCatBusiness,
       name: 'Business Management',
     ),
+    // Pages 2 and 3 of the grid — no Figma frame, so they reuse the six
+    // icons above by topic.
+    HomeCategory(iconAsset: AssetsConstants.homeCatAi, name: 'Data Science'),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatProgramming,
+      name: 'Web & Mobile Apps',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatDesign,
+      name: 'UI & UX Design',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatBusiness,
+      name: 'Digital Marketing',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatFinance,
+      name: 'Stock Trading',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatLanguage,
+      name: 'Spoken English',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatAi,
+      name: 'Machine Learning',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatProgramming,
+      name: 'Game Coding',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatDesign,
+      name: 'Photo & Video',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatBusiness,
+      name: 'Sales & Startups',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatFinance,
+      name: 'Personal Finance',
+    ),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatLanguage,
+      name: 'World Languages',
+    ),
   ];
 
   HomeRunningCourse getRunningCourse() => const HomeRunningCourse(

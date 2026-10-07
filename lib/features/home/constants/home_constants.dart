@@ -37,13 +37,15 @@ class HomeConstants {
 
   // ── Category grid ──
   static const int categoryColumns = 3;
+  static const int categoryRows = 2;
+  static const int categoriesPerPage = categoryColumns * categoryRows;
   static const double categoryGap = 12;
   static const double categoryTilePadding = 12;
   static const double categoryTileIconGap = 11;
   static const double categoryMinScale = 0.6;
   static const double categoryWordBuffer = 4;
 
-  // ── Page indicator ──
+  // ── Page indicator (one dot per page of the category grid) ──
   static const double dotActiveWidth = 24;
   static const double dotIdleWidth = 6;
   static const double dotHeight = 6;
