@@ -80,8 +80,16 @@ class HomeRepository {
   ];
 
   HomeRunningCourse getRunningCourse() => const HomeRunningCourse(
-    imageAsset: AssetsConstants.homeRunningCourse,
-    title: 'Basic of Illustrations Design | Crash-Course',
+    course: HomeCourse(
+      imageAsset: AssetsConstants.homeRunningCourse,
+      title: 'Basic of Illustrations Design | Crash-Course',
+      rating: 4.5,
+      durationDays: 12,
+      students: 12300,
+      price: 39.99,
+      originalPrice: 60.99,
+      isEnrolled: true,
+    ),
     completedChapters: 2,
     totalChapters: 4,
     hoursLeft: 21,

@@ -1,12 +1,12 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsScreen
-// What a Recommended course card opens: the status-bar strip (which stays
-// put), then a scrolling page of the course cover and its cards — summary,
-// stats, instructor, chapters, certificate, outcomes, rating & reviews — with
-// the Free Preview / Enroll Now bar fixed to the bottom, on the Primary/Fixed
-// page background. Each course shows its own details (see
-// CourseDetailsRepository). The reviews card's "View All Reviews" opens the
-// Ratings & Reviews screen for the course.
+// What a Recommended course card (or Home's Keep it Up Start Learning) opens:
+// the status-bar strip (which stays put), then a scrolling page of the course
+// cover and its cards — summary, stats, instructor, chapters, certificate,
+// outcomes, rating & reviews — with the Free Preview / Enroll Now bar fixed to
+// the bottom, on the Primary/Fixed page background. Each course shows its own
+// details (see CourseDetailsRepository). The reviews card's "View All Reviews"
+// opens the Ratings & Reviews screen for the course.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

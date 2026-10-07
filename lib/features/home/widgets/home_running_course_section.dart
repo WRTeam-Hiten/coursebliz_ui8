@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeRunningCourseSection
 // Gray panel: "Keep it Up" heading (no View All) > the in-progress
-// course card (thumbnail/stats, 2 chapters, Start Learning)
+// course card (thumbnail/stats, 2 chapters, Start Learning). Start Learning
+// opens the course's Course Details.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,6 +10,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../constants/home_constants.dart';
 import '../models/home_running_course.dart';
 import 'home_card.dart';
@@ -66,6 +68,8 @@ class _RunningCourseCard extends StatelessWidget {
           HomeTextAction(
             label: LabelKeys.homeStartLearning.tr,
             icon: AssetsConstants.homeStartLearningArrow,
+            onTap: () =>
+                Get.toNamed(AppRoutes.courseDetails, arguments: course.course),
           ),
         ],
       ),
