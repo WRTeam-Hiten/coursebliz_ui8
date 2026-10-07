@@ -1,13 +1,13 @@
 // ────────────────────────────────────────────────────────────────
 // ProfileThemeSwitch
-// Figma's "Toggle" at the end of the Dark Mode row: on (brand track, solid
-// light thumb at the end) while the app is dark, off (grey track, hollow ring
-// thumb at the start) while it is light. It shows the theme the app is using,
-// so it starts on when the phone itself is dark.
+// Figma's "Toggle" at the end of the Dark Mode row: on (brand track, light
+// thumb at the end) while the app is dark, off (grey track, white thumb at the
+// start) while it is light. It shows the theme the app is using, so it starts
+// on when the phone itself is dark.
 //
 // Figma draws the two states as two separate exports; this draws both ends of
-// one toggle so a change slides the thumb across while the track changes color
-// and the ring fills in, instead of cross-fading two pictures.
+// one toggle so a change slides the thumb across while the track and thumb
+// change color, instead of cross-fading two pictures.
 //
 // The switch only displays the state; the Dark Mode row takes the tap (see
 // `toggle`), which flips the whole app between the light and dark themes:
@@ -62,7 +62,8 @@ class ProfileThemeSwitch extends StatelessWidget {
           progress: progress,
           textDirection: textDirection,
           // Figma's grey and brand tracks, and its light thumb on the brand
-          // one, are the roles the exported icons map to; the ring is white.
+          // one, are the roles the exported icons map to; the off thumb is
+          // white.
           trackColor: Color.lerp(
             colorScheme.outlineVariant,
             colorScheme.primary,
@@ -95,7 +96,7 @@ class ThemeModeBuilder extends StatelessWidget {
 }
 
 // [progress] 0 is Figma's off toggle, 1 its on toggle: the thumb travels from
-// the start edge to the end edge while its ring fills in.
+// the start edge to the end edge.
 class _ToggleCanvas extends CustomPainter {
   const _ToggleCanvas({
     required this.progress,
@@ -129,15 +130,7 @@ class _ToggleCanvas extends CustomPainter {
       size.height / 2,
     );
 
-    final thumb = Path()
-      ..fillType = PathFillType.evenOdd
-      ..addOval(Rect.fromCircle(center: center, radius: thumbRadius));
-    final ringHole =
-        (thumbRadius - ProfileConstants.toggleRingWidth) * (1 - progress);
-    if (ringHole > 0) {
-      thumb.addOval(Rect.fromCircle(center: center, radius: ringHole));
-    }
-    canvas.drawPath(thumb, Paint()..color = thumbColor);
+    canvas.drawCircle(center, thumbRadius, Paint()..color = thumbColor);
   }
 
   @override

@@ -30,9 +30,7 @@ class ProfileConstants {
 
   // ── Menu ──
   static const double toggleWidth = 38;
-  static const double toggleHeight = 20;
-  // Gap between the thumb and the track's edge, and the thickness of the off
-  // thumb's ring.
+  static const double toggleHeight = 22;
+  // Gap between the thumb and the track's edge.
   static const double toggleThumbInset = 2;
-  static const double toggleRingWidth = 3.2;
 }
