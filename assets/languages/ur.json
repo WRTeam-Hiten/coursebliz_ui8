@@ -140,6 +140,8 @@
   "my_streak_discount": "@count% رعایت",
   "my_streak_claim_now": "ابھی حاصل کریں",
   "my_streak_continue_learning": "سیکھنا جاری رکھیں",
+  "my_streak_percent_off": "@count% رعایت",
+  "my_streak_claim_reword": "انعام حاصل کریں",
   "all_categories_title": "تمام زمرے",
   "all_categories_course_count": "@count+ کورسز",
   "all_instructors_title": "ہمارے سرفہرست اساتذہ",

@@ -186,6 +186,8 @@ class LabelKeys {
   static const String myStreakDiscount = 'my_streak_discount';
   static const String myStreakClaimNow = 'my_streak_claim_now';
   static const String myStreakContinueLearning = 'my_streak_continue_learning';
+  static const String myStreakPercentOff = 'my_streak_percent_off';
+  static const String myStreakClaimReword = 'my_streak_claim_reword';
 
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';

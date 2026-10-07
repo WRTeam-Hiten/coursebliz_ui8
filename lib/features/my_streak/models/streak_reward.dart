@@ -1,3 +1,5 @@
+import 'streak_reward_details.dart';
+
 // A reward the user earned by reaching a goal: a discounted course.
 class StreakReward {
   const StreakReward({
@@ -6,6 +8,7 @@ class StreakReward {
     required this.discountPercent,
     required this.price,
     required this.originalPrice,
+    this.details,
   });
 
   final String imageAsset;
@@ -15,4 +18,8 @@ class StreakReward {
   final int discountPercent;
   final double price;
   final double originalPrice;
+
+  // What the reward sheet shows; null while Figma draws none for the reward
+  // (its card then does nothing when tapped).
+  final StreakRewardDetails? details;
 }

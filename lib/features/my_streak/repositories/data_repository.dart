@@ -9,6 +9,7 @@ import '../models/my_streak.dart';
 import '../models/streak_day.dart';
 import '../models/streak_goal.dart';
 import '../models/streak_reward.dart';
+import '../models/streak_reward_details.dart';
 
 class MyStreakRepository {
   const MyStreakRepository();
@@ -60,6 +61,16 @@ class MyStreakRepository {
         discountPercent: 70,
         price: 5,
         originalPrice: 60.99,
+        details: StreakRewardDetails(
+          imageAsset: AssetsConstants.homeRecommended3,
+          title:
+              'Advance Figma UI/UX Course | Design Engineering and Psychology',
+          rating: 4.5,
+          ratingsCount: 1200,
+          price: 39.99,
+          originalPrice: 60.99,
+          discountPercent: 70,
+        ),
       ),
       StreakReward(
         imageAsset: AssetsConstants.homeCourseFigma,

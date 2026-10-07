@@ -2,7 +2,7 @@
 // MyStreakRewardCard
 // Figma's "Running Course Card" in the rewards: a 14-radius outlined card with
 // the course (photo, title, its discount), a hairline, and the gift beside the
-// reward price and the "Claim Now" button. Drawn static, as in Figma.
+// reward price and the "Claim Now" button. Tapping it opens the reward sheet.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,6 +20,7 @@ import '../../home/widgets/home_svg_icon.dart';
 import '../../home/widgets/home_thumbnail.dart';
 import '../constants/my_streak_constants.dart';
 import '../models/streak_reward.dart';
+import 'streak_reward_sheet.dart';
 
 class MyStreakRewardCard extends StatelessWidget {
   const MyStreakRewardCard({super.key, required this.reward});
@@ -28,9 +29,13 @@ class MyStreakRewardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final details = reward.details;
+
     return HomeCard(
       radius: ThemeConstants.radius14,
       borderColor: context.appColorExtension.outlineDim,
+      // The whole card, "Claim Now" included, opens the reward sheet.
+      onTap: details == null ? null : () => StreakRewardSheet.show(details),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ThemeConstants.spacing12,
