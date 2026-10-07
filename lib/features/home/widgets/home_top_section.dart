@@ -12,6 +12,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import '../models/home_user.dart';
@@ -144,33 +145,44 @@ class _StreakChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
+    final borderRadius = BorderRadius.circular(ThemeConstants.radius12);
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+        borderRadius: borderRadius,
       ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          ThemeConstants.spacing12,
-          ThemeConstants.spacing12,
-          HomeConstants.streakChipEndPadding,
-          ThemeConstants.spacing12,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing8,
-          children: [
-            const HomeSvgIcon(
-              AssetsConstants.homeStreak,
-              size: ThemeConstants.iconSize18,
+      // The ripple sits inside the fill, so the chip keeps its exact size.
+      child: Material(
+        type: MaterialType.transparency,
+        shape: RoundedRectangleBorder(borderRadius: borderRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => Get.toNamed(AppRoutes.myStreak),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              ThemeConstants.spacing12,
+              ThemeConstants.spacing12,
+              HomeConstants.streakChipEndPadding,
+              ThemeConstants.spacing12,
             ),
-            Text(
-              '$days',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(color: colorScheme.onSurface),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: ThemeConstants.spacing8,
+              children: [
+                const HomeSvgIcon(
+                  AssetsConstants.homeStreak,
+                  size: ThemeConstants.iconSize18,
+                ),
+                Text(
+                  '$days',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

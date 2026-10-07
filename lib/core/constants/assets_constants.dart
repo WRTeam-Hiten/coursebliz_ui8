@@ -309,4 +309,15 @@ class AssetsConstants {
   // primary).
   static const String purchaseHistoryCopy =
       '$_images/purchase_history_copy.svg';
+
+  // ── My Streak ──
+  // Only the check in each day's circle (one drawing, tinted per state) and the
+  // discount badge on a reward are new. The rest reuses what is bundled: the
+  // 100px flame is profileStreak, the 24px flame on a reached goal is
+  // homeStreak (tinted), the goal dots are homeStatusActive / homeStatusIdle,
+  // the gift is profileGift, the course photo is homeCourseIllustrations, and
+  // the empty-state illustration is exploreNoResults with its yellow accent
+  // swapped for this frame's amber.
+  static const String myStreakCheck = '$_images/my_streak_check.svg';
+  static const String myStreakDiscount = '$_images/my_streak_discount.svg';
 }

@@ -17,6 +17,7 @@ class HomeSvgIcon extends StatelessWidget {
     required this.size,
     this.height,
     this.color,
+    this.recolor,
   });
 
   final String asset;
@@ -29,6 +30,11 @@ class HomeSvgIcon extends StatelessWidget {
   // asset serves a design that shows the same shape in two colors. Null keeps
   // the exported colors, mapped to the theme.
   final Color? color;
+
+  // Swaps colors baked into the asset (exported color -> drawn color) for
+  // illustrations that two frames draw with a different accent. Applied over
+  // the theme mapping below; null changes nothing.
+  final Map<Color, Color>? recolor;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +59,7 @@ class HomeSvgIcon extends StatelessWidget {
         AppColors.neutral70: colorScheme.surfaceContainerHigh,
         AppColors.neutral80: colorScheme.outlineVariant,
         AppColors.neutral90: colorScheme.surfaceContainerLow,
+        ...?recolor,
       }),
     );
   }

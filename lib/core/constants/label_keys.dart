@@ -166,6 +166,26 @@ class LabelKeys {
   static const String logoutMessage = 'logout_message';
   static const String logoutKeepLogged = 'logout_keep_logged';
 
+  static const String myStreakTitle = 'my_streak_title';
+  static const String myStreakDaysTitle = 'my_streak_days_title';
+  static const String myStreakMessage = 'my_streak_message';
+  static const String myStreakCompleteLesson = 'my_streak_complete_lesson';
+  static const String myStreakDaySun = 'my_streak_day_sun';
+  static const String myStreakDayMon = 'my_streak_day_mon';
+  static const String myStreakDayTue = 'my_streak_day_tue';
+  static const String myStreakDayWed = 'my_streak_day_wed';
+  static const String myStreakDayThu = 'my_streak_day_thu';
+  static const String myStreakDayFri = 'my_streak_day_fri';
+  static const String myStreakDaySat = 'my_streak_day_sat';
+  static const String myStreakGoalsTitle = 'my_streak_goals_title';
+  static const String myStreakRewardsTitle = 'my_streak_rewards_title';
+  static const String myStreakRewardsEmptyTitle =
+      'my_streak_rewards_empty_title';
+  static const String myStreakRewardsEmptyMessage =
+      'my_streak_rewards_empty_message';
+  static const String myStreakDiscount = 'my_streak_discount';
+  static const String myStreakClaimNow = 'my_streak_claim_now';
+
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 
