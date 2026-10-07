@@ -17,6 +17,7 @@ import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/my_course/screens/my_course_screen.dart';
 import '../../features/my_learning/screens/my_learning_screen.dart';
 import '../../features/my_streak/screens/my_streak_screen.dart';
+import '../../features/my_streak/screens/streak_celebration_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
@@ -95,6 +96,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.myStreak,
       page: () => const MyStreakScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.streakCelebration,
+      page: () => const StreakCelebrationScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),

@@ -19,6 +19,12 @@ class MyStreakConstants {
   // this larger one needs it.
   static const double titleOpticalSize = 17;
 
+  // ── Streak celebration ──
+  // The big flame, and how much of the page's light tone the line under the
+  // title keeps (Figma draws it at 80% opacity).
+  static const double celebrationFlameSize = 220;
+  static const double celebrationMessageAlpha = 0.8;
+
   // ── Goals ──
   // A goal's row is its dot, a 70 wide day pill and a 12 high bar. Between two
   // goals a 32 high divider holds the connector (five 2 wide bars) beside a

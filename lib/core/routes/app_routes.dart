@@ -14,6 +14,7 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String purchaseHistory = '/purchase-history';
   static const String myStreak = '/my-streak';
+  static const String streakCelebration = '/streak-celebration';
   static const String categoryCourses = '/category-courses';
   static const String allCategories = '/all-categories';
   static const String allInstructors = '/all-instructors';
