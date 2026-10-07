@@ -61,6 +61,12 @@ class MyCourseConstants {
   static const double connectorBarWidth = 2;
   static const double connectorBarHeight = 4.8;
 
+  // ── Chapter Details sheet ──
+  // Figma's frame is 544 high (heading 80, lectures 380, bottom action 84).
+  // Its lecture dividers are 290 wide under 358 wide rows.
+  static const double chapterSheetHeight = 544;
+  static const double lessonDividerWidth = 290;
+
   // ── Course Info ──
   // The course card's thumbnail is 90 square and its text column is 90 tall
   // (it grows past that only when the title needs more lines).

@@ -7,6 +7,7 @@ import '../../../core/constants/assets_constants.dart';
 import '../../course_details/repositories/data_repository.dart';
 import '../../home/models/home_course.dart';
 import '../models/my_course_chapter.dart';
+import '../models/my_course_chapter_details.dart';
 import '../models/my_course_info.dart';
 import '../models/my_course_lesson.dart';
 import '../models/my_course_message.dart';
@@ -27,22 +28,27 @@ class MyCourseRepository {
     progress: 44 / 237,
   );
 
-  MyCourseNowPlaying getNowPlaying() => const MyCourseNowPlaying(
+  // The Motion Effects chapter's six lectures: the one playing, then the five
+  // lined up behind it (the Chapter Details sheet lists all six).
+  static const MyCourseLesson _playingLesson = MyCourseLesson(
     title: 'Introduction to Motion Effects',
-    lessons: [
-      MyCourseLesson(
-        title: 'Making Interactive Elemetns',
-        duration: '00:49:13',
-        isUpNext: true,
-      ),
-      MyCourseLesson(title: 'Glitch effect', duration: '01:30:13'),
-      MyCourseLesson(title: 'Surface level Interactions', duration: '00:20:13'),
-      MyCourseLesson(title: 'Advance Path Tracking', duration: '00:20:13'),
-      MyCourseLesson(
-        title: 'Introduction to Hell Effects',
-        duration: '00:20:13',
-      ),
-    ],
+    duration: '01:20:13',
+  );
+  static const List<MyCourseLesson> _upNextLessons = [
+    MyCourseLesson(
+      title: 'Making Interactive Elemetns',
+      duration: '00:49:13',
+      isUpNext: true,
+    ),
+    MyCourseLesson(title: 'Glitch effect', duration: '01:30:13'),
+    MyCourseLesson(title: 'Surface level Interactions', duration: '00:20:13'),
+    MyCourseLesson(title: 'Advance Path Tracking', duration: '00:20:13'),
+    MyCourseLesson(title: 'Introduction to Hell Effects', duration: '00:20:13'),
+  ];
+
+  MyCourseNowPlaying getNowPlaying() => MyCourseNowPlaying(
+    title: _playingLesson.title,
+    lessons: _upNextLessons,
   );
 
   // The course Figma draws on the Course Info tab, for opening My Course
@@ -85,6 +91,10 @@ class MyCourseRepository {
       lectures: 12,
       assessments: 3,
       status: MyCourseChapterStatus.inProgress,
+      details: MyCourseChapterDetails(
+        lessons: [_playingLesson, ..._upNextLessons],
+        assessments: 1,
+      ),
     ),
     MyCourseChapter(
       title: 'User Behavior Science',

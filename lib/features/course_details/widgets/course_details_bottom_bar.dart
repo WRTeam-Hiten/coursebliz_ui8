@@ -7,14 +7,12 @@
 // Scaffold strips that inset from the body once it has a bottom bar.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../constants/course_details_constants.dart';
-import 'course_details_pill.dart';
+import 'course_details_action_pills.dart';
 
 class CourseDetailsBottomBar extends StatelessWidget {
   const CourseDetailsBottomBar({super.key});
@@ -48,26 +46,7 @@ class CourseDetailsBottomBar extends StatelessWidget {
             ThemeConstants.spacing16,
             ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
           ),
-          child: Row(
-            spacing: ThemeConstants.spacing12,
-            children: [
-              Expanded(
-                child: CourseDetailsPill(
-                  label: LabelKeys.courseDetailsFreePreview.tr,
-                  color: colorScheme.surfaceContainerLow,
-                  labelColor: colorScheme.onSurface,
-                  borderColor: colorScheme.surfaceDim,
-                ),
-              ),
-              Expanded(
-                child: CourseDetailsPill(
-                  label: LabelKeys.homeEnrollNow.tr,
-                  color: colorScheme.inverseSurface,
-                  labelColor: colorScheme.onInverseSurface,
-                ),
-              ),
-            ],
-          ),
+          child: const CourseDetailsActionPills(),
         ),
       ),
     );

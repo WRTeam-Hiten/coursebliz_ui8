@@ -14,6 +14,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_course_constants.dart';
 import '../models/my_course_chapter.dart';
+import 'my_course_chapter_sheet.dart';
 import 'my_course_check_icon.dart';
 import '../../../commons/widgets/hairline.dart';
 
@@ -72,7 +73,16 @@ class _ChapterRow extends StatelessWidget {
             ],
           ),
         ),
-        _Action(status: chapter.status),
+        _Action(
+          status: chapter.status,
+          onTap: switch (chapter.details) {
+            final details? => () => MyCourseChapterSheet.show(
+              title: chapter.title,
+              details: details,
+            ),
+            null => null,
+          },
+        ),
       ],
     );
   }
@@ -125,10 +135,13 @@ class _Counts extends StatelessWidget {
   }
 }
 
+// The chapter's round button; it opens the Chapter Details sheet when the
+// chapter has details to show.
 class _Action extends StatelessWidget {
-  const _Action({required this.status});
+  const _Action({required this.status, required this.onTap});
 
   final MyCourseChapterStatus status;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -154,13 +167,23 @@ class _Action extends StatelessWidget {
       ),
     };
 
+    // The ink sits inside the fill, so a tappable button keeps the exact
+    // geometry of a static one.
     return DecoratedBox(
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(
-          MyCourseConstants.chapterActionPadding,
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(
+              MyCourseConstants.chapterActionPadding,
+            ),
+            child: icon,
+          ),
         ),
-        child: icon,
       ),
     );
   }
