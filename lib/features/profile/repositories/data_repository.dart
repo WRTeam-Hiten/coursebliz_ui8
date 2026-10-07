@@ -7,6 +7,7 @@ import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../billing_details/widgets/billing_details_sheet.dart';
+import '../../logout/widgets/logout_sheet.dart';
 import '../../system_language/widgets/system_language_sheet.dart';
 import '../models/profile_menu_item.dart';
 import '../models/profile_menu_section.dart';
@@ -86,6 +87,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileLogout,
           labelKey: LabelKeys.profileLogout,
+          onTap: LogoutSheet.show,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileDelete,

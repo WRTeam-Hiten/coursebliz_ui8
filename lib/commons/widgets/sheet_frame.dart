@@ -58,15 +58,7 @@ class SheetFrame extends StatelessWidget {
                 _Heading(title: title, subtitle: subtitle),
                 Expanded(child: body),
                 SheetBottomAction(
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme.shadow.withValues(
-                        alpha: ThemeConstants.sheetShadowAlpha,
-                      ),
-                      offset: const Offset(0, -ThemeConstants.sheetShadowOffsetY),
-                      blurRadius: ThemeConstants.sheetShadowBlur,
-                    ),
-                  ],
+                  boxShadow: SheetBottomAction.softShadow(colorScheme),
                   child: action,
                 ),
               ],

@@ -162,6 +162,10 @@ class LabelKeys {
   static const String systemLanguageSubtitle = 'system_language_subtitle';
   static const String systemLanguageApply = 'system_language_apply';
 
+  static const String logoutTitle = 'logout_title';
+  static const String logoutMessage = 'logout_message';
+  static const String logoutKeepLogged = 'logout_keep_logged';
+
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';
 

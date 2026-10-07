@@ -299,6 +299,11 @@ class AssetsConstants {
   static const String notificationsDiscussion =
       '$_images/notifications_discussion.png';
 
+  // ── Logout ──
+  // The pencil illustration (Figma's "Education Icons-38"), one SVG drawn with
+  // HomeSvgIcon so its ink and blue follow the theme.
+  static const String logoutIllustration = '$_images/logout_illustration.svg';
+
   // ── Purchase History ──
   // The copy icon beside a transaction id (violet stroke, mapped to the theme's
   // primary).
