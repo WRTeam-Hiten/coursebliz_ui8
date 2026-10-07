@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeCourseButtons
 // Like (heart) + "Enroll Now", the action row under a course's price on the
-// course-list and recommended cards.
+// course-list and recommended cards. A course the user already has swaps them
+// for a play button + "View Course" (the Favorite Courses list).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,6 +25,7 @@ class HomeCourseButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isEnrolled = course.isEnrolled;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,15 +34,19 @@ class HomeCourseButtons extends StatelessWidget {
         HomeButtonSurface(
           color: colorScheme.surfaceContainerLow,
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-          child: const HomeSvgIcon(
-            AssetsConstants.homeHeart,
+          child: HomeSvgIcon(
+            isEnrolled
+                ? AssetsConstants.allInstructorsPlay
+                : AssetsConstants.homeHeart,
             size: ThemeConstants.iconSize18,
           ),
         ),
         Expanded(
           child: HomeButtonSurface(
             color: colorScheme.primaryContainer,
-            onTap: () => Get.toNamed(AppRoutes.checkout, arguments: course),
+            onTap: isEnrolled
+                ? null
+                : () => Get.toNamed(AppRoutes.checkout, arguments: course),
             padding: const EdgeInsetsDirectional.symmetric(
               horizontal: HomeConstants.courseButtonHorizontalPadding,
               vertical: ThemeConstants.spacing12,
@@ -51,7 +57,10 @@ class HomeCourseButtons extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  LabelKeys.homeEnrollNow.tr,
+                  (isEnrolled
+                          ? LabelKeys.homeViewCourse
+                          : LabelKeys.homeEnrollNow)
+                      .tr,
                   maxLines: 1,
                   softWrap: false,
                   style: Theme.of(

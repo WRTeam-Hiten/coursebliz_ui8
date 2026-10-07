@@ -8,6 +8,7 @@ class HomeCourse {
     required this.price,
     required this.originalPrice,
     this.id,
+    this.isEnrolled = false,
   });
 
   final String imageAsset;
@@ -21,4 +22,8 @@ class HomeCourse {
   // Only the courses that open their own Course Details carry one (see
   // CourseIds); the rest of the dummy lists have no details behind them yet.
   final String? id;
+
+  // A course the user already has: its card shows a play button and View Course
+  // where the others show the like button and Enroll Now.
+  final bool isEnrolled;
 }

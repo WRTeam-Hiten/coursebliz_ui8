@@ -5,6 +5,7 @@
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/routes/app_routes.dart';
 import '../models/profile_menu_item.dart';
 import '../models/profile_menu_section.dart';
 import '../models/profile_user.dart';
@@ -29,6 +30,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.homeHeart,
           labelKey: LabelKeys.profileFavorites,
+          route: AppRoutes.favoriteCourses,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileBilling,

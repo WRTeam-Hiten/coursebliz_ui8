@@ -10,6 +10,7 @@ class AppRoutes {
   static const String explore = '/explore';
   static const String myLearning = '/my-learning';
   static const String profile = '/profile';
+  static const String favoriteCourses = '/favorite-courses';
   static const String categoryCourses = '/category-courses';
   static const String allCategories = '/all-categories';
   static const String allInstructors = '/all-instructors';

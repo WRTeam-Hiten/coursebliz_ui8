@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // ProfileMenuCard
 // One white card of menu rows (icon + label, the Dark Mode row also ending in
-// its switch, which changes the app's theme), a hairline between each pair.
+// its switch, which changes the app's theme, and a row with a route opening
+// its screen), a hairline between each pair.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -29,9 +30,33 @@ class ProfileMenuCard extends StatelessWidget {
         children: [
           for (final (index, item) in section.items.indexed) ...[
             if (index > 0) const Hairline(),
-            _MenuRow(item: item),
+            if (item.route case final route?)
+              _RouteMenuRow(item: item, route: route)
+            else
+              _MenuRow(item: item),
           ],
         ],
+      ),
+    );
+  }
+}
+
+// A row that opens its screen: a tap anywhere on it navigates. Figma draws no
+// pressed state on a row, so there is no ink.
+class _RouteMenuRow extends StatelessWidget {
+  const _RouteMenuRow({required this.item, required this.route});
+
+  final ProfileMenuItem item;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => Get.toNamed(route),
+        child: _MenuRow(item: item),
       ),
     );
   }

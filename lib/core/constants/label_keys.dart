@@ -66,6 +66,7 @@ class LabelKeys {
   static const String homeHeroTitle = 'home_hero_title';
   static const String homeDurationDays = 'home_duration_days';
   static const String homeEnrollNow = 'home_enroll_now';
+  static const String homeViewCourse = 'home_view_course';
   static const String homeViewAll = 'home_view_all';
 
   static const String homeCategoryHeading = 'home_category_heading';
@@ -140,6 +141,8 @@ class LabelKeys {
   static const String profileLogout = 'profile_logout';
   static const String profileDeleteAccount = 'profile_delete_account';
   static const String profileAppName = 'profile_app_name';
+
+  static const String favoriteCoursesTitle = 'favorite_courses_title';
 
   static const String allCategoriesTitle = 'all_categories_title';
   static const String allCategoriesCourseCount = 'all_categories_course_count';

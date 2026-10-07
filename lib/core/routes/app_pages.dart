@@ -9,6 +9,7 @@ import '../../features/course_details/screens/course_details_screen.dart';
 import '../../features/course_info/screens/course_info_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
 import '../../features/explore/screens/explore_screen.dart';
+import '../../features/favorite_courses/screens/favorite_courses_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/instructor_details/screens/instructor_details_screen.dart';
 import '../../features/login/screens/login_screen.dart';
@@ -67,6 +68,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.categoryCourses,
       page: () => const CategoryCoursesScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.favoriteCourses,
+      page: () => const FavoriteCoursesScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),
