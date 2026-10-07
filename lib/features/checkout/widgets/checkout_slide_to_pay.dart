@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -140,9 +141,16 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
                         _onDragUpdate(details, maxExtent),
                     onHorizontalDragEnd: (_) => _onDragEnd(),
                     onHorizontalDragCancel: _onDragEnd,
-                    child: const HomeSvgIcon(
+                    child: HomeSvgIcon(
                       AssetsConstants.checkoutSlideIndicator,
                       size: CheckoutConstants.slideIndicatorSize,
+                      // The circle follows onSurface, which is near-white in
+                      // dark mode, and the arrow's light tint (onPrimary)
+                      // would vanish on it, so there the arrow takes the
+                      // page black instead.
+                      recolor: theme.brightness == Brightness.dark
+                          ? {AppColorsDefault.primary90: colorScheme.surface}
+                          : null,
                     ),
                   ),
                 ),
