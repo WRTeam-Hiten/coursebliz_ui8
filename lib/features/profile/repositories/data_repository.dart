@@ -47,6 +47,7 @@ class ProfileRepository {
         ProfileMenuItem(
           iconAsset: AssetsConstants.myCourseResources,
           labelKey: LabelKeys.profilePurchaseHistory,
+          route: AppRoutes.purchaseHistory,
         ),
         ProfileMenuItem(
           iconAsset: AssetsConstants.profileLanguage,

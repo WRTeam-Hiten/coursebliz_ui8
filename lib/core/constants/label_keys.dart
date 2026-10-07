@@ -146,6 +146,16 @@ class LabelKeys {
 
   static const String notificationsTitle = 'notifications_title';
 
+  static const String purchaseHistoryTitle = 'purchase_history_title';
+  static const String purchaseHistoryStatusPending =
+      'purchase_history_status_pending';
+  static const String purchaseHistoryStatusSuccess =
+      'purchase_history_status_success';
+  static const String purchaseHistoryDownloadInvoice =
+      'purchase_history_download_invoice';
+  static const String purchaseHistoryRequestRefund =
+      'purchase_history_request_refund';
+
   static const String billingDetailsSubtitle = 'billing_details_subtitle';
 
   static const String systemLanguageTitle = 'system_language_title';

@@ -298,4 +298,10 @@ class AssetsConstants {
       '$_images/notifications_lecture.png';
   static const String notificationsDiscussion =
       '$_images/notifications_discussion.png';
+
+  // ── Purchase History ──
+  // The copy icon beside a transaction id (violet stroke, mapped to the theme's
+  // primary).
+  static const String purchaseHistoryCopy =
+      '$_images/purchase_history_copy.svg';
 }

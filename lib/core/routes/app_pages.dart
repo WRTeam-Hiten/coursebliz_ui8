@@ -19,6 +19,7 @@ import '../../features/my_learning/screens/my_learning_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
+import '../../features/purchase_history/screens/purchase_history_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
 import '../../features/resources/screens/resources_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
@@ -81,6 +82,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.notifications,
       page: () => const NotificationsScreen(),
+      transition: Transition.cupertino,
+      transitionDuration: ThemeConstants.pageTransitionDuration,
+    ),
+    GetPage(
+      name: AppRoutes.purchaseHistory,
+      page: () => const PurchaseHistoryScreen(),
       transition: Transition.cupertino,
       transitionDuration: ThemeConstants.pageTransitionDuration,
     ),
