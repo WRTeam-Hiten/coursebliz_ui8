@@ -66,12 +66,23 @@ class ThemeConstants {
   static const Duration entranceDuration = Duration(milliseconds: 400);
   static const Duration selectionDuration = Duration(milliseconds: 200);
   static const Curve selectionCurve = Curves.easeInOut;
-  // A control that overshoots a little as it appears (the favorite heart).
-  static const Curve popCurve = Curves.easeOutBack;
   // A section opening or closing, and the chevron that turns with it: one
   // duration and curve so the two move as one.
   static const Duration expandDuration = Duration(milliseconds: 300);
   static const Curve expandCurve = Curves.easeInOutCubic;
   static const Curve entranceCurve = Curves.easeOutCubic;
   static const double entranceOffset = 16;
+
+  // ── Favorite heart motion (springs: see SpringConstants) ──
+  // Favoriting starts the heart small and kicks it, so it pops past full size
+  // and settles; un-favoriting only dips it (a negative kick) and lets it back.
+  static const double heartPopStartScale = 0.8;
+  static const double heartPopKick = 10;
+  static const double heartDipKick = -6;
+  // The ring of specks that flies out of a new favorite, kept inside the
+  // smallest button the heart sits in.
+  static const int heartBurstDots = 6;
+  static const double heartBurstRadius = 14;
+  static const double heartBurstDotSize = 4;
+  static const double heartBurstEndScale = 0.5;
 }
