@@ -31,7 +31,7 @@ class HomeHorizontalStrip extends StatelessWidget {
       builder: (context, constraints) {
         final inset =
             ThemeConstants.spacing16 +
-            HomeContentWidth.sideInset(constraints.maxWidth);
+            HomeContentWidth.sideInset(context, constraints.maxWidth);
         final row = Row(
           crossAxisAlignment: equalHeight
               ? CrossAxisAlignment.stretch

@@ -3,11 +3,10 @@
 // White header pinned above the scrolling body: status-bar space > app bar
 // (round back button + "Ratings & Reviews" title).
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/widgets/category_courses_back_arrow.dart';
@@ -21,9 +20,9 @@ class RatingsReviewsTopSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       RatingsReviewsConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

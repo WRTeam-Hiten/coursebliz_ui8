@@ -4,8 +4,6 @@
 // space > app bar (round back button + a bold title). The title shrinks to fit
 // a narrow phone or large text instead of being cut off.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,6 +11,7 @@ import '../../core/constants/theme_constants.dart';
 import '../../features/category_courses/widgets/category_courses_back_arrow.dart';
 import '../../features/category_courses/widgets/category_courses_icon_button.dart';
 import '../../features/home/widgets/home_content_width.dart';
+import '../utils/screen_size.dart';
 
 class BackTopBar extends StatelessWidget {
   const BackTopBar({super.key, required this.title});
@@ -23,9 +22,9 @@ class BackTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       ThemeConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

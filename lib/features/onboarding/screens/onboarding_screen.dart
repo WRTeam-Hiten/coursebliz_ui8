@@ -1,7 +1,9 @@
 // ────────────────────────────────────────────────────────────────
 // OnboardingScreen
 // PageView of 3 slides > illustration + info texts > dot indicator
-// > Get Started button. Auto-advances between slides on a timer.
+// > Get Started button. Auto-advances between slides on a timer. On a short
+// screen (a phone on its side) a slide puts the texts beside the illustration
+// instead of under it, since there is no height for both.
 // ────────────────────────────────────────────────────────────────
 import 'dart:async';
 
@@ -9,12 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/color_tokens.dart';
+import '../../home/widgets/home_content_width.dart';
 
 // Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
 // brand mode, not the app's default brand — see splash_screen.dart.
@@ -100,78 +104,80 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       backgroundColor: colorScheme.surfaceBright,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              // ── Slides ──
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _pages.length,
-                  onPageChanged: (index) {
-                    setState(() => _currentPage = index);
-                    _scheduleAutoScroll();
-                  },
-                  itemBuilder: (context, index) =>
-                      _OnboardingPage(data: _pages[index]),
-                ),
-              ),
-              // ── Indicator ──
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    _pages.length,
-                    (index) => Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: _Dot(
-                        active: index == _currentPage,
-                        colorScheme: colorScheme,
-                      ),
-                    ),
+        child: HomeContentWidth(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                // ── Slides ──
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    itemCount: _pages.length,
+                    onPageChanged: (index) {
+                      setState(() => _currentPage = index);
+                      _scheduleAutoScroll();
+                    },
+                    itemBuilder: (context, index) =>
+                        _OnboardingPage(data: _pages[index]),
                   ),
                 ),
-              ),
-              // ── Button ──
-              SizedBox(
-                width: double.infinity,
-                child: SpringPress.builder(
-                  pressedScale: ThemeConstants.pressScaleWide,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(100),
-                    onTap: () => Get.offNamed(AppRoutes.login),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 16,
-                      ),
-                      child: Center(
-                        child: Text(
-                          LabelKeys.onboardingGetStarted.tr,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.15,
-                                color: colorScheme.onInverseSurface,
-                              ),
+                // ── Indicator ──
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(
+                      _pages.length,
+                      (index) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: _Dot(
+                          active: index == _currentPage,
+                          colorScheme: colorScheme,
                         ),
                       ),
                     ),
                   ),
-                  builder: (context, pressAmount, inkWell) => Material(
-                    color: SpringPress.pressedFill(
-                      colorScheme.inverseSurface,
-                      pressAmount,
+                ),
+                // ── Button ──
+                SizedBox(
+                  width: double.infinity,
+                  child: SpringPress.builder(
+                    pressedScale: ThemeConstants.pressScaleWide,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(100),
+                      onTap: () => Get.offNamed(AppRoutes.login),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 16,
+                        ),
+                        child: Center(
+                          child: Text(
+                            LabelKeys.onboardingGetStarted.tr,
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 0.15,
+                                  color: colorScheme.onInverseSurface,
+                                ),
+                          ),
+                        ),
+                      ),
                     ),
-                    animationDuration: Duration.zero,
-                    borderRadius: BorderRadius.circular(100),
-                    child: inkWell,
+                    builder: (context, pressAmount, inkWell) => Material(
+                      color: SpringPress.pressedFill(
+                        colorScheme.inverseSurface,
+                        pressAmount,
+                      ),
+                      animationDuration: Duration.zero,
+                      borderRadius: BorderRadius.circular(100),
+                      child: inkWell,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -188,36 +194,47 @@ class _OnboardingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = _onboardingColorScheme(context);
     final textTheme = Theme.of(context).textTheme;
+    final illustration = SvgPicture.asset(data.image, fit: BoxFit.contain);
+    final texts = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          data.titleKey.tr,
+          textAlign: TextAlign.center,
+          style: textTheme.headlineMedium?.copyWith(
+            color: colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          data.subtitleKey.tr,
+          textAlign: TextAlign.center,
+          style: textTheme.bodyMedium?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+            letterSpacing: 0.25,
+          ),
+        ),
+      ],
+    );
 
+    // On a short screen the texts sit beside the illustration, which takes the
+    // slide's height; otherwise they sit under it.
+    if (ScreenSize.isShort(context)) {
+      return Row(
+        spacing: 24,
+        children: [
+          Expanded(child: illustration),
+          Expanded(child: Center(child: texts)),
+        ],
+      );
+    }
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        AspectRatio(
-          aspectRatio: 1,
-          child: SvgPicture.asset(data.image, fit: BoxFit.contain),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              data.titleKey.tr,
-              textAlign: TextAlign.center,
-              style: textTheme.headlineMedium?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              data.subtitleKey.tr,
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-                letterSpacing: 0.25,
-              ),
-            ),
-          ],
-        ),
+        AspectRatio(aspectRatio: 1, child: illustration),
+        texts,
       ],
     );
   }

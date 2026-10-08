@@ -103,6 +103,9 @@ class HomeConstants {
   // row); it stops growing there so tablets don't get a stretched pill.
   static const double navPillWidth = 77.5;
   static const double navPillRadius = 100;
+  // On a short screen the bar becomes a rail down the leading edge, this wide
+  // before the system's own inset, so the pill fits with a little to spare.
+  static const double navRailWidth = 80;
   static const double navBottomPadding = ThemeConstants.spacing14;
   // Figma's upward drop shadow.
   static const double navShadowAlpha = 0.04;

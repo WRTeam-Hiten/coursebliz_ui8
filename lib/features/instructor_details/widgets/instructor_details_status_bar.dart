@@ -4,10 +4,9 @@
 // the system status bar (Figma's own 9:41 clock and battery are the
 // device's), and it stays put while the page scrolls under it.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../category_courses/constants/category_courses_constants.dart';
 
 class InstructorDetailsStatusBar extends StatelessWidget {
@@ -19,9 +18,9 @@ class InstructorDetailsStatusBar extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       child: SizedBox(
         width: double.infinity,
-        height: math.max(
+        height: ScreenSize.topInset(
+          context,
           CategoryCoursesConstants.statusBarMinHeight,
-          MediaQuery.paddingOf(context).top,
         ),
       ),
     );

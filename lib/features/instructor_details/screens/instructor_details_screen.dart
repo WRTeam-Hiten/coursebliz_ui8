@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -95,8 +96,10 @@ class _InstructorDetailsBodyState extends State<_InstructorDetailsBody> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final coverHeight =
-            constraints.maxWidth / InstructorDetailsConstants.coverAspectRatio;
+        final coverHeight = ScreenSize.coverHeight(
+          context,
+          constraints.maxWidth / InstructorDetailsConstants.coverAspectRatio,
+        );
 
         return Stack(
           children: [

@@ -184,7 +184,7 @@ class _CategoryGrid extends StatelessWidget {
         // content column: the 16 padding plus, on a tablet, the centering inset.
         final inset =
             ThemeConstants.spacing16 +
-            HomeContentWidth.sideInset(constraints.maxWidth);
+            HomeContentWidth.sideInset(context, constraints.maxWidth);
         final pageWidth = constraints.maxWidth - 2 * inset;
 
         // contentWidth(scale) = rowWidth/columns - scale * (gap*(columns-1)/columns + 2*padding)

@@ -49,7 +49,10 @@ class HomeFeaturedCarousel extends StatelessWidget {
                 );
         // On tablets the content column is centered; line the first card up
         // with it while the strip itself scrolls edge to edge.
-        final contentInset = HomeContentWidth.sideInset(constraints.maxWidth);
+        final contentInset = HomeContentWidth.sideInset(
+          context,
+          constraints.maxWidth,
+        );
 
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,

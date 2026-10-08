@@ -22,7 +22,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/widgets/category_courses_filter_chips.dart';
 import '../../explore_filter/widgets/explore_filter_sheet.dart';
 import '../../home/models/home_course.dart';
-import '../../home/widgets/home_bottom_nav_bar.dart';
+import '../../home/widgets/home_tab_scaffold.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
 import '../../home/widgets/home_recommended_strip.dart';
@@ -94,12 +94,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: FigmaTextTheme(
         child: AnnotatedRegion<SystemUiOverlayStyle>(
           value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-          child: Scaffold(
-            // Sits on Primary/Fixed, not the theme's plain surface.
-            backgroundColor: theme.colorScheme.primaryFixed,
-            bottomNavigationBar: searchLayout
-                ? null
-                : const HomeBottomNavBar(selected: HomeNavTab.explore),
+          child: HomeTabScaffold(
+            selected: HomeNavTab.explore,
+            showNavigation: !searchLayout,
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

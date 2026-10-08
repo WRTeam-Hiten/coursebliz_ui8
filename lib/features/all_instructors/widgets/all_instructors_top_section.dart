@@ -4,11 +4,10 @@
 // button, title, bare filter icon). Shares the back button with the category
 // listing.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -24,9 +23,9 @@ class AllInstructorsTopSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       CategoryCoursesConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

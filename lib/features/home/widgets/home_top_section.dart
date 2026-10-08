@@ -3,11 +3,10 @@
 // Blue header (avatar, greeting, streak) > hero heading > horizontal
 // featured course cards overlapping the header's bottom edge
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/assets_constants.dart';
@@ -37,9 +36,9 @@ class HomeTopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       HomeConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return Stack(

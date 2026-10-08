@@ -1,7 +1,10 @@
 // ────────────────────────────────────────────────────────────────
 // HomeContentWidth
 // Centers content and stops it growing past the tablet max width, while
-// the section's own background keeps running edge to edge.
+// the section's own background keeps running edge to edge. The content also
+// keeps clear of the side insets a phone on its side has (the notch, the
+// rounded corners), which are taken here once, so whatever sits inside does not
+// pad for them again.
 // ────────────────────────────────────────────────────────────────
 import 'dart:math' as math;
 
@@ -24,19 +27,37 @@ class HomeContentWidth extends StatelessWidget {
 
   // Gap between the screen edge and this centered column. A strip that
   // scrolls edge to edge adds it to its padding so its first card lines up
-  // with the column (0 on phones, where the column is the whole width).
-  static double sideInset(double availableWidth) =>
-      math.max(0, (availableWidth - ThemeConstants.contentMaxWidth) / 2);
+  // with the column (0 on a phone held upright, where the column is the whole
+  // width). It is the same on both sides: the larger of the two.
+  static double sideInset(BuildContext context, double availableWidth) {
+    final padding = MediaQuery.paddingOf(context);
+    final safeWidth = availableWidth - padding.left - padding.right;
+    final centering = math.max(
+      0.0,
+      (safeWidth - ThemeConstants.contentMaxWidth) / 2,
+    );
+    return math.max(padding.left, padding.right) + centering;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      heightFactor: shrinkWrapHeight ? 1 : null,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: ThemeConstants.contentMaxWidth,
+    final padding = MediaQuery.paddingOf(context);
+
+    return Padding(
+      padding: EdgeInsets.only(left: padding.left, right: padding.right),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeLeft: true,
+        removeRight: true,
+        child: Center(
+          heightFactor: shrinkWrapHeight ? 1 : null,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: ThemeConstants.contentMaxWidth,
+            ),
+            child: child,
+          ),
         ),
-        child: child,
       ),
     );
   }

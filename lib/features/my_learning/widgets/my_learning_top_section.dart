@@ -3,10 +3,9 @@
 // White header pinned above the scrolling courses: status-bar space > app bar
 // (the title alone) > the Running / Completed tab strip.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/segmented_tabs.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -30,9 +29,9 @@ class MyLearningTopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       MyLearningConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

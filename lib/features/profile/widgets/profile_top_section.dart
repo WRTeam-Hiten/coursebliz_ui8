@@ -4,11 +4,10 @@
 // edit button) running 73 below the app bar, behind the top of the profile
 // card that sits on it.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -24,9 +23,9 @@ class ProfileTopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       ProfileConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return Stack(

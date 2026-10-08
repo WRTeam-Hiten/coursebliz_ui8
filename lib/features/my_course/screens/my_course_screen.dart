@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/utils/spring_curve.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
@@ -46,6 +47,10 @@ class MyCourseScreen extends StatefulWidget {
 
 class _MyCourseScreenState extends State<MyCourseScreen> {
   static const MyCourseRepository _repository = MyCourseRepository();
+
+  // On a short screen the video and the lessons share the width in this ratio.
+  static const int _shortPlayerFlex = 5;
+  static const int _shortDetailsFlex = 6;
 
   // Progress is what the screen opens on; Discussion is one tap away.
   MyCourseTab _tab = MyCourseTab.progress;
@@ -85,6 +90,44 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
         ? SystemUiOverlayStyle.light
         : SystemUiOverlayStyle.dark;
 
+    final player = MyCoursePlayerView(
+      player: _repository.getPlayer(),
+      showControls: isProgress,
+    );
+    final lessons = FadeSlideIn(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: ThemeConstants.spacing16,
+          children: [
+            const MyCourseActionsRow(),
+            const Hairline(),
+            MyCourseNowPlayingSection(
+              nowPlaying: _repository.getNowPlaying(),
+              isExpanded: _isLessonsExpanded,
+              onToggle: _toggleLessons,
+            ),
+          ],
+        ),
+      ),
+    );
+    final panel = FadeSlideIn(
+      child: MyCoursePanel(
+        selectedTab: _tab,
+        onTabSelected: _selectTab,
+        child: switch (_tab) {
+          MyCourseTab.progress => MyCourseProgressTab(
+            chapters: _repository.getChapters(),
+          ),
+          MyCourseTab.discussion => MyCourseDiscussionTab(
+            days: _repository.getMessageDays(),
+          ),
+          MyCourseTab.courseInfo => MyCourseInfoTab(info: _info),
+        },
+      ),
+    );
+
     return FigmaTextTheme(
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
@@ -102,62 +145,48 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
                 child: MediaQuery.removePadding(
                   context: context,
                   removeBottom: isDiscussion,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        HomeContentWidth(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: ScreenSize.isShort(context)
+                      // A short screen (a phone on its side) has no height for
+                      // the video above the lessons: the video stays in view
+                      // on one side while the lessons and tabs scroll beside it.
+                      ? SafeArea(
+                          top: false,
+                          bottom: false,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              MyCoursePlayerView(
-                                player: _repository.getPlayer(),
-                                showControls: isProgress,
+                              Expanded(
+                                flex: _shortPlayerFlex,
+                                child: Center(child: player),
                               ),
-                              FadeSlideIn(
-                                child: Padding(
-                                  padding: const EdgeInsetsDirectional.all(
-                                    ThemeConstants.spacing16,
-                                  ),
+                              Expanded(
+                                flex: _shortDetailsFlex,
+                                child: SingleChildScrollView(
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.stretch,
-                                    spacing: ThemeConstants.spacing16,
-                                    children: [
-                                      const MyCourseActionsRow(),
-                                      const Hairline(),
-                                      MyCourseNowPlayingSection(
-                                        nowPlaying: _repository.getNowPlaying(),
-                                        isExpanded: _isLessonsExpanded,
-                                        onToggle: _toggleLessons,
-                                      ),
-                                    ],
+                                    children: [lessons, panel],
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        FadeSlideIn(
-                          child: MyCoursePanel(
-                            selectedTab: _tab,
-                            onTabSelected: _selectTab,
-                            child: switch (_tab) {
-                              MyCourseTab.progress => MyCourseProgressTab(
-                                chapters: _repository.getChapters(),
+                        )
+                      : SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              HomeContentWidth(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [player, lessons],
+                                ),
                               ),
-                              MyCourseTab.discussion => MyCourseDiscussionTab(
-                                days: _repository.getMessageDays(),
-                              ),
-                              MyCourseTab.courseInfo => MyCourseInfoTab(
-                                info: _info,
-                              ),
-                            },
+                              panel,
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
                 ),
               ),
               // The message bar grows up from the bottom edge as Discussion

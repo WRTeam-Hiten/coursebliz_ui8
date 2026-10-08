@@ -9,6 +9,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
+import '../../../commons/widgets/auth_logo.dart';
 import '../../../commons/widgets/input_field_icons.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/theme/app_brand.dart';
@@ -100,252 +102,232 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ? colorScheme.onSurfaceVariant
         : colorScheme.onSurface;
 
+    final logo = AuthLogo(color: colorScheme.onSurface);
+    final card = Container(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            LabelKeys.createAccountTitle.tr,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            LabelKeys.createAccountSubtitle.tr,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+              letterSpacing: 0.25,
+            ),
+          ),
+          const SizedBox(height: 24),
+          _CreateAccountTextField(
+            controller: _nameController,
+            focusNode: _nameFocusNode,
+            hintText: '',
+            leading: InputFieldIcon.user(color: iconColor(_nameController)),
+          ),
+          const SizedBox(height: 12),
+          _CreateAccountTextField(
+            controller: _emailController,
+            focusNode: _emailFocusNode,
+            hintText: '',
+            leading: InputEmailIcon(color: iconColor(_emailController)),
+          ),
+          const SizedBox(height: 12),
+          _CreateAccountTextField(
+            controller: _passwordController,
+            focusNode: _passwordFocusNode,
+            hintText: LabelKeys.createAccountPasswordHint.tr,
+            obscureText: _obscurePassword,
+            leading: InputFieldIcon.lock(color: iconColor(_passwordController)),
+            trailing: GestureDetector(
+              onTap: () => setState(() => _obscurePassword = !_obscurePassword),
+              child: InputVisibilityIcon(
+                obscured: _obscurePassword,
+                color: iconColor(_passwordController),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _CreateAccountTextField(
+            controller: _confirmPasswordController,
+            focusNode: _confirmPasswordFocusNode,
+            hintText: LabelKeys.createAccountConfirmPasswordHint.tr,
+            obscureText: _obscureConfirmPassword,
+            leading: InputFieldIcon.lock(
+              color: iconColor(_confirmPasswordController),
+            ),
+            trailing: GestureDetector(
+              onTap: () => setState(
+                () => _obscureConfirmPassword = !_obscureConfirmPassword,
+              ),
+              child: InputVisibilityIcon(
+                obscured: _obscureConfirmPassword,
+                color: iconColor(_confirmPasswordController),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          // ── Create Now (white when empty, fills once every field is entered) ──
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            decoration: BoxDecoration(
+              color: isFormFilled
+                  ? colorScheme.inverseSurface
+                  : colorScheme.surfaceContainerLowest,
+              borderRadius: BorderRadius.circular(100),
+              border: isFormFilled
+                  ? null
+                  : Border.all(color: context.appColorExtension.outlineDim),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  LabelKeys.createAccountCreateNow.tr,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.15,
+                    color: isFormFilled
+                        ? colorScheme.onInverseSurface
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SvgPicture.asset(
+                  'assets/images/create_account_arrow_right.svg',
+                  width: 20,
+                  height: 20,
+                  colorFilter: ColorFilter.mode(
+                    isFormFilled
+                        ? colorScheme.onInverseSurface
+                        : colorScheme.onSurfaceVariant,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: LabelKeys.createAccountHaveAccount.tr,
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                TextSpan(
+                  text: LabelKeys.createAccountLoginNow.tr,
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF6E8CFB),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xFF6E8CFB),
+                  ),
+                  recognizer: _loginNowTapRecognizer,
+                ),
+              ],
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+    final terms = Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: LabelKeys.createAccountTermsAgreePrefix.tr,
+            style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
+          ),
+          TextSpan(
+            text: LabelKeys.createAccountTermsConditions.tr,
+            style: textTheme.bodySmall?.copyWith(
+              color: const Color(0xFF6E8CFB),
+              decoration: TextDecoration.underline,
+              decorationColor: const Color(0xFF6E8CFB),
+            ),
+          ),
+          TextSpan(
+            text: LabelKeys.createAccountAndConnector.tr,
+            style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
+          ),
+          TextSpan(
+            text: LabelKeys.createAccountPrivacyPolicy.tr,
+            style: textTheme.bodySmall?.copyWith(
+              color: const Color(0xFF6E8CFB),
+              decoration: TextDecoration.underline,
+              decorationColor: const Color(0xFF6E8CFB),
+            ),
+          ),
+        ],
+      ),
+      textAlign: TextAlign.center,
+    );
+
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          // Min-height column so the terms footer pins to the bottom like
-          // Figma, while still scrolling on short screens / with the keyboard.
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: IntrinsicHeight(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // ── Logo ──
-                      SizedBox(
-                        height: 100,
-                        child: Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SvgPicture.asset(
-                                'assets/images/login_logo.svg',
-                                width: 48,
-                                height: 48,
-                              ),
-                              const SizedBox(width: 16),
-                              Text(
-                                LabelKeys.splashBrandName.tr,
-                                style: textTheme.headlineMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: colorScheme.onSurface,
-                                ),
-                              ),
-                            ],
-                          ),
+          child: ScreenSize.isShort(context)
+              // A short screen (a phone on its side) has no height for the logo
+              // above the card: the logo takes the left, and the card with the
+              // terms under it scrolls on its own beside it.
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    Expanded(child: Center(child: logo)),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 24,
+                          children: [card, terms],
                         ),
                       ),
-                      // ── Card ──
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(24),
-                        ),
+                    ),
+                  ],
+                )
+              // Min-height column so the terms footer pins to the bottom like
+              // Figma, while still scrolling on short screens / with the keyboard.
+              : LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(
-                              LabelKeys.createAccountTitle.tr,
-                              textAlign: TextAlign.center,
-                              style: textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              LabelKeys.createAccountSubtitle.tr,
-                              textAlign: TextAlign.center,
-                              style: textTheme.bodyMedium?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                                letterSpacing: 0.25,
-                              ),
-                            ),
+                            logo,
+                            card,
                             const SizedBox(height: 24),
-                            _CreateAccountTextField(
-                              controller: _nameController,
-                              focusNode: _nameFocusNode,
-                              hintText: '',
-                              leading: InputFieldIcon.user(
-                                color: iconColor(_nameController),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _CreateAccountTextField(
-                              controller: _emailController,
-                              focusNode: _emailFocusNode,
-                              hintText: '',
-                              leading: InputEmailIcon(
-                                color: iconColor(_emailController),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _CreateAccountTextField(
-                              controller: _passwordController,
-                              focusNode: _passwordFocusNode,
-                              hintText: LabelKeys.createAccountPasswordHint.tr,
-                              obscureText: _obscurePassword,
-                              leading: InputFieldIcon.lock(
-                                color: iconColor(_passwordController),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () => setState(
-                                  () => _obscurePassword = !_obscurePassword,
-                                ),
-                                child: InputVisibilityIcon(
-                                  obscured: _obscurePassword,
-                                  color: iconColor(_passwordController),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _CreateAccountTextField(
-                              controller: _confirmPasswordController,
-                              focusNode: _confirmPasswordFocusNode,
-                              hintText:
-                                  LabelKeys.createAccountConfirmPasswordHint.tr,
-                              obscureText: _obscureConfirmPassword,
-                              leading: InputFieldIcon.lock(
-                                color: iconColor(_confirmPasswordController),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () => setState(
-                                  () => _obscureConfirmPassword =
-                                      !_obscureConfirmPassword,
-                                ),
-                                child: InputVisibilityIcon(
-                                  obscured: _obscureConfirmPassword,
-                                  color: iconColor(_confirmPasswordController),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            // ── Create Now (white when empty, fills once every field is entered) ──
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 16,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isFormFilled
-                                    ? colorScheme.inverseSurface
-                                    : colorScheme.surfaceContainerLowest,
-                                borderRadius: BorderRadius.circular(100),
-                                border: isFormFilled
-                                    ? null
-                                    : Border.all(
-                                        color: context
-                                            .appColorExtension
-                                            .outlineDim,
-                                      ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    LabelKeys.createAccountCreateNow.tr,
-                                    style: textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.15,
-                                      color: isFormFilled
-                                          ? colorScheme.onInverseSurface
-                                          : colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  SvgPicture.asset(
-                                    'assets/images/create_account_arrow_right.svg',
-                                    width: 20,
-                                    height: 20,
-                                    colorFilter: ColorFilter.mode(
-                                      isFormFilled
-                                          ? colorScheme.onInverseSurface
-                                          : colorScheme.onSurfaceVariant,
-                                      BlendMode.srcIn,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                            const Spacer(),
+                            terms,
                             const SizedBox(height: 24),
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: LabelKeys.createAccountHaveAccount.tr,
-                                    style: textTheme.bodySmall?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: colorScheme.onSurface,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: LabelKeys.createAccountLoginNow.tr,
-                                    style: textTheme.bodySmall?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: const Color(0xFF6E8CFB),
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: const Color(0xFF6E8CFB),
-                                    ),
-                                    recognizer: _loginNowTapRecognizer,
-                                  ),
-                                ],
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
-                      const Spacer(),
-                      // ── Terms & Privacy footer ──
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: LabelKeys.createAccountTermsAgreePrefix.tr,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                            TextSpan(
-                              text: LabelKeys.createAccountTermsConditions.tr,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: const Color(0xFF6E8CFB),
-                                decoration: TextDecoration.underline,
-                                decorationColor: const Color(0xFF6E8CFB),
-                              ),
-                            ),
-                            TextSpan(
-                              text: LabelKeys.createAccountAndConnector.tr,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                            TextSpan(
-                              text: LabelKeys.createAccountPrivacyPolicy.tr,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: const Color(0xFF6E8CFB),
-                                decoration: TextDecoration.underline,
-                                decorationColor: const Color(0xFF6E8CFB),
-                              ),
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 24),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
         ),
       ),
     );

@@ -7,10 +7,9 @@
 // While searching (`searchLayout`) the app bar goes and the search bar takes
 // its search layout: a back button, then the active field, then the filter.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/constants/category_courses_constants.dart';
 import '../../category_courses/widgets/category_courses_search_bar.dart';
@@ -41,9 +40,9 @@ class ExploreTopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       CategoryCoursesConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
-import '../../home/widgets/home_bottom_nav_bar.dart';
+import '../../home/widgets/home_tab_scaffold.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/profile_menu_list.dart';
@@ -30,12 +30,8 @@ class ProfileScreen extends StatelessWidget {
         value: SystemUiOverlayStyle.light.copyWith(
           statusBarColor: Colors.transparent,
         ),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: Theme.of(context).colorScheme.primaryFixed,
-          bottomNavigationBar: const HomeBottomNavBar(
-            selected: HomeNavTab.profile,
-          ),
+        child: HomeTabScaffold(
+          selected: HomeNavTab.profile,
           body: ListView(
             // The header draws its brand background behind the status bar and
             // adds that inset itself; ListView's default top padding would

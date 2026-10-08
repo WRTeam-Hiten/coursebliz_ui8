@@ -3,11 +3,10 @@
 // White header pinned above the list: status-bar space > app bar (back
 // button + category title) > search field with the round filter button.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../constants/category_courses_constants.dart';
@@ -22,9 +21,9 @@ class CategoryCoursesTopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       CategoryCoursesConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return ColoredBox(

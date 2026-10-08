@@ -8,12 +8,11 @@
 // before, the week's days check in one by one and the pill rises last (see
 // StreakCelebrationMotion).
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
@@ -67,9 +66,9 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = math.max(
+    final topPadding = ScreenSize.topInset(
+      context,
       ThemeConstants.statusBarMinHeight,
-      MediaQuery.paddingOf(context).top,
     );
 
     return Padding(

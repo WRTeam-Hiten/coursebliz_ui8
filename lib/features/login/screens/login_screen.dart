@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
+import '../../../commons/widgets/auth_logo.dart';
 import '../../../commons/widgets/input_field_icons.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
@@ -85,285 +87,261 @@ class _LoginScreenState extends State<LoginScreen> {
         ? colorScheme.onSurfaceVariant
         : colorScheme.onSurface;
 
+    final logo = AuthLogo(color: colorScheme.onSurface);
+    final card = Container(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            LabelKeys.loginWelcomeBack.tr,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            LabelKeys.loginSubtitle.tr,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+              letterSpacing: 0.25,
+            ),
+          ),
+          const SizedBox(height: 24),
+          _LoginTextField(
+            controller: _emailController,
+            focusNode: _emailFocusNode,
+            hintText: '',
+            leading: InputEmailIcon(color: iconColor(_emailController)),
+          ),
+          const SizedBox(height: 12),
+          _LoginTextField(
+            controller: _passwordController,
+            focusNode: _passwordFocusNode,
+            hintText: LabelKeys.loginPasswordHint.tr,
+            obscureText: _obscurePassword,
+            leading: InputFieldIcon.lock(color: iconColor(_passwordController)),
+            trailing: GestureDetector(
+              onTap: () => setState(() => _obscurePassword = !_obscurePassword),
+              child: InputVisibilityIcon(
+                obscured: _obscurePassword,
+                color: iconColor(_passwordController),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () => setState(() => _rememberMe = !_rememberMe),
+                child: Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: _rememberMe
+                        ? colorScheme.primary
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(7),
+                    border: Border.all(
+                      color: _rememberMe
+                          ? colorScheme.primary
+                          : colorScheme.onSurfaceVariant,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: _rememberMe
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 16,
+                          color: colorScheme.onPrimary,
+                        )
+                      : null,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                LabelKeys.loginRememberMe.tr,
+                style: textTheme.labelLarge?.copyWith(
+                  color: colorScheme.onSurface,
+                ),
+              ),
+              const Spacer(),
+              GestureDetector(
+                onTap: () => ForgotPasswordSheet.show(context),
+                child: Text(
+                  LabelKeys.loginForgetPassword.tr,
+                  style: textTheme.labelLarge?.copyWith(
+                    color: colorScheme.primary,
+                    decoration: TextDecoration.underline,
+                    decorationColor: colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // ── Login Now (white when empty, fills once email & password are entered) ──
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            decoration: BoxDecoration(
+              color: isFormFilled
+                  ? colorScheme.inverseSurface
+                  : colorScheme.surfaceContainerLowest,
+              borderRadius: BorderRadius.circular(100),
+              border: isFormFilled
+                  ? null
+                  : Border.all(color: context.appColorExtension.outlineDim),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  LabelKeys.loginNow.tr,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.15,
+                    color: isFormFilled
+                        ? colorScheme.onInverseSurface
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SvgPicture.asset(
+                  'assets/images/login_arrow_right.svg',
+                  width: 20,
+                  height: 20,
+                  colorFilter: ColorFilter.mode(
+                    isFormFilled
+                        ? colorScheme.onInverseSurface
+                        : colorScheme.onSurfaceVariant,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: LabelKeys.loginNoAccount.tr,
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                TextSpan(
+                  text: LabelKeys.loginCreateAccount.tr,
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF6E8CFB),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xFF6E8CFB),
+                  ),
+                  recognizer: _createAccountTapRecognizer,
+                ),
+              ],
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 24),
+          _SocialButton(
+            icon: SvgPicture.asset(
+              'assets/images/login_apple.svg',
+              width: 24,
+              height: 24,
+            ),
+            label: LabelKeys.loginWithApple.tr,
+          ),
+          const SizedBox(height: 12),
+          _SocialButton(
+            icon: SvgPicture.asset(
+              'assets/images/login_google.svg',
+              width: 24,
+              height: 24,
+            ),
+            label: LabelKeys.loginWithGoogle.tr,
+          ),
+        ],
+      ),
+    );
+    final skipButton = SpringPress.builder(
+      pressedScale: ThemeConstants.pressScaleWide,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(100),
+        onTap: () => Get.offAllNamed(AppRoutes.home),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          child: Center(
+            child: Text(
+              LabelKeys.loginSkipForNow.tr,
+              style: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.15,
+                color: colorScheme.primary,
+              ),
+            ),
+          ),
+        ),
+      ),
+      builder: (context, pressAmount, inkWell) => Material(
+        color: SpringPress.pressedFill(
+          colorScheme.primaryContainer,
+          pressAmount,
+        ),
+        animationDuration: Duration.zero,
+        borderRadius: BorderRadius.circular(100),
+        child: inkWell,
+      ),
+    );
+
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              // ── Scrollable content ──
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // ── Logo ──
-                      SizedBox(
-                        height: 100,
-                        child: Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SvgPicture.asset(
-                                'assets/images/login_logo.svg',
-                                width: 48,
-                                height: 48,
-                              ),
-                              const SizedBox(width: 16),
-                              Text(
-                                LabelKeys.splashBrandName.tr,
-                                style: textTheme.headlineMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: colorScheme.onSurface,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+          child: ScreenSize.isShort(context)
+              // A short screen (a phone on its side) has no height for the logo
+              // above the card: the logo and the skip button take the left,
+              // and the card scrolls on its own beside them.
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Expanded(child: Center(child: logo)),
+                          skipButton,
+                        ],
                       ),
-                      // ── Card ──
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(24),
-                        ),
+                    ),
+                    Expanded(child: SingleChildScrollView(child: card)),
+                  ],
+                )
+              : Column(
+                  children: [
+                    // ── Scrollable content ──
+                    Expanded(
+                      child: SingleChildScrollView(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              LabelKeys.loginWelcomeBack.tr,
-                              textAlign: TextAlign.center,
-                              style: textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              LabelKeys.loginSubtitle.tr,
-                              textAlign: TextAlign.center,
-                              style: textTheme.bodyMedium?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                                letterSpacing: 0.25,
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-                            _LoginTextField(
-                              controller: _emailController,
-                              focusNode: _emailFocusNode,
-                              hintText: '',
-                              leading: InputEmailIcon(
-                                color: iconColor(_emailController),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _LoginTextField(
-                              controller: _passwordController,
-                              focusNode: _passwordFocusNode,
-                              hintText: LabelKeys.loginPasswordHint.tr,
-                              obscureText: _obscurePassword,
-                              leading: InputFieldIcon.lock(
-                                color: iconColor(_passwordController),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () => setState(
-                                  () => _obscurePassword = !_obscurePassword,
-                                ),
-                                child: InputVisibilityIcon(
-                                  obscured: _obscurePassword,
-                                  color: iconColor(_passwordController),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              children: [
-                                GestureDetector(
-                                  onTap: () => setState(
-                                    () => _rememberMe = !_rememberMe,
-                                  ),
-                                  child: Container(
-                                    width: 24,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      color: _rememberMe
-                                          ? colorScheme.primary
-                                          : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(7),
-                                      border: Border.all(
-                                        color: _rememberMe
-                                            ? colorScheme.primary
-                                            : colorScheme.onSurfaceVariant,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    child: _rememberMe
-                                        ? Icon(
-                                            Icons.check_rounded,
-                                            size: 16,
-                                            color: colorScheme.onPrimary,
-                                          )
-                                        : null,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  LabelKeys.loginRememberMe.tr,
-                                  style: textTheme.labelLarge?.copyWith(
-                                    color: colorScheme.onSurface,
-                                  ),
-                                ),
-                                const Spacer(),
-                                GestureDetector(
-                                  onTap: () =>
-                                      ForgotPasswordSheet.show(context),
-                                  child: Text(
-                                    LabelKeys.loginForgetPassword.tr,
-                                    style: textTheme.labelLarge?.copyWith(
-                                      color: colorScheme.primary,
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: colorScheme.primary,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-                            // ── Login Now (white when empty, fills once email & password are entered) ──
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 16,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isFormFilled
-                                    ? colorScheme.inverseSurface
-                                    : colorScheme.surfaceContainerLowest,
-                                borderRadius: BorderRadius.circular(100),
-                                border: isFormFilled
-                                    ? null
-                                    : Border.all(
-                                        color: context
-                                            .appColorExtension
-                                            .outlineDim,
-                                      ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    LabelKeys.loginNow.tr,
-                                    style: textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.15,
-                                      color: isFormFilled
-                                          ? colorScheme.onInverseSurface
-                                          : colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  SvgPicture.asset(
-                                    'assets/images/login_arrow_right.svg',
-                                    width: 20,
-                                    height: 20,
-                                    colorFilter: ColorFilter.mode(
-                                      isFormFilled
-                                          ? colorScheme.onInverseSurface
-                                          : colorScheme.onSurfaceVariant,
-                                      BlendMode.srcIn,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: LabelKeys.loginNoAccount.tr,
-                                    style: textTheme.bodySmall?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: colorScheme.onSurface,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: LabelKeys.loginCreateAccount.tr,
-                                    style: textTheme.bodySmall?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: const Color(0xFF6E8CFB),
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: const Color(0xFF6E8CFB),
-                                    ),
-                                    recognizer: _createAccountTapRecognizer,
-                                  ),
-                                ],
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 24),
-                            _SocialButton(
-                              icon: SvgPicture.asset(
-                                'assets/images/login_apple.svg',
-                                width: 24,
-                                height: 24,
-                              ),
-                              label: LabelKeys.loginWithApple.tr,
-                            ),
-                            const SizedBox(height: 12),
-                            _SocialButton(
-                              icon: SvgPicture.asset(
-                                'assets/images/login_google.svg',
-                                width: 24,
-                                height: 24,
-                              ),
-                              label: LabelKeys.loginWithGoogle.tr,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // ── Skip For Now ──
-              SpringPress.builder(
-                pressedScale: ThemeConstants.pressScaleWide,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(100),
-                  onTap: () => Get.offAllNamed(AppRoutes.home),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 16,
-                    ),
-                    child: Center(
-                      child: Text(
-                        LabelKeys.loginSkipForNow.tr,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.15,
-                          color: colorScheme.primary,
+                          children: [logo, card],
                         ),
                       ),
                     ),
-                  ),
+                    skipButton,
+                  ],
                 ),
-                builder: (context, pressAmount, inkWell) => Material(
-                  color: SpringPress.pressedFill(
-                    colorScheme.primaryContainer,
-                    pressAmount,
-                  ),
-                  animationDuration: Duration.zero,
-                  borderRadius: BorderRadius.circular(100),
-                  child: inkWell,
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

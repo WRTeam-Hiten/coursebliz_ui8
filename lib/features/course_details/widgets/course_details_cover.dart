@@ -1,7 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsCover
-// Figma's "Media": the course image as a square with rounded top corners and
-// the round white back button over its top corner.
+// Figma's "Media": the course image, a square on a tall screen, with rounded top
+// corners and the round white back button over its top corner. A short screen
+// (a phone on its side) gets a shorter frame, which crops the image.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,18 +15,19 @@ class CourseDetailsCover extends StatelessWidget {
   const CourseDetailsCover({
     super.key,
     required this.imageAsset,
-    required this.size,
+    required this.height,
   });
 
   final String imageAsset;
 
-  // The square's side (the content width).
-  final double size;
+  // The frame's height; it is as wide as the content.
+  final double height;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: size,
+    return SizedBox(
+      width: double.infinity,
+      height: height,
       child: Stack(
         fit: StackFit.expand,
         children: [

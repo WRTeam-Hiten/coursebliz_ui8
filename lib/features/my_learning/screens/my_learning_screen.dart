@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_bottom_nav_bar.dart';
+import '../../home/widgets/home_tab_scaffold.dart';
 import '../models/my_learning_completed_course.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_learning_certificate_dialog.dart';
@@ -50,12 +50,8 @@ class _MyLearningScreenState extends State<MyLearningScreen> {
     return FigmaTextTheme(
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          bottomNavigationBar: const HomeBottomNavBar(
-            selected: HomeNavTab.myLearning,
-          ),
+        child: HomeTabScaffold(
+          selected: HomeNavTab.myLearning,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

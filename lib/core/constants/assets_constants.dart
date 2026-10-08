@@ -292,8 +292,7 @@ class AssetsConstants {
   // ── Notifications ──
   // The five raw Figma illustrations (the streak flame is 640px, the gift
   // 512px, the other three 128px), drawn 44 / 32 px in their tile.
-  static const String notificationsStreak =
-      '$_images/notifications_streak.png';
+  static const String notificationsStreak = '$_images/notifications_streak.png';
   static const String notificationsGift = '$_images/notifications_gift.png';
   static const String notificationsAssignment =
       '$_images/notifications_assignment.png';

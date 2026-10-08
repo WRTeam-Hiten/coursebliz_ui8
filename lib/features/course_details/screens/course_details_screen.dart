@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -91,14 +92,21 @@ class _CourseDetailsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final coverSize = constraints.maxWidth;
+        // A square the width of the content, or shorter on a short screen.
+        final coverHeight = ScreenSize.coverHeight(
+          context,
+          constraints.maxWidth,
+        );
 
         return Stack(
           children: [
-            CourseDetailsCover(imageAsset: details.imageAsset, size: coverSize),
+            CourseDetailsCover(
+              imageAsset: details.imageAsset,
+              height: coverHeight,
+            ),
             Padding(
               padding: EdgeInsetsDirectional.only(
-                top: coverSize - CourseDetailsConstants.coverOverlap,
+                top: coverHeight - CourseDetailsConstants.coverOverlap,
               ),
               child: Padding(
                 padding: const EdgeInsetsDirectional.all(

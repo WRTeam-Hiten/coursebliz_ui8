@@ -13,13 +13,13 @@ import 'package:flutter/services.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../repositories/data_repository.dart';
-import '../widgets/home_bottom_nav_bar.dart';
 import '../widgets/home_category_section.dart';
 import '../widgets/home_course_list_section.dart';
 import '../widgets/home_footer.dart';
 import '../widgets/home_instructor_section.dart';
 import '../widgets/home_recommended_section.dart';
 import '../widgets/home_running_course_section.dart';
+import '../widgets/home_tab_scaffold.dart';
 import '../widgets/home_top_section.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -35,10 +35,8 @@ class HomeScreen extends StatelessWidget {
         value: SystemUiOverlayStyle.light.copyWith(
           statusBarColor: Colors.transparent,
         ),
-        child: Scaffold(
-          // Home sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: Theme.of(context).colorScheme.primaryFixed,
-          bottomNavigationBar: const HomeBottomNavBar(),
+        child: HomeTabScaffold(
+          selected: HomeNavTab.home,
           body: ListView(
             // ListView pads itself for MediaQuery's top inset by default (to
             // keep content clear of the status bar) — but HomeTopSection

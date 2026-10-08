@@ -45,6 +45,14 @@ class ThemeConstants {
   // Content stops growing past this width on tablets and stays centered.
   static const double contentMaxWidth = 720;
 
+  // A screen shorter than this (a phone on its side) is laid out compactly:
+  // Material 3's compact height window class.
+  static const double compactHeight = 480;
+
+  // On such a screen the cover image of a details page is at most this share of
+  // the screen's height.
+  static const double shortCoverHeightShare = 0.5;
+
   // The white top bar of a pushed screen: Figma reserves 58 for the status bar
   // (it grows on taller insets) above a 64 bar (12 around the 40 back button).
   static const double statusBarMinHeight = 58;

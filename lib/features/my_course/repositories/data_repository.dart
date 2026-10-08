@@ -46,10 +46,8 @@ class MyCourseRepository {
     MyCourseLesson(title: 'Introduction to Hell Effects', duration: '00:20:13'),
   ];
 
-  MyCourseNowPlaying getNowPlaying() => MyCourseNowPlaying(
-    title: _playingLesson.title,
-    lessons: _upNextLessons,
-  );
+  MyCourseNowPlaying getNowPlaying() =>
+      MyCourseNowPlaying(title: _playingLesson.title, lessons: _upNextLessons);
 
   // The course Figma draws on the Course Info tab, for opening My Course
   // without the course that was bought.
