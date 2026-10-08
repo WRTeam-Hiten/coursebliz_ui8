@@ -30,6 +30,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # The generated web plugin registrant imports this; no web plugin pulls it in
+  # any more (firebase_core_web 3.x dropped it), so `flutter build web` fails
+  # without a direct dependency.
+  flutter_web_plugins:
+    sdk: flutter
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
