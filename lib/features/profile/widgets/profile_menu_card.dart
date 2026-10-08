@@ -4,6 +4,7 @@
 // its switch, which changes the app's theme, and a row with a route opening
 // its screen), a hairline between each pair.
 // ────────────────────────────────────────────────────────────────
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -95,23 +96,55 @@ class _TapMenuRow extends StatelessWidget {
 }
 
 // The whole Dark Mode row is the switch: a tap anywhere on it changes the
-// app's theme. Figma draws no pressed state on the row, so there is no ink.
-class _ThemeMenuRow extends StatelessWidget {
+// app's theme. Figma draws no pressed state on the row, so there is no ink; the
+// switch's thumb stretches under the finger instead. The raw pointer starts that
+// at once, even on a quick tap, and a finger that drags away (a scroll) lets the
+// thumb go.
+class _ThemeMenuRow extends StatefulWidget {
   const _ThemeMenuRow({required this.item});
 
   final ProfileMenuItem item;
 
   @override
+  State<_ThemeMenuRow> createState() => _ThemeMenuRowState();
+}
+
+class _ThemeMenuRowState extends State<_ThemeMenuRow> {
+  // Where the finger went down; null while no finger is down.
+  Offset? _downAt;
+
+  void _setPressed(Offset? downAt) {
+    if ((downAt == null) == (_downAt == null)) return;
+    setState(() => _downAt = downAt);
+  }
+
+  void _onMove(PointerMoveEvent event) {
+    final downAt = _downAt;
+    if (downAt != null && (event.position - downAt).distance > kTouchSlop) {
+      _setPressed(null);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ThemeModeBuilder(
-      builder: (context, dark) => Semantics(
-        toggled: dark,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => ProfileThemeSwitch.toggle(context),
-          child: _MenuRow(
-            item: item,
-            trailing: ProfileThemeSwitch(dark: dark),
+    return Listener(
+      onPointerDown: (event) => _setPressed(event.position),
+      onPointerMove: _onMove,
+      onPointerUp: (_) => _setPressed(null),
+      onPointerCancel: (_) => _setPressed(null),
+      child: ThemeModeBuilder(
+        builder: (context, dark) => Semantics(
+          toggled: dark,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => ProfileThemeSwitch.toggle(context),
+            child: _MenuRow(
+              item: widget.item,
+              trailing: ProfileThemeSwitch(
+                dark: dark,
+                pressed: _downAt != null,
+              ),
+            ),
           ),
         ),
       ),

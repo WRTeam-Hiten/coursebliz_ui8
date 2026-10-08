@@ -33,4 +33,7 @@ class ProfileConstants {
   static const double toggleHeight = 22;
   // Gap between the thumb and the track's edge.
   static const double toggleThumbInset = 2;
+  // The thumb stretches to this many times its width while the row is held,
+  // the end it travels towards staying put.
+  static const double toggleThumbStretch = 1.4;
 }
