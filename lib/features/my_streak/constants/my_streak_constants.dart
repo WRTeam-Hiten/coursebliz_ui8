@@ -25,6 +25,35 @@ class MyStreakConstants {
   static const double celebrationFlameSize = 220;
   static const double celebrationMessageAlpha = 0.8;
 
+  // How the celebration plays (springs: see SpringConstants). Times are in
+  // milliseconds from the moment the page has arrived; the pieces come in this
+  // order: the flame, its title, the count ticking over from the day before,
+  // the week card, its seven days one by one, and the button last.
+  static const int celebrationFlameAt = 100;
+  static const double celebrationFlameKick = 4;
+  // The flame starts turned this many degrees and swings upright.
+  static const double celebrationFlameTurn = 28;
+  // The flame is fully visible once it is this fraction of the way popped in.
+  static const double celebrationFlameFadeSpeed = 2.5;
+  static const int celebrationTitleAt = 380;
+  static const double celebrationTitleRise = 14;
+  static const int celebrationCountAt = 520;
+  static const double celebrationCountKick = 5;
+  static const int celebrationWeekAt = 620;
+  static const double celebrationWeekRise = 40;
+  static const int celebrationDaysAt = 760;
+  static const int celebrationDayStagger = 85;
+  static const double celebrationDayStartScale = 0.3;
+  static const double celebrationDayKick = 4;
+  // The day just kept, last of the checked ones, pops harder.
+  static const double celebrationTodayKick = 7;
+  static const int celebrationButtonAt = 1350;
+  static const double celebrationButtonRise = 40;
+  // Everything has settled by then.
+  static const Duration celebrationDuration = Duration(milliseconds: 2500);
+  // The page is taken as arrived once its slide in has got this far.
+  static const double celebrationStartAfterRoute = 0.4;
+
   // ── Goals ──
   // A goal's row is its dot, a 70 wide day pill and a 12 high bar. Between two
   // goals a 32 high divider holds the connector (five 2 wide bars) beside a

@@ -7,9 +7,12 @@
 // Figma draws no picked card, so a picked one borrows the sheet's own picked
 // look (as the selected tab has): the brand container fill under a 1px brand
 // outline.
+//
+// The cards pop in one after another as the grid appears (see SpringPopIn).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
+import '../../../commons/widgets/spring_pop_in.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/explore_filter_constants.dart';
@@ -52,10 +55,12 @@ class ExploreFilterCategoryGrid extends StatelessWidget {
                     Expanded(
                       // A last, odd card keeps its column width.
                       child: i < categories.length
-                          ? _Card(
-                              category: categories[i],
-                              selected: selected.contains(i),
-                              onTap: () => onTapped(i),
+                          ? SpringPopIn(
+                              child: _Card(
+                                category: categories[i],
+                                selected: selected.contains(i),
+                                onTap: () => onTapped(i),
+                              ),
                             )
                           : const SizedBox.shrink(),
                     ),

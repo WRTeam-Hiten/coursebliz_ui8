@@ -6,12 +6,16 @@
 // alone, its button pointing down and its badge's red dot gone. The round
 // button toggles between the two.
 // ────────────────────────────────────────────────────────────────
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_builder.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/spring_constants.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_svg_icon.dart';
@@ -60,31 +64,50 @@ class MyCourseNowPlayingSection extends StatelessWidget {
 
 // Wipes its child open and shut from the top edge, so the card stays in view
 // all the way down instead of vanishing before the space under it has closed.
-// Once shut the child leaves the tree.
+// The height runs on a spring that settles a hair past full (so the section
+// seems to land) and the card fades on a calmer one. Once shut the child leaves
+// the tree.
 class _Collapsible extends StatelessWidget {
   const _Collapsible({required this.isExpanded, required this.child});
 
   final bool isExpanded;
   final Widget child;
 
+  // How close to its end the height must be to count as shut or fully open.
+  static const double _settled = 0.002;
+
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: isExpanded ? 1 : 0),
-      duration: ThemeConstants.expandDuration,
-      curve: ThemeConstants.expandCurve,
-      child: child,
-      builder: (context, openness, child) {
-        if (openness == 0) return const SizedBox(width: double.infinity);
+    final target = isExpanded ? 1.0 : 0.0;
 
-        return ClipRect(
-          child: Align(
-            alignment: AlignmentDirectional.topStart,
-            heightFactor: openness,
+    return SpringBuilder(
+      target: target,
+      spring: SpringConstants.effectsDefault,
+      child: child,
+      builder: (context, opacity, child) => SpringBuilder(
+        target: target,
+        spring: SpringConstants.spatialDefault,
+        child: child,
+        builder: (context, openness, child) {
+          if (!isExpanded && openness < _settled) {
+            return const SizedBox(width: double.infinity);
+          }
+
+          final content = Opacity(
+            opacity: opacity.clamp(0.0, 1.0),
             child: child,
-          ),
-        );
-      },
+          );
+          if (isExpanded && (openness - 1).abs() < _settled) return content;
+
+          return ClipRect(
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              heightFactor: math.max(0, openness),
+              child: content,
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -147,9 +170,9 @@ class _Header extends StatelessWidget {
 }
 
 // The round button: the chevron points up while the lessons are open and down
-// while they are closed. It turns half a turn as the list opens or shuts, on the
-// list's own duration and curve; a turn, not a flip over its axis, so the arrow
-// never goes edge-on and vanishes half way.
+// while they are closed. It turns half a turn as the list opens or shuts, on a
+// quick spring that swings it a few degrees past before it settles; a turn, not
+// a flip over its axis, so the arrow never goes edge-on and vanishes half way.
 class _ToggleButton extends StatelessWidget {
   const _ToggleButton({required this.isExpanded, required this.onTap});
 
@@ -170,10 +193,11 @@ class _ToggleButton extends StatelessWidget {
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-            child: AnimatedRotation(
-              turns: isExpanded ? 0.5 : 0,
-              duration: ThemeConstants.expandDuration,
-              curve: ThemeConstants.expandCurve,
+            child: SpringBuilder(
+              target: isExpanded ? 0.5 : 0,
+              spring: SpringConstants.spatialFast,
+              builder: (context, turns, icon) =>
+                  Transform.rotate(angle: turns * 2 * math.pi, child: icon),
               child: const HomeSvgIcon(
                 AssetsConstants.myCourseChevronDown,
                 size: ThemeConstants.iconSize18,
@@ -235,10 +259,11 @@ class _AssessmentBadge extends StatelessWidget {
                 end: 0,
                 // The dot is part of the badge, so a tap on it opens the page.
                 child: IgnorePointer(
-                  child: AnimatedOpacity(
-                    opacity: showDot ? 1 : 0,
-                    duration: ThemeConstants.expandDuration,
-                    curve: ThemeConstants.expandCurve,
+                  child: SpringBuilder(
+                    target: showDot ? 1 : 0,
+                    spring: SpringConstants.effectsDefault,
+                    builder: (context, opacity, dot) =>
+                        Opacity(opacity: opacity.clamp(0.0, 1.0), child: dot),
                     child: const SizedBox.square(
                       dimension: MyCourseConstants.assessmentDotSize,
                       child: DecoratedBox(

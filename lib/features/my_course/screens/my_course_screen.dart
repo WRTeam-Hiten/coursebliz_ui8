@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/spring_curve.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/hairline.dart';
@@ -162,7 +163,8 @@ class _MyCourseScreenState extends State<MyCourseScreen> {
               // The message bar grows up from the bottom edge as Discussion
               // opens.
               AnimatedSize(
-                duration: ThemeConstants.selectionDuration,
+                duration: SpringCurve.spatialDefault.duration,
+                curve: SpringCurve.spatialDefault,
                 alignment: AlignmentDirectional.bottomStart,
                 child: isDiscussion
                     ? const MyCourseMessageBox()

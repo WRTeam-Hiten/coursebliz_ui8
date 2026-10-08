@@ -4,7 +4,12 @@
 // encouragement. Shared by the summary card (a 100 yellow flame on white) and
 // the streak celebration (a 220 flame in the page's light tone on the brand
 // blue), which pass their own sizes and colors.
+//
+// Given a `motion` (the celebration's), the flame pops in turning upright, the
+// title fades in rising, and the count rolls over from the day before.
 // ────────────────────────────────────────────────────────────────
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,6 +18,7 @@ import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_streak_constants.dart';
+import 'streak_celebration_motion.dart';
 
 class MyStreakInfo extends StatelessWidget {
   const MyStreakInfo({
@@ -22,6 +28,7 @@ class MyStreakInfo extends StatelessWidget {
     required this.titleColor,
     required this.messageColor,
     this.flameColor,
+    this.motion,
   });
 
   final int days;
@@ -32,46 +39,136 @@ class MyStreakInfo extends StatelessWidget {
   // null keeps the flame's own yellow.
   final Color? flameColor;
 
+  // null draws the streak as it stands.
+  final StreakCelebrationMotion? motion;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final titleStyle = textTheme.headlineMedium;
+    final titleStyle = textTheme.headlineMedium?.copyWith(
+      color: titleColor,
+      fontVariations: [
+        FontVariation.weight(
+          (textTheme.headlineMedium?.fontWeight ?? FontWeight.w700).value
+              .toDouble(),
+        ),
+        const FontVariation.opticalSize(MyStreakConstants.titleOpticalSize),
+      ],
+    );
+    final motion = this.motion;
+
+    Widget flame = HomeSvgIcon(
+      AssetsConstants.profileStreak,
+      size: flameSize,
+      color: flameColor,
+    );
+    Widget title = Text(
+      LabelKeys.myStreakDaysTitle.trParams({'count': '$days'}),
+      textAlign: TextAlign.center,
+      style: titleStyle,
+    );
+    Widget message = Text(
+      LabelKeys.myStreakMessage.tr,
+      textAlign: TextAlign.center,
+      style: textTheme.bodyMedium?.copyWith(color: messageColor),
+    );
+
+    if (motion != null) {
+      flame = Opacity(
+        opacity: (motion.flame * MyStreakConstants.celebrationFlameFadeSpeed)
+            .clamp(0.0, 1.0),
+        child: Transform.rotate(
+          angle:
+              (1 - motion.flame) *
+              -MyStreakConstants.celebrationFlameTurn *
+              math.pi /
+              180,
+          child: Transform.scale(scale: motion.flame, child: flame),
+        ),
+      );
+      title = Transform.translate(
+        offset: Offset(0, motion.titleRise),
+        child: _RollingTitle(days: days, motion: motion, style: titleStyle),
+      );
+      message = Opacity(
+        opacity: motion.titleFade.clamp(0.0, 1.0),
+        child: message,
+      );
+      title = Opacity(opacity: motion.titleFade.clamp(0.0, 1.0), child: title);
+    }
 
     return Column(
       spacing: ThemeConstants.spacing8,
       children: [
-        HomeSvgIcon(
-          AssetsConstants.profileStreak,
-          size: flameSize,
-          color: flameColor,
-        ),
+        flame,
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: ThemeConstants.spacing6,
-          children: [
-            Text(
-              LabelKeys.myStreakDaysTitle.trParams({'count': '$days'}),
-              textAlign: TextAlign.center,
-              style: titleStyle?.copyWith(
-                color: titleColor,
-                fontVariations: [
-                  FontVariation.weight(
-                    (titleStyle.fontWeight ?? FontWeight.w700).value.toDouble(),
-                  ),
-                  const FontVariation.opticalSize(
-                    MyStreakConstants.titleOpticalSize,
-                  ),
-                ],
-              ),
-            ),
-            Text(
-              LabelKeys.myStreakMessage.tr,
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(color: messageColor),
-            ),
-          ],
+          children: [title, message],
         ),
       ],
+    );
+  }
+}
+
+// The title with its count rolling over: the day before slides up and out
+// while today slides up in from below, inside the line, then the count bumps
+// bigger as it lands. The title is a translation with the count as a
+// placeholder, so the words around the count come from it, in either language.
+class _RollingTitle extends StatelessWidget {
+  const _RollingTitle({
+    required this.days,
+    required this.motion,
+    required this.style,
+  });
+
+  final int days;
+  final StreakCelebrationMotion motion;
+  final TextStyle? style;
+
+  static const String _placeholder = '@count';
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = LabelKeys.myStreakDaysTitle.tr.split(_placeholder);
+    final before = parts.first;
+    final after = parts.skip(1).join(_placeholder);
+    final roll = motion.count.clamp(0.0, 1.0);
+
+    // The count is sized by today's number; the day before is laid over it.
+    final count = ClipRect(
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Opacity(opacity: 0, child: Text('$days', style: style)),
+          FractionalTranslation(
+            translation: Offset(0, -roll),
+            child: Opacity(
+              opacity: 1 - roll,
+              child: Text('${days - 1}', style: style),
+            ),
+          ),
+          FractionalTranslation(
+            translation: Offset(0, 1 - roll),
+            child: Opacity(
+              opacity: roll,
+              child: Text('$days', style: style),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (before.isNotEmpty) Text(before, style: style),
+          Transform.scale(scale: motion.bump, child: count),
+          if (after.isNotEmpty) Text(after, style: style),
+        ],
+      ),
     );
   }
 }

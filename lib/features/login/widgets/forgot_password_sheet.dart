@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/input_field_icons.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
@@ -27,11 +28,7 @@ class ForgotPasswordSheet extends StatefulWidget {
   const ForgotPasswordSheet({super.key});
 
   static void show(BuildContext context) {
-    Get.bottomSheet(
-      const ForgotPasswordSheet(),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
+    SpringBottomSheet.show(const ForgotPasswordSheet());
   }
 
   @override

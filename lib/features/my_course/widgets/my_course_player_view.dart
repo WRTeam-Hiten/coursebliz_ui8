@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_fill.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/widgets/category_courses_back_arrow.dart';
@@ -163,10 +164,14 @@ class _Timeline extends StatelessWidget {
               child: MyCourseGlass(
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: FractionallySizedBox(
-                    widthFactor: player.progress,
-                    heightFactor: 1,
-                    child: const ColoredBox(color: MyCourseConstants.onVideo),
+                  // Fills from empty to the played share when the player
+                  // appears.
+                  child: SpringFill(
+                    builder: (context, fill) => FractionallySizedBox(
+                      widthFactor: (player.progress * fill).clamp(0.0, 1.0),
+                      heightFactor: 1,
+                      child: const ColoredBox(color: MyCourseConstants.onVideo),
+                    ),
                   ),
                 ),
               ),

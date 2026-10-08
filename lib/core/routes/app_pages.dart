@@ -25,8 +25,8 @@ import '../../features/purchase_history/screens/purchase_history_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
 import '../../features/resources/screens/resources_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
-import '../constants/theme_constants.dart';
 import 'app_routes.dart';
+import 'spring_page_transition.dart';
 
 class AppPages {
   AppPages._();
@@ -46,124 +46,124 @@ class AppPages {
     GetPage(
       name: AppRoutes.home,
       page: () => const HomeScreen(),
-      transition: Transition.fadeIn,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition.fade(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     // Bottom-bar tabs, so they fade in like Home rather than sliding.
     GetPage(
       name: AppRoutes.explore,
       page: () => const ExploreScreen(),
-      transition: Transition.fadeIn,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition.fade(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.myLearning,
       page: () => const MyLearningScreen(),
-      transition: Transition.fadeIn,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition.fade(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.profile,
       page: () => const ProfileScreen(),
-      transition: Transition.fadeIn,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition.fade(),
+      transitionDuration: SpringPageTransition.duration,
     ),
-    // Cupertino's slide follows the text direction, so it mirrors in RTL.
+    // The slide follows the text direction, so it mirrors in RTL.
     GetPage(
       name: AppRoutes.categoryCourses,
       page: () => const CategoryCoursesScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.favoriteCourses,
       page: () => const FavoriteCoursesScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.notifications,
       page: () => const NotificationsScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.purchaseHistory,
       page: () => const PurchaseHistoryScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.myStreak,
       page: () => const MyStreakScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.streakCelebration,
       page: () => const StreakCelebrationScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.allCategories,
       page: () => const AllCategoriesScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.allInstructors,
       page: () => const AllInstructorsScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.instructorDetails,
       page: () => const InstructorDetailsScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.checkout,
       page: () => const CheckoutScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.myCourse,
       page: () => const MyCourseScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.courseDetails,
       page: () => const CourseDetailsScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.courseInfo,
       page: () => const CourseInfoScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.ratingsReviews,
       page: () => const RatingsReviewsScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.assignmentsQuizzes,
       page: () => const AssignmentsQuizzesScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
     GetPage(
       name: AppRoutes.resources,
       page: () => const ResourcesScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: ThemeConstants.pageTransitionDuration,
+      customTransition: SpringPageTransition(),
+      transitionDuration: SpringPageTransition.duration,
     ),
   ];
 }

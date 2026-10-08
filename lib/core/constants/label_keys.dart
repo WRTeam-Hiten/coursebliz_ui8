@@ -223,6 +223,7 @@ class LabelKeys {
   static const String checkoutTax = 'checkout_tax';
   static const String checkoutGrandTotal = 'checkout_grand_total';
   static const String checkoutPayNow = 'checkout_pay_now';
+  static const String checkoutPaid = 'checkout_paid';
 
   static const String myCourseNote = 'my_course_note';
   static const String myCoursePlayingNow = 'my_course_playing_now';

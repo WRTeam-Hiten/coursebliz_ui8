@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/dashed_border.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/info_divider.dart';
@@ -33,10 +34,8 @@ class AssignmentsQuizzesSubmissionSheet extends StatelessWidget {
   final AssignmentsQuizzesSubmission submission;
 
   static void show(AssignmentsQuizzesSubmission submission) {
-    Get.bottomSheet(
+    SpringBottomSheet.show(
       AssignmentsQuizzesSubmissionSheet(submission: submission),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
     );
   }
 

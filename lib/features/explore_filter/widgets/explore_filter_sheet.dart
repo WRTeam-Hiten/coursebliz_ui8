@@ -14,6 +14,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/sheet_bottom_action.dart';
 import '../../../commons/widgets/sheet_close_button.dart';
@@ -34,11 +35,7 @@ class ExploreFilterSheet extends StatelessWidget {
   const ExploreFilterSheet({super.key});
 
   static void show() {
-    Get.bottomSheet(
-      const ExploreFilterSheet(),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
+    SpringBottomSheet.show(const ExploreFilterSheet());
   }
 
   @override

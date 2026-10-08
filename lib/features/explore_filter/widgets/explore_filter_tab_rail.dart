@@ -3,11 +3,14 @@
 // Figma's "Filters Tab": the five filter tabs stacked in a 124-wide rail on
 // the left of the sheet. The selected tab sits on the brand container color
 // under a 1px brand line on its end edge; the others are bare. A tab whose
-// filter has a value picked carries a small brand dot after its label.
+// filter has a value picked carries a small brand dot after its label. The
+// selected look is one highlight that slides to the tab picked, stretching as
+// it goes (see SpringTabIndicator), rather than a fill fading in on each tab.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_tab_indicator.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../constants/explore_filter_constants.dart';
 import '../models/explore_filter_tab.dart';
@@ -32,39 +35,57 @@ class ExploreFilterTabRail extends StatelessWidget {
   Widget build(BuildContext context) {
     final onSelected = this.onSelected;
 
+    final colorScheme = Theme.of(context).colorScheme;
+
+    // The highlight goes a little past its tab while it settles, so the rail
+    // clips it at its own edge.
     return SizedBox(
       width: ExploreFilterConstants.tabRailWidth,
       child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final tab in ExploreFilterTab.values)
-              _Tab(
-                label: tab.labelKey.tr,
-                selected: tab == selected,
-                indicated: indicated.contains(tab),
-                onTap: onSelected == null ? null : () => onSelected(tab),
+        child: ClipRect(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: SpringTabIndicator(
+                  count: ExploreFilterTab.values.length,
+                  index: selected.index,
+                  axis: Axis.vertical,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colorScheme.primaryContainer,
+                      // Figma's on-primary-container is the brand color itself.
+                      border: BorderDirectional(
+                        end: BorderSide(color: colorScheme.primary),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-          ],
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final tab in ExploreFilterTab.values)
+                    _Tab(
+                      label: tab.labelKey.tr,
+                      indicated: indicated.contains(tab),
+                      onTap: onSelected == null ? null : () => onSelected(tab),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-// Figma's "Filter Tab": 16 padding round the label. The selected look fades
-// in rather than switching, and its line is drawn inside the tab (a
-// DecoratedBox border, as Figma's stroke is) so no layout moves with it.
+// Figma's "Filter Tab": 16 padding round the label, on the rail's highlight
+// when it is the selected one.
 class _Tab extends StatelessWidget {
-  const _Tab({
-    required this.label,
-    required this.selected,
-    required this.indicated,
-    this.onTap,
-  });
+  const _Tab({required this.label, required this.indicated, this.onTap});
 
   final String label;
-  final bool selected;
   final bool indicated;
   final VoidCallback? onTap;
 
@@ -73,60 +94,40 @@ class _Tab extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: selected ? 1.0 : 0.0),
-      duration: ThemeConstants.selectionDuration,
-      builder: (context, selectedAmount, child) {
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer.withValues(
-              alpha: selectedAmount,
-            ),
-            // Figma's on-primary-container is the brand color itself.
-            border: BorderDirectional(
-              end: BorderSide(
-                color: colorScheme.primary.withValues(alpha: selectedAmount),
-              ),
-            ),
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          // Figma's auto layout lets the dot run on into the end padding when
+          // the label is long ("Learning level" and its dot reach 119 of
+          // the 124), so a tab with a dot gives that padding up.
+          padding: EdgeInsetsDirectional.fromSTEB(
+            ThemeConstants.spacing16,
+            ThemeConstants.spacing16,
+            indicated ? 0 : ThemeConstants.spacing16,
+            ThemeConstants.spacing16,
           ),
-          child: child,
-        );
-      },
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            // Figma's auto layout lets the dot run on into the end padding when
-            // the label is long ("Learning level" and its dot reach 119 of
-            // the 124), so a tab with a dot gives that padding up.
-            padding: EdgeInsetsDirectional.fromSTEB(
-              ThemeConstants.spacing16,
-              ThemeConstants.spacing16,
-              indicated ? 0 : ThemeConstants.spacing16,
-              ThemeConstants.spacing16,
-            ),
-            // The label stays on one line, as in Figma: at a large text size it
-            // scales down to fit instead.
-            child: Row(
-              spacing: ThemeConstants.spacing12,
-              children: [
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
+          // The label stays on one line, as in Figma: at a large text size it
+          // scales down to fit instead.
+          child: Row(
+            spacing: ThemeConstants.spacing12,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: colorScheme.onSurface,
                     ),
                   ),
                 ),
-                if (indicated) const _Indicator(),
-              ],
-            ),
+              ),
+              if (indicated) const _Indicator(),
+            ],
           ),
         ),
       ),

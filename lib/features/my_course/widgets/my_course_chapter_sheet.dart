@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/hairline.dart';
 import '../../../commons/widgets/info_divider.dart';
@@ -38,10 +39,8 @@ class MyCourseChapterSheet extends StatelessWidget {
     required String title,
     required MyCourseChapterDetails details,
   }) {
-    Get.bottomSheet(
+    SpringBottomSheet.show(
       MyCourseChapterSheet(title: title, details: details),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
     );
   }
 

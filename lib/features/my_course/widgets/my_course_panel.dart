@@ -10,6 +10,7 @@
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/spring_curve.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -52,10 +53,11 @@ class MyCoursePanel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               MyCourseTabs(selectedTab: selectedTab, onSelected: onTabSelected),
-              // The height eases between tabs while their content cross-fades;
-              // the first tab shown is not animated in.
+              // The height springs between tabs while their content
+              // cross-fades; the first tab shown is not animated in.
               AnimatedSize(
-                duration: ThemeConstants.selectionDuration,
+                duration: SpringCurve.spatialDefault.duration,
+                curve: SpringCurve.spatialDefault,
                 alignment: AlignmentDirectional.topStart,
                 child: AnimatedSwitcher(
                   duration: ThemeConstants.selectionDuration,

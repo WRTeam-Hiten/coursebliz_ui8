@@ -51,6 +51,11 @@ class HomeConstants {
   static const double dotHeight = 6;
   static const double dotAlpha = 0.8;
 
+  // A page that is not the one in view shrinks to this share of its size and
+  // fades to this opacity as it leaves, a whole page away being the most.
+  static const double categoryFarPageScale = 0.88;
+  static const double categoryFarPageOpacity = 0.35;
+
   // ── Running course ──
   static const double runningThumbSize = 60;
   static const double chapterStatusIconSize = 24;
@@ -103,4 +108,10 @@ class HomeConstants {
   static const double navShadowAlpha = 0.04;
   static const double navShadowOffsetY = -8;
   static const double navShadowBlur = 21;
+  // A tab that becomes the selected one grows its pill in from this share of
+  // its width, and its icon pops in from this share of its size, kicked on its
+  // way so it goes past full size and settles.
+  static const double navPillStartScale = 0.3;
+  static const double navIconStartScale = 0.65;
+  static const double navIconPopKick = 6;
 }

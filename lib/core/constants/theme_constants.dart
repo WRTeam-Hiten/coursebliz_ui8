@@ -55,6 +55,15 @@ class ThemeConstants {
   // their own height and the area between them takes the rest.
   static const double sheetHeight = 520;
 
+  // The dimming behind an open sheet, at full strength once it has risen. It
+  // thins out as the sheet is dragged down.
+  static const double sheetScrimAlpha = 0.54;
+  // A sheet dragged down past this share of its height, or flicked down faster
+  // than this many logical pixels a second, goes on to close; otherwise it
+  // springs back up.
+  static const double sheetCloseDragShare = 0.35;
+  static const double sheetCloseFlingSpeed = 650;
+
   // Figma's "Shadow - L", mirrored above the bottom action (blur 42 is
   // already Flutter's blurRadius).
   static const double sheetShadowAlpha = 0.04;
@@ -63,7 +72,15 @@ class ThemeConstants {
 
   // ── Motion ──
   static const Duration pageTransitionDuration = Duration(milliseconds: 350);
-  static const Duration entranceDuration = Duration(milliseconds: 400);
+
+  // A page that has another opened over it shrinks to this share of its size
+  // and dims by this much, and the page opening over it casts this shadow on
+  // its leading edge. (Springs: see SpringConstants.)
+  static const double pageBehindScale = 0.94;
+  static const double pageBehindDimAlpha = 0.22;
+  static const double pageShadowAlpha = 0.14;
+  static const double pageShadowOffset = 8;
+  static const double pageShadowBlur = 24;
   static const Duration selectionDuration = Duration(milliseconds: 200);
   static const Curve selectionCurve = Curves.easeInOut;
   // A section opening or closing, and the chevron that turns with it: one
@@ -71,7 +88,31 @@ class ThemeConstants {
   static const Duration expandDuration = Duration(milliseconds: 300);
   static const Curve expandCurve = Curves.easeInOutCubic;
   static const Curve entranceCurve = Curves.easeOutCubic;
-  static const double entranceOffset = 16;
+
+  // ── Entrance (springs: see SpringConstants) ──
+  // A section rises this far into place while it fades in. Sections that appear
+  // in the same frame (a screen opening) start this long after the one before,
+  // up to this many steps, so the screen fills in from the top down.
+  static const double entranceOffset = 30;
+  static const Duration entranceStagger = Duration(milliseconds: 75);
+  static const int entranceStaggerSteps = 5;
+
+  // A progress bar fills from empty on a slow spring when it first appears,
+  // and the figure beside it counts up with it. Bars that appear together
+  // start one after another; with a screen that is still opening they wait for
+  // it first.
+  static const Duration fillScreenDelay = Duration(milliseconds: 200);
+  static const Duration fillStagger = Duration(milliseconds: 130);
+  static const int fillStaggerSteps = 4;
+
+  // Cards that pop in (the filter sheet's) start small and are kicked, so they
+  // grow past full size and settle. When they appear with a sheet they wait
+  // for it to rise first, then each follows the one before.
+  static const double popStartScale = 0.5;
+  static const double popKick = 3;
+  static const Duration popSheetDelay = Duration(milliseconds: 160);
+  static const Duration popStagger = Duration(milliseconds: 45);
+  static const int popStaggerSteps = 5;
 
   // ── Press feedback (springs: see SpringConstants) ──
   // A pressed button squeezes to this share of its size and springs back with

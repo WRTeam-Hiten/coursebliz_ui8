@@ -167,6 +167,7 @@
   "checkout_tax": "State Text (USDT)",
   "checkout_grand_total": "Grand Total",
   "checkout_pay_now": "Pay Now",
+  "checkout_paid": "Paid",
   "my_course_note": "Note",
   "my_course_playing_now": "Playing Now",
   "my_course_up_next": "Up-Next",

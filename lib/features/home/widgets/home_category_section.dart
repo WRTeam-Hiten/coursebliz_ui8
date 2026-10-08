@@ -3,12 +3,20 @@
 // White panel: "Start your learning" heading > swipeable pages of a 3x2
 // category grid (sliding edge to edge) > page-dot indicator that follows the
 // page.
+//
+// The page settles on a lively spring that carries the speed of the flick, the
+// pages next to the one in view are a little smaller and fainter and grow to
+// full as they come in, and the dots stretch and shrink with the finger rather
+// than after it. A phone set to reduce motion keeps the calm snap.
 // ────────────────────────────────────────────────────────────────
+import 'dart:ui' show lerpDouble;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/page_stride_scroll_physics.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/spring_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../constants/home_constants.dart';
@@ -48,9 +56,15 @@ class _CategoryPager extends StatefulWidget {
 
 class _CategoryPagerState extends State<_CategoryPager> {
   final ScrollController _controller = ScrollController();
-  final ValueNotifier<int> _page = ValueNotifier(0);
+  // Where the scroll is, in pages: 1.5 is half way from the second page to the
+  // third.
+  final ValueNotifier<double> _position = ValueNotifier(0);
   double _stride = 0;
-  late final _physics = PageStrideScrollPhysics(stride: () => _stride);
+  bool _reduceMotion = false;
+  late final _physics = PageStrideScrollPhysics(
+    stride: () => _stride,
+    snapSpring: () => _reduceMotion ? null : SpringConstants.spatialDefault,
+  );
 
   @override
   void initState() {
@@ -61,7 +75,7 @@ class _CategoryPagerState extends State<_CategoryPager> {
   @override
   void dispose() {
     _controller.dispose();
-    _page.dispose();
+    _position.dispose();
     super.dispose();
   }
 
@@ -74,7 +88,7 @@ class _CategoryPagerState extends State<_CategoryPager> {
       position.minScrollExtent,
       position.maxScrollExtent,
     );
-    _page.value = (offset / _stride).round();
+    _position.value = offset / _stride;
   }
 
   // A page plus its gap is one stride, so when that changes (rotation, split
@@ -85,12 +99,15 @@ class _CategoryPagerState extends State<_CategoryPager> {
     _stride = stride;
     if (previousStride == 0 || previousStride == stride) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_controller.hasClients) _controller.jumpTo(_page.value * stride);
+      if (_controller.hasClients) {
+        _controller.jumpTo(_position.value.round() * stride);
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
     final categories = widget.categories;
     final pages = <List<HomeCategory>>[
       for (
@@ -112,10 +129,10 @@ class _CategoryPagerState extends State<_CategoryPager> {
           onStrideChanged: _keepPageAligned,
         ),
         if (pages.length > 1)
-          ValueListenableBuilder<int>(
-            valueListenable: _page,
-            builder: (context, page, _) =>
-                _PageIndicator(count: pages.length, current: page),
+          ValueListenableBuilder<double>(
+            valueListenable: _position,
+            builder: (context, position, _) =>
+                _PageIndicator(count: pages.length, position: position),
           ),
       ],
     );
@@ -216,17 +233,61 @@ class _CategoryGrid extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: inset,
             children: [
-              for (final page in pages)
+              for (final (index, page) in pages.indexed)
                 SizedBox(
                   width: pageWidth,
-                  child: _CategoryPage(
-                    categories: page,
-                    gap: gap,
-                    tilePadding: tilePadding,
-                    titleHeight: titleHeight,
+                  child: _PageDepth(
+                    controller: controller,
+                    stride: stride,
+                    index: index,
+                    child: _CategoryPage(
+                      categories: page,
+                      gap: gap,
+                      tilePadding: tilePadding,
+                      titleHeight: titleHeight,
+                    ),
                   ),
                 ),
             ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// Shrinks and fades page [index] by how far it is from the page in view, so a
+// page eases to full size as it slides in and the one leaving eases away. It
+// follows the scroll itself, so it moves with the finger and with the settle.
+class _PageDepth extends StatelessWidget {
+  const _PageDepth({
+    required this.controller,
+    required this.stride,
+    required this.index,
+    required this.child,
+  });
+
+  final ScrollController controller;
+  final double stride;
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: controller,
+      child: child,
+      builder: (context, child) {
+        final position = controller.hasClients && stride > 0
+            ? controller.offset / stride
+            : 0.0;
+        final away = (position - index).abs().clamp(0.0, 1.0);
+
+        return Opacity(
+          opacity: lerpDouble(1, HomeConstants.categoryFarPageOpacity, away)!,
+          child: Transform.scale(
+            scale: lerpDouble(1, HomeConstants.categoryFarPageScale, away)!,
+            child: child,
           ),
         );
       },
@@ -328,12 +389,14 @@ class _CategoryTile extends StatelessWidget {
 }
 
 // Figma's pager: the current page's dot is wide and dark, the others small
-// and light. One dot per page; the change between them eases.
+// and light. One dot per page. Each dot stretches to its wide form as the
+// scroll [position] (in pages) comes up to its page and shrinks as it leaves,
+// so a swipe is followed by the dots from the first pixel.
 class _PageIndicator extends StatelessWidget {
-  const _PageIndicator({required this.count, required this.current});
+  const _PageIndicator({required this.count, required this.position});
 
   final int count;
-  final int current;
+  final double position;
 
   @override
   Widget build(BuildContext context) {
@@ -342,30 +405,33 @@ class _PageIndicator extends StatelessWidget {
       spacing: ThemeConstants.spacing6,
       children: [
         for (var page = 0; page < count; page++)
-          _Dot(isActive: page == current),
+          _Dot(amount: 1 - (position - page).abs().clamp(0.0, 1.0)),
       ],
     );
   }
 }
 
+// [amount] is 1 for the page in view and 0 for a page a whole page away.
 class _Dot extends StatelessWidget {
-  const _Dot({required this.isActive});
+  const _Dot({required this.amount});
 
-  final bool isActive;
+  final double amount;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final color = isActive
-        ? colorScheme.onSurface
-        : colorScheme.surfaceContainerHigh;
+    final color = Color.lerp(
+      colorScheme.surfaceContainerHigh,
+      colorScheme.onSurface,
+      amount,
+    )!;
 
-    return AnimatedContainer(
-      duration: ThemeConstants.selectionDuration,
-      curve: ThemeConstants.selectionCurve,
-      width: isActive
-          ? HomeConstants.dotActiveWidth
-          : HomeConstants.dotIdleWidth,
+    return Container(
+      width: lerpDouble(
+        HomeConstants.dotIdleWidth,
+        HomeConstants.dotActiveWidth,
+        amount,
+      ),
       height: HomeConstants.dotHeight,
       decoration: BoxDecoration(
         color: color.withValues(alpha: HomeConstants.dotAlpha),

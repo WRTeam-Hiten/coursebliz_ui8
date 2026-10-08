@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/sheet_frame.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -24,11 +25,7 @@ class SystemLanguageSheet extends StatelessWidget {
       SystemLanguageRepository();
 
   static void show() {
-    Get.bottomSheet(
-      const SystemLanguageSheet(),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
+    SpringBottomSheet.show(const SystemLanguageSheet());
   }
 
   @override

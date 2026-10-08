@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_fill.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -122,31 +123,40 @@ class _BarRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final warning = context.appColorExtension;
 
-    return Row(
-      spacing: ThemeConstants.spacing6,
-      children: [
-        Text(
-          '${bar.stars}',
-          style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurface),
-        ),
-        Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: warning.warningContainer,
-              borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
-            ),
-            child: SizedBox(
-              height: CourseDetailsConstants.ratingBarHeight,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FractionallySizedBox(
-                  widthFactor: bar.fill,
-                  heightFactor: 1,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: warning.warning,
-                      borderRadius: BorderRadius.circular(
-                        ThemeConstants.radiusPill,
+    // The bar fills from empty and its percentage counts up with it. The
+    // percentage keeps the room its final figure needs, so the bar's length
+    // does not change as the digits do.
+    final percentStyle = textTheme.labelSmall?.copyWith(
+      color: colorScheme.onSurfaceVariant,
+    );
+
+    return SpringFill(
+      builder: (context, fill) => Row(
+        spacing: ThemeConstants.spacing6,
+        children: [
+          Text(
+            '${bar.stars}',
+            style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurface),
+          ),
+          Expanded(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: warning.warningContainer,
+                borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
+              ),
+              child: SizedBox(
+                height: CourseDetailsConstants.ratingBarHeight,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FractionallySizedBox(
+                    widthFactor: (bar.fill * fill).clamp(0.0, 1.0),
+                    heightFactor: 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: warning.warning,
+                        borderRadius: BorderRadius.circular(
+                          ThemeConstants.radiusPill,
+                        ),
                       ),
                     ),
                   ),
@@ -154,14 +164,26 @@ class _BarRow extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        Text(
-          NumberFormatters.percent(bar.percent),
-          style: textTheme.labelSmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
+          Stack(
+            alignment: AlignmentDirectional.centerEnd,
+            children: [
+              Opacity(
+                opacity: 0,
+                child: Text(
+                  NumberFormatters.percent(bar.percent),
+                  style: percentStyle,
+                ),
+              ),
+              Text(
+                NumberFormatters.percent(
+                  (bar.percent * fill).round().clamp(0, bar.percent),
+                ),
+                style: percentStyle,
+              ),
+            ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -5,18 +5,31 @@
 // The stride is read through a getter, not copied in: a scroll position keeps
 // the physics it was created with until the physics' type changes, so a
 // copied number would go stale when the layout width does.
+//
+// `snapSpring`, also read through a getter, is the spring the page settles on
+// after a drag or a fling (null keeps the default one), carrying the speed the
+// finger let go at.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/widgets.dart';
 
 class PageStrideScrollPhysics extends ScrollPhysics {
-  const PageStrideScrollPhysics({required this.stride, super.parent});
+  const PageStrideScrollPhysics({
+    required this.stride,
+    this.snapSpring,
+    super.parent,
+  });
 
   final ValueGetter<double> stride;
+  final ValueGetter<SpringDescription?>? snapSpring;
+
+  @override
+  SpringDescription get spring => snapSpring?.call() ?? super.spring;
 
   @override
   PageStrideScrollPhysics applyTo(ScrollPhysics? ancestor) {
     return PageStrideScrollPhysics(
       stride: stride,
+      snapSpring: snapSpring,
       parent: buildParent(ancestor),
     );
   }

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/hairline.dart';
+import '../../../commons/widgets/spring_fill.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -170,13 +171,16 @@ class _GoalBar extends StatelessWidget {
       ),
       child: SizedBox(
         height: MyStreakConstants.goalBarHeight,
-        child: FractionallySizedBox(
-          alignment: AlignmentDirectional.centerStart,
-          widthFactor: goal.progress,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colorScheme.primary,
-              borderRadius: pill,
+        // Fills from empty to the goal's progress when the card appears.
+        child: SpringFill(
+          builder: (context, fill) => FractionallySizedBox(
+            alignment: AlignmentDirectional.centerStart,
+            widthFactor: (goal.progress * fill).clamp(0.0, 1.0),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colorScheme.primary,
+                borderRadius: pill,
+              ),
             ),
           ),
         ),

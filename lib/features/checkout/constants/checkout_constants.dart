@@ -40,8 +40,18 @@ class CheckoutConstants {
 
   // Share of the track the indicator must reach for a release to confirm.
   static const double slideCompleteThreshold = 0.85;
-  static const Duration slideSettleDuration = Duration(milliseconds: 250);
 
-  // How long the indicator rests at the end before sliding back.
-  static const Duration slideResetDelay = Duration(milliseconds: 800);
+  // How long the indicator rests at the end, the track filled and "Paid" shown,
+  // before sliding back.
+  static const Duration slideResetDelay = Duration(milliseconds: 1500);
+
+  // The "Pay Now" label fades this many times faster than the indicator moves,
+  // so it is gone before the indicator reaches it.
+  static const double slideLabelFadeSpeed = 1.6;
+  // The fill is clear until the indicator has moved this fraction of the track
+  // out, 1 / this, and then fades up.
+  static const double slideFillFadeSpeed = 8;
+  // The check starts at this share of its size and grows as the arrow gives
+  // way to it.
+  static const double slideCheckStartScale = 0.6;
 }

@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/info_field.dart';
 import '../../../commons/widgets/sheet_frame.dart';
 import '../../../core/constants/label_keys.dart';
@@ -24,11 +25,7 @@ class BillingDetailsSheet extends StatelessWidget {
   static const CheckoutRepository _repository = CheckoutRepository();
 
   static void show() {
-    Get.bottomSheet(
-      const BillingDetailsSheet(),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
+    SpringBottomSheet.show(const BillingDetailsSheet());
   }
 
   @override

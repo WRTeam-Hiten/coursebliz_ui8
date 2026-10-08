@@ -3,7 +3,10 @@
 // Figma's full-screen "My Streak" on the brand blue: the moment the day's
 // streak is earned. A white round back button on top, the big flame with
 // "23 Day's Streak" and the week in a white card centered in the page, and the
-// black "Continue Learning" pill at the bottom. Drawn static, as in Figma.
+// black "Continue Learning" pill at the bottom. Drawn as in Figma, once its
+// pieces have played in: the flame pops, the count ticks over from the day
+// before, the week's days check in one by one and the pill rises last (see
+// StreakCelebrationMotion).
 // ────────────────────────────────────────────────────────────────
 import 'dart:math' as math;
 
@@ -11,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
@@ -27,6 +29,7 @@ import '../models/my_streak.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_streak_info.dart';
 import '../widgets/my_streak_week.dart';
+import '../widgets/streak_celebration_motion.dart';
 
 class StreakCelebrationScreen extends StatelessWidget {
   const StreakCelebrationScreen({super.key});
@@ -120,13 +123,14 @@ class _Body extends StatelessWidget {
                 end: ThemeConstants.spacing16,
                 bottom: ThemeConstants.spacing16 + bottomInset,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: ThemeConstants.spacing14,
-                children: [
-                  Expanded(
-                    child: Center(
-                      child: FadeSlideIn(
+              child: StreakCelebrationStage(
+                kept: [for (final day in streak.week) day.isDone],
+                builder: (context, motion) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: ThemeConstants.spacing14,
+                  children: [
+                    Expanded(
+                      child: Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -141,32 +145,46 @@ class _Body extends StatelessWidget {
                                 alpha:
                                     MyStreakConstants.celebrationMessageAlpha,
                               ),
+                              motion: motion,
                             ),
-                            HomeCard(
-                              padding: const EdgeInsetsDirectional.all(
-                                ThemeConstants.spacing16,
-                              ),
-                              child: MyStreakWeek(
-                                days: streak.week,
-                                labelGap: ThemeConstants.spacing4,
+                            Opacity(
+                              opacity: motion.weekFade.clamp(0.0, 1.0),
+                              child: Transform.translate(
+                                offset: Offset(0, motion.weekRise),
+                                child: HomeCard(
+                                  padding: const EdgeInsetsDirectional.all(
+                                    ThemeConstants.spacing16,
+                                  ),
+                                  child: MyStreakWeek(
+                                    days: streak.week,
+                                    labelGap: ThemeConstants.spacing4,
+                                    motion: motion,
+                                  ),
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  ),
-                  CourseDetailsPill(
-                    label: LabelKeys.myStreakContinueLearning.tr,
-                    color: colorScheme.inverseSurface,
-                    labelColor: colorScheme.onInverseSurface,
-                    trailing: HomeSvgIcon(
-                      AssetsConstants.homeArrowRight,
-                      size: ThemeConstants.iconSize20,
-                      color: colorScheme.onInverseSurface,
+                    Opacity(
+                      opacity: motion.buttonFade.clamp(0.0, 1.0),
+                      child: Transform.translate(
+                        offset: Offset(0, motion.buttonRise),
+                        child: CourseDetailsPill(
+                          label: LabelKeys.myStreakContinueLearning.tr,
+                          color: colorScheme.inverseSurface,
+                          labelColor: colorScheme.onInverseSurface,
+                          trailing: HomeSvgIcon(
+                            AssetsConstants.homeArrowRight,
+                            size: ThemeConstants.iconSize20,
+                            color: colorScheme.onInverseSurface,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
