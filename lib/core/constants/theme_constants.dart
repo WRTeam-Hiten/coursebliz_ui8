@@ -151,4 +151,48 @@ class ThemeConstants {
   static const double heartBurstRadius = 14;
   static const double heartBurstDotSize = 4;
   static const double heartBurstEndScale = 0.5;
+
+  // ── Theme wave ──
+  // Switching the theme pours the new one out of the Dark Mode switch: a drop
+  // of it that grows into a wavy blob, a thin brand-colored film running just
+  // ahead of its edge, until it has covered the screen.
+  static const Duration themeWaveDuration = Duration(milliseconds: 900);
+  // Slow to leave the switch, quick across the screen, long to settle.
+  static const Curve themeWaveSpread = Cubic(0.5, 0, 0.18, 1);
+  // The drop starts as big as the switch is tall (Figma's toggle is 22).
+  static const double themeWaveStartRadius = 11;
+  // How far past the farthest corner the edge ends up, so the ripples there
+  // are off screen too.
+  static const double themeWaveEndMargin = 34;
+  // The edge is drawn with this many points.
+  static const int themeWavePoints = 110;
+  // The ripples in the edge swell then flatten (`sin(pi * progress^bell)`) up
+  // to this many logical pixels, never more than this share of the radius so a
+  // small drop stays round. The finer ripples only show once the radius is
+  // past `themeWaveFineFrom`, fully by `themeWaveFineFrom + themeWaveFineSpan`.
+  static const double themeWaveRipple = 38;
+  static const double themeWaveRippleBell = 0.6;
+  static const double themeWaveRippleShare = 0.16;
+  static const double themeWaveFineFrom = 40;
+  static const double themeWaveFineSpan = 200;
+  // The ripples, each a travelling sine around the edge: lobes around the
+  // circle, share of the ripple, how fast it travels (radians per second,
+  // negative runs the other way), where it starts, and whether it is one of
+  // the fine ones.
+  static const List<
+    ({int lobes, double weight, double speed, double phase, bool fine})
+  >
+  themeWaveRipples = [
+    (lobes: 4, weight: 0.5, speed: 5.2, phase: 0, fine: false),
+    (lobes: 7, weight: 0.36, speed: -7.6, phase: 1.3, fine: true),
+    (lobes: 11, weight: 0.26, speed: 9.4, phase: 2.1, fine: true),
+  ];
+  // The film's width, in logical pixels at most, swelling then thinning the
+  // same way, and rippling a little itself so it is not a ring.
+  static const double themeWaveFilm = 17;
+  static const double themeWaveFilmBell = 0.45;
+  static const double themeWaveFilmBase = 0.65;
+  static const double themeWaveFilmRipple = 0.35;
+  static const int themeWaveFilmLobes = 3;
+  static const double themeWaveFilmSpeed = 4.2;
 }

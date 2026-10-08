@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'commons/widgets/theme_wave.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_brand.dart';
@@ -22,12 +23,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Every Figma screen is built on the Boby brand mode.
+    final light = AppTheme.light(AppBrand.boby);
+    final dark = AppTheme.dark(AppBrand.boby);
+
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      // Every Figma screen is built on the Boby brand mode.
-      theme: AppTheme.light(AppBrand.boby),
-      darkTheme: AppTheme.dark(AppBrand.boby),
+      theme: light,
+      darkTheme: dark,
       themeMode: ThemeMode.system,
+      // Switching the theme pours the new one out of the Dark Mode switch.
+      builder: (context, child) => ThemeWave(
+        light: light,
+        dark: dark,
+        child: child ?? const SizedBox.shrink(),
+      ),
       initialBinding: BindingsBuilder(() {
         Get.put(FavoritesController(), permanent: true);
       }),

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/hairline.dart';
+import '../../../commons/widgets/theme_wave.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_svg_icon.dart';
@@ -113,6 +114,17 @@ class _ThemeMenuRowState extends State<_ThemeMenuRow> {
   // Where the finger went down; null while no finger is down.
   Offset? _downAt;
 
+  // The switch, whose center the new theme spreads from.
+  final GlobalKey _switchKey = GlobalKey();
+
+  void _toggleTheme() {
+    final box = _switchKey.currentContext?.findRenderObject() as RenderBox?;
+    ThemeWave.toggle(
+      context,
+      origin: box?.localToGlobal(box.size.center(Offset.zero)),
+    );
+  }
+
   void _setPressed(Offset? downAt) {
     if ((downAt == null) == (_downAt == null)) return;
     setState(() => _downAt = downAt);
@@ -137,10 +149,11 @@ class _ThemeMenuRowState extends State<_ThemeMenuRow> {
           toggled: dark,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => ProfileThemeSwitch.toggle(context),
+            onTap: _toggleTheme,
             child: _MenuRow(
               item: widget.item,
               trailing: ProfileThemeSwitch(
+                key: _switchKey,
                 dark: dark,
                 pressed: _downAt != null,
               ),

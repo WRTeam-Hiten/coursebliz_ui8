@@ -12,15 +12,16 @@
 // follow on a calmer one, and while the row is held (`pressed`) the thumb
 // stretches wider under the finger and shrinks back on letting go.
 //
-// The switch only displays the state; the Dark Mode row takes the tap (see
-// `toggle`), which flips the whole app between the light and dark themes:
-// Get.changeThemeMode swaps GetMaterialApp's ThemeMode, and every screen
-// rebuilds with the other scheme.
+// The switch only displays the state; the Dark Mode row takes the tap, which
+// flips the whole app between the light and dark themes (ThemeWave pours the
+// new one out of this switch): GetMaterialApp's ThemeMode is swapped, and every
+// screen rebuilds with the other scheme.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/utils/spring_animation.dart';
+import '../../../commons/widgets/theme_wave.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/spring_constants.dart';
 import '../constants/profile_constants.dart';
@@ -38,21 +39,8 @@ class ProfileThemeSwitch extends StatefulWidget {
   final bool pressed;
 
   // Whether the app is on, or is switching to, its dark theme (whatever chose
-  // it: the phone's setting or this switch). Reads the mode GetX was given, not
-  // Theme.brightness, which only flips halfway through the theme's 200ms fade
-  // and would leave the thumb waiting for it.
-  static bool isDark(BuildContext context) {
-    return switch (Get.rootController.themeMode ?? ThemeMode.system) {
-      ThemeMode.dark => true,
-      ThemeMode.light => false,
-      ThemeMode.system =>
-        MediaQuery.platformBrightnessOf(context) == Brightness.dark,
-    };
-  }
-
-  // Switches the whole app to the other theme.
-  static void toggle(BuildContext context) =>
-      Get.changeThemeMode(isDark(context) ? ThemeMode.light : ThemeMode.dark);
+  // it: the phone's setting or this switch), as the app's theme wave reads it.
+  static bool isDark(BuildContext context) => ThemeWave.isDark(context);
 
   @override
   State<ProfileThemeSwitch> createState() => _ProfileThemeSwitchState();
