@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/color_tokens.dart';
@@ -80,13 +81,18 @@ class _SplashScreenState extends State<SplashScreen> {
                 ],
               ),
             ),
-            // ── Footer ──
-            Positioned(
-              left: 0,
-              right: 0,
+            // ── Footer (lifted clear of the home indicator / nav bar) ──
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  ThemeConstants.spacing16,
+                  ThemeConstants.spacing16,
+                  ThemeConstants.spacing16,
+                  ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
+                ),
                 child: Center(
                   child: Text(
                     LabelKeys.splashFooterCredit.tr,
