@@ -12,6 +12,7 @@ import '../../../commons/widgets/auth_logo.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/color_tokens.dart';
+import '../../home/widgets/home_content_width.dart';
 
 // Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
 // brand mode, not the app's default brand — see login_screen.dart.
@@ -146,40 +147,42 @@ class ResetLinkSentScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: short
-              // The logo and the button take the left, and the card scrolls on
-              // its own beside them.
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Expanded(child: Center(child: logo)),
-                          mailButton,
-                        ],
-                      ),
-                    ),
-                    Expanded(child: SingleChildScrollView(child: card)),
-                  ],
-                )
-              : Column(
-                  children: [
-                    // ── Scrollable content ──
-                    Expanded(
-                      child: SingleChildScrollView(
+        child: HomeContentWidth(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: short
+                // The logo and the button take the left, and the card scrolls on
+                // its own beside them.
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 16,
+                    children: [
+                      Expanded(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [logo, const SizedBox(height: 12), card],
+                          children: [
+                            Expanded(child: Center(child: logo)),
+                            mailButton,
+                          ],
                         ),
                       ),
-                    ),
-                    mailButton,
-                  ],
-                ),
+                      Expanded(child: SingleChildScrollView(child: card)),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      // ── Scrollable content ──
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [logo, const SizedBox(height: 12), card],
+                          ),
+                        ),
+                      ),
+                      mailButton,
+                    ],
+                  ),
+          ),
         ),
       ),
     );

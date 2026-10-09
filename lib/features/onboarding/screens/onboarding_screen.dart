@@ -230,10 +230,13 @@ class _OnboardingPage extends StatelessWidget {
         ],
       );
     }
+    // The illustration is as wide as the slide, but gives up height to the
+    // texts on a small phone, a large text size or a tablet on its side, where
+    // a full-width square would not fit above them.
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        AspectRatio(aspectRatio: 1, child: illustration),
+        Flexible(child: AspectRatio(aspectRatio: 1, child: illustration)),
         texts,
       ],
     );

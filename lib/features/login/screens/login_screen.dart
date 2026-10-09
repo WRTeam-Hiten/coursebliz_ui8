@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/auth_logo.dart';
 import '../../../commons/widgets/input_field_icons.dart';
+import '../../../commons/widgets/scale_down_to_width.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -20,6 +21,7 @@ import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../widgets/forgot_password_sheet.dart';
+import '../../home/widgets/home_content_width.dart';
 
 // Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
 // brand mode, not the app's default brand — see splash_screen.dart.
@@ -137,54 +139,62 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              GestureDetector(
-                onTap: () => setState(() => _rememberMe = !_rememberMe),
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: _rememberMe
-                        ? colorScheme.primary
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(7),
-                    border: Border.all(
-                      color: _rememberMe
-                          ? colorScheme.primary
-                          : colorScheme.onSurfaceVariant,
-                      width: 1.5,
+          // Scales down to the card's width on a narrow phone or at a large
+          // text size, rather than running off its edge.
+          ScaleDownToWidth(
+            child: IntrinsicWidth(
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => setState(() => _rememberMe = !_rememberMe),
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: _rememberMe
+                            ? colorScheme.primary
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(7),
+                        border: Border.all(
+                          color: _rememberMe
+                              ? colorScheme.primary
+                              : colorScheme.onSurfaceVariant,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: _rememberMe
+                          ? Icon(
+                              Icons.check_rounded,
+                              size: 16,
+                              color: colorScheme.onPrimary,
+                            )
+                          : null,
                     ),
                   ),
-                  child: _rememberMe
-                      ? Icon(
-                          Icons.check_rounded,
-                          size: 16,
-                          color: colorScheme.onPrimary,
-                        )
-                      : null,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                LabelKeys.loginRememberMe.tr,
-                style: textTheme.labelLarge?.copyWith(
-                  color: colorScheme.onSurface,
-                ),
-              ),
-              const Spacer(),
-              GestureDetector(
-                onTap: () => ForgotPasswordSheet.show(context),
-                child: Text(
-                  LabelKeys.loginForgetPassword.tr,
-                  style: textTheme.labelLarge?.copyWith(
-                    color: colorScheme.primary,
-                    decoration: TextDecoration.underline,
-                    decorationColor: colorScheme.primary,
+                  const SizedBox(width: 8),
+                  Text(
+                    LabelKeys.loginRememberMe.tr,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: colorScheme.onSurface,
+                    ),
                   ),
-                ),
+                  const Spacer(),
+                  // Keeps the two labels apart when the row has to scale down.
+                  const SizedBox(width: 12),
+                  GestureDetector(
+                    onTap: () => ForgotPasswordSheet.show(context),
+                    child: Text(
+                      LabelKeys.loginForgetPassword.tr,
+                      style: textTheme.labelLarge?.copyWith(
+                        color: colorScheme.primary,
+                        decoration: TextDecoration.underline,
+                        decorationColor: colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
           const SizedBox(height: 16),
           // ── Login Now (white when empty, fills once email & password are entered) ──
@@ -307,41 +317,43 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: ScreenSize.isShort(context)
-              // A short screen (a phone on its side) has no height for the logo
-              // above the card: the logo and the skip button take the left,
-              // and the card scrolls on its own beside them.
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Expanded(child: Center(child: logo)),
-                          skipButton,
-                        ],
-                      ),
-                    ),
-                    Expanded(child: SingleChildScrollView(child: card)),
-                  ],
-                )
-              : Column(
-                  children: [
-                    // ── Scrollable content ──
-                    Expanded(
-                      child: SingleChildScrollView(
+        child: HomeContentWidth(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: ScreenSize.isShort(context)
+                // A short screen (a phone on its side) has no height for the logo
+                // above the card: the logo and the skip button take the left,
+                // and the card scrolls on its own beside them.
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 16,
+                    children: [
+                      Expanded(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [logo, card],
+                          children: [
+                            Expanded(child: Center(child: logo)),
+                            skipButton,
+                          ],
                         ),
                       ),
-                    ),
-                    skipButton,
-                  ],
-                ),
+                      Expanded(child: SingleChildScrollView(child: card)),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      // ── Scrollable content ──
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [logo, card],
+                          ),
+                        ),
+                      ),
+                      skipButton,
+                    ],
+                  ),
+          ),
         ),
       ),
     );

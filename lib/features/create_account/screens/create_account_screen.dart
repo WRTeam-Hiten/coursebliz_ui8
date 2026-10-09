@@ -16,6 +16,7 @@ import '../../../core/constants/label_keys.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../core/theme/color_tokens.dart';
+import '../../home/widgets/home_content_width.dart';
 
 // Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
 // brand mode, not the app's default brand — see login_screen.dart.
@@ -282,52 +283,54 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     return Scaffold(
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: ScreenSize.isShort(context)
-              // A short screen (a phone on its side) has no height for the logo
-              // above the card: the logo takes the left, and the card with the
-              // terms under it scrolls on its own beside it.
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
-                  children: [
-                    Expanded(child: Center(child: logo)),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: 24,
-                          children: [card, terms],
+        child: HomeContentWidth(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: ScreenSize.isShort(context)
+                // A short screen (a phone on its side) has no height for the logo
+                // above the card: the logo takes the left, and the card with the
+                // terms under it scrolls on its own beside it.
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 16,
+                    children: [
+                      Expanded(child: Center(child: logo)),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: 24,
+                            children: [card, terms],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                )
-              // Min-height column so the terms footer pins to the bottom like
-              // Figma, while still scrolling on short screens / with the keyboard.
-              : LayoutBuilder(
-                  builder: (context, constraints) => SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            logo,
-                            card,
-                            const SizedBox(height: 24),
-                            const Spacer(),
-                            terms,
-                            const SizedBox(height: 24),
-                          ],
+                    ],
+                  )
+                // Min-height column so the terms footer pins to the bottom like
+                // Figma, while still scrolling on short screens / with the keyboard.
+                : LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: constraints.maxHeight,
+                        ),
+                        child: IntrinsicHeight(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              logo,
+                              card,
+                              const SizedBox(height: 24),
+                              const Spacer(),
+                              terms,
+                              const SizedBox(height: 24),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
+          ),
         ),
       ),
     );

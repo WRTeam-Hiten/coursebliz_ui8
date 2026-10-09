@@ -2,6 +2,7 @@ import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'commons/widgets/theme_wave.dart';
@@ -51,11 +52,27 @@ class MyApp extends StatelessWidget {
       darkTheme: dark,
       themeMode: ThemeMode.system,
       // Switching the theme pours the new one out of the Dark Mode switch.
-      builder: (context, child) => ThemeWave(
-        light: light,
-        dark: dark,
-        child: child ?? const SizedBox.shrink(),
-      ),
+      builder: (context, child) {
+        // The status bar icons every screen starts with: dark on the light
+        // theme, light on the dark one. A screen that sets its own (Home, the
+        // splash, the video screens) overrides this; without it a screen would
+        // keep the icons the last one left, such as white on a white header.
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: isDark
+                ? Brightness.light
+                : Brightness.dark,
+            statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          ),
+          child: ThemeWave(
+            light: light,
+            dark: dark,
+            child: child ?? const SizedBox.shrink(),
+          ),
+        );
+      },
       initialBinding: BindingsBuilder(() {
         Get.put(FavoritesController(), permanent: true);
       }),
