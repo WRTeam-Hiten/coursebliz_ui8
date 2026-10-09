@@ -9,7 +9,9 @@
 // underneath, and the capture is painted over it with a growing hole in it:
 // through the hole is the live app in its new theme (so the switch itself keeps
 // moving on its springs), around it the old screen. Taps go straight through to
-// the app. A phone set to reduce motion changes the theme at once.
+// the app, and a tap on the switch while a wave is still spreading sends a new
+// one back from where that one has got to. A phone set to reduce motion changes
+// the theme at once.
 //
 // It also gives the app the theme it is switching to at once (an inner Theme
 // over MaterialApp's own, which fades between the two over 200ms and would show
@@ -78,9 +80,25 @@ class _ThemeWaveState extends State<ThemeWave>
   ui.Image? _image;
   Offset _origin = Offset.zero;
 
-  Future<void> _toggle(Offset globalOrigin) async {
-    // A tap while the wave is still spreading waits for it.
-    if (_image != null) return;
+  // Taps are taken one at a time: one that comes while the last tap's screenshot
+  // is still being taken waits for it, then flips the theme the app has by then.
+  Future<void> _queue = Future<void>.value();
+
+  @override
+  void initState() {
+    super.initState();
+    _wave.addStatusListener(_onWaveStatus);
+  }
+
+  // Every tap switches the theme, even one that lands while the wave of the last
+  // tap is still spreading (or has left the screen and is only finishing): it
+  // carries on from the screen as it looks at that moment.
+  void _toggle(Offset globalOrigin) {
+    _queue = _queue.then((_) => _spread(globalOrigin));
+  }
+
+  Future<void> _spread(Offset globalOrigin) async {
+    if (!mounted) return;
 
     final next = ThemeWave.isDark(context) ? ThemeMode.light : ThemeMode.dark;
     if (MediaQuery.disableAnimationsOf(context)) {
@@ -88,27 +106,34 @@ class _ThemeWaveState extends State<ThemeWave>
       return;
     }
 
+    // The screen as it is now, the wave of an earlier tap in it if one is still
+    // running.
     final image = await _capture();
     if (!mounted) {
       image?.dispose();
       return;
     }
-    if (image == null || _image != null) {
+    final box = context.findRenderObject();
+    if (image == null || box is! RenderBox) {
       image?.dispose();
       Get.changeThemeMode(next);
       return;
     }
 
+    final replaced = _image;
     setState(() {
       _image = image;
-      _origin = (context.findRenderObject()! as RenderBox).globalToLocal(
-        globalOrigin,
-      );
+      _origin = box.globalToLocal(globalOrigin);
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => replaced?.dispose());
     Get.changeThemeMode(next);
 
-    await _wave.forward(from: 0);
-    if (!mounted) return;
+    // From 0 again if a wave was running: the one it replaces never finishes.
+    _wave.forward(from: 0);
+  }
+
+  void _onWaveStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || !mounted) return;
     final done = _image;
     setState(() => _image = null);
     WidgetsBinding.instance.addPostFrameCallback((_) => done?.dispose());
@@ -138,24 +163,29 @@ class _ThemeWaveState extends State<ThemeWave>
     final data = ThemeWave.isDark(context) ? widget.dark : widget.light;
     final image = _image;
 
+    // The wave is inside the boundary that is captured, so a tap while it is
+    // spreading photographs the screen as it looks, wave and all.
     return Theme(
       data: data,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          RepaintBoundary(key: _boundaryKey, child: widget.child),
-          if (image != null)
-            IgnorePointer(
-              child: CustomPaint(
-                painter: _ThemeWavePainter(
-                  image: image,
-                  origin: _origin,
-                  wave: _wave,
-                  film: data.colorScheme.primary,
+      child: RepaintBoundary(
+        key: _boundaryKey,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            widget.child,
+            if (image != null)
+              IgnorePointer(
+                child: CustomPaint(
+                  painter: _ThemeWavePainter(
+                    image: image,
+                    origin: _origin,
+                    wave: _wave,
+                    film: data.colorScheme.primary,
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
