@@ -87,6 +87,7 @@ class ExploreRepository {
   List<HomeCourse> getCategoryCourses() => const [
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseIllustrations,
+      id: CourseIds.basicIllustrationsDesign,
       title: 'Basic of Illustrations Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,
@@ -96,6 +97,7 @@ class ExploreRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseFigma,
+      id: CourseIds.basicFigmaDesign,
       title: 'Basic of Figma Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,
@@ -105,6 +107,7 @@ class ExploreRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseLogo,
+      id: CourseIds.basicLogoDesign,
       title: 'Basic of Logo Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,

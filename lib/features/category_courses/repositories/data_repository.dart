@@ -5,6 +5,7 @@
 // models.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
+import '../../../core/constants/course_ids.dart';
 import '../../home/models/home_course.dart';
 
 class CategoryCoursesRepository {
@@ -23,6 +24,7 @@ class CategoryCoursesRepository {
   List<HomeCourse> getCourses() => const [
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseIllustrations,
+      id: CourseIds.basicIllustrationsDesign,
       title: 'Basic of Illustrations Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,
@@ -32,6 +34,7 @@ class CategoryCoursesRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseFigma,
+      id: CourseIds.basicFigmaDesign,
       title: 'Basic of Figma Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,
@@ -41,6 +44,7 @@ class CategoryCoursesRepository {
     ),
     HomeCourse(
       imageAsset: AssetsConstants.homeCourseLogo,
+      id: CourseIds.basicLogoDesign,
       title: 'Basic of Logo Design | Crash-Course',
       rating: 4.5,
       durationDays: 12,

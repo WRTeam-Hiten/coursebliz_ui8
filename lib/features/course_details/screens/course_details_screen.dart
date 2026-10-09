@@ -1,6 +1,7 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsScreen
-// What a Recommended course card (or Home's Keep it Up Start Learning) opens:
+// What a Recommended course card, an Explore course card (or Home's Keep it Up
+// Start Learning) opens:
 // the status-bar strip (which stays put), then a scrolling page of the course
 // cover and its cards — summary, stats, instructor, chapters, certificate,
 // outcomes, rating & reviews — with the Free Preview / Enroll Now bar fixed to

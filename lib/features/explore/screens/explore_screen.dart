@@ -232,7 +232,7 @@ class _RecommendedSection extends StatelessWidget {
 }
 
 // Figma's "Art & Design": a heading (its "View All" is hidden in the design)
-// 14 above the course cards.
+// 14 above the course cards, each of which opens its Course Details.
 class _CategorySection extends StatelessWidget {
   const _CategorySection({required this.title, required this.courses});
 
@@ -251,7 +251,7 @@ class _CategorySection extends StatelessWidget {
           spacing: ThemeConstants.spacing14,
           children: [
             HomeSectionHeading(title: title, showViewAll: false),
-            HomeCourseList(courses: courses),
+            HomeCourseList(courses: courses, opensDetails: true),
           ],
         ),
       ),

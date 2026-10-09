@@ -2,12 +2,16 @@
 // HomeCourseList
 // Course cards (thumbnail, rating/duration/students, price, like + Enroll
 // Now) — one column on phones, two on tablets. Shared by Home's course
-// section and the category course listing.
+// section, the category course listing and Explore. `opensDetails` makes the
+// whole card open the course's Course Details (Explore's); the buttons inside
+// still take their own taps.
 // ────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../constants/home_constants.dart';
 import '../models/home_course.dart';
 import 'home_card.dart';
@@ -17,9 +21,14 @@ import 'home_price_row.dart';
 import 'home_thumbnail.dart';
 
 class HomeCourseList extends StatelessWidget {
-  const HomeCourseList({super.key, required this.courses});
+  const HomeCourseList({
+    super.key,
+    required this.courses,
+    this.opensDetails = false,
+  });
 
   final List<HomeCourse> courses;
+  final bool opensDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +49,7 @@ class HomeCourseList extends StatelessWidget {
             for (final course in courses)
               SizedBox(
                 width: itemWidth,
-                child: _CourseCard(course: course),
+                child: _CourseCard(course: course, opensDetails: opensDetails),
               ),
           ],
         );
@@ -50,9 +59,10 @@ class HomeCourseList extends StatelessWidget {
 }
 
 class _CourseCard extends StatelessWidget {
-  const _CourseCard({required this.course});
+  const _CourseCard({required this.course, required this.opensDetails});
 
   final HomeCourse course;
+  final bool opensDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +83,9 @@ class _CourseCard extends StatelessWidget {
                 );
 
         return HomeCard(
+          onTap: opensDetails
+              ? () => Get.toNamed(AppRoutes.courseDetails, arguments: course)
+              : null,
           child: Row(
             spacing: ThemeConstants.spacing12,
             children: [

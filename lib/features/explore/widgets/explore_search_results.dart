@@ -40,7 +40,7 @@ class ExploreSearchResults extends StatelessWidget {
             spacing: ThemeConstants.spacing14,
             children: [
               HomeSectionHeading(title: heading, showViewAll: false),
-              HomeCourseList(courses: courses),
+              HomeCourseList(courses: courses, opensDetails: true),
             ],
           ),
         ),

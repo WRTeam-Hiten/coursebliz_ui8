@@ -1,9 +1,9 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsRepository
 // Dummy Course Details data. The first course is the content Figma draws;
-// the other three keep its shape with their own text and numbers. Swapping in
-// a real API only changes this file — the method keeps returning the same
-// model.
+// the others (Home's Recommended courses and Explore's Art & Design courses)
+// keep its shape with their own text and numbers. Swapping in a real API only
+// changes this file — the method keeps returning the same model.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/course_ids.dart';
@@ -383,6 +383,252 @@ class CourseDetailsRepository {
           daysAgo: 19,
           rating: 4,
           comment: 'Great layout and grid lessons',
+        ),
+      ],
+    ),
+    CourseIds.basicIllustrationsDesign: CourseDetails(
+      imageAsset: AssetsConstants.homeCourseIllustrations,
+      title: 'Basic of Illustrations Design | From Sketch to Digital Art',
+      rating: 4.5,
+      ratingsCount: 1800,
+      price: 39.99,
+      originalPrice: 60.99,
+      description:
+          'Start illustrating with confidence, from the first pencil sketch '
+          'to clean digital artwork with shape, color and line\n\n'
+          'This Course takes you through short, guided projects so every '
+          'lesson ends with a piece for your portfolio',
+      category: 'Illustration',
+      milestones: 5,
+      lectures: 28,
+      level: 'Beginner',
+      instructor: _smithJohnsen,
+      durationHours: 24,
+      chapters: [
+        CourseDetailsChapter(
+          title: 'Sketching and Shapes',
+          lectures: 8,
+          assessments: 2,
+          isLocked: false,
+        ),
+        CourseDetailsChapter(
+          title: 'Line, Color and Texture',
+          lectures: 9,
+          assessments: 2,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Characters and Scenes',
+          lectures: 7,
+          assessments: 3,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Finishing Your Artwork',
+          lectures: 4,
+          assessments: 2,
+          isLocked: true,
+        ),
+      ],
+      certificateTitle: 'Digital Illustrator',
+      outcomes: [
+        'Draw Confident Shapes and Lines',
+        'Color Palettes That Work Together',
+        'Finish Artwork Ready to Share',
+      ],
+      reviewsCount: 920,
+      ratingBars: [
+        CourseDetailsRatingBar(stars: 5, percent: 82, fill: 0.82),
+        CourseDetailsRatingBar(stars: 4, percent: 11, fill: 0.11),
+        CourseDetailsRatingBar(stars: 3, percent: 4, fill: 0.04),
+        CourseDetailsRatingBar(stars: 2, percent: 2, fill: 0.02),
+        CourseDetailsRatingBar(stars: 1, percent: 1, fill: 0.01),
+      ],
+      reviews: [
+        CourseDetailsReview(
+          reviewerName: 'Chloe Anderson',
+          avatarAsset: AssetsConstants.courseDetailsReviewer,
+          daysAgo: 5,
+          rating: 5,
+          comment: 'I finally drew something I am proud to post',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Daniel Brooks',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer2,
+          daysAgo: 14,
+          rating: 4,
+          comment: 'The character chapter was my favorite',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Grace Hall',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer3,
+          daysAgo: 27,
+          rating: 4,
+          comment: 'Clear steps and lovely examples',
+        ),
+      ],
+    ),
+    CourseIds.basicFigmaDesign: CourseDetails(
+      imageAsset: AssetsConstants.homeCourseFigma,
+      title: 'Basic of Figma Design | Interface Design for Beginners',
+      rating: 4.5,
+      ratingsCount: 2100,
+      price: 39.99,
+      originalPrice: 60.99,
+      description:
+          'Learn Figma from the ground up, from frames and auto layout to '
+          'components and a clickable prototype\n\n'
+          'This Course builds one small app screen by screen, so you pick up '
+          'the tools while you design something real',
+      category: 'UI/UX Design',
+      milestones: 6,
+      lectures: 30,
+      level: 'Beginner',
+      instructor: _markKevinson,
+      durationHours: 18,
+      chapters: [
+        CourseDetailsChapter(
+          title: 'Getting Around Figma',
+          lectures: 7,
+          assessments: 2,
+          isLocked: false,
+        ),
+        CourseDetailsChapter(
+          title: 'Frames and Auto Layout',
+          lectures: 8,
+          assessments: 2,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Components and Styles',
+          lectures: 8,
+          assessments: 3,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Prototyping and Sharing',
+          lectures: 7,
+          assessments: 2,
+          isLocked: true,
+        ),
+      ],
+      certificateTitle: 'Figma Designer',
+      outcomes: [
+        'Design Screens Faster in Figma',
+        'Build Reusable Components',
+        'Share Clickable Prototypes',
+      ],
+      reviewsCount: 1480,
+      ratingBars: [
+        CourseDetailsRatingBar(stars: 5, percent: 85, fill: 0.85),
+        CourseDetailsRatingBar(stars: 4, percent: 9, fill: 0.09),
+        CourseDetailsRatingBar(stars: 3, percent: 3, fill: 0.03),
+        CourseDetailsRatingBar(stars: 2, percent: 2, fill: 0.02),
+        CourseDetailsRatingBar(stars: 1, percent: 1, fill: 0.01),
+      ],
+      reviews: [
+        CourseDetailsReview(
+          reviewerName: 'Lucas Perez',
+          avatarAsset: AssetsConstants.courseDetailsReviewer,
+          daysAgo: 2,
+          rating: 5,
+          comment: 'Auto layout finally makes sense to me',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Emily Clarke',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer2,
+          daysAgo: 9,
+          rating: 5,
+          comment: 'Building one app through the course kept it fun',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Omar Haddad',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer3,
+          daysAgo: 21,
+          rating: 4,
+          comment: 'Great start before moving to the advance course',
+        ),
+      ],
+    ),
+    CourseIds.basicLogoDesign: CourseDetails(
+      imageAsset: AssetsConstants.homeCourseLogo,
+      title: 'Basic of Logo Design | Brand Marks That Last',
+      rating: 4.5,
+      ratingsCount: 1300,
+      price: 39.99,
+      originalPrice: 60.99,
+      description:
+          'Design simple, memorable logos, from the first idea and shape '
+          'study to a finished mark in every size\n\n'
+          'This Course shows how designers test, refine and present a logo '
+          'so a client can say yes',
+      category: 'Brand Design',
+      milestones: 4,
+      lectures: 22,
+      level: 'Beginner',
+      instructor: _smithJohnsen,
+      durationHours: 14,
+      chapters: [
+        CourseDetailsChapter(
+          title: 'What Makes a Good Logo',
+          lectures: 5,
+          assessments: 1,
+          isLocked: false,
+        ),
+        CourseDetailsChapter(
+          title: 'Shapes, Type and Color',
+          lectures: 7,
+          assessments: 2,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Sketching to Vector',
+          lectures: 6,
+          assessments: 2,
+          isLocked: true,
+        ),
+        CourseDetailsChapter(
+          title: 'Presenting Your Logo',
+          lectures: 4,
+          assessments: 2,
+          isLocked: true,
+        ),
+      ],
+      certificateTitle: 'Logo Designer',
+      outcomes: [
+        'Design Simple Memorable Marks',
+        'Pick Type and Color With Purpose',
+        'Present Logos to Clients',
+      ],
+      reviewsCount: 760,
+      ratingBars: [
+        CourseDetailsRatingBar(stars: 5, percent: 79, fill: 0.79),
+        CourseDetailsRatingBar(stars: 4, percent: 13, fill: 0.13),
+        CourseDetailsRatingBar(stars: 3, percent: 5, fill: 0.05),
+        CourseDetailsRatingBar(stars: 2, percent: 2, fill: 0.02),
+        CourseDetailsRatingBar(stars: 1, percent: 1, fill: 0.01),
+      ],
+      reviews: [
+        CourseDetailsReview(
+          reviewerName: 'Hannah Wright',
+          avatarAsset: AssetsConstants.courseDetailsReviewer,
+          daysAgo: 7,
+          rating: 5,
+          comment: 'Designed my first real logo in a weekend',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Ryan Scott',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer2,
+          daysAgo: 16,
+          rating: 4,
+          comment: 'The sketching to vector chapter was very practical',
+        ),
+        CourseDetailsReview(
+          reviewerName: 'Zara Khan',
+          avatarAsset: AssetsConstants.ratingsReviewsReviewer3,
+          daysAgo: 24,
+          rating: 4,
+          comment: 'Short, clear and easy to follow',
         ),
       ],
     ),
