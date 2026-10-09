@@ -46,3 +46,6 @@ app.*.map.json
 
 # Local tooling skills
 .agents/
+
+# Firebase Hosting deploy cache
+.firebase/
