@@ -19,6 +19,17 @@ Future<void> main() async {
     enabled: kIsWeb, // web: device preview; Android / iOS: normal app
     toolbar: const DevicePreviewToolbar(appName: 'Coursebliz'),
   );
+  // The browser reports a Mac's or phone's Reduce motion as "disable
+  // animations", which would switch every spring off in the preview, so the
+  // preview keeps animations on whatever the host asks for. Null off the web.
+  await DevicePreview.maybeController?.update(
+    (simulation) => simulation.copyWith(
+      accessibility: const SimulatedAccessibilityFeatures(
+        disableAnimations: false,
+        reduceMotion: false,
+      ),
+    ),
+  );
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await AppTranslations.load();
