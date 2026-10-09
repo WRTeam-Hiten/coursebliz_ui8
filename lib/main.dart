@@ -1,4 +1,6 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +14,11 @@ import 'features/favorite_courses/controllers/favorites_controller.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
+  // Installs its own binding, so it runs before ensureInitialized.
+  DevicePreview.enable(
+    enabled: kIsWeb, // web: device preview; Android / iOS: normal app
+    toolbar: const DevicePreviewToolbar(appName: 'Coursebliz'),
+  );
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await AppTranslations.load();

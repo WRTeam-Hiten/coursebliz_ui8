@@ -43,6 +43,11 @@ dependencies:
   get: ^4.7.3
   flutter_svg: ^2.2.1
   firebase_core: ^4.15.0
+  device_preview:
+    git:
+      url: https://github.com/wrteam-aayush/flutter_device_preview.git
+      ref: release/v3
+      path: device_preview
 
 dev_dependencies:
   flutter_test:
