@@ -316,15 +316,15 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: colorScheme.primaryFixed,
       body: SafeArea(
         child: HomeContentWidth(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: ScreenSize.isShort(context)
-                // A short screen (a phone on its side) has no height for the logo
-                // above the card: the logo and the skip button take the left,
-                // and the card scrolls on its own beside them.
-                ? Row(
+          child: ScreenSize.isShort(context)
+              // A short screen (a phone on its side) has no height for the logo
+              // above the card: the logo and the skip button take the left,
+              // and the card scrolls on its own beside them.
+              ? Padding(
+                  padding: const EdgeInsets.all(ThemeConstants.spacing16),
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 16,
+                    spacing: ThemeConstants.spacing16,
                     children: [
                       Expanded(
                         child: Column(
@@ -336,22 +336,36 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       Expanded(child: SingleChildScrollView(child: card)),
                     ],
-                  )
-                : Column(
-                    children: [
-                      // ── Scrollable content ──
-                      Expanded(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [logo, card],
-                          ),
+                  ),
+                )
+              // The skip button sits at the foot of the screen while there is
+              // room, and scrolls on under the card once the keyboard (or a
+              // small screen) takes it, instead of staying pinned and cutting
+              // the card off above it.
+              : LayoutBuilder(
+                  builder: (context, constraints) {
+                    const padding = EdgeInsets.all(ThemeConstants.spacing16);
+                    return SingleChildScrollView(
+                      padding: padding,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: constraints.maxHeight - padding.vertical,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [logo, card],
+                            ),
+                            skipButton,
+                          ],
                         ),
                       ),
-                      skipButton,
-                    ],
-                  ),
-          ),
+                    );
+                  },
+                ),
         ),
       ),
     );
