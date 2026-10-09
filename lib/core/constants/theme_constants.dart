@@ -156,7 +156,7 @@ class ThemeConstants {
   // Switching the theme pours the new one out of the Dark Mode switch: a drop
   // of it that grows into a wavy blob, a thin brand-colored film running just
   // ahead of its edge, until it has covered the screen.
-  static const Duration themeWaveDuration = Duration(milliseconds: 900);
+  static const Duration themeWaveDuration = Duration(milliseconds: 1100);
   // Slow to leave the switch, quick across the screen, long to settle.
   static const Curve themeWaveSpread = Cubic(0.5, 0, 0.18, 1);
   // The drop starts as big as the switch is tall (Figma's toggle is 22).
