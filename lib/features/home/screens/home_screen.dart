@@ -16,6 +16,7 @@ import '../repositories/data_repository.dart';
 import '../widgets/home_category_section.dart';
 import '../widgets/home_course_list_section.dart';
 import '../widgets/home_footer.dart';
+import '../widgets/home_icon_drop.dart';
 import '../widgets/home_instructor_section.dart';
 import '../widgets/home_recommended_section.dart';
 import '../widgets/home_running_course_section.dart';
@@ -30,51 +31,55 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // White status bar icons over the blue header.
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: Colors.transparent,
-        ),
-        child: HomeTabScaffold(
-          selected: HomeNavTab.home,
-          body: ListView(
-            // ListView pads itself for MediaQuery's top inset by default (to
-            // keep content clear of the status bar) — but HomeTopSection
-            // already draws its blue background behind the status bar and
-            // adds that same inset itself, so the default would double it.
-            // No bottom padding either: the bottom bar takes the system
-            // navigation inset, and the Scaffold removes it from the body.
-            padding: EdgeInsets.zero,
-            children: [
-              HomeTopSection(
-                user: _repository.getUser(),
-                featuredCourses: _repository.getFeaturedCourses(),
-              ),
-              FadeSlideIn(
-                child: HomeCategorySection(
-                  categories: _repository.getCategories(),
+    return HomeIconDropHost(
+      child: FigmaTextTheme(
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+          ),
+          child: HomeTabScaffold(
+            selected: HomeNavTab.home,
+            body: ListView(
+              // ListView pads itself for MediaQuery's top inset by default (to
+              // keep content clear of the status bar) — but HomeTopSection
+              // already draws its blue background behind the status bar and
+              // adds that same inset itself, so the default would double it.
+              // No bottom padding either: the bottom bar takes the system
+              // navigation inset, and the Scaffold removes it from the body.
+              padding: EdgeInsets.zero,
+              children: [
+                HomeTopSection(
+                  user: _repository.getUser(),
+                  featuredCourses: _repository.getFeaturedCourses(),
                 ),
-              ),
-              FadeSlideIn(
-                child: HomeRunningCourseSection(
-                  course: _repository.getRunningCourse(),
+                FadeSlideIn(
+                  child: HomeCategorySection(
+                    categories: _repository.getCategories(),
+                  ),
                 ),
-              ),
-              FadeSlideIn(
-                child: HomeCourseListSection(courses: _repository.getCourses()),
-              ),
-              FadeSlideIn(
-                child: HomeInstructorSection(
-                  instructors: _repository.getInstructors(),
+                FadeSlideIn(
+                  child: HomeRunningCourseSection(
+                    course: _repository.getRunningCourse(),
+                  ),
                 ),
-              ),
-              FadeSlideIn(
-                child: HomeRecommendedSection(
-                  courses: _repository.getRecommendedCourses(),
+                FadeSlideIn(
+                  child: HomeCourseListSection(
+                    courses: _repository.getCourses(),
+                  ),
                 ),
-              ),
-              const FadeSlideIn(child: HomeFooter()),
-            ],
+                FadeSlideIn(
+                  child: HomeInstructorSection(
+                    instructors: _repository.getInstructors(),
+                  ),
+                ),
+                FadeSlideIn(
+                  child: HomeRecommendedSection(
+                    courses: _repository.getRecommendedCourses(),
+                  ),
+                ),
+                const FadeSlideIn(child: HomeFooter()),
+              ],
+            ),
           ),
         ),
       ),

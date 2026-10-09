@@ -22,6 +22,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../constants/home_constants.dart';
 import '../models/home_category.dart';
 import 'home_content_width.dart';
+import 'home_icon_drop.dart';
 import 'home_section.dart';
 import 'home_svg_icon.dart';
 
@@ -379,7 +380,12 @@ class _CategoryTile extends StatelessWidget {
                   ),
                 ),
               ),
-              HomeSvgIcon(category.iconAsset, size: ThemeConstants.iconSize24),
+              HomeIconDrop(
+                child: HomeSvgIcon(
+                  category.iconAsset,
+                  size: ThemeConstants.iconSize24,
+                ),
+              ),
             ],
           ),
         ),

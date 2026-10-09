@@ -3,6 +3,7 @@
 // Geometry that only the Home screen uses (the shared spacing scale is in
 // core/constants/theme_constants.dart).
 // ────────────────────────────────────────────────────────────────
+import '../../../commons/utils/drop_bounce.dart';
 import '../../../core/constants/theme_constants.dart';
 
 class HomeConstants {
@@ -55,6 +56,24 @@ class HomeConstants {
   // fades to this opacity as it leaves, a whole page away being the most.
   static const double categoryFarPageScale = 0.88;
   static const double categoryFarPageOpacity = 0.35;
+
+  // The category icons drop onto their tiles together when Home comes into
+  // view: fall 22, bounce up 8, bounce up 3, set in place, with a small squash
+  // on each landing. About 0.65 s from the first frame of the fall.
+  static final DropBounce categoryIconDrop = DropBounce(
+    fall: 22,
+    bounces: [8, 2.6],
+    gravity: 1100,
+    squash: [0.2, 0.1, 0.05],
+    squashWiden: 0.5,
+    squashSeconds: 0.07,
+    fadeSeconds: 0.06,
+  );
+
+  // How long the icons wait before dropping, so Home is nearly in place first:
+  // after a freshly built Home starts to fade in, and after the page over it
+  // starts to leave.
+  static const Duration categoryIconDropDelay = Duration(milliseconds: 220);
 
   // ── Running course ──
   static const double runningThumbSize = 60;
