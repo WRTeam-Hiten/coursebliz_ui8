@@ -3,6 +3,8 @@
 // Blue header (avatar, greeting, streak) > hero heading > horizontal
 // featured course cards overlapping the header's bottom edge
 // ────────────────────────────────────────────────────────────────
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -34,6 +36,26 @@ class HomeTopSection extends StatelessWidget {
   final HomeUser user;
   final List<HomeCourse> featuredCourses;
 
+  // How tall the hero heading needs to be: Figma's two lines, or more when a
+  // larger text size or a narrower phone wraps it onto another line. The blue
+  // header and the cards on it move down by the extra, so no line is cut off.
+  static double _heroHeadingHeight(BuildContext context, double maxWidth) {
+    final padding = MediaQuery.paddingOf(context);
+    final columnWidth = math.min(
+      ThemeConstants.contentMaxWidth,
+      maxWidth - padding.left - padding.right,
+    );
+    final painter = TextPainter(
+      text: TextSpan(
+        text: LabelKeys.homeHeroTitle.tr,
+        style: Theme.of(context).textTheme.headlineSmall,
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: columnWidth - 2 * ThemeConstants.spacing16);
+    return math.max(HomeConstants.heroHeadingHeight, painter.height);
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPadding = ScreenSize.topInset(
@@ -41,36 +63,44 @@ class HomeTopSection extends StatelessWidget {
       HomeConstants.statusBarMinHeight,
     );
 
-    return Stack(
-      children: [
-        // ── Blue background (runs 38 under the featured cards) ──
-        PositionedDirectional(
-          top: 0,
-          start: 0,
-          end: 0,
-          height:
-              topPadding +
-              HomeConstants.headerHeight +
-              HomeConstants.headingHeight,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: const BorderRadius.vertical(
-                bottom: Radius.circular(ThemeConstants.radius16),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final heroHeight = _heroHeadingHeight(context, constraints.maxWidth);
+
+        return Stack(
+          children: [
+            // ── Blue background (runs 38 under the featured cards) ──
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              end: 0,
+              height:
+                  topPadding +
+                  HomeConstants.headerHeight +
+                  HomeConstants.headingHeight +
+                  heroHeight -
+                  HomeConstants.heroHeadingHeight,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: const BorderRadius.vertical(
+                    bottom: Radius.circular(ThemeConstants.radius16),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: topPadding),
-            HomeContentWidth(child: _Header(user: user)),
-            const HomeContentWidth(child: _HeroHeading()),
-            HomeFeaturedCarousel(courses: featuredCourses),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: topPadding),
+                HomeContentWidth(child: _Header(user: user)),
+                HomeContentWidth(child: _HeroHeading(height: heroHeight)),
+                HomeFeaturedCarousel(courses: featuredCourses),
+              ],
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -196,7 +226,9 @@ class _StreakChip extends StatelessWidget {
 }
 
 class _HeroHeading extends StatelessWidget {
-  const _HeroHeading();
+  const _HeroHeading({required this.height});
+
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +239,7 @@ class _HeroHeading extends StatelessWidget {
         top: ThemeConstants.spacing16,
       ),
       child: SizedBox(
-        height: HomeConstants.heroHeadingHeight,
+        height: height,
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: Text(

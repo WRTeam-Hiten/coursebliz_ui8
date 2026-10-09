@@ -147,7 +147,9 @@ class _CategoryPagerState extends State<_CategoryPager> {
 // to splitting it mid-word ("Managemen" / "t"). So the longest word
 // actually in use is measured and the gap/padding are scaled down together
 // — never past what that word needs — instead of forcing Figma's exact
-// numbers on every screen.
+// numbers on every screen. When even the smallest gap/padding is not enough
+// (a narrow phone at a large text size), the titles stop growing with the
+// text size just short of where that word would be split.
 class _CategoryGrid extends StatelessWidget {
   const _CategoryGrid({
     required this.pages,
@@ -202,6 +204,22 @@ class _CategoryGrid extends StatelessWidget {
         final gap = HomeConstants.categoryGap * scale;
         final tilePadding = HomeConstants.categoryTilePadding * scale;
 
+        // The widest a title may grow with the text size: where the longest
+        // word, with the gap/padding at their smallest, just fits. No limit
+        // while that word fits as it is.
+        final fontSize = style?.fontSize;
+        final userTextFactor = fontSize == null
+            ? 1.0
+            : textScaler.scale(fontSize) / fontSize;
+        final smallestTextWidth =
+            pageWidth / columns -
+            HomeConstants.categoryMinScale * k -
+            HomeConstants.categoryWordBuffer;
+        final maxTextFactor = longestWordWidth > smallestTextWidth
+            ? userTextFactor * smallestTextWidth / longestWordWidth
+            : double.infinity;
+        final titleScaler = textScaler.clamp(maxScaleFactor: maxTextFactor);
+
         // Every tile is as tall as the tallest title needs (two lines in
         // Figma), so a one-line title doesn't make a shorter tile and every
         // row and page comes out the same height.
@@ -212,7 +230,7 @@ class _CategoryGrid extends StatelessWidget {
           final height = (TextPainter(
             text: TextSpan(text: category.name, style: style),
             textDirection: direction,
-            textScaler: textScaler,
+            textScaler: titleScaler,
           )..layout(maxWidth: tileTextWidth)).height;
           if (height > titleHeight) titleHeight = height;
         }
@@ -230,26 +248,29 @@ class _CategoryGrid extends StatelessWidget {
           physics: physics.applyTo(
             ScrollConfiguration.of(context).getScrollPhysics(context),
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: inset,
-            children: [
-              for (final (index, page) in pages.indexed)
-                SizedBox(
-                  width: pageWidth,
-                  child: _PageDepth(
-                    controller: controller,
-                    stride: stride,
-                    index: index,
-                    child: _CategoryPage(
-                      categories: page,
-                      gap: gap,
-                      tilePadding: tilePadding,
-                      titleHeight: titleHeight,
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: maxTextFactor,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: inset,
+              children: [
+                for (final (index, page) in pages.indexed)
+                  SizedBox(
+                    width: pageWidth,
+                    child: _PageDepth(
+                      controller: controller,
+                      stride: stride,
+                      index: index,
+                      child: _CategoryPage(
+                        categories: page,
+                        gap: gap,
+                        tilePadding: tilePadding,
+                        titleHeight: titleHeight,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
