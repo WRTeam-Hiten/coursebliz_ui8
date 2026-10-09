@@ -19,6 +19,7 @@ import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
+import '../../../core/theme/app_text_theme.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../widgets/forgot_password_sheet.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -197,27 +198,23 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          // ── Login Now (white when empty, fills once email & password are entered) ──
+          // ── Login Now (grey when empty, fills once email & password are entered) ──
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             decoration: BoxDecoration(
               color: isFormFilled
                   ? colorScheme.inverseSurface
-                  : colorScheme.surfaceContainerLowest,
+                  : colorScheme.surfaceDim,
               borderRadius: BorderRadius.circular(100),
-              border: isFormFilled
-                  ? null
-                  : Border.all(color: context.appColorExtension.outlineDim),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   LabelKeys.loginNow.tr,
-                  style: textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.15,
+                  // Figma's Type/title/medium, in Google Sans Flex.
+                  style: AppTextTheme.figmaTextTheme.titleMedium?.copyWith(
                     color: isFormFilled
                         ? colorScheme.onInverseSurface
                         : colorScheme.onSurfaceVariant,
@@ -280,6 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
               height: 24,
             ),
             label: LabelKeys.loginWithGoogle.tr,
+            onTap: () => Get.offAllNamed(AppRoutes.home),
           ),
         ],
       ),
@@ -425,23 +423,22 @@ class _LoginTextField extends StatelessWidget {
 }
 
 class _SocialButton extends StatelessWidget {
-  const _SocialButton({required this.icon, required this.label});
+  const _SocialButton({required this.icon, required this.label, this.onTap});
 
   final Widget icon;
   final String label;
+
+  // Null leaves the button as a still pill: one that does nothing when tapped.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final radius = BorderRadius.circular(14);
 
-    return Container(
-      width: double.infinity,
+    final content = Padding(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(14),
-      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -456,6 +453,35 @@ class _SocialButton extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+
+    final onTap = this.onTap;
+    if (onTap == null) {
+      return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerLow,
+          borderRadius: radius,
+        ),
+        child: content,
+      );
+    }
+
+    return SpringPress.builder(
+      pressedScale: ThemeConstants.pressScaleWide,
+      child: InkWell(borderRadius: radius, onTap: onTap, child: content),
+      builder: (context, pressAmount, inkWell) => SizedBox(
+        width: double.infinity,
+        child: Material(
+          color: SpringPress.pressedFill(
+            colorScheme.surfaceContainerLow,
+            pressAmount,
+          ),
+          animationDuration: Duration.zero,
+          borderRadius: radius,
+          child: inkWell,
+        ),
       ),
     );
   }
