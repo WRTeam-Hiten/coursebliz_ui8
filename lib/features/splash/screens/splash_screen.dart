@@ -1,6 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // SplashScreen
-// Stack > centered brand logo + name > bottom footer credit
+// Stack > centered brand logo + name > bottom footer credit, both set in
+// Figma's Google Sans Flex type roles so the text looks the same on every
+// device instead of falling back to the platform's own font.
 // Navigates to the onboarding screen after a 3 second delay.
 // ────────────────────────────────────────────────────────────────
 import 'dart:async';
@@ -10,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
@@ -39,6 +42,15 @@ class _SplashScreenState extends State<SplashScreen> {
     _navigationTimer?.cancel();
     super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return const FigmaTextTheme(child: _SplashBody());
+  }
+}
+
+class _SplashBody extends StatelessWidget {
+  const _SplashBody();
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +87,6 @@ class _SplashScreenState extends State<SplashScreen> {
                     LabelKeys.splashBrandName.tr,
                     style: textTheme.headlineMedium?.copyWith(
                       color: colorScheme.onPrimary,
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ],
@@ -91,15 +102,16 @@ class _SplashScreenState extends State<SplashScreen> {
                   ThemeConstants.spacing16,
                   ThemeConstants.spacing16,
                   ThemeConstants.spacing16,
-                  ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
+                  ThemeConstants.spacing16 +
+                      MediaQuery.paddingOf(context).bottom,
                 ),
-                child: Center(
-                  child: Text(
-                    LabelKeys.splashFooterCredit.tr,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onPrimary,
-                      letterSpacing: 0.25,
-                    ),
+                // Centered text, so on a narrow phone or at a large text size
+                // the credit wraps into even lines instead of one cut off.
+                child: Text(
+                  LabelKeys.splashFooterCredit.tr,
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onPrimary,
                   ),
                 ),
               ),
