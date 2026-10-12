@@ -268,6 +268,7 @@ class _LoginScreenState extends State<LoginScreen> {
               height: 24,
             ),
             label: LabelKeys.loginWithApple.tr,
+            onTap: () => Get.offAllNamed(AppRoutes.home),
           ),
           const SizedBox(height: 12),
           _SocialButton(
