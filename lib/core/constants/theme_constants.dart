@@ -113,6 +113,15 @@ class ThemeConstants {
   static const Duration fillStagger = Duration(milliseconds: 130);
   static const int fillStaggerSteps = 4;
 
+  // Pages that swipe (SwipePager): a page that is not the one in view fades to
+  // this opacity as it leaves, a whole page away being the most; a drag past
+  // the first or last page moves the pages by this share of the finger's
+  // movement; a flick carries the pages this far on before the nearest one
+  // wins.
+  static const double pagerFarPageOpacity = 0.35;
+  static const double pagerEdgeResistance = 0.35;
+  static const double pagerFlickPages = 0.5;
+
   // Cards that pop in (the filter sheet's) start small and are kicked, so they
   // grow past full size and settle. When they appear with a sheet they wait
   // for it to rise first, then each follows the one before.

@@ -20,6 +20,7 @@ class CourseDetailsReviewTile extends StatelessWidget {
     required this.review,
     required this.ageColor,
     required this.spacing,
+    this.commentMaxLines,
   });
 
   final CourseDetailsReview review;
@@ -27,6 +28,10 @@ class CourseDetailsReviewTile extends StatelessWidget {
 
   // Gap between the avatar row and the comment.
   final double spacing;
+
+  // Cuts the comment short with an ellipsis after this many lines, so a long
+  // one fits the room of a short one; null shows all of it.
+  final int? commentMaxLines;
 
   // 9 -> "9 Day’s ago", 30 -> "1 Month ago".
   String _ageLabel() {
@@ -103,6 +108,8 @@ class CourseDetailsReviewTile extends StatelessWidget {
         ),
         Text(
           review.comment,
+          maxLines: commentMaxLines,
+          overflow: commentMaxLines == null ? null : TextOverflow.ellipsis,
           style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface),
         ),
       ],
