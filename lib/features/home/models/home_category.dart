@@ -1,9 +1,13 @@
 class HomeCategory {
-  const HomeCategory({required this.iconAsset, required this.name, this.route});
+  const HomeCategory({
+    required this.iconAsset,
+    required this.name,
+    required this.id,
+  });
 
   final String iconAsset;
   final String name;
 
-  // Screen the tile opens; null for a category that has no screen yet.
-  final String? route;
+  // What the tile opens the course listing by (see CategoryIds).
+  final String id;
 }

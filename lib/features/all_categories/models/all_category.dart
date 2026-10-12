@@ -3,13 +3,13 @@ class AllCategory {
     required this.iconAsset,
     required this.name,
     required this.courseCount,
-    this.route,
+    required this.id,
   });
 
   final String iconAsset;
   final String name;
   final int courseCount;
 
-  // Screen the item opens; null for a category that has no screen yet.
-  final String? route;
+  // What the item opens the course listing by (see CategoryIds).
+  final String id;
 }

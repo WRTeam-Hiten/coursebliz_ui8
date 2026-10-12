@@ -2,10 +2,12 @@
 // CategoryCoursesScreen
 // The list a Home category opens: a pinned white top section (back, title,
 // search, filter) above the scrolling filter chips and course cards, on the
-// Primary/Fixed page background.
+// Primary/Fixed page background. The category comes in as the route's
+// argument (a CategoryIds value), and each one lists its own courses.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
@@ -13,15 +15,32 @@ import '../../../core/constants/theme_constants.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
+import '../models/category_listing.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/category_courses_filter_chips.dart';
 import '../widgets/category_courses_top_section.dart';
 
-class CategoryCoursesScreen extends StatelessWidget {
+class CategoryCoursesScreen extends StatefulWidget {
   const CategoryCoursesScreen({super.key});
 
+  @override
+  State<CategoryCoursesScreen> createState() => _CategoryCoursesScreenState();
+}
+
+class _CategoryCoursesScreenState extends State<CategoryCoursesScreen> {
   static const CategoryCoursesRepository _repository =
       CategoryCoursesRepository();
+
+  // The category that was tapped, read once on opening: the route's arguments
+  // would be the next screen's while it covers this one.
+  late final CategoryListing _listing;
+
+  @override
+  void initState() {
+    super.initState();
+    final arguments = Get.arguments;
+    _listing = _repository.getListing(arguments is String ? arguments : null);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +60,11 @@ class CategoryCoursesScreen extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CategoryCoursesTopSection(title: _repository.getTitle()),
+              CategoryCoursesTopSection(title: _listing.title),
               Expanded(
                 child: _Content(
-                  filters: _repository.getFilters(),
-                  courses: _repository.getCourses(),
+                  filters: _listing.filters,
+                  courses: _listing.courses,
                 ),
               ),
             ],

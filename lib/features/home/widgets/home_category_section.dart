@@ -377,15 +377,13 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final route = category.route;
-
-    // A tile with no screen yet has no onTap, so it shows no ripple either.
     return Material(
       color: colorScheme.surfaceContainerLow,
       borderRadius: BorderRadius.circular(ThemeConstants.radius14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: route == null ? null : () => Get.toNamed(route),
+        onTap: () =>
+            Get.toNamed(AppRoutes.categoryCourses, arguments: category.id),
         child: Padding(
           padding: EdgeInsetsDirectional.all(padding),
           child: Column(

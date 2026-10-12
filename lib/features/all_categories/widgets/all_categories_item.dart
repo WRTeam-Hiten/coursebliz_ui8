@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../models/all_category.dart';
 
@@ -20,15 +21,13 @@ class AllCategoriesItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final route = category.route;
-
-    // An item with no screen yet has no onTap, so it shows no ripple either.
     return Material(
       color: colorScheme.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(ThemeConstants.radius14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: route == null ? null : () => Get.toNamed(route),
+        onTap: () =>
+            Get.toNamed(AppRoutes.categoryCourses, arguments: category.id),
         child: Padding(
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
           child: Row(

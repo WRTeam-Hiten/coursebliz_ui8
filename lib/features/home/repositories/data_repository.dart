@@ -4,8 +4,8 @@
 // only changes this file — the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
+import '../../../core/constants/category_ids.dart';
 import '../../../core/constants/course_ids.dart';
-import '../../../core/routes/app_routes.dart';
 import '../models/home_category.dart';
 import '../models/home_course.dart';
 import '../models/home_instructor.dart';
@@ -55,74 +55,94 @@ class HomeRepository {
     HomeCategory(
       iconAsset: AssetsConstants.homeCatLanguage,
       name: 'Language Learning',
+      id: CategoryIds.languageLearning,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatProgramming,
       name: 'Programing & Coding',
+      id: CategoryIds.programmingCoding,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatDesign,
       name: 'Art & Designing',
-      route: AppRoutes.categoryCourses,
+      id: CategoryIds.artDesign,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatAi,
       name: 'Artificial Intelligence',
+      id: CategoryIds.artificialIntelligence,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatFinance,
       name: 'Finance Accounting',
+      id: CategoryIds.financeAccounting,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatBusiness,
       name: 'Business Management',
+      id: CategoryIds.businessManagement,
     ),
     // Pages 2 and 3 of the grid — no Figma frame, so they reuse the six
     // icons above by topic.
-    HomeCategory(iconAsset: AssetsConstants.homeCatAi, name: 'Data Science'),
+    HomeCategory(
+      iconAsset: AssetsConstants.homeCatAi,
+      name: 'Data Science',
+      id: CategoryIds.dataScience,
+    ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatProgramming,
       name: 'Web & Mobile Apps',
+      id: CategoryIds.webMobileApps,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatDesign,
       name: 'UI & UX Design',
+      id: CategoryIds.uiUxDesign,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatBusiness,
       name: 'Digital Marketing',
+      id: CategoryIds.digitalMarketing,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatFinance,
       name: 'Stock Trading',
+      id: CategoryIds.stockTrading,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatLanguage,
       name: 'Spoken English',
+      id: CategoryIds.spokenEnglish,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatAi,
       name: 'Machine Learning',
+      id: CategoryIds.machineLearning,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatProgramming,
       name: 'Game Coding',
+      id: CategoryIds.gameCoding,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatDesign,
       name: 'Photo & Video',
+      id: CategoryIds.photoVideo,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatBusiness,
       name: 'Sales & Startups',
+      id: CategoryIds.salesStartups,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatFinance,
       name: 'Personal Finance',
+      id: CategoryIds.personalFinance,
     ),
     HomeCategory(
       iconAsset: AssetsConstants.homeCatLanguage,
       name: 'World Languages',
+      id: CategoryIds.worldLanguages,
     ),
   ];
 
