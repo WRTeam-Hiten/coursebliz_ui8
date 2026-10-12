@@ -24,6 +24,7 @@ import '../../features/profile/screens/profile_screen.dart';
 import '../../features/purchase_history/screens/purchase_history_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
 import '../../features/resources/screens/resources_screen.dart';
+import '../../features/splash/constants/splash_constants.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import 'app_routes.dart';
 import 'spring_page_transition.dart';
@@ -33,7 +34,14 @@ class AppPages {
 
   static final List<GetPage> pages = [
     GetPage(name: AppRoutes.splash, page: () => const SplashScreen()),
-    GetPage(name: AppRoutes.onboarding, page: () => const OnboardingScreen()),
+    // Fades in over the finished splash, which has opened into this screen's
+    // own background, so the two meet without a seam.
+    GetPage(
+      name: AppRoutes.onboarding,
+      page: () => const OnboardingScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: SplashConstants.handoffDuration,
+    ),
     GetPage(name: AppRoutes.login, page: () => const LoginScreen()),
     GetPage(
       name: AppRoutes.createAccount,
