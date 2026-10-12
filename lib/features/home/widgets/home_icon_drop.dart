@@ -9,10 +9,19 @@
 // second time. HomeIconDrop wraps an icon and follows that animation; without
 // a host it just shows the icon. A phone set to reduce motion shows the icons
 // at rest.
+//
+// The drop is driven by its own clock, which moves the fall on by at most
+// `categoryIconDropMaxStep` per frame. Home's first frames are the heaviest
+// (images decode, icons parse), and on a slow phone or browser one of them can
+// take longer than the whole fall: a clock that follows the wall would carry
+// the drop straight past, so the icons would just appear at rest. This one
+// plays every part of it, in slow motion if it has to.
 // ────────────────────────────────────────────────────────────────
-import 'dart:async';
+import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../constants/home_constants.dart';
 
@@ -27,14 +36,13 @@ class HomeIconDropHost extends StatefulWidget {
 
 class _HomeIconDropHostState extends State<HomeIconDropHost>
     with SingleTickerProviderStateMixin {
-  // 0 is the start of the fall, with the icons still unseen above their tiles
-  // (so they are not shown at rest before the first drop) and 1 is at rest.
-  late final AnimationController _drop = AnimationController(
-    vsync: this,
-    duration: HomeConstants.categoryIconDrop.duration,
-  );
+  // Seconds into the fall. Negative while the icons wait to start (unseen above
+  // their tiles, so they are not shown at rest before the first drop), and the
+  // length of the whole drop once they are at rest.
+  final ValueNotifier<double> _elapsed = ValueNotifier<double>(0);
+  late final Ticker _clock = createTicker(_onTick);
+  Duration _lastTick = Duration.zero;
   Animation<double>? _cover;
-  Timer? _wait;
   bool _started = false;
   bool _reduceMotion = false;
 
@@ -42,10 +50,7 @@ class _HomeIconDropHostState extends State<HomeIconDropHost>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _reduceMotion = MediaQuery.disableAnimationsOf(context);
-    if (_reduceMotion) {
-      _wait?.cancel();
-      _drop.value = 1;
-    }
+    if (_reduceMotion) _settle();
     if (_started) return;
     _started = true;
 
@@ -65,50 +70,84 @@ class _HomeIconDropHostState extends State<HomeIconDropHost>
       // A page opens over Home, or a back swipe starts or is taken back: no
       // drop for it, and nothing half done to come back to.
       case AnimationStatus.forward:
-        _wait?.cancel();
-        _drop.value = 1;
+        _settle();
       case AnimationStatus.dismissed:
       case AnimationStatus.completed:
         break;
     }
   }
 
+  // The icons are put out of sight, wait, then fall.
   void _dropAfterDelay() {
-    _wait?.cancel();
-    _drop.value = 0;
-    _wait = Timer(HomeConstants.categoryIconDropDelay, () {
-      if (mounted) _drop.forward(from: 0);
-    });
+    _clock.stop();
+    _lastTick = Duration.zero;
+    _elapsed.value =
+        -HomeConstants.categoryIconDropDelay.inMicroseconds /
+        Duration.microsecondsPerSecond;
+    _clock.start();
+  }
+
+  // The icons sit on their tiles, with nothing half done.
+  void _settle() {
+    _clock.stop();
+    _elapsed.value = HomeConstants.categoryIconDrop.seconds;
+  }
+
+  void _onTick(Duration elapsed) {
+    final drop = HomeConstants.categoryIconDrop;
+    var step =
+        (elapsed - _lastTick).inMicroseconds / Duration.microsecondsPerSecond;
+    _lastTick = elapsed;
+
+    var next = _elapsed.value;
+    if (next < 0) {
+      // Still waiting: a long frame ends the wait, but never skips the first
+      // frame of the fall.
+      next = math.min(next + step, 0);
+    } else {
+      step = math.min(
+        step,
+        HomeConstants.categoryIconDropMaxStep.inMicroseconds /
+            Duration.microsecondsPerSecond,
+      );
+      next += step;
+    }
+
+    if (next >= drop.seconds) {
+      _settle();
+      return;
+    }
+    _elapsed.value = next;
   }
 
   @override
   void dispose() {
-    _wait?.cancel();
     _cover?.removeStatusListener(_onCoverStatus);
-    _drop.dispose();
+    _clock.dispose();
+    _elapsed.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return _HomeIconDropScope(animation: _drop, child: widget.child);
+    return _HomeIconDropScope(elapsed: _elapsed, child: widget.child);
   }
 }
 
 // Hands the host's animation to the icons below it.
 class _HomeIconDropScope extends InheritedWidget {
-  const _HomeIconDropScope({required this.animation, required super.child});
+  const _HomeIconDropScope({required this.elapsed, required super.child});
 
-  final Animation<double> animation;
+  final ValueListenable<double> elapsed;
 
-  static Animation<double>? maybeOf(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<_HomeIconDropScope>()?.animation;
+  static ValueListenable<double>? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_HomeIconDropScope>()?.elapsed;
 
-  // The animation is one object for the host's life, so nothing is told when
-  // it moves; each icon listens to it itself.
+  // The clock is one object for the host's life, so nothing is told when it
+  // moves; each icon listens to it itself.
   @override
   bool updateShouldNotify(_HomeIconDropScope oldWidget) =>
-      animation != oldWidget.animation;
+      elapsed != oldWidget.elapsed;
 }
 
 class HomeIconDrop extends StatelessWidget {
@@ -118,15 +157,16 @@ class HomeIconDrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final animation = _HomeIconDropScope.maybeOf(context);
-    if (animation == null) return child;
+    final elapsed = _HomeIconDropScope.maybeOf(context);
+    if (elapsed == null) return child;
 
     final drop = HomeConstants.categoryIconDrop;
-    return AnimatedBuilder(
-      animation: animation,
+    return ValueListenableBuilder<double>(
+      valueListenable: elapsed,
       child: child,
-      builder: (context, child) {
-        final frame = drop.at(animation.value * drop.seconds);
+      builder: (context, seconds, child) {
+        // Before the fall starts the icon is still out of sight above its tile.
+        final frame = drop.at(math.max(seconds, 0));
         // Squashed from the bottom, so it flattens against the tile.
         return Opacity(
           opacity: frame.opacity,

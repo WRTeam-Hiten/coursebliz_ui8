@@ -75,6 +75,11 @@ class HomeConstants {
   // starts to leave.
   static const Duration categoryIconDropDelay = Duration(milliseconds: 220);
 
+  // The most the drop moves on in one frame, whatever the frame took (about
+  // two frames at 60 fps). A slow device's long first frames then play the
+  // drop in slow motion instead of jumping over it.
+  static const Duration categoryIconDropMaxStep = Duration(milliseconds: 34);
+
   // ── Running course ──
   static const double runningThumbSize = 60;
   static const double chapterStatusIconSize = 24;
