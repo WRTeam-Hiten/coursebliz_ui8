@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -20,12 +21,17 @@ class HomeChapterRow extends StatelessWidget {
     super.key,
     required this.chapter,
     this.statDividerHeight = HomeConstants.stepDividerHeight,
+    this.onPlay,
   });
 
   final HomeChapter chapter;
 
   // The divider between the lectures and assessments counts.
   final double statDividerHeight;
+
+  // Makes the round play button tappable; left out, it is drawn static as in
+  // Home's card. A locked chapter's button stays still either way.
+  final VoidCallback? onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -83,26 +89,59 @@ class HomeChapterRow extends StatelessWidget {
             ],
           ),
         ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: active
-                ? colorScheme.primary
-                : colorScheme.surfaceContainerLow,
-            shape: BoxShape.circle,
-          ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.all(
-              HomeConstants.chapterActionPadding,
-            ),
-            child: HomeSvgIcon(
-              active
-                  ? AssetsConstants.homeChapterPlay
-                  : AssetsConstants.homeChapterLocked,
-              size: HomeConstants.chapterActionIconSize,
-            ),
-          ),
+        _ChapterAction(
+          active: active,
+          color: active ? colorScheme.primary : colorScheme.surfaceContainerLow,
+          onTap: active ? onPlay : null,
         ),
       ],
     );
+  }
+}
+
+// The round play or lock button. With a tap handler the ink sits inside the
+// fill, so a tappable button keeps the exact geometry of a static one.
+class _ChapterAction extends StatelessWidget {
+  const _ChapterAction({
+    required this.active,
+    required this.color,
+    required this.onTap,
+  });
+
+  final bool active;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = Padding(
+      padding: const EdgeInsetsDirectional.all(
+        HomeConstants.chapterActionPadding,
+      ),
+      child: HomeSvgIcon(
+        active
+            ? AssetsConstants.homeChapterPlay
+            : AssetsConstants.homeChapterLocked,
+        size: HomeConstants.chapterActionIconSize,
+      ),
+    );
+    final fill = DecoratedBox(
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      child: onTap == null
+          ? icon
+          : Material(
+              type: MaterialType.transparency,
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(onTap: onTap, child: icon),
+            ),
+    );
+
+    return onTap == null
+        ? fill
+        : SpringPress(
+            pressedScale: ThemeConstants.pressScaleRound,
+            child: fill,
+          );
   }
 }

@@ -2,13 +2,15 @@
 // MyLearningRunningCard
 // Figma's "Running Course Card": a white card with the course (thumbnail,
 // title, chapters done, hours left), a hairline, and the chapter the learner
-// is on with its play button. The course and chapter rows are Home's "Keep it
-// Up" card's. Drawn static, as in Figma.
+// is on with its play button, which opens My Course. The course and chapter
+// rows are Home's "Keep it Up" card's.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/widgets/hairline.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_chapter_row.dart';
 import '../../home/widgets/home_running_course_info.dart';
@@ -39,6 +41,7 @@ class MyLearningRunningCard extends StatelessWidget {
           HomeChapterRow(
             chapter: course.chapter,
             statDividerHeight: MyLearningConstants.chapterStatDividerHeight,
+            onPlay: () => Get.toNamed(AppRoutes.myCourse),
           ),
         ],
       ),
