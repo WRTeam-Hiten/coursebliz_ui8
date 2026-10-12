@@ -158,6 +158,7 @@ class _Body extends StatelessWidget {
                                     days: streak.week,
                                     labelGap: ThemeConstants.spacing4,
                                     motion: motion,
+                                    selectable: true,
                                   ),
                                 ),
                               ),

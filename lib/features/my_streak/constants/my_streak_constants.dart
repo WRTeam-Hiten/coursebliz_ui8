@@ -47,6 +47,10 @@ class MyStreakConstants {
   static const double celebrationDayKick = 4;
   // The day just kept, last of the checked ones, pops harder.
   static const double celebrationTodayKick = 7;
+  // Tapping a day on the celebration's week pops it past full size when it is
+  // checked and dips it when it is unchecked.
+  static const double dayTapKick = 6;
+  static const double dayTapDipKick = -4;
   static const int celebrationButtonAt = 1350;
   static const double celebrationButtonRise = 40;
   // Everything has settled by then.
