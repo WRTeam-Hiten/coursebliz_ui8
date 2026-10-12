@@ -3,15 +3,19 @@
 // Drives a progress bar's first fill: [builder] is given how far along the fill
 // is, 0 when the bar first appears up to 1 when it has reached its value (a
 // hair past it while the slow spring settles, so a bar should clamp what it
-// draws), and draws the bar and the figure beside it from that. Bars that
-// appear in the same frame fill one after another; with a route that is still
-// opening, the first waits a moment for it. A phone set to reduce motion shows
-// them full at once.
+// draws), and draws the bar and the figure beside it from that. The fill waits
+// until the bar is on screen: a bar further down a scrolling page (the Rating &
+// Reviews card on Course Details) fills when it is scrolled into view, not
+// while it is still out of sight. Bars that come into view in the same frame
+// fill one after another; with a route that is still opening, the first waits
+// a moment for it. A phone set to reduce motion shows them full at once.
 // ────────────────────────────────────────────────────────────────
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../core/constants/spring_constants.dart';
 import '../../core/constants/theme_constants.dart';
@@ -42,8 +46,8 @@ class _SpringFillState extends State<SpringFill>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Plays once, when the bar is first built; the checks read the inherited
-    // MediaQuery and route, which initState cannot.
+    // Plays once, when the bar is first on screen; the checks read the
+    // inherited MediaQuery and route, which initState cannot.
     if (_started) return;
     _started = true;
 
@@ -51,17 +55,54 @@ class _SpringFillState extends State<SpringFill>
       _fill.value = 1;
       return;
     }
+    // A bar that is on screen as it is built fills after this wait, in its
+    // place in line.
+    _watchForView(_delay());
+  }
 
+  // How long to wait before filling: the route's opening, then the bar's place
+  // among the bars coming into view in the same frame.
+  Duration _delay() {
     final opening =
         ModalRoute.of(context)?.animation?.status != AnimationStatus.completed;
     final place = math.min(_fillOrder.next(), ThemeConstants.fillStaggerSteps);
-    final delay =
-        (opening ? ThemeConstants.fillScreenDelay : Duration.zero) +
+    return (opening ? ThemeConstants.fillScreenDelay : Duration.zero) +
         ThemeConstants.fillStagger * place;
-    if (delay == Duration.zero) {
-      _start();
-    } else {
-      _wait = Timer(delay, _start);
+  }
+
+  // Looks again after every frame until the bar is on screen. A scroll, a tab
+  // switch or a route sliding in each produce a frame, and the callback does
+  // not ask for one, so a page at rest costs nothing. A bar that was not on
+  // screen when it was built works out its wait afresh once it is.
+  void _watchForView([Duration? delay]) {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (!_isInView()) return _watchForView();
+
+      final wait = delay ?? _delay();
+      if (wait == Duration.zero) {
+        _start();
+      } else {
+        _wait = Timer(wait, _start);
+      }
+    });
+  }
+
+  // Whether the middle of the bar is inside every scrolling area it sits in. A
+  // bar outside any scrolling area is always in view.
+  bool _isInView() {
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+
+    final middle = box.localToGlobal(box.size.center(Offset.zero));
+    RenderObject? from = box;
+    while (true) {
+      final viewport = RenderAbstractViewport.maybeOf(from);
+      if (viewport is! RenderBox) return true;
+      final area = viewport as RenderBox;
+      final visible = area.localToGlobal(Offset.zero) & area.size;
+      if (!visible.contains(middle)) return false;
+      from = area.parent;
     }
   }
 

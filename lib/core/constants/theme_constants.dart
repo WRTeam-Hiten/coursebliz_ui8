@@ -105,10 +105,10 @@ class ThemeConstants {
   static const Duration entranceStagger = Duration(milliseconds: 75);
   static const int entranceStaggerSteps = 5;
 
-  // A progress bar fills from empty on a slow spring when it first appears,
-  // and the figure beside it counts up with it. Bars that appear together
-  // start one after another; with a screen that is still opening they wait for
-  // it first.
+  // A progress bar fills from empty on a slow spring when it first comes into
+  // view, and the figure beside it counts up with it. Bars that come into view
+  // together start one after another; with a screen that is still opening they
+  // wait for it first.
   static const Duration fillScreenDelay = Duration(milliseconds: 200);
   static const Duration fillStagger = Duration(milliseconds: 130);
   static const int fillStaggerSteps = 4;
