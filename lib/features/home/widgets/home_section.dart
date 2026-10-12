@@ -21,6 +21,7 @@ class HomeSection extends StatelessWidget {
     this.viewAllIcon = AssetsConstants.homeArrowRight,
     this.onViewAll,
     this.fullBleedChild = false,
+    this.topRadius = 0,
   });
 
   final Color color;
@@ -38,6 +39,12 @@ class HomeSection extends StatelessWidget {
   // padding.
   final bool fullBleedChild;
 
+  // Rounds the panel's two top corners, for the first panel under the header
+  // (Figma clips the whole body of the page to a 24 radius, so the page behind
+  // shows in those corners). Nothing inside sits that close to a corner, so
+  // the panel is rounded without being clipped.
+  final double topRadius;
+
   @override
   Widget build(BuildContext context) {
     final heading = HomeSectionHeading(
@@ -47,8 +54,11 @@ class HomeSection extends StatelessWidget {
       onViewAll: onViewAll,
     );
 
-    return ColoredBox(
-      color: color,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(topRadius)),
+      ),
       child: fullBleedChild
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -38,6 +38,7 @@ class HomeCategorySection extends StatelessWidget {
       title: LabelKeys.homeCategoryHeading.tr,
       onViewAll: () => Get.toNamed(AppRoutes.allCategories),
       fullBleedChild: true,
+      topRadius: ThemeConstants.radius24,
       child: _CategoryPager(categories: categories),
     );
   }
