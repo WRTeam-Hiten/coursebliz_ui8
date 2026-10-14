@@ -63,7 +63,7 @@ class RatingsReviewsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const RatingsReviewsTopSection(),
-              Expanded(child: _Body(content: _contentFor(Get.arguments))),
+              Expanded(child: _Body(content: _contentFor(ModalRoute.settingsOf(context)?.arguments))),
             ],
           ),
         ),

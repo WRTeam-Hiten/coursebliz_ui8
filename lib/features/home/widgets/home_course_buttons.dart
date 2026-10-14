@@ -2,7 +2,7 @@
 // HomeCourseButtons
 // Like (heart) + "Enroll Now", the action row under a course's price on the
 // course-list and recommended cards. A course the user already has swaps them
-// for a play button + "View Course" (the Favorite Courses list).
+// for a play button + "View Course", which open the course in My Course.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,6 +28,8 @@ class HomeCourseButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isEnrolled = course.isEnrolled;
+    // A bought course's play button and View Course open the course itself.
+    void openMyCourse() => Get.toNamed(AppRoutes.myCourse, arguments: course);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +38,7 @@ class HomeCourseButtons extends StatelessWidget {
         HomeButtonSurface(
           color: colorScheme.surfaceContainerLow,
           onTap: isEnrolled
-              ? null
+              ? openMyCourse
               : () => FavoritesController.to.toggle(course.favoriteKey),
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
           child: isEnrolled
@@ -50,7 +52,7 @@ class HomeCourseButtons extends StatelessWidget {
           child: HomeButtonSurface(
             color: colorScheme.primaryContainer,
             onTap: isEnrolled
-                ? null
+                ? openMyCourse
                 : () => Get.toNamed(AppRoutes.checkout, arguments: course),
             padding: const EdgeInsetsDirectional.symmetric(
               horizontal: HomeConstants.courseButtonHorizontalPadding,

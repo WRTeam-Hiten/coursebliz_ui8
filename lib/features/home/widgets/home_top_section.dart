@@ -53,7 +53,9 @@ class HomeTopSection extends StatelessWidget {
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
     )..layout(maxWidth: columnWidth - 2 * ThemeConstants.spacing16);
-    return math.max(HomeConstants.heroHeadingHeight, painter.height);
+    final height = painter.height;
+    painter.dispose();
+    return math.max(HomeConstants.heroHeadingHeight, height);
   }
 
   @override

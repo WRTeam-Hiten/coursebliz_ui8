@@ -72,16 +72,6 @@ class ExploreRepository {
     ];
   }
 
-  // Figma's own wording, as drawn in the search frames (its "found" heading
-  // loses the trailing space the design carries).
-  String getSearchResultsHeading() => 'Here is what we found';
-
-  String getNoResultsTitle() => "Couldn't Found Anything";
-
-  String getNoResultsMessage() =>
-      'Seems like the course you are looking for is not available on out Place '
-      'form';
-
   String getCategoryTitle() => 'Art & Design';
 
   List<HomeCourse> getCategoryCourses() => const [

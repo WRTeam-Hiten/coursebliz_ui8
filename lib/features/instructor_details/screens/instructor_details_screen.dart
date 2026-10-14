@@ -8,7 +8,6 @@
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
 
 import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/fade_slide_in.dart';
@@ -38,7 +37,9 @@ class InstructorDetailsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     // The instructor card that was tapped; the default only covers opening
     // the route without one.
-    final arguments = Get.arguments;
+    // This screen's own route arguments: Get.arguments would be the top
+    // route's while another screen or sheet covers this one.
+    final arguments = ModalRoute.settingsOf(context)?.arguments;
     final details = switch (arguments) {
       HomeInstructor() => _repository.getInstructorDetailsFor(arguments),
       AllInstructor() => _repository.getInstructorDetails(arguments),

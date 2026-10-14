@@ -12,7 +12,10 @@ import 'package:get/get.dart';
 import '../../../commons/utils/screen_size.dart';
 import '../../../commons/widgets/auth_logo.dart';
 import '../../../commons/widgets/input_field_icons.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_brand.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../../core/theme/color_tokens.dart';
@@ -180,44 +183,65 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
           const SizedBox(height: 16),
           // ── Create Now (white when empty, fills once every field is entered) ──
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            decoration: BoxDecoration(
-              color: isFormFilled
-                  ? colorScheme.inverseSurface
-                  : colorScheme.surfaceContainerLowest,
+          SpringPress.builder(
+            enabled: isFormFilled,
+            pressedScale: ThemeConstants.pressScaleWide,
+            child: InkWell(
               borderRadius: BorderRadius.circular(100),
-              border: isFormFilled
-                  ? null
-                  : Border.all(color: context.appColorExtension.outlineDim),
+              onTap: isFormFilled
+                  ? () => Get.offAllNamed(AppRoutes.home)
+                  : null,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      LabelKeys.createAccountCreateNow.tr,
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.15,
+                        color: isFormFilled
+                            ? colorScheme.onInverseSurface
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    SvgPicture.asset(
+                      'assets/images/create_account_arrow_right.svg',
+                      width: 20,
+                      height: 20,
+                      colorFilter: ColorFilter.mode(
+                        isFormFilled
+                            ? colorScheme.onInverseSurface
+                            : colorScheme.onSurfaceVariant,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  LabelKeys.createAccountCreateNow.tr,
-                  style: textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.15,
-                    color: isFormFilled
-                        ? colorScheme.onInverseSurface
-                        : colorScheme.onSurfaceVariant,
-                  ),
+            builder: (context, pressAmount, inkWell) => SizedBox(
+              width: double.infinity,
+              child: Material(
+                color: SpringPress.pressedFill(
+                  isFormFilled
+                      ? colorScheme.inverseSurface
+                      : colorScheme.surfaceContainerLowest,
+                  pressAmount,
                 ),
-                const SizedBox(width: 12),
-                SvgPicture.asset(
-                  'assets/images/create_account_arrow_right.svg',
-                  width: 20,
-                  height: 20,
-                  colorFilter: ColorFilter.mode(
-                    isFormFilled
-                        ? colorScheme.onInverseSurface
-                        : colorScheme.onSurfaceVariant,
-                    BlendMode.srcIn,
-                  ),
+                animationDuration: Duration.zero,
+                shape: StadiumBorder(
+                  side: isFormFilled
+                      ? BorderSide.none
+                      : BorderSide(color: context.appColorExtension.outlineDim),
                 ),
-              ],
+                child: inkWell,
+              ),
             ),
           ),
           const SizedBox(height: 24),

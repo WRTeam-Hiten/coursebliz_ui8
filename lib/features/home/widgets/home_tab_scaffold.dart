@@ -6,10 +6,17 @@
 // phone on its side) it is a rail beside it, which keeps the whole height for
 // the body. Without the navigation (Explore hides it while searching) the body
 // has the page to itself.
+//
+// The tabs replace one another, so the system back gesture on Explore, My
+// Learning or Profile would leave the app; it goes to Home instead, and leaves
+// the app from Home. While the navigation is hidden the body handles back
+// itself (Explore leaves its search).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/utils/screen_size.dart';
+import '../../../core/routes/app_routes.dart';
 import 'home_bottom_nav_bar.dart';
 import 'home_nav_rail.dart';
 
@@ -21,6 +28,34 @@ class HomeTabScaffold extends StatelessWidget {
     required this.selected,
     required this.body,
     this.showNavigation = true,
+  });
+
+  final HomeNavTab selected;
+  final Widget body;
+  final bool showNavigation;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: selected == HomeNavTab.home || !showNavigation,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && showNavigation) Get.offNamed(AppRoutes.home);
+      },
+      child: _TabLayout(
+        selected: selected,
+        body: body,
+        showNavigation: showNavigation,
+      ),
+    );
+  }
+}
+
+// The scaffold itself: the bar under the body, or the rail beside it.
+class _TabLayout extends StatelessWidget {
+  const _TabLayout({
+    required this.selected,
+    required this.body,
+    required this.showNavigation,
   });
 
   final HomeNavTab selected;

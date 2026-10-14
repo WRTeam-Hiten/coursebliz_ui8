@@ -21,6 +21,11 @@ class CategoryCoursesRepository {
   CategoryListing getListing(String? categoryId) =>
       _listings[categoryId] ?? _listings[CategoryIds.artDesign]!;
 
+  // The courses of every listing, for looking a course up by its favorite key.
+  List<HomeCourse> getAllCourses() => [
+    for (final listing in _listings.values) ...listing.courses,
+  ];
+
   static const Map<String, CategoryListing> _listings = {
     CategoryIds.artDesign: CategoryListing(
       title: 'Art & Design',

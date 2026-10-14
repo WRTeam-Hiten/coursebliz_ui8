@@ -48,11 +48,14 @@ class HomeFeaturedStatsRow extends StatelessWidget {
         final textScaler = MediaQuery.textScalerOf(context);
         final direction = Directionality.of(context);
         double measure(String text, TextStyle? style) {
-          return (TextPainter(
+          final painter = TextPainter(
             text: TextSpan(text: text, style: style),
             textDirection: direction,
             textScaler: textScaler,
-          )..layout()).width;
+          )..layout();
+          final width = painter.width;
+          painter.dispose();
+          return width;
         }
 
         final contentWidth =

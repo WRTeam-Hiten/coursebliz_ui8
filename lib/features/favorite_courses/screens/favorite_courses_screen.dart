@@ -1,18 +1,24 @@
 // ────────────────────────────────────────────────────────────────
 // FavoriteCoursesScreen
 // What the "Favorites" row on the Profile tab opens: a pinned white top bar
-// above a scrolling list of the favorite course cards, on the Primary/Fixed
-// page background.
+// above a scrolling list of the courses hearted anywhere in the app (the list
+// follows the hearts as they change), on the Primary/Fixed page background.
+// With no favorite yet it says so, in the same illustration the empty Explore
+// search uses.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
+import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../explore/widgets/explore_no_results.dart';
 import '../../home/models/home_course.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
+import '../controllers/favorites_controller.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/favorite_courses_top_section.dart';
 
@@ -41,7 +47,20 @@ class FavoriteCoursesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const FavoriteCoursesTopSection(),
-              Expanded(child: _List(courses: _repository.getCourses())),
+              Expanded(
+                child: Obx(() {
+                  final courses = _repository.getCourses(
+                    FavoritesController.to.keys,
+                  );
+
+                  return courses.isEmpty
+                      ? ExploreNoResults(
+                          title: LabelKeys.favoriteCoursesEmptyTitle.tr,
+                          message: LabelKeys.favoriteCoursesEmptyMessage.tr,
+                        )
+                      : _List(courses: courses);
+                }),
+              ),
             ],
           ),
         ),

@@ -199,40 +199,60 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 16),
           // ── Login Now (grey when empty, fills once email & password are entered) ──
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            decoration: BoxDecoration(
-              color: isFormFilled
-                  ? colorScheme.inverseSurface
-                  : colorScheme.surfaceDim,
+          SpringPress.builder(
+            enabled: isFormFilled,
+            pressedScale: ThemeConstants.pressScaleWide,
+            child: InkWell(
               borderRadius: BorderRadius.circular(100),
+              onTap: isFormFilled
+                  ? () => Get.offAllNamed(AppRoutes.home)
+                  : null,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      LabelKeys.loginNow.tr,
+                      // Figma's Type/title/medium, in Google Sans Flex.
+                      style: AppTextTheme.figmaTextTheme.titleMedium?.copyWith(
+                        color: isFormFilled
+                            ? colorScheme.onInverseSurface
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    SvgPicture.asset(
+                      'assets/images/login_arrow_right.svg',
+                      width: 20,
+                      height: 20,
+                      colorFilter: ColorFilter.mode(
+                        isFormFilled
+                            ? colorScheme.onInverseSurface
+                            : colorScheme.onSurfaceVariant,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  LabelKeys.loginNow.tr,
-                  // Figma's Type/title/medium, in Google Sans Flex.
-                  style: AppTextTheme.figmaTextTheme.titleMedium?.copyWith(
-                    color: isFormFilled
-                        ? colorScheme.onInverseSurface
-                        : colorScheme.onSurfaceVariant,
-                  ),
+            builder: (context, pressAmount, inkWell) => SizedBox(
+              width: double.infinity,
+              child: Material(
+                color: SpringPress.pressedFill(
+                  isFormFilled
+                      ? colorScheme.inverseSurface
+                      : colorScheme.surfaceDim,
+                  pressAmount,
                 ),
-                const SizedBox(width: 12),
-                SvgPicture.asset(
-                  'assets/images/login_arrow_right.svg',
-                  width: 20,
-                  height: 20,
-                  colorFilter: ColorFilter.mode(
-                    isFormFilled
-                        ? colorScheme.onInverseSurface
-                        : colorScheme.onSurfaceVariant,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ],
+                animationDuration: Duration.zero,
+                shape: const StadiumBorder(),
+                child: inkWell,
+              ),
             ),
           ),
           const SizedBox(height: 24),

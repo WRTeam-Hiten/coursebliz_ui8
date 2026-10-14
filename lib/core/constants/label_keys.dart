@@ -101,6 +101,11 @@ class LabelKeys {
   static const String exploreTitle = 'explore_title';
   static const String exploreRecommendedHeading = 'explore_recommended_heading';
 
+  // Figma's own wording, as drawn in the search frames.
+  static const String exploreSearchResultsHeading =
+      'explore_search_results_heading';
+  static const String exploreNoResultsTitle = 'explore_no_results_title';
+  static const String exploreNoResultsMessage = 'explore_no_results_message';
   static const String exploreFilterTitle = 'explore_filter_title';
   static const String exploreFilterTabCategories =
       'explore_filter_tab_categories';
@@ -143,6 +148,10 @@ class LabelKeys {
   static const String profileAppName = 'profile_app_name';
 
   static const String favoriteCoursesTitle = 'favorite_courses_title';
+  static const String favoriteCoursesEmptyTitle =
+      'favorite_courses_empty_title';
+  static const String favoriteCoursesEmptyMessage =
+      'favorite_courses_empty_message';
   static const String favoriteAdd = 'favorite_add';
   static const String favoriteRemove = 'favorite_remove';
 

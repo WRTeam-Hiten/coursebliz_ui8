@@ -40,7 +40,9 @@ class CourseInfoScreen extends StatelessWidget {
     final theme = Theme.of(context);
     // The course whose card was tapped; the default only covers opening the
     // route without one.
-    final arguments = Get.arguments;
+    // This screen's own route arguments: Get.arguments would be the top
+    // route's while another screen or sheet covers this one.
+    final arguments = ModalRoute.settingsOf(context)?.arguments;
     final details = arguments is CourseDetails
         ? arguments
         : _repository.getCourseDetails(null);

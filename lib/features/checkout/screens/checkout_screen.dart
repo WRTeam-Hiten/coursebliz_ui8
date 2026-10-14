@@ -28,9 +28,10 @@ class CheckoutScreen extends StatelessWidget {
   static const CheckoutRepository _repository = CheckoutRepository();
 
   // Runs once the Pay Now slider has been slid all the way across; My Course
-  // opens on the course that was just bought.
+  // opens on the course that was just bought, in Checkout's place, so Back does
+  // not return to a payment that has been made.
   static void _openMyCourse(HomeCourse course) {
-    Get.toNamed(AppRoutes.myCourse, arguments: course);
+    Get.offNamed(AppRoutes.myCourse, arguments: course);
   }
 
   @override
@@ -38,8 +39,11 @@ class CheckoutScreen extends StatelessWidget {
     final theme = Theme.of(context);
     // The course Enroll Now was tapped on; the default only covers opening
     // the route without one.
-    final course = Get.arguments is HomeCourse
-        ? Get.arguments as HomeCourse
+    // This screen's own route arguments: Get.arguments would be the top
+    // route's while another screen or sheet covers this one.
+    final arguments = ModalRoute.settingsOf(context)?.arguments;
+    final course = arguments is HomeCourse
+        ? arguments
         : _repository.getCourse();
     // Dark status bar icons over the white top section (light ones in dark
     // mode, where that section is dark).

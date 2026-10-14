@@ -12,6 +12,10 @@ class FavoritesController extends GetxController {
 
   final RxSet<String> _favorites = <String>{}.obs;
 
+  // The favorites in the order they were hearted. Read inside an Obx, so the
+  // Favorites screen follows every heart in the app.
+  List<String> get keys => _favorites.toList();
+
   bool isFavorite(String key) => _favorites.contains(key);
 
   void toggle(String key) {

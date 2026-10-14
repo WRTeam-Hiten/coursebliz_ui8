@@ -140,13 +140,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
     if (results.isEmpty) {
       return ExploreNoResults(
         key: const ValueKey(_ExploreBody.noResults),
-        title: _repository.getNoResultsTitle(),
-        message: _repository.getNoResultsMessage(),
+        title: LabelKeys.exploreNoResultsTitle.tr,
+        message: LabelKeys.exploreNoResultsMessage.tr,
       );
     }
     return ExploreSearchResults(
       key: const ValueKey(_ExploreBody.results),
-      heading: _repository.getSearchResultsHeading(),
+      heading: LabelKeys.exploreSearchResultsHeading.tr,
       courses: results,
     );
   }

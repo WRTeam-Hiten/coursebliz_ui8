@@ -175,11 +175,13 @@ class _CategoryGrid extends StatelessWidget {
         double longestWordWidth = 0;
         for (final category in pages.expand((page) => page)) {
           for (final word in category.name.split(' ')) {
-            final width = (TextPainter(
+            final painter = TextPainter(
               text: TextSpan(text: word, style: style),
               textDirection: direction,
               textScaler: textScaler,
-            )..layout()).width;
+            )..layout();
+            final width = painter.width;
+            painter.dispose();
             if (width > longestWordWidth) longestWordWidth = width;
           }
         }
@@ -228,11 +230,13 @@ class _CategoryGrid extends StatelessWidget {
             (pageWidth - gap * (columns - 1)) / columns - 2 * tilePadding;
         double titleHeight = 0;
         for (final category in pages.expand((page) => page)) {
-          final height = (TextPainter(
+          final painter = TextPainter(
             text: TextSpan(text: category.name, style: style),
             textDirection: direction,
             textScaler: titleScaler,
-          )..layout(maxWidth: tileTextWidth)).height;
+          )..layout(maxWidth: tileTextWidth);
+          final height = painter.height;
+          painter.dispose();
           if (height > titleHeight) titleHeight = height;
         }
 

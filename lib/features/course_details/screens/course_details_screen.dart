@@ -45,7 +45,9 @@ class CourseDetailsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     // The course card that was tapped; the default only covers opening the
     // route without one.
-    final arguments = Get.arguments;
+    // This screen's own route arguments: Get.arguments would be the top
+    // route's while another screen or sheet covers this one.
+    final arguments = ModalRoute.settingsOf(context)?.arguments;
     final course = arguments is HomeCourse ? arguments : null;
     final details = _repository.getCourseDetails(course);
     // Dark status bar icons over the bright strip (light ones in dark mode,
