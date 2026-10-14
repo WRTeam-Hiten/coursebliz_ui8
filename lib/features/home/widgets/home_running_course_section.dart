@@ -60,7 +60,11 @@ class _RunningCourseCard extends StatelessWidget {
             children: [
               for (final (index, chapter) in course.chapters.indexed) ...[
                 if (index > 0) const _ProgressConnector(),
-                HomeChapterRow(chapter: chapter),
+                HomeChapterRow(
+                  chapter: chapter,
+                  onPlay: () =>
+                      Get.toNamed(AppRoutes.myCourse, arguments: course.course),
+                ),
               ],
             ],
           ),

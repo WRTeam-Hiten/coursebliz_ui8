@@ -3,8 +3,8 @@
 // Figma's "Reword Bottom sheet", opened by the reward card in the Goal Rewords:
 // the course's cover with the close button over its corner, its rating, title
 // and price with the discount, and the "View Course" and "Claim Reword" pills
-// side by side on the bottom bar. The close button closes it; both pills are
-// drawn but do nothing yet.
+// side by side on the bottom bar. The close button and "Claim Reword" close it;
+// "View Course" closes it and opens the course's details.
 //
 // The cover has no heading above it (the close button sits on the image), so
 // this does not use the shared SheetFrame; the sheet is as high as its
@@ -20,6 +20,7 @@ import '../../../commons/widgets/sheet_bottom_action.dart';
 import '../../../commons/widgets/sheet_close_button.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_color_extension.dart';
 import '../../course_details/widgets/course_details_pill.dart';
 import '../../home/widgets/home_content_width.dart';
@@ -243,6 +244,11 @@ class _Price extends StatelessWidget {
   }
 }
 
+void _viewCourse() {
+  Get.back<void>();
+  Get.toNamed(AppRoutes.courseDetails);
+}
+
 // Figma's two equal pills 12 apart: "View Course" on the grey surface under a
 // thin line, "Claim Reword" on the inverse surface.
 class _Actions extends StatelessWidget {
@@ -261,6 +267,7 @@ class _Actions extends StatelessWidget {
             color: colorScheme.surfaceContainerLow,
             labelColor: colorScheme.onSurface,
             borderColor: colorScheme.surfaceDim,
+            onTap: _viewCourse,
           ),
         ),
         Expanded(
@@ -268,6 +275,7 @@ class _Actions extends StatelessWidget {
             label: LabelKeys.myStreakClaimReword.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
+            onTap: Get.back,
           ),
         ),
       ],

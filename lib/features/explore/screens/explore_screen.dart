@@ -19,6 +19,8 @@ import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
+import '../../category_courses/models/category_listing.dart';
 import '../../category_courses/widgets/category_courses_filter_chips.dart';
 import '../../explore_filter/widgets/explore_filter_sheet.dart';
 import '../../home/models/home_course.dart';
@@ -222,6 +224,14 @@ class _RecommendedSection extends StatelessWidget {
             child: HomeSectionHeading(
               title: LabelKeys.exploreRecommendedHeading.tr,
               viewAllIcon: AssetsConstants.homeArrowRight,
+              onViewAll: () => Get.toNamed(
+                AppRoutes.categoryCourses,
+                arguments: CategoryListing(
+                  title: LabelKeys.exploreRecommendedHeading.tr,
+                  filters: const [],
+                  courses: courses,
+                ),
+              ),
             ),
           ),
         ),
@@ -251,7 +261,7 @@ class _CategorySection extends StatelessWidget {
           spacing: ThemeConstants.spacing14,
           children: [
             HomeSectionHeading(title: title, showViewAll: false),
-            HomeCourseList(courses: courses, opensDetails: true),
+            HomeCourseList(courses: courses),
           ],
         ),
       ),

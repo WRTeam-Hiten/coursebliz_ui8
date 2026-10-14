@@ -3,12 +3,16 @@
 // Figma's "Assignment Task": a low-surface icon box, the task's title over
 // "<points> | Due Date - <date>", and a 24px trailing icon (a chevron for an
 // assignment, play for a quiz). An open assignment shows its submission card
-// 8 below the row. Drawn static, as in Figma.
+// 8 below the row; tapping an assignment's row opens or closes it, with the
+// chevron turning over, and a quiz's row only answers the tap.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/spring_curve.dart';
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/info_divider.dart';
+import '../../../commons/widgets/press_area.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -17,31 +21,81 @@ import '../constants/assignments_quizzes_constants.dart';
 import '../models/assignments_quizzes_task.dart';
 import 'assignments_quizzes_submission_card.dart';
 
-class AssignmentsQuizzesTaskTile extends StatelessWidget {
+class AssignmentsQuizzesTaskTile extends StatefulWidget {
   const AssignmentsQuizzesTaskTile({super.key, required this.task});
 
   final AssignmentsQuizzesTask task;
 
   @override
+  State<AssignmentsQuizzesTaskTile> createState() =>
+      _AssignmentsQuizzesTaskTileState();
+}
+
+class _AssignmentsQuizzesTaskTileState
+    extends State<AssignmentsQuizzesTaskTile> {
+  late bool _isOpen = widget.task.isOpen;
+
+  @override
   Widget build(BuildContext context) {
+    final task = widget.task;
     final submission = task.submission;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing8,
       children: [
-        _TaskRow(task: task),
-        if (submission != null)
-          AssignmentsQuizzesSubmissionCard(submission: submission),
+        _TaskRow(
+          task: task,
+          isOpen: _isOpen,
+          onTap: submission == null
+              ? pressOnly
+              : () => setState(() => _isOpen = !_isOpen),
+        ),
+        // The card springs open and shut under the row; it is 8 below it.
+        AnimatedSize(
+          duration: SpringCurve.spatialDefault.duration,
+          curve: SpringCurve.spatialDefault,
+          alignment: AlignmentDirectional.topStart,
+          child: submission != null && _isOpen
+              ? Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    top: ThemeConstants.spacing8,
+                  ),
+                  child: AssignmentsQuizzesSubmissionCard(
+                    submission: submission,
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
       ],
     );
   }
 }
 
 class _TaskRow extends StatelessWidget {
-  const _TaskRow({required this.task});
+  const _TaskRow({
+    required this.task,
+    required this.isOpen,
+    required this.onTap,
+  });
 
   final AssignmentsQuizzesTask task;
+  final bool isOpen;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressArea(
+      onTap: onTap,
+      child: _TaskRowContent(task: task, isOpen: isOpen),
+    );
+  }
+}
+
+class _TaskRowContent extends StatelessWidget {
+  const _TaskRowContent({required this.task, required this.isOpen});
+
+  final AssignmentsQuizzesTask task;
+  final bool isOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -93,10 +147,11 @@ class _TaskRow extends StatelessWidget {
             size: ThemeConstants.iconSize24,
           )
         else
-          RotatedBox(
-            quarterTurns: task.isExpanded
-                ? AssignmentsQuizzesConstants.chevronExpandedQuarterTurns
+          AnimatedRotation(
+            turns: isOpen
+                ? AssignmentsQuizzesConstants.chevronExpandedQuarterTurns / 4
                 : 0,
+            duration: ThemeConstants.selectionDuration,
             // The 18-unit chevron from My Course, scaled up to 24: the same
             // shape and color, its stroke grows from 1.125 to Figma's 1.5.
             child: const HomeSvgIcon(

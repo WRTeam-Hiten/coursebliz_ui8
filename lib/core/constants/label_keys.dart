@@ -157,6 +157,7 @@ class LabelKeys {
       'purchase_history_download_invoice';
   static const String purchaseHistoryRequestRefund =
       'purchase_history_request_refund';
+  static const String purchaseHistoryCopied = 'purchase_history_copied';
 
   static const String billingDetailsSubtitle = 'billing_details_subtitle';
 

@@ -8,7 +8,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/hairline.dart';
+import '../../../commons/widgets/round_button.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -129,21 +131,15 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: isLocked ? colorScheme.surfaceContainerLow : colorScheme.primary,
-        shape: BoxShape.circle,
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(
-          CourseDetailsConstants.chapterActionPadding,
-        ),
-        child: HomeSvgIcon(
-          isLocked
-              ? AssetsConstants.myCourseLock
-              : AssetsConstants.homeChapterPlay,
-          size: ThemeConstants.iconSize18,
-        ),
+    return RoundButton(
+      color: isLocked ? colorScheme.surfaceContainerLow : colorScheme.primary,
+      padding: CourseDetailsConstants.chapterActionPadding,
+      onTap: pressOnly,
+      child: HomeSvgIcon(
+        isLocked
+            ? AssetsConstants.myCourseLock
+            : AssetsConstants.homeChapterPlay,
+        size: ThemeConstants.iconSize18,
       ),
     );
   }

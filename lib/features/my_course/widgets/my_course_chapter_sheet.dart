@@ -4,11 +4,13 @@
 // the My Progress tab: the chapter's book badge, title and "6 Lectures |
 // 1 Assessment" over its lectures (play button, title and duration, a hairline
 // between each), and the Free Preview and Enroll Now pills on their own bar at
-// the foot. Drawn static, as in Figma, apart from the close button.
+// the foot. The close button and both pills close it.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/press_area.dart';
 import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/hairline.dart';
@@ -71,7 +73,10 @@ class MyCourseChapterSheet extends StatelessWidget {
                 Expanded(child: _Lessons(lessons: details.lessons)),
                 SheetBottomAction(
                   boxShadow: SheetBottomAction.softShadow(colorScheme),
-                  child: const CourseDetailsActionPills(),
+                  child: CourseDetailsActionPills(
+                    onFreePreview: Get.back,
+                    onEnrollNow: Get.back,
+                  ),
                 ),
               ],
             ),
@@ -211,7 +216,10 @@ class _Lessons extends StatelessWidget {
         children: [
           for (final (index, lesson) in lessons.indexed) ...[
             if (index > 0) const _LessonDivider(),
-            _LessonItem(lesson: lesson),
+            PressArea(
+              onTap: pressOnly,
+              child: _LessonItem(lesson: lesson),
+            ),
           ],
         ],
       ),

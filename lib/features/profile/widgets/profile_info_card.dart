@@ -6,6 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/round_button.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -105,18 +107,14 @@ class _ShareButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        shape: BoxShape.circle,
-        border: Border.all(color: context.appColorExtension.outlineDim),
-      ),
-      child: const Padding(
-        padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: HomeSvgIcon(
-          AssetsConstants.myCourseShare,
-          size: ThemeConstants.iconSize18,
-        ),
+    return RoundButton(
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      borderColor: context.appColorExtension.outlineDim,
+      padding: ThemeConstants.spacing8,
+      onTap: pressOnly,
+      child: const HomeSvgIcon(
+        AssetsConstants.myCourseShare,
+        size: ThemeConstants.iconSize18,
       ),
     );
   }

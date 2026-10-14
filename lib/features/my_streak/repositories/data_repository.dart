@@ -5,6 +5,8 @@
 // ────────────────────────────────────────────────────────────────
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
+import '../../category_courses/models/category_listing.dart';
+import '../../home/models/home_course.dart';
 import '../models/my_streak.dart';
 import '../models/streak_day.dart';
 import '../models/streak_goal.dart';
@@ -19,6 +21,29 @@ class MyStreakRepository {
   static const bool _hasReward = true;
 
   MyStreak getStreak() => _hasReward ? _withReward : _withoutReward;
+
+  // The rewards as the course listing View All opens. Figma gives a reward
+  // only its image, title and prices, so the rest of each card is the
+  // listings' usual sample.
+  CategoryListing getRewardsListing({
+    required String title,
+    required List<StreakReward> rewards,
+  }) => CategoryListing(
+    title: title,
+    filters: const [],
+    courses: [
+      for (final reward in rewards)
+        HomeCourse(
+          imageAsset: reward.imageAsset,
+          title: reward.title,
+          rating: 4.5,
+          durationDays: 12,
+          students: 12300,
+          price: reward.price,
+          originalPrice: reward.originalPrice,
+        ),
+    ],
+  );
 
   static const List<StreakDay> _week = [
     StreakDay(labelKey: LabelKeys.myStreakDaySun, isDone: true),

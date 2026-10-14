@@ -4,7 +4,7 @@
 // screen: the close button over the pencil illustration, a centered title and
 // message, and the "Logout" and "Keep Logged" pills side by side on the bottom
 // bar. The close button closes it and "Logout" signs the user out (back to
-// Login); "Keep Logged" is drawn but does nothing yet.
+// Login); "Keep Logged" closes the sheet and stays signed in.
 //
 // Figma's heading carries no title here (its title and subtitle layers are
 // hidden), so this does not use the shared SheetFrame; the sheet is as high as
@@ -166,6 +166,7 @@ class _Actions extends StatelessWidget {
             label: LabelKeys.logoutKeepLogged.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
+            onTap: Get.back,
           ),
         ),
       ],

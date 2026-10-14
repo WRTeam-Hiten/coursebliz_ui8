@@ -1,10 +1,12 @@
 // ────────────────────────────────────────────────────────────────
 // NotificationCard
 // Figma's "Notification Card": a white 12-radius card holding the icon tile
-// and, beside it, the title with its time and the message under them.
+// and, beside it, the title with its time and the message under them. There is
+// nothing for a notification to open yet, so a tap only ripples.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../home/widgets/home_card.dart';
 import '../models/notification_item.dart';
@@ -19,6 +21,7 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return HomeCard(
       radius: ThemeConstants.radius12,
+      onTap: pressOnly,
       child: Row(
         spacing: ThemeConstants.spacing12,
         children: [

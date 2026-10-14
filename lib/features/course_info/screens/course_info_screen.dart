@@ -123,6 +123,7 @@ class _Body extends StatelessWidget {
                         FadeSlideIn(
                           child: CourseDetailsOutcomesCard(
                             outcomes: details.outcomes,
+                            requirements: details.requirements,
                           ),
                         ),
                         FadeSlideIn(

@@ -22,6 +22,7 @@ class CourseDetails {
     required this.chapters,
     required this.certificateTitle,
     required this.outcomes,
+    required this.requirements,
     required this.reviewsCount,
     required this.ratingBars,
     required this.reviews,
@@ -48,6 +49,7 @@ class CourseDetails {
   final List<CourseDetailsChapter> chapters;
   final String certificateTitle;
   final List<String> outcomes;
+  final List<String> requirements;
 
   // The full review count; `reviews` holds the ones the Ratings & Reviews
   // screen lists, and the Course Details card previews the first.
@@ -75,6 +77,7 @@ class CourseDetails {
     chapters: chapters,
     certificateTitle: certificateTitle,
     outcomes: outcomes,
+    requirements: requirements,
     reviewsCount: reviewsCount,
     ratingBars: ratingBars,
     reviews: reviews,

@@ -39,7 +39,7 @@ class CategoryCoursesSearchBar extends StatelessWidget {
   // Non-null adds the back button before the field.
   final VoidCallback? onBack;
 
-  // What the round filter button opens (null: it does nothing yet).
+  // What the round filter button opens (null: it does nothing).
   final VoidCallback? onFilterPressed;
 
   // The field's place in the row is keyed so it keeps its focus and text when

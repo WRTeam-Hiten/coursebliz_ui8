@@ -6,14 +6,17 @@
 // Do it later" under it. Two white pieces stacked with no gap inside one
 // 24-radius clip, so the corners where they meet (at the dashed seam) are
 // notched like a ticket. Figma draws only the card, so it keeps 16 clear of
-// the sides. Download and the share targets are drawn static, as in Figma;
+// the sides. Download and the share targets only answer a tap with the press
+// squeeze, as there is nothing to download or share to yet;
 // "I'll Do it later" (or a tap outside) closes it.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/dashed_line.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
+import '../../../commons/widgets/press_area.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -210,54 +213,59 @@ class _ShareTarget extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Row(
-      spacing: ThemeConstants.spacing12,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-          ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-            child: SizedBox.square(
-              dimension: ThemeConstants.iconSize24,
-              child: Center(
-                child: HomeSvgIcon(
-                  target.iconAsset,
-                  size: MyLearningConstants.shareLogoSize,
+    return PressArea(
+      onTap: pressOnly,
+      child: Row(
+        spacing: ThemeConstants.spacing12,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(
+                ThemeConstants.spacing12,
+              ),
+              child: SizedBox.square(
+                dimension: ThemeConstants.iconSize24,
+                child: Center(
+                  child: HomeSvgIcon(
+                    target.iconAsset,
+                    size: MyLearningConstants.shareLogoSize,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        // A narrow card or a larger text size scales the two lines down
-        // instead of wrapping them.
-        Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: ThemeConstants.spacing2,
-              children: [
-                Text(
-                  LabelKeys.myLearningShareOn.tr,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
+          // A narrow card or a larger text size scales the two lines down
+          // instead of wrapping them.
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: ThemeConstants.spacing2,
+                children: [
+                  Text(
+                    LabelKeys.myLearningShareOn.tr,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
-                Text(
-                  target.name,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: colorScheme.onSurface,
+                  Text(
+                    target.name,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: colorScheme.onSurface,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -292,6 +300,7 @@ class _Actions extends StatelessWidget {
               size: ThemeConstants.iconSize20,
               color: colorScheme.onInverseSurface,
             ),
+            onTap: pressOnly,
           ),
           Material(
             type: MaterialType.transparency,

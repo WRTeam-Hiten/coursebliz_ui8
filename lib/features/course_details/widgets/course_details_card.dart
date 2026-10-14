@@ -15,16 +15,21 @@ class CourseDetailsCard extends StatelessWidget {
     required this.child,
     this.radius = ThemeConstants.radius24,
     this.hasShadow = true,
+    this.onTap,
   });
 
   final Widget child;
   final double radius;
   final bool hasShadow;
 
+  // Makes the whole card tappable (the instructor card opens the profile).
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     return HomeCard(
       radius: radius,
+      onTap: onTap,
       padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
       boxShadow: hasShadow
           ? [

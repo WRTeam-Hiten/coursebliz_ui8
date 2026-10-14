@@ -3,13 +3,16 @@
 // Figma's "Chapter Details" bottom sheet, opened by the "Upload Your
 // Submission" button: a heading (title, "Pending | Due Date - ..." and a close
 // button) over the assignment title field and the dashed upload box, and the
-// disabled "Submit" pill on its own bar at the foot. Drawn static, as in
-// Figma, apart from the close button.
+// disabled "Submit" pill on its own bar at the foot. The close button and
+// Submit close it; the upload box has no file picker yet, so it only answers
+// the tap.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/spring_bottom_sheet.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../commons/widgets/dashed_border.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../commons/widgets/info_divider.dart';
@@ -240,29 +243,45 @@ class _UploadBox extends StatelessWidget {
 
     return SizedBox(
       height: AssignmentsQuizzesConstants.uploadBoxHeight,
-      child: DashedBorder(
-        color: context.appColorExtension.outlineDim,
-        fill: theme.colorScheme.surfaceContainerLow,
-        radius: ThemeConstants.radius12,
-        dash: AssignmentsQuizzesConstants.uploadBoxDash,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: ThemeConstants.spacing12,
-            children: [
-              const HomeSvgIcon(
-                AssetsConstants.assignmentsQuizzesUpload,
-                size: ThemeConstants.iconSize24,
-              ),
-              Text(
-                LabelKeys.assignmentsQuizzesSheetUploadFile.tr,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurface,
+      child: SpringPress(
+        pressedScale: ThemeConstants.pressScaleWide,
+        child: DashedBorder(
+          color: context.appColorExtension.outlineDim,
+          fill: theme.colorScheme.surfaceContainerLow,
+          radius: ThemeConstants.radius12,
+          dash: AssignmentsQuizzesConstants.uploadBoxDash,
+          // The ripple needs a Material of its own above the painted fill.
+          child: Material(
+            type: MaterialType.transparency,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: pressOnly,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(
+                  ThemeConstants.spacing12,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: ThemeConstants.spacing12,
+                  children: [
+                    const HomeSvgIcon(
+                      AssetsConstants.assignmentsQuizzesUpload,
+                      size: ThemeConstants.iconSize24,
+                    ),
+                    Text(
+                      LabelKeys.assignmentsQuizzesSheetUploadFile.tr,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -283,6 +302,7 @@ class _BottomAction extends StatelessWidget {
         label: LabelKeys.assignmentsQuizzesSheetSubmit.tr,
         color: colorScheme.surfaceDim,
         labelColor: colorScheme.onSurfaceVariant,
+        onTap: Get.back,
       ),
     );
   }

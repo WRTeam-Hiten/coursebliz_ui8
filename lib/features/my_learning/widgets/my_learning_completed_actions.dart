@@ -3,11 +3,13 @@
 // Figma's "Action Button Container" under a finished course: a square icon
 // button, then the course's next step filling the rest of the row — "Claim
 // Certificate" and "Rate Now" in the brand's container color, "Edit Review"
-// outlined on the low surface. The square button is drawn static, as in Figma.
+// outlined on the low surface. The square button has nothing to do yet, so it
+// only answers a tap with the press squeeze.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
@@ -27,7 +29,7 @@ class MyLearningCompletedActions extends StatelessWidget {
   final MyLearningCourseAction action;
   final String iconAsset;
 
-  // Tapping the action; null leaves it display-only.
+  // Tapping the action; null leaves it still.
   final VoidCallback? onActionTap;
 
   @override
@@ -41,6 +43,7 @@ class MyLearningCompletedActions extends StatelessWidget {
       children: [
         HomeButtonSurface(
           color: colorScheme.surfaceContainerLow,
+          onTap: pressOnly,
           padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
           child: HomeSvgIcon(iconAsset, size: ThemeConstants.iconSize18),
         ),

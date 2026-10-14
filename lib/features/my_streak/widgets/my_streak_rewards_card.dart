@@ -4,7 +4,7 @@
 // heading carries "View All" above the reward card and the dots counting the
 // rewards; with none it is the illustration and "Re Rewords Found". Which one
 // shows follows `rewards`, so a reward arriving from the backend swaps the
-// design with no other change. Drawn static, as in Figma.
+// design with no other change. "View All" opens the rewards as a course list.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,11 +12,13 @@ import 'package:get/get.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_section_heading.dart';
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_streak_constants.dart';
 import '../models/streak_reward.dart';
+import '../repositories/data_repository.dart';
 import 'my_streak_reward_card.dart';
 import 'my_streak_reward_indicators.dart';
 
@@ -24,6 +26,8 @@ class MyStreakRewardsCard extends StatelessWidget {
   const MyStreakRewardsCard({super.key, required this.rewards});
 
   final List<StreakReward> rewards;
+
+  static const MyStreakRepository _repository = MyStreakRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +43,13 @@ class MyStreakRewardsCard extends StatelessWidget {
           HomeSectionHeading(
             title: LabelKeys.myStreakRewardsTitle.tr,
             showViewAll: hasRewards,
+            onViewAll: () => Get.toNamed(
+              AppRoutes.categoryCourses,
+              arguments: _repository.getRewardsListing(
+                title: LabelKeys.myStreakRewardsTitle.tr,
+                rewards: rewards,
+              ),
+            ),
           ),
           if (hasRewards) ...[
             MyStreakRewardCard(reward: rewards.first),

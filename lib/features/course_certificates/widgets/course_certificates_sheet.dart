@@ -3,8 +3,8 @@
 // Figma's "Chapter Details" bottom sheet, opened by the Course Info tab's
 // "Course Certificates" row: a heading ("Get Certificates" and a close button)
 // over the certificate preview, and the disabled "Complete Lesson to Unlock"
-// pill on its own bar at the foot. Drawn static, as in Figma, apart from the
-// close button. The preview is Course Details' (the same Figma component).
+// pill on its own bar at the foot, which sends you back to the lessons by
+// closing the sheet. The preview is Course Details' (the same Figma component).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -133,6 +133,7 @@ class _BottomAction extends StatelessWidget {
         label: LabelKeys.courseCertificatesUnlock.tr,
         color: colorScheme.surfaceDim,
         labelColor: colorScheme.onSurfaceVariant,
+        onTap: Get.back,
       ),
     );
   }

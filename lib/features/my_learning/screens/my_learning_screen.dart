@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../home/widgets/home_tab_scaffold.dart';
 import '../models/my_learning_completed_course.dart';
 import '../repositories/data_repository.dart';
@@ -35,6 +36,10 @@ class MyLearningScreen extends StatefulWidget {
 
 class _MyLearningScreenState extends State<MyLearningScreen> {
   static const MyLearningRepository _repository = MyLearningRepository();
+
+  // Rate Now and Edit Review both go to the reviews, whose rate card is where
+  // a rating is given or changed.
+  static void _openReviews() => Get.toNamed(AppRoutes.ratingsReviews);
 
   _MyLearningTab _tab = _MyLearningTab.running;
 
@@ -94,10 +99,12 @@ class _MyLearningScreenState extends State<MyLearningScreen> {
           for (final course in _repository.getCompletedCourses())
             MyLearningCompletedCard(
               course: course,
-              onActionTap:
-                  course.action == MyLearningCourseAction.claimCertificate
-                  ? MyLearningCertificateDialog.show
-                  : null,
+              onActionTap: switch (course.action) {
+                MyLearningCourseAction.claimCertificate =>
+                  MyLearningCertificateDialog.show,
+                MyLearningCourseAction.rateNow ||
+                MyLearningCourseAction.editReview => _openReviews,
+              },
             ),
         ],
       ),

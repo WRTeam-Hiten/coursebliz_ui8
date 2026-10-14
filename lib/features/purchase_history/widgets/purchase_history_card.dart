@@ -3,12 +3,17 @@
 // Figma's "Purchase History Card": a white 12-radius card with the status and
 // the time on top, the course and its price, a hairline, then how it was paid
 // and the transaction id with its copy icon. A completed purchase adds the
-// invoice and refund buttons under that.
+// invoice and refund buttons under that. The copy icon copies the transaction
+// id.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 import '../../../commons/widgets/hairline.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
+import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../utils/number_formatters.dart';
 import '../../home/widgets/home_card.dart';
@@ -154,11 +159,43 @@ class _Payment extends StatelessWidget {
             ),
           ),
         ),
-        const HomeSvgIcon(
-          AssetsConstants.purchaseHistoryCopy,
-          size: ThemeConstants.iconSize18,
-        ),
+        _CopyButton(transactionId: item.transactionId),
       ],
+    );
+  }
+}
+
+// The copy icon beside the transaction id: copies the id and says so.
+class _CopyButton extends StatelessWidget {
+  const _CopyButton({required this.transactionId});
+
+  final String transactionId;
+
+  Future<void> _copy(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final message = LabelKeys.purchaseHistoryCopied.tr;
+    await Clipboard.setData(ClipboardData(text: transactionId));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SpringPress(
+      pressedScale: ThemeConstants.pressScaleRound,
+      // The ripple needs a Material of its own above the card's fill.
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkResponse(
+          onTap: () => _copy(context),
+          radius: ThemeConstants.iconSize18,
+          child: const HomeSvgIcon(
+            AssetsConstants.purchaseHistoryCopy,
+            size: ThemeConstants.iconSize18,
+          ),
+        ),
+      ),
     );
   }
 }

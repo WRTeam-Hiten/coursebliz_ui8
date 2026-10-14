@@ -1,6 +1,6 @@
 // ────────────────────────────────────────────────────────────────
 // InstructorDetailsScreen
-// What an instructor card on the All Instructors listing opens: the status-bar
+// What an instructor card (All Instructors, Home, Course Details) opens: the status-bar
 // strip (which stays put), then a scrolling page of the instructor's preview
 // image with the quick-info card and their course cards laid over its bottom
 // edge, on the Primary/Fixed page background. The quick-info card's Courses /
@@ -15,6 +15,7 @@ import '../../../commons/widgets/fade_slide_in.dart';
 import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../all_instructors/models/all_instructor.dart';
+import '../../home/models/home_instructor.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
 import '../constants/instructor_details_constants.dart';
@@ -38,9 +39,11 @@ class InstructorDetailsScreen extends StatelessWidget {
     // The instructor card that was tapped; the default only covers opening
     // the route without one.
     final arguments = Get.arguments;
-    final details = _repository.getInstructorDetails(
-      arguments is AllInstructor ? arguments : null,
-    );
+    final details = switch (arguments) {
+      HomeInstructor() => _repository.getInstructorDetailsFor(arguments),
+      AllInstructor() => _repository.getInstructorDetails(arguments),
+      _ => _repository.getInstructorDetails(null),
+    };
     // Dark status bar icons over the white strip (light ones in dark mode,
     // where that strip is dark).
     final overlayStyle = theme.brightness == Brightness.dark

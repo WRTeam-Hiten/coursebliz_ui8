@@ -50,6 +50,15 @@ class CourseDetailsRepository {
     students: 3000,
   );
 
+  // The Requirements tab; Figma draws only the Outcomes one, so every course
+  // shares this list.
+  static const List<String> _requirements = [
+    'A computer or laptop with an internet connection',
+    'No prior design experience is needed, we start from the basics',
+    'A free Figma account to follow along with the lessons',
+    'Curiosity and 30 minutes a day to practise what you learn',
+  ];
+
   static const Map<String, CourseDetails> _courses = {
     CourseIds.advanceUxDesign: CourseDetails(
       imageAsset: AssetsConstants.homeRecommended1,
@@ -97,6 +106,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Advance UI/UX Figma Designer',
+      requirements: _requirements,
       outcomes: [
         'Advance UI/UX Skills',
         'Master Thinks like Tech behind the scene',
@@ -179,6 +189,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Graphics and Assets Designer',
+      requirements: _requirements,
       outcomes: [
         'Core Graphic Design Skills',
         'Create Reusable Visual Assets',
@@ -267,6 +278,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Product Design Specialist',
+      requirements: _requirements,
       outcomes: [
         'Product Thinking and Strategy',
         'Research Backed Design Decisions',
@@ -349,6 +361,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Advance Graphic Designer',
+      requirements: _requirements,
       outcomes: [
         'Build Complete Brand Systems',
         'Advanced Layout and Grids',
@@ -431,6 +444,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Digital Illustrator',
+      requirements: _requirements,
       outcomes: [
         'Draw Confident Shapes and Lines',
         'Color Palettes That Work Together',
@@ -513,6 +527,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Figma Designer',
+      requirements: _requirements,
       outcomes: [
         'Design Screens Faster in Figma',
         'Build Reusable Components',
@@ -595,6 +610,7 @@ class CourseDetailsRepository {
         ),
       ],
       certificateTitle: 'Logo Designer',
+      requirements: _requirements,
       outcomes: [
         'Design Simple Memorable Marks',
         'Pick Type and Color With Purpose',

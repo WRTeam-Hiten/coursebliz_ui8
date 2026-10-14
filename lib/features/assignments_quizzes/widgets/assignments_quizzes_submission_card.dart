@@ -2,12 +2,15 @@
 // AssignmentsQuizzesSubmissionCard
 // Figma's "Task Info Container", under an open assignment: a low-surface card
 // holding the resource file (icon, name, size, eye), the instructions and the
-// "Upload Your Submission" button, 12 apart. Drawn static, as in Figma, apart
-// from the button, which opens the "My Submission" sheet.
+// "Upload Your Submission" button, 12 apart. The button opens the "My
+// Submission" sheet; the file tile answers a tap with the press squeeze, as
+// there is no file viewer to open yet.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/press_area.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
@@ -67,54 +70,57 @@ class _FileTile extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-        border: Border.all(color: context.appColorExtension.outlineDim),
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
-        child: Row(
-          spacing: ThemeConstants.spacing10,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerLowest,
-                borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-              ),
-              child: const Padding(
-                padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-                child: HomeSvgIcon(
-                  AssetsConstants.myCourseResources,
-                  size: ThemeConstants.iconSize24,
+    return PressArea(
+      onTap: pressOnly,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+          border: Border.all(color: context.appColorExtension.outlineDim),
+        ),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
+          child: Row(
+            spacing: ThemeConstants.spacing10,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceContainerLowest,
+                  borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+                ),
+                child: const Padding(
+                  padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+                  child: HomeSvgIcon(
+                    AssetsConstants.myCourseResources,
+                    size: ThemeConstants.iconSize24,
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing4,
-                children: [
-                  Text(
-                    submission.fileName,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: colorScheme.onSurface,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: ThemeConstants.spacing4,
+                  children: [
+                    Text(
+                      submission.fileName,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colorScheme.onSurface,
+                      ),
                     ),
-                  ),
-                  Text(
-                    submission.fileSize,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                    Text(
+                      submission.fileSize,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const HomeSvgIcon(
-              AssetsConstants.assignmentsQuizzesView,
-              size: ThemeConstants.iconSize24,
-            ),
-          ],
+              const HomeSvgIcon(
+                AssetsConstants.assignmentsQuizzesView,
+                size: ThemeConstants.iconSize24,
+              ),
+            ],
+          ),
         ),
       ),
     );

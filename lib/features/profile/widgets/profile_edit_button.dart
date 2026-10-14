@@ -1,10 +1,13 @@
 // ────────────────────────────────────────────────────────────────
 // ProfileEditButton
 // The app bar's round pencil button: a lighter brand circle with Figma's
-// "Shadow - L" under it. Display-only for now (there is no edit screen yet).
+// "Shadow - L" under it. There is no edit screen yet, so a tap only answers
+// with the press squeeze.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/round_button.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -21,26 +24,22 @@ class ProfileEditButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: _fill,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).colorScheme.shadow.withValues(
-              alpha: ProfileConstants.shadowAlpha,
-            ),
-            offset: const Offset(0, ProfileConstants.shadowOffsetY),
-            blurRadius: ProfileConstants.shadowBlur,
-          ),
-        ],
-      ),
-      child: const Padding(
-        padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: HomeSvgIcon(
-          AssetsConstants.profileEdit,
-          size: ThemeConstants.iconSize24,
+    return RoundButton(
+      color: _fill,
+      padding: ThemeConstants.spacing8,
+      onTap: pressOnly,
+      boxShadow: [
+        BoxShadow(
+          color: Theme.of(
+            context,
+          ).colorScheme.shadow.withValues(alpha: ProfileConstants.shadowAlpha),
+          offset: const Offset(0, ProfileConstants.shadowOffsetY),
+          blurRadius: ProfileConstants.shadowBlur,
         ),
+      ],
+      child: const HomeSvgIcon(
+        AssetsConstants.profileEdit,
+        size: ThemeConstants.iconSize24,
       ),
     );
   }

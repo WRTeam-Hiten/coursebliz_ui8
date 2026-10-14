@@ -7,7 +7,8 @@
 // outcomes, rating & reviews — with the Free Preview / Enroll Now bar fixed to
 // the bottom, on the Primary/Fixed page background. Each course shows its own
 // details (see CourseDetailsRepository). The reviews card's "View All Reviews"
-// opens the Ratings & Reviews screen for the course.
+// opens the Ratings & Reviews screen for the course, Free Preview opens the
+// player and Enroll Now the checkout.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -59,7 +60,7 @@ class CourseDetailsScreen extends StatelessWidget {
         child: Scaffold(
           // Sits on Primary/Fixed, not the theme's plain surface.
           backgroundColor: theme.colorScheme.primaryFixed,
-          bottomNavigationBar: const CourseDetailsBottomBar(),
+          bottomNavigationBar: CourseDetailsBottomBar(course: course),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -145,6 +146,7 @@ class _CourseDetailsBody extends StatelessWidget {
                     FadeSlideIn(
                       child: CourseDetailsOutcomesCard(
                         outcomes: details.outcomes,
+                        requirements: details.requirements,
                       ),
                     ),
                     FadeSlideIn(

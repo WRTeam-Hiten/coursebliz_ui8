@@ -11,6 +11,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/press_area.dart';
 import '../../../commons/widgets/spring_builder.dart';
 import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
@@ -307,7 +309,10 @@ class _LessonsCard extends StatelessWidget {
           children: [
             for (final (index, lesson) in lessons.indexed) ...[
               if (index > 0) const Hairline(),
-              _LessonRow(lesson: lesson),
+              PressArea(
+                onTap: pressOnly,
+                child: _LessonRow(lesson: lesson),
+              ),
             ],
           ],
         ),

@@ -1,12 +1,14 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsInstructorCard
 // Figma's "Instructor Container": a flat white radius-12 card with the
-// instructor's photo, name + rating and role.
+// instructor's photo, name + rating and role. It opens the instructor's profile.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../utils/number_formatters.dart';
 import '../../home/models/home_instructor.dart';
 import '../../home/widgets/home_svg_icon.dart';
@@ -27,6 +29,8 @@ class CourseDetailsInstructorCard extends StatelessWidget {
     return CourseDetailsCard(
       radius: ThemeConstants.radius12,
       hasShadow: false,
+      onTap: () =>
+          Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: ThemeConstants.spacing12,

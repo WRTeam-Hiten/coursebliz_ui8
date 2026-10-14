@@ -2,11 +2,13 @@
 // PurchaseHistoryActions
 // The two equal buttons under a completed purchase: "Download Invoice" on the
 // brand tint and "Request Refund" outlined on the neutral one. Drawn as in
-// Figma; neither does anything yet.
+// Figma; neither has anything to do yet, so a tap only answers with the press
+// squeeze.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/theme/app_color_extension.dart';
@@ -62,6 +64,7 @@ class _ActionButton extends StatelessWidget {
     return HomeButtonSurface(
       color: color,
       borderColor: borderColor,
+      onTap: pressOnly,
       padding: const EdgeInsetsDirectional.symmetric(
         horizontal: HomeConstants.courseButtonHorizontalPadding,
         vertical: ThemeConstants.spacing12,

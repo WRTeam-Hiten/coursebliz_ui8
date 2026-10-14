@@ -3,7 +3,9 @@
 // The list a Home category opens: a pinned white top section (back, title,
 // search, filter) above the scrolling filter chips and course cards, on the
 // Primary/Fixed page background. The category comes in as the route's
-// argument (a CategoryIds value), and each one lists its own courses.
+// argument (a CategoryIds value), and each one lists its own courses. A section
+// that is not a category (Home's Courses and Recommended, Explore's
+// Recommended) hands over its own CategoryListing instead, with no chips.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,7 +41,11 @@ class _CategoryCoursesScreenState extends State<CategoryCoursesScreen> {
   void initState() {
     super.initState();
     final arguments = Get.arguments;
-    _listing = _repository.getListing(arguments is String ? arguments : null);
+    _listing = switch (arguments) {
+      CategoryListing() => arguments,
+      String() => _repository.getListing(arguments),
+      _ => _repository.getListing(null),
+    };
   }
 
   @override
@@ -98,7 +104,8 @@ class _Content extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ThemeConstants.spacing14,
         children: [
-          FadeSlideIn(child: CategoryCoursesFilterChips(filters: filters)),
+          if (filters.isNotEmpty)
+            FadeSlideIn(child: CategoryCoursesFilterChips(filters: filters)),
           FadeSlideIn(
             child: HomeContentWidth(
               child: Padding(

@@ -24,6 +24,7 @@ class AssignmentsQuizzesTask {
     required this.points,
     required this.dueDate,
     this.submission,
+    this.isOpen = false,
   });
 
   final String title;
@@ -31,8 +32,10 @@ class AssignmentsQuizzesTask {
   final int points;
   final String dueDate;
 
-  // Only an open assignment has one; its row's chevron points up.
+  // What the row opens under itself when it is tapped; a quiz has none.
   final AssignmentsQuizzesSubmission? submission;
 
-  bool get isExpanded => submission != null;
+  // Whether the row starts open (its chevron points up), as Figma draws the
+  // first assignment of Prototyping Basics.
+  final bool isOpen;
 }

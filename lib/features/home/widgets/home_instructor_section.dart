@@ -53,6 +53,8 @@ class _InstructorCard extends StatelessWidget {
       width: HomeConstants.instructorCardWidth,
       child: HomeCard(
         borderColor: Theme.of(context).colorScheme.outlineVariant,
+        onTap: () =>
+            Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: ThemeConstants.spacing12,

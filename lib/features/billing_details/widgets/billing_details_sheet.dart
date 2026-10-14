@@ -3,13 +3,15 @@
 // Figma's "Billing Details" bottom sheet, opened by the Billing Details rows
 // on the Profile screen: the user's name, address, mobile number and country as
 // small grey keys over their values, and the "Edit" pill on its own bar at the
-// foot. Drawn static, as in Figma, apart from the close button.
+// foot. The close button closes it; Edit has no screen to open yet, so it only
+// answers the tap.
 //
 // The details are the same ones Checkout shows on its billing card.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/info_field.dart';
 import '../../../commons/widgets/sheet_frame.dart';
@@ -40,6 +42,7 @@ class BillingDetailsSheet extends StatelessWidget {
         label: LabelKeys.checkoutEdit.tr,
         color: colorScheme.inverseSurface,
         labelColor: colorScheme.onInverseSurface,
+        onTap: pressOnly,
       ),
     );
   }

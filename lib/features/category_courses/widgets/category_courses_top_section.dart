@@ -1,13 +1,15 @@
 // ────────────────────────────────────────────────────────────────
 // CategoryCoursesTopSection
 // White header pinned above the list: status-bar space > app bar (back
-// button + category title) > search field with the round filter button.
+// button + category title) > search field with the round filter button, which
+// opens the Explore filter sheet.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/utils/screen_size.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../explore_filter/widgets/explore_filter_sheet.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../constants/category_courses_constants.dart';
 import 'category_courses_back_arrow.dart';
@@ -34,7 +36,9 @@ class CategoryCoursesTopSection extends StatelessWidget {
           child: Column(
             children: [
               _AppBar(title: title),
-              const CategoryCoursesSearchBar(),
+              const CategoryCoursesSearchBar(
+                onFilterPressed: ExploreFilterSheet.show,
+              ),
             ],
           ),
         ),

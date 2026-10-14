@@ -31,7 +31,7 @@ class MyCourseInfoTab extends StatelessWidget {
             spacing: ThemeConstants.spacing24,
             children: [
               MyCourseInfoCard(info: info),
-              const MyCourseInfoActions(),
+              MyCourseInfoActions(details: info.details),
             ],
           ),
           MyCourseFooter(label: LabelKeys.myCourseInfoFooter.tr),

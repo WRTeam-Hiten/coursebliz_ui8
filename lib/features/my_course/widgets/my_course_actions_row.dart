@@ -1,11 +1,15 @@
 // ────────────────────────────────────────────────────────────────
 // MyCourseActionsRow
 // Under the player: the round like and share buttons on one side, the "Note"
-// chip on the other.
+// chip on the other. None has a screen or a service behind it yet, so each
+// answers a tap with the press squeeze.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
+import '../../../commons/widgets/round_button.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -42,16 +46,12 @@ class _RoundAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        border: Border.all(color: context.appColorExtension.outlineDim),
-      ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: HomeSvgIcon(asset, size: ThemeConstants.iconSize18),
-      ),
+    return RoundButton(
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      borderColor: context.appColorExtension.outlineDim,
+      padding: ThemeConstants.spacing8,
+      onTap: pressOnly,
+      child: HomeSvgIcon(asset, size: ThemeConstants.iconSize18),
     );
   }
 }
@@ -63,36 +63,53 @@ class _NoteChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+    return SpringPress.builder(
+      pressedScale: ThemeConstants.pressScaleWide,
+      child: Material(
+        type: MaterialType.transparency,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: pressOnly,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: ThemeConstants.spacing12,
+              end: ThemeConstants.spacing14,
+              top: ThemeConstants.spacing8,
+              bottom: ThemeConstants.spacing8,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: ThemeConstants.spacing8,
+              children: [
+                const HomeSvgIcon(
+                  AssetsConstants.myCourseNote,
+                  size: ThemeConstants.iconSize18,
+                ),
+                // Figma's on-primary-container is the brand's primary tone here
+                // (the scheme's onPrimaryContainer is the much darker primary20).
+                Text(
+                  LabelKeys.myCourseNote.tr,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colorScheme.primary),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(
-          start: ThemeConstants.spacing12,
-          end: ThemeConstants.spacing14,
-          top: ThemeConstants.spacing8,
-          bottom: ThemeConstants.spacing8,
+      builder: (context, pressAmount, ink) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: SpringPress.pressedFill(
+            colorScheme.primaryContainer,
+            pressAmount,
+          ),
+          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing8,
-          children: [
-            const HomeSvgIcon(
-              AssetsConstants.myCourseNote,
-              size: ThemeConstants.iconSize18,
-            ),
-            // Figma's on-primary-container is the brand's primary tone here
-            // (the scheme's onPrimaryContainer is the much darker primary20).
-            Text(
-              LabelKeys.myCourseNote.tr,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: colorScheme.primary),
-            ),
-          ],
-        ),
+        child: ink,
       ),
     );
   }

@@ -2,6 +2,7 @@
 // CourseDetailsActionPills
 // The Free Preview and Enroll Now pills side by side, 12 apart, as the Course
 // Details bottom bar and the My Course Chapter Details sheet both draw them.
+// Each pill runs the callback it is given.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,14 @@ import '../../../core/constants/theme_constants.dart';
 import 'course_details_pill.dart';
 
 class CourseDetailsActionPills extends StatelessWidget {
-  const CourseDetailsActionPills({super.key});
+  const CourseDetailsActionPills({
+    super.key,
+    required this.onFreePreview,
+    required this.onEnrollNow,
+  });
+
+  final VoidCallback onFreePreview;
+  final VoidCallback onEnrollNow;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +34,7 @@ class CourseDetailsActionPills extends StatelessWidget {
             color: colorScheme.surfaceContainerLow,
             labelColor: colorScheme.onSurface,
             borderColor: colorScheme.surfaceDim,
+            onTap: onFreePreview,
           ),
         ),
         Expanded(
@@ -33,6 +42,7 @@ class CourseDetailsActionPills extends StatelessWidget {
             label: LabelKeys.homeEnrollNow.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
+            onTap: onEnrollNow,
           ),
         ),
       ],

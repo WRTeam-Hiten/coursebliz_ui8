@@ -3,7 +3,8 @@
 // Figma's full-screen "My Streak" on the brand blue: the moment the day's
 // streak is earned. A white round back button on top, the big flame with
 // "23 Day's Streak" and the week in a white card centered in the page, and the
-// black "Continue Learning" pill at the bottom. Drawn as in Figma, once its
+// black "Continue Learning" pill at the bottom, which opens My Learning. Drawn
+// as in Figma, once its
 // pieces have played in: the flame pops, the count ticks over from the day
 // before, the week's days check in one by one and the pill rises last (see
 // StreakCelebrationMotion).
@@ -17,6 +18,7 @@ import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../category_courses/widgets/category_courses_back_arrow.dart';
 import '../../category_courses/widgets/category_courses_icon_button.dart';
 import '../../course_details/widgets/course_details_pill.dart';
@@ -175,6 +177,7 @@ class _Body extends StatelessWidget {
                           label: LabelKeys.myStreakContinueLearning.tr,
                           color: colorScheme.inverseSurface,
                           labelColor: colorScheme.onInverseSurface,
+                          onTap: () => Get.offAllNamed(AppRoutes.myLearning),
                           trailing: HomeSvgIcon(
                             AssetsConstants.homeArrowRight,
                             size: ThemeConstants.iconSize20,

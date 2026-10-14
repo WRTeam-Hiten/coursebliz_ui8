@@ -3,8 +3,8 @@
 // Figma's "Rate Instructor Container": a flat white radius-16 card with the
 // instructor's photo, name and role, the five rating stars (three picked to
 // start, as drawn; tapping one picks that many), the comment box and the black
-// Submit pill. The picked rating lives in the star row; Submit takes no taps
-// yet.
+// Submit pill. The picked rating lives in the star row; there is nowhere to
+// send the review yet, so Submit just goes back to the screen before.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -41,6 +41,7 @@ class RatingsReviewsRateCard extends StatelessWidget {
             label: LabelKeys.ratingsReviewsSubmit.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
+            onTap: Get.back,
           ),
         ],
       ),

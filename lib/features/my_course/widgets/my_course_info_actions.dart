@@ -2,58 +2,62 @@
 // MyCourseInfoActions
 // Figma's "Outcomes or Requirements" list on the Course Info tab: four
 // low-surface rows (Resources, Course Certificates, Share this course, Rate
-// this course), each a 24px icon beside a line of body text, 12 apart. Only
-// the rows that have somewhere to go are tappable (Resources opens its page,
-// Course Certificates its sheet); the rest are drawn static, as in Figma.
+// this course), each a 24px icon beside a line of body text, 12 apart.
+// Resources opens its page, Course Certificates its sheet and Rate this course
+// the Ratings & Reviews screen; Share has nowhere to go yet, so it only answers
+// the tap.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../course_certificates/widgets/course_certificates_sheet.dart';
+import '../../course_details/models/course_details.dart';
 import '../../home/widgets/home_svg_icon.dart';
 
 void _openResources() => Get.toNamed(AppRoutes.resources);
 
 class MyCourseInfoActions extends StatelessWidget {
-  const MyCourseInfoActions({super.key});
+  const MyCourseInfoActions({super.key, required this.details});
 
-  // In the order the list draws them; a null onTap is a row with nowhere to go
-  // yet.
-  static const List<({String icon, String label, VoidCallback? onTap})>
-  _actions = [
-    (
-      icon: AssetsConstants.myCourseResources,
-      label: LabelKeys.myCourseInfoResources,
-      onTap: _openResources,
-    ),
-    (
-      icon: AssetsConstants.myCourseCertificates,
-      label: LabelKeys.myCourseInfoCertificates,
-      onTap: CourseCertificatesSheet.show,
-    ),
-    (
-      icon: AssetsConstants.myCourseShareCourse,
-      label: LabelKeys.myCourseInfoShare,
-      onTap: null,
-    ),
-    (
-      icon: AssetsConstants.myCourseRate,
-      label: LabelKeys.myCourseInfoRate,
-      onTap: null,
-    ),
-  ];
+  // The course whose reviews Rate this course opens.
+  final CourseDetails details;
 
   @override
   Widget build(BuildContext context) {
+    // In the order the list draws them.
+    final actions = <({String icon, String label, VoidCallback onTap})>[
+      (
+        icon: AssetsConstants.myCourseResources,
+        label: LabelKeys.myCourseInfoResources,
+        onTap: _openResources,
+      ),
+      (
+        icon: AssetsConstants.myCourseCertificates,
+        label: LabelKeys.myCourseInfoCertificates,
+        onTap: CourseCertificatesSheet.show,
+      ),
+      (
+        icon: AssetsConstants.myCourseShareCourse,
+        label: LabelKeys.myCourseInfoShare,
+        onTap: pressOnly,
+      ),
+      (
+        icon: AssetsConstants.myCourseRate,
+        label: LabelKeys.myCourseInfoRate,
+        onTap: () => Get.toNamed(AppRoutes.ratingsReviews, arguments: details),
+      ),
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: ThemeConstants.spacing12,
       children: [
-        for (final action in _actions)
+        for (final action in actions)
           _ActionRow(
             icon: action.icon,
             label: action.label.tr,

@@ -11,7 +11,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/spring_fill.dart';
+import '../../../commons/widgets/spring_press.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../category_courses/widgets/category_courses_back_arrow.dart';
@@ -83,40 +85,52 @@ class _TopControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Tooltip(
-            message: MaterialLocalizations.of(context).backButtonTooltip,
-            child: InkResponse(
-              onTap: Get.back,
-              radius: ThemeConstants.iconSize24,
-              child: const CategoryCoursesBackArrow(
-                color: MyCourseConstants.onVideo,
+    // The ripples need a Material of their own above the scrim.
+    return Material(
+      type: MaterialType.transparency,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Tooltip(
+              message: MaterialLocalizations.of(context).backButtonTooltip,
+              child: InkResponse(
+                onTap: Get.back,
+                radius: ThemeConstants.iconSize24,
+                child: const CategoryCoursesBackArrow(
+                  color: MyCourseConstants.onVideo,
+                ),
               ),
             ),
-          ),
-          const Row(
-            spacing: ThemeConstants.spacing16,
-            children: [
-              HomeSvgIcon(
-                AssetsConstants.myCourseFullscreen,
-                size: ThemeConstants.iconSize24,
-              ),
-              HomeSvgIcon(
-                AssetsConstants.myCourseCaptions,
-                size: ThemeConstants.iconSize24,
-              ),
-              HomeSvgIcon(
-                AssetsConstants.myCourseSettings,
-                size: ThemeConstants.iconSize24,
-              ),
-            ],
-          ),
-        ],
+            const Row(
+              spacing: ThemeConstants.spacing16,
+              children: [
+                _VideoControl(AssetsConstants.myCourseFullscreen),
+                _VideoControl(AssetsConstants.myCourseCaptions),
+                _VideoControl(AssetsConstants.myCourseSettings),
+              ],
+            ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+// One of the player's corner icons (fullscreen, captions, settings). There is
+// no video to control yet, so a tap only answers with a ripple.
+class _VideoControl extends StatelessWidget {
+  const _VideoControl(this.asset);
+
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkResponse(
+      onTap: pressOnly,
+      radius: ThemeConstants.iconSize24,
+      child: HomeSvgIcon(asset, size: ThemeConstants.iconSize24),
     );
   }
 }
@@ -126,12 +140,22 @@ class _PlayButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MyCourseGlass(
-      child: Padding(
-        padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: HomeSvgIcon(
-          AssetsConstants.myCoursePlay,
-          size: ThemeConstants.iconSize24,
+    return SpringPress(
+      pressedScale: ThemeConstants.pressScaleRound,
+      child: MyCourseGlass(
+        // The ripple needs a Material of its own above the glass fill.
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: pressOnly,
+            child: const Padding(
+              padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+              child: HomeSvgIcon(
+                AssetsConstants.myCoursePlay,
+                size: ThemeConstants.iconSize24,
+              ),
+            ),
+          ),
         ),
       ),
     );

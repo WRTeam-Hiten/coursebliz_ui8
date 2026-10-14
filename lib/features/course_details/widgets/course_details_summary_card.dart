@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../commons/utils/tap_feedback.dart';
 import '../../../commons/widgets/favorite_heart_icon.dart';
 import '../../../commons/widgets/hairline.dart';
 import '../../../commons/widgets/rating_count_row.dart';
@@ -138,6 +139,7 @@ class _Actions extends StatelessWidget {
           spacing: ThemeConstants.spacing12,
           children: [
             _OutlinedPill(
+              onTap: pressOnly,
               padding: const EdgeInsetsDirectional.only(
                 start: ThemeConstants.spacing8,
                 end: ThemeConstants.spacing14,
