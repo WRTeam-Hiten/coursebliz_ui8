@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../translations/app_translations.dart';
+
 /// Font sizes/weights only — no colors. `app_theme.dart` (which builds the
 /// final [ThemeData]) applies [colorScheme.onSurface] on top of this via
 /// `TextTheme.apply()`, so text always follows the active brand/brightness.
@@ -20,6 +22,23 @@ class AppTextTheme {
   );
 
   static const String figmaFontFamily = 'GoogleSansFlex';
+
+  // Google Sans Flex has no Urdu letters; text in Urdu falls back to this
+  // font on every platform, so it looks the same on all of them.
+  static const String fallbackFontFamily = 'NotoNaskhArabic';
+  static const List<String> fontFamilyFallback = [fallbackFontFamily];
+
+  // The fallback for the app-wide [textTheme], whose font is the platform's
+  // own, and only while the app is in Urdu. On the web that font is not
+  // registered, so a fallback listed for it would be drawn instead of it (the
+  // Latin letters of the Urdu font, a serif); in English the theme is left
+  // exactly as it was. In Urdu, Latin letters come from Google Sans Flex and
+  // the Urdu ones from [fallbackFontFamily].
+  static List<String>? baseFontFamilyFallback(Locale locale) {
+    return locale.languageCode == AppTranslations.urLocale.languageCode
+        ? const [figmaFontFamily, fallbackFontFamily]
+        : null;
+  }
 
   // The font's own "Auto" line height (ascent + descent / em) — gives
   // Figma's 12 -> 15, 16 -> 20, 24 -> 30 boxes.
@@ -64,6 +83,7 @@ class AppTextTheme {
   }) {
     return TextStyle(
       fontFamily: figmaFontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: size,
       fontWeight: weight,
       fontVariations: [

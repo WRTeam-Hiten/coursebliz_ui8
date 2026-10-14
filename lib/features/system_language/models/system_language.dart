@@ -1,13 +1,15 @@
-// One row of the System Language sheet: the language's name, its round flag and
-// whether it is the language in use.
+import 'package:flutter/widgets.dart';
+
+// One row of the System Language sheet: the language's name, its round flag
+// and the app locale it switches to.
 class SystemLanguage {
   const SystemLanguage({
     required this.name,
     required this.flagAsset,
-    this.isSelected = false,
+    required this.locale,
   });
 
   final String name;
   final String flagAsset;
-  final bool isSelected;
+  final Locale locale;
 }

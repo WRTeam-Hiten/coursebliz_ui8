@@ -276,18 +276,12 @@ class AssetsConstants {
   static const String profileToggleOn = '$_images/profile_toggle_on.svg';
 
   // ── System language sheet ──
-  // The five round flags, exported at 128px (a 24px icon stays sharp on a 3x
-  // screen). Its radios are the checkout ones (identical exports).
-  static const String systemLanguageFrench =
-      '$_images/system_language_french.png';
+  // The two round flags, exported at 128px (a 24px icon stays sharp on a 3x
+  // screen). Its radios are the checkout ones (identical exports). Urdu is
+  // not in Figma's list: its flag is drawn here in the same flat style.
   static const String systemLanguageEnglish =
       '$_images/system_language_english.png';
-  static const String systemLanguageChinese =
-      '$_images/system_language_chinese.png';
-  static const String systemLanguageGerman =
-      '$_images/system_language_german.png';
-  static const String systemLanguageHindi =
-      '$_images/system_language_hindi.png';
+  static const String systemLanguageUrdu = '$_images/system_language_urdu.png';
 
   // ── Notifications ──
   // The five raw Figma illustrations (the streak flame is 640px, the gift

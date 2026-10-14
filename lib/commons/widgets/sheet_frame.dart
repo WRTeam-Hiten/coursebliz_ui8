@@ -22,6 +22,7 @@ class SheetFrame extends StatelessWidget {
     required this.subtitle,
     required this.body,
     required this.action,
+    this.extraHeight = 0,
   });
 
   final String title;
@@ -34,6 +35,11 @@ class SheetFrame extends StatelessWidget {
   // The pill on the bottom bar.
   final Widget action;
 
+  // Height added to Figma's 520 (taken from it when negative) when the body
+  // has more (or less) in it than the frame drew, so nothing is left to scroll
+  // to and no gap is left empty.
+  final double extraHeight;
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -44,7 +50,7 @@ class SheetFrame extends StatelessWidget {
       child: HomeContentWidth(
         shrinkWrapHeight: true,
         child: SizedBox(
-          height: ThemeConstants.sheetHeight + bottomInset,
+          height: ThemeConstants.sheetHeight + extraHeight + bottomInset,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: colorScheme.surfaceBright,

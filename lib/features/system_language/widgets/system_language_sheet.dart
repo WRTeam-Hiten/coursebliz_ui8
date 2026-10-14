@@ -2,9 +2,10 @@
 // SystemLanguageSheet
 // Figma's "Select your language" bottom sheet, opened by the System Language
 // row on the Profile screen: a heading (title, subtitle and a close button),
-// the five languages as white rows on the grey surface, and the "Apply Now"
-// pill on its own bar at the foot. English US is the language in use; tapping
-// a row picks another and Apply Now closes the sheet.
+// the languages as white rows on the grey surface, and the "Apply Now" pill
+// on its own bar at the foot. The language in use is drawn selected; tapping a
+// row picks the other, and Apply Now closes the sheet and switches the whole
+// app to it (Urdu also turns the layout right to left).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,9 @@ import '../../../commons/widgets/spring_bottom_sheet.dart';
 import '../../../commons/widgets/sheet_frame.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
+import '../../../core/translations/app_translations.dart';
 import '../../course_details/widgets/course_details_pill.dart';
+import '../constants/system_language_constants.dart';
 import '../models/system_language.dart';
 import '../repositories/data_repository.dart';
 import 'system_language_item.dart';
@@ -36,13 +39,30 @@ class _SystemLanguageSheetState extends State<SystemLanguageSheet> {
   late final List<SystemLanguage> _languages = _repository.getLanguages();
 
   // The row that is picked; the one in use to begin with.
-  late int _selected = _languages.indexWhere((language) => language.isSelected);
+  late int _selected = _languages.indexWhere(
+    (language) =>
+        language.locale.languageCode ==
+        (Get.locale ?? AppTranslations.enLocale).languageCode,
+  );
+
+  void _apply() {
+    Get.back();
+    AppTranslations.changeLocale(_languages[_selected].locale);
+  }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
+    // Figma's sheet is as high as its five rows need; it is one row shorter
+    // for each row fewer (and taller for each more), so it never leaves an
+    // empty gap or hides a row behind a scroll.
+    final extraRows = _languages.length - SystemLanguageConstants.figmaRowCount;
+
     return SheetFrame(
+      extraHeight:
+          extraRows *
+          (SystemLanguageConstants.rowHeight + ThemeConstants.spacing12),
       title: LabelKeys.systemLanguageTitle.tr,
       subtitle: LabelKeys.systemLanguageSubtitle.tr,
       body: _Body(
@@ -54,7 +74,7 @@ class _SystemLanguageSheetState extends State<SystemLanguageSheet> {
         label: LabelKeys.systemLanguageApply.tr,
         color: colorScheme.inverseSurface,
         labelColor: colorScheme.onInverseSurface,
-        onTap: Get.back,
+        onTap: _apply,
       ),
     );
   }

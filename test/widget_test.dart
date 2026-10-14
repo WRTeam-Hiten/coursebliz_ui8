@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:coursebliz_ui8/core/translations/app_translations.dart';
 import 'package:coursebliz_ui8/main.dart';
@@ -8,6 +9,7 @@ void main() {
   testWidgets('The app opens on the splash and moves on to onboarding', (
     WidgetTester tester,
   ) async {
+    SharedPreferences.setMockInitialValues({});
     await AppTranslations.load();
     await tester.pumpWidget(const MyApp());
 

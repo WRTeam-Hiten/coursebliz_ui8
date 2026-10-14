@@ -3,12 +3,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'commons/widgets/theme_wave.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_brand.dart';
+import 'core/theme/app_text_theme.dart';
 import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
 import 'features/favorite_courses/controllers/favorites_controller.dart';
@@ -42,9 +44,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The language in use (GetMaterialApp has not set Get.locale yet on the
+    // first build); the theme is rebuilt whenever it switches.
+    final fontFamilyFallback = AppTextTheme.baseFontFamilyFallback(
+      Get.locale ?? AppTranslations.initialLocale,
+    );
     // Every Figma screen is built on the Boby brand mode.
-    final light = AppTheme.light(AppBrand.boby);
-    final dark = AppTheme.dark(AppBrand.boby);
+    final light = AppTheme.light(AppBrand.boby, fontFamilyFallback);
+    final dark = AppTheme.dark(AppBrand.boby, fontFamilyFallback);
 
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
@@ -77,8 +84,16 @@ class MyApp extends StatelessWidget {
         Get.put(FavoritesController(), permanent: true);
       }),
       translations: AppTranslations(),
-      locale: AppTranslations.enLocale,
+      locale: AppTranslations.initialLocale,
       fallbackLocale: AppTranslations.enLocale,
+      // Urdu reads right to left: these give it its text direction and the
+      // Material strings, so the whole layout mirrors when it is picked.
+      supportedLocales: AppTranslations.supportedLocales,
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       initialRoute: AppRoutes.splash,
       getPages: AppPages.pages,
     );
