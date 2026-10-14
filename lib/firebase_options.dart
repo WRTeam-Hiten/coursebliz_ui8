@@ -58,18 +58,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyA-jCrGga-QGcBA8LBGszZ-9EFV75ZrKUA',
-    appId: '1:97474921351:android:f6538f2c96b4665c928922',
+    appId: '1:97474921351:android:57249ce81a5f9f1d928922',
     messagingSenderId: '97474921351',
     projectId: 'coursebliz',
     storageBucket: 'coursebliz.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAZsHjw8gnD-6k8btoSXvCZka_UzBl8-p0',
-    appId: '1:97474921351:ios:3402a72164a30924928922',
+    appId: '1:97474921351:ios:bf1274125402fa18928922',
     messagingSenderId: '97474921351',
     projectId: 'coursebliz',
     storageBucket: 'coursebliz.firebasestorage.app',
-    iosBundleId: 'com.example.courseblizUi8',
+    iosBundleId: 'com.wrteam.coursebliz',
   );
 }

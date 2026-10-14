@@ -1,0 +1,6 @@
+# Copy this file to key.properties (which git ignores) and fill it in once the
+# release keystore exists. storeFile is relative to the android/ folder.
+storePassword=<the keystore password>
+keyPassword=<the key password>
+keyAlias=upload
+storeFile=app/upload-keystore.jks

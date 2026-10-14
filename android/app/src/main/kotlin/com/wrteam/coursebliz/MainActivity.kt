@@ -1,4 +1,4 @@
-package com.example.coursebliz_ui8
+package com.wrteam.coursebliz
 
 import io.flutter.embedding.android.FlutterActivity
 

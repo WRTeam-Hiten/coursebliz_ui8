@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.courseblizUi8</string>
+	<string>com.wrteam.coursebliz</string>
 	<key>PROJECT_ID</key>
 	<string>coursebliz</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:97474921351:ios:3402a72164a30924928922</string>
+	<string>1:97474921351:ios:bf1274125402fa18928922</string>
 </dict>
 </plist>
