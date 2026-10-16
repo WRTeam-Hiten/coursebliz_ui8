@@ -2,20 +2,20 @@
 // ExploreScreen
 // The Explore tab: a pinned white top section (title, search, filter) above
 // the scrolling filter chips, "Most Recommended" strip and category course
-// cards, on the Primary/Fixed page background, with the bottom navigation bar
-// below.
+// cards, on the Primary/Fixed page background. HomeShellScreen puts it above
+// the bottom navigation bar.
 //
 // Searching swaps both ends. Focusing the search field (or having text in it)
-// gives the top section its search layout and hides the bottom bar; once there
-// is a query the body becomes the matching courses, or the "couldn't find
-// anything" state when none match. Back clears the search.
+// gives the top section its search layout and has the bottom bar hidden (it
+// tells the shell through `onSearchChanged`); once there is a query the body
+// becomes the matching courses, or the "couldn't find anything" state when
+// none match. Back clears the search.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
@@ -24,7 +24,6 @@ import '../../category_courses/models/category_listing.dart';
 import '../../category_courses/widgets/category_courses_filter_chips.dart';
 import '../../explore_filter/widgets/explore_filter_sheet.dart';
 import '../../home/models/home_course.dart';
-import '../../home/widgets/home_tab_scaffold.dart';
 import '../../home/widgets/home_content_width.dart';
 import '../../home/widgets/home_course_list.dart';
 import '../../home/widgets/home_recommended_strip.dart';
@@ -38,7 +37,10 @@ import '../widgets/explore_top_section.dart';
 enum _ExploreBody { browse, results, noResults }
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({super.key, this.onSearchChanged});
+
+  // Told whether the search layout is showing, each time that changes.
+  final ValueChanged<bool>? onSearchChanged;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -64,7 +66,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.dispose();
   }
 
-  void _onSearchChanged() => setState(() {});
+  void _onSearchChanged() {
+    setState(() {});
+    widget.onSearchChanged?.call(_searchLayout);
+  }
 
   void _exitSearch() {
     _controller.clear();
@@ -93,33 +98,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _exitSearch();
       },
-      child: FigmaTextTheme(
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-          child: HomeTabScaffold(
-            selected: HomeNavTab.explore,
-            showNavigation: !searchLayout,
-            body: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExploreTopSection(
-                  title: LabelKeys.exploreTitle.tr,
-                  searchLayout: searchLayout,
-                  controller: _controller,
-                  focusNode: _focusNode,
-                  onBack: _exitSearch,
-                  onFilter: ExploreFilterSheet.show,
-                ),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: ThemeConstants.selectionDuration,
-                    layoutBuilder: _fillLayout,
-                    child: _buildBody(),
-                  ),
-                ),
-              ],
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ExploreTopSection(
+              title: LabelKeys.exploreTitle.tr,
+              searchLayout: searchLayout,
+              controller: _controller,
+              focusNode: _focusNode,
+              onBack: _exitSearch,
+              onFilter: ExploreFilterSheet.show,
             ),
-          ),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: ThemeConstants.selectionDuration,
+                layoutBuilder: _fillLayout,
+                child: _buildBody(),
+              ),
+            ),
+          ],
         ),
       ),
     );

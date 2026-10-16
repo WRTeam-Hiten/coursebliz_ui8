@@ -2,19 +2,17 @@
 // MyLearningScreen
 // The My Learning tab ("My Courses"): a pinned white top section (title and
 // the Running / Completed tabs) above the scrolling course cards, on the
-// Primary/Fixed page background, with the bottom navigation bar below.
-// Switching tabs cross-fades between the two lists; a finished course's "Claim
+// Primary/Fixed page background. HomeShellScreen puts it above the bottom
+// navigation bar. Switching tabs cross-fades between the two lists; a finished course's "Claim
 // Certificate" opens the certificate dialog.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/figma_text_theme.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/theme_constants.dart';
 import '../../../core/routes/app_routes.dart';
-import '../../home/widgets/home_tab_scaffold.dart';
 import '../models/my_learning_completed_course.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/my_learning_certificate_dialog.dart';
@@ -52,34 +50,29 @@ class _MyLearningScreenState extends State<MyLearningScreen> {
         ? SystemUiOverlayStyle.light
         : SystemUiOverlayStyle.dark;
 
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: HomeTabScaffold(
-          selected: HomeNavTab.myLearning,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              MyLearningTopSection(
-                title: LabelKeys.myLearningTitle.tr,
-                tabLabels: [
-                  LabelKeys.myLearningTabRunning.tr,
-                  LabelKeys.myLearningTabCompleted.tr,
-                ],
-                selectedTab: _tab.index,
-                onTabSelected: (index) =>
-                    setState(() => _tab = _MyLearningTab.values[index]),
-              ),
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: ThemeConstants.selectionDuration,
-                  layoutBuilder: _fillLayout,
-                  child: _buildList(),
-                ),
-              ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MyLearningTopSection(
+            title: LabelKeys.myLearningTitle.tr,
+            tabLabels: [
+              LabelKeys.myLearningTabRunning.tr,
+              LabelKeys.myLearningTabCompleted.tr,
             ],
+            selectedTab: _tab.index,
+            onTabSelected: (index) =>
+                setState(() => _tab = _MyLearningTab.values[index]),
           ),
-        ),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: ThemeConstants.selectionDuration,
+              layoutBuilder: _fillLayout,
+              child: _buildList(),
+            ),
+          ),
+        ],
       ),
     );
   }

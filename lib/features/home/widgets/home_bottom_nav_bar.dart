@@ -1,8 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // HomeBottomNavBar
 // Figma's bottom bar: Home / Explore / My Learning / Profile, the `selected`
-// tab's icon in the brand color on a pill. Every tab opens its screen
-// (replacing the current tab, so the stack stays flat).
+// tab's icon in the brand color on a pill. A tap asks for that tab through
+// `onSelected`; the bar itself stays put as the tabs change.
 // What each tab does and how it animates is HomeNavItem's. On a short screen
 // (see ScreenSize) HomeNavRail stands in for this bar.
 //
@@ -19,9 +19,14 @@ import 'home_nav_item.dart';
 export 'home_nav_item.dart' show HomeNavTab;
 
 class HomeBottomNavBar extends StatelessWidget {
-  const HomeBottomNavBar({super.key, this.selected = HomeNavTab.home});
+  const HomeBottomNavBar({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
 
   final HomeNavTab selected;
+  final ValueChanged<HomeNavTab> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +62,11 @@ class HomeBottomNavBar extends StatelessWidget {
             children: [
               for (final tab in HomeNavEntry.all)
                 Expanded(
-                  child: HomeNavItem(tab: tab, isSelected: tab.tab == selected),
+                  child: HomeNavItem(
+                    tab: tab,
+                    isSelected: tab.tab == selected,
+                    onTap: () => onSelected(tab.tab),
+                  ),
                 ),
             ],
           ),

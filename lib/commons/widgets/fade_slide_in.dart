@@ -10,6 +10,10 @@
 // in from the top down. A section built on its own, such as a row scrolled into
 // view later, starts at once. A phone set to reduce motion shows every section
 // where it belongs, with no rise, fade or wait.
+//
+// In a bottom-bar tab, which stays built once it has been opened, the entrance
+// plays again each time the tab is shown again (see TabArrival), from the
+// start and in the same order.
 // ────────────────────────────────────────────────────────────────
 import 'dart:async';
 import 'dart:math' as math;
@@ -20,6 +24,7 @@ import '../../core/constants/spring_constants.dart';
 import '../../core/constants/theme_constants.dart';
 import '../utils/frame_order.dart';
 import '../utils/spring_animation.dart';
+import 'tab_arrival.dart';
 
 class FadeSlideIn extends StatefulWidget {
   const FadeSlideIn({super.key, required this.child});
@@ -34,7 +39,7 @@ class FadeSlideIn extends StatefulWidget {
 final FrameOrder _entranceOrder = FrameOrder();
 
 class _FadeSlideInState extends State<FadeSlideIn>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, TabArrivalListener<FadeSlideIn> {
   // How far the section has risen, 0 to 1. Unbounded: the spring takes it a
   // little past its place before it settles.
   late final AnimationController _rise = AnimationController.unbounded(
@@ -60,6 +65,11 @@ class _FadeSlideInState extends State<FadeSlideIn>
       return;
     }
 
+    _play();
+  }
+
+  // Waits for its place in the line, then enters.
+  void _play() {
     final place = math.min(
       _entranceOrder.next(),
       ThemeConstants.entranceStaggerSteps,
@@ -69,6 +79,16 @@ class _FadeSlideInState extends State<FadeSlideIn>
     } else {
       _wait = Timer(ThemeConstants.entranceStagger * place, _enter);
     }
+  }
+
+  // The tab it sits in is shown again: back to unseen, then the entrance.
+  @override
+  void onTabArrival() {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _wait?.cancel();
+    _rise.value = 0;
+    _fade.value = 0;
+    _play();
   }
 
   void _enter() {

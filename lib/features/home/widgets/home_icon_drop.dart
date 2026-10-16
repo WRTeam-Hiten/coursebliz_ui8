@@ -1,8 +1,9 @@
 // ────────────────────────────────────────────────────────────────
 // HomeIconDrop
 // The category icons drop onto their tiles and bounce each time Home comes
-// into view: when it is first built (the app opening, a tab switch) and when
-// the page that was covering it leaves (back from a course).
+// into view: when it is first built (the app opening), when its tab is shown
+// again after another tab (see TabArrival) and when the page that was covering
+// it leaves (back from a course).
 //
 // HomeIconDropHost sits above Home's list and owns the one animation, so the
 // category section being scrolled away and built again does not play it a
@@ -23,6 +24,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../../commons/widgets/tab_arrival.dart';
 import '../constants/home_constants.dart';
 
 class HomeIconDropHost extends StatefulWidget {
@@ -35,7 +37,7 @@ class HomeIconDropHost extends StatefulWidget {
 }
 
 class _HomeIconDropHostState extends State<HomeIconDropHost>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, TabArrivalListener<HomeIconDropHost> {
   // Seconds into the fall. Negative while the icons wait to start (unseen above
   // their tiles, so they are not shown at rest before the first drop), and the
   // length of the whole drop once they are at rest.
@@ -58,6 +60,12 @@ class _HomeIconDropHostState extends State<HomeIconDropHost>
     // to the start as it leaves, which is what Home needs to know.
     _cover = ModalRoute.of(context)?.secondaryAnimation
       ?..addStatusListener(_onCoverStatus);
+    if (!_reduceMotion) _dropAfterDelay();
+  }
+
+  // Home's tab is shown again after another one: the icons drop again.
+  @override
+  void onTabArrival() {
     if (!_reduceMotion) _dropAfterDelay();
   }
 

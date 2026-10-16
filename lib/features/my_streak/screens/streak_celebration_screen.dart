@@ -24,6 +24,7 @@ import '../../category_courses/widgets/category_courses_icon_button.dart';
 import '../../course_details/widgets/course_details_pill.dart';
 import '../../home/widgets/home_card.dart';
 import '../../home/widgets/home_content_width.dart';
+import '../../home/widgets/home_nav_item.dart' show HomeNavTab;
 import '../../home/widgets/home_svg_icon.dart';
 import '../constants/my_streak_constants.dart';
 import '../models/my_streak.dart';
@@ -177,7 +178,10 @@ class _Body extends StatelessWidget {
                           label: LabelKeys.myStreakContinueLearning.tr,
                           color: colorScheme.inverseSurface,
                           labelColor: colorScheme.onInverseSurface,
-                          onTap: () => Get.offAllNamed(AppRoutes.myLearning),
+                          onTap: () => Get.offAllNamed(
+                            AppRoutes.home,
+                            arguments: HomeNavTab.myLearning,
+                          ),
                           trailing: HomeSvgIcon(
                             AssetsConstants.homeArrowRight,
                             size: ThemeConstants.iconSize20,

@@ -8,19 +8,16 @@ import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/course_details/screens/course_details_screen.dart';
 import '../../features/course_info/screens/course_info_screen.dart';
 import '../../features/create_account/screens/create_account_screen.dart';
-import '../../features/explore/screens/explore_screen.dart';
 import '../../features/favorite_courses/screens/favorite_courses_screen.dart';
-import '../../features/home/screens/home_screen.dart';
+import '../../features/home/screens/home_shell_screen.dart';
 import '../../features/instructor_details/screens/instructor_details_screen.dart';
 import '../../features/login/screens/login_screen.dart';
 import '../../features/login/screens/reset_link_sent_screen.dart';
 import '../../features/my_course/screens/my_course_screen.dart';
-import '../../features/my_learning/screens/my_learning_screen.dart';
 import '../../features/my_streak/screens/my_streak_screen.dart';
 import '../../features/my_streak/screens/streak_celebration_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
-import '../../features/profile/screens/profile_screen.dart';
 import '../../features/purchase_history/screens/purchase_history_screen.dart';
 import '../../features/ratings_reviews/screens/ratings_reviews_screen.dart';
 import '../../features/resources/screens/resources_screen.dart';
@@ -51,28 +48,12 @@ class AppPages {
       name: AppRoutes.resetLinkSent,
       page: () => const ResetLinkSentScreen(),
     ),
+    // The bottom-bar tabs (Home, Explore, My Learning, Profile) are tabs of
+    // this one page, which fades in like a tab always has; the argument names
+    // the tab it opens on.
     GetPage(
       name: AppRoutes.home,
-      page: () => const HomeScreen(),
-      customTransition: SpringPageTransition.fade(),
-      transitionDuration: SpringPageTransition.duration,
-    ),
-    // Bottom-bar tabs, so they fade in like Home rather than sliding.
-    GetPage(
-      name: AppRoutes.explore,
-      page: () => const ExploreScreen(),
-      customTransition: SpringPageTransition.fade(),
-      transitionDuration: SpringPageTransition.duration,
-    ),
-    GetPage(
-      name: AppRoutes.myLearning,
-      page: () => const MyLearningScreen(),
-      customTransition: SpringPageTransition.fade(),
-      transitionDuration: SpringPageTransition.duration,
-    ),
-    GetPage(
-      name: AppRoutes.profile,
-      page: () => const ProfileScreen(),
+      page: () => const HomeShellScreen(),
       customTransition: SpringPageTransition.fade(),
       transitionDuration: SpringPageTransition.duration,
     ),

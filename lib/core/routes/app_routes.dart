@@ -7,9 +7,6 @@ class AppRoutes {
   static const String createAccount = '/create-account';
   static const String resetLinkSent = '/reset-link-sent';
   static const String home = '/home';
-  static const String explore = '/explore';
-  static const String myLearning = '/my-learning';
-  static const String profile = '/profile';
   static const String favoriteCourses = '/favorite-courses';
   static const String notifications = '/notifications';
   static const String purchaseHistory = '/purchase-history';

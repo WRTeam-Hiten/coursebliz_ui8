@@ -5,12 +5,12 @@
 // tinted by the item (brand when selected, on-surface otherwise), so a tab
 // needs no second asset for its other state.
 //
-// Every tab is its own screen, so the item is built afresh on the screen a tab
-// opens: the selected tab's pill grows in from the middle on a spring, its icon
-// pops past full size and settles while its tint fades to the brand color. An
-// item that stays and has its selection changed does the same, and lets the
-// tab it leaves fade out. A phone set to reduce motion shows the selection at
-// once.
+// The items stay in the bar as the tabs change, so an item that has its
+// selection changed animates: the selected tab's pill grows in from the middle
+// on a spring, its icon pops past full size and settles while its tint fades
+// to the brand color, and the tab it leaves fades out. An item that is built
+// selected (the bar appearing, or the app opening on that tab) plays the same
+// arrival. A phone set to reduce motion shows the selection at once.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,7 +20,6 @@ import '../../../core/constants/assets_constants.dart';
 import '../../../core/constants/label_keys.dart';
 import '../../../core/constants/spring_constants.dart';
 import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
 import '../constants/home_constants.dart';
 import 'home_svg_icon.dart';
 
@@ -31,48 +30,49 @@ class HomeNavEntry {
     required this.tab,
     required this.icon,
     required this.label,
-    required this.route,
   });
 
   final HomeNavTab tab;
   final String icon;
   final String label;
 
-  final String route;
-
   static const List<HomeNavEntry> all = [
     HomeNavEntry(
       tab: HomeNavTab.home,
       icon: AssetsConstants.homeNavHome,
       label: LabelKeys.homeNavHome,
-      route: AppRoutes.home,
     ),
     HomeNavEntry(
       tab: HomeNavTab.explore,
       icon: AssetsConstants.homeNavExplore,
       label: LabelKeys.homeNavExplore,
-      route: AppRoutes.explore,
     ),
     HomeNavEntry(
       tab: HomeNavTab.myLearning,
       icon: AssetsConstants.homeNavMyLearning,
       label: LabelKeys.homeNavMyLearning,
-      route: AppRoutes.myLearning,
     ),
     HomeNavEntry(
       tab: HomeNavTab.profile,
       icon: AssetsConstants.homeNavProfile,
       label: LabelKeys.homeNavProfile,
-      route: AppRoutes.profile,
     ),
   ];
 }
 
 class HomeNavItem extends StatefulWidget {
-  const HomeNavItem({super.key, required this.tab, required this.isSelected});
+  const HomeNavItem({
+    super.key,
+    required this.tab,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   final HomeNavEntry tab;
   final bool isSelected;
+
+  // Picks this tab; the item does nothing when it is the selected one.
+  final VoidCallback onTap;
 
   @override
   State<HomeNavItem> createState() => _HomeNavItemState();
@@ -167,9 +167,7 @@ class _HomeNavItemState extends State<HomeNavItem>
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     // Tapping the tab you are on does nothing.
-    final VoidCallback? onTap = widget.isSelected
-        ? null
-        : () => Get.offNamed(widget.tab.route);
+    final VoidCallback? onTap = widget.isSelected ? null : widget.onTap;
 
     // The whole item (label included) takes the tap; the ripple is the pill's.
     // min: the bar is offered the Scaffold's whole height, which a default

@@ -13,9 +13,14 @@ import '../constants/home_constants.dart';
 import 'home_nav_item.dart';
 
 class HomeNavRail extends StatelessWidget {
-  const HomeNavRail({super.key, required this.selected});
+  const HomeNavRail({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
 
   final HomeNavTab selected;
+  final ValueChanged<HomeNavTab> onSelected;
 
   // The system inset on the side the rail sits on: the left one in a
   // left-to-right layout, the right one in a right-to-left layout.
@@ -63,7 +68,11 @@ class HomeNavRail extends StatelessWidget {
                   spacing: ThemeConstants.spacing12,
                   children: [
                     for (final tab in HomeNavEntry.all)
-                      HomeNavItem(tab: tab, isSelected: tab.tab == selected),
+                      HomeNavItem(
+                        tab: tab,
+                        isSelected: tab.tab == selected,
+                        onTap: () => onSelected(tab.tab),
+                      ),
                   ],
                 ),
               ),
