@@ -1,22 +1,25 @@
 // ────────────────────────────────────────────────────────────────
 // Home constants
-// Geometry that only the Home screen uses (the shared spacing scale is in
-// core/constants/theme_constants.dart).
+// Geometry and motion only the Home tab and its navigation use. The shared
+// tokens live in core/theme (AppSpacing, AppRadius, AppLayout, AppShadows).
 // ────────────────────────────────────────────────────────────────
-import '../../../commons/utils/drop_bounce.dart';
-import '../../../core/constants/theme_constants.dart';
+import 'package:foxora/utils/drop_bounce.dart';
 
-class HomeConstants {
-  HomeConstants._();
-
+abstract final class HomeConstants {
   // ── Blue header ──
-  // Figma reserves 56 for the status bar; it grows on taller insets.
+  // Figma reserves 56 for the status bar on Home (58 on the pushed screens);
+  // it grows on taller insets.
   static const double statusBarMinHeight = 56;
-  static const double headerHeight = 72;
-  static const double headingHeight = 112;
-  static const double heroHeadingHeight = 60;
   static const double avatarSize = 48;
   static const double streakChipEndPadding = 14;
+
+  // The hero heading is at least Figma's two lines (60) high and grows when a
+  // larger text size or a narrower phone wraps it further.
+  static const double heroHeadingMinHeight = 60;
+
+  // How far the blue runs on past the hero heading, behind the top of the
+  // featured cards.
+  static const double headerRunOn = 36;
 
   // ── Featured carousel ──
   // The card width is solved for from the available width so the next card
@@ -28,9 +31,6 @@ class HomeConstants {
   static const double featuredCardBottomPadding = 14;
   static const double featuredCardHeaderInset = 28;
   static const double featuredThumbSize = 88;
-  static const double featuredShadowAlpha = 0.04;
-  static const double featuredShadowOffsetY = 8;
-  static const double featuredShadowBlur = 42;
 
   // Gaps between the featured stats row's three groups, as Figma draws them.
   static const List<double> featuredStatGaps = [12, 11, 12];
@@ -43,14 +43,12 @@ class HomeConstants {
   static const double categoryGap = 12;
   static const double categoryTilePadding = 12;
   static const double categoryTileIconGap = 11;
+
+  // On a phone too narrow for a name's longest word at Figma's 12 gap and
+  // padding, the two shrink together (never below this share of their size,
+  // leaving the word this much to spare) rather than split the word.
   static const double categoryMinScale = 0.6;
   static const double categoryWordBuffer = 4;
-
-  // ── Page indicator (one dot per page of the category grid) ──
-  static const double dotActiveWidth = 24;
-  static const double dotIdleWidth = 6;
-  static const double dotHeight = 6;
-  static const double dotAlpha = 0.8;
 
   // A page that is not the one in view shrinks to this share of its size and
   // fades to this opacity as it leaves, a whole page away being the most.
@@ -80,47 +78,11 @@ class HomeConstants {
   // drop in slow motion instead of jumping over it.
   static const Duration categoryIconDropMaxStep = Duration(milliseconds: 34);
 
-  // ── Running course ──
-  static const double runningThumbSize = 60;
-  static const double chapterStatusIconSize = 24;
-  static const double chapterActionPadding = 8;
-  static const double chapterActionIconSize = 18;
-  static const double connectorHeight = 32;
-  static const int connectorBarCount = 5;
-  static const double connectorBarWidth = 2;
-  static const double connectorBarHeight = 4.8;
-  static const double connectorBarRadius = 1;
-  static const double stepDividerHeight = 16;
-
-  // ── Course list ──
-  // The thumbnail is Figma's 140 on every phone from 366 up. The text column
-  // beside it (182 on Figma's 358-wide card) may narrow to 158 — the least that
-  // still sets the longest title on two lines, as Figma does — with the stats
-  // row scaling down to fit; a phone narrower than that shrinks the thumbnail
-  // instead.
-  static const double courseThumbSize = 140;
-  static const double courseThumbMinSize = 64;
-  static const double courseTextColumnMinWidth = 158;
-  static const double courseTwoColumnMinWidth = 600;
-  static const int courseTwoColumns = 2;
-  static const double courseButtonHorizontalPadding = 16;
-
   // ── Top instructors ──
   // Figma's 254 card = 12 padding + 74 photo + 12 gap + 144 details + 12
   // padding; the photo is square at the details column's 74 height.
   static const double instructorCardWidth = 254;
   static const double instructorImageSize = 74;
-
-  // ── Recommended ──
-  // Figma's 218 card holds a square image the width of its 14 padding's
-  // inside (190).
-  static const double recommendedCardWidth = 218;
-  static const double recommendedImageSize =
-      recommendedCardWidth - 2 * ThemeConstants.spacing14;
-
-  // ── Footer ──
-  // Shown as "V1.0.0"; a real build would read this from the package.
-  static const String appVersion = '1.0.0';
 
   // ── Bottom navigation bar ──
   // Each tab's pill is 77.5 wide on Figma's 390 canvas (its 1/4 share of the
@@ -130,8 +92,8 @@ class HomeConstants {
   // On a short screen the bar becomes a rail down the leading edge, this wide
   // before the system's own inset, so the pill fits with a little to spare.
   static const double navRailWidth = 80;
-  static const double navBottomPadding = ThemeConstants.spacing14;
-  // Figma's upward drop shadow.
+  // Figma's upward drop shadow under the bar: lighter-blurred than the shared
+  // "Shadow - L" (AppShadows.softUp).
   static const double navShadowAlpha = 0.04;
   static const double navShadowOffsetY = -8;
   static const double navShadowBlur = 21;

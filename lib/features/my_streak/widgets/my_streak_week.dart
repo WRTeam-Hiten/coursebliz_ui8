@@ -5,32 +5,37 @@
 // over its day name. Shared by the summary card (labels 6 under the circles)
 // and the streak celebration's white card (4). Given a `motion` (the
 // celebration's), each day pops in on its turn and a kept one fills with the
-// brand color. Made `selectable` (the celebration's), a tap on a day checks or
-// unchecks it, popping it on a spring as the favorite heart does.
+// brand color. Made `isSelectable` (the celebration's), a tap on a day checks or
+// unchecks it, popping it on a spring as the favorite heart does; each day
+// then answers taps across 44 and reads as "<day>, streak kept/missed".
+// Local state: which days are checked, and each day's tap springs.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_tap_target.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/constants/spring_constants.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/models/streak_day.dart';
+import 'package:foxora/features/my_streak/widgets/streak_celebration_motion.dart';
+import 'package:foxora/utils/spring_animation.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/spring_animation.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/spring_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/streak_day.dart';
-import 'streak_celebration_motion.dart';
-
 // Each day takes its own width while it fits and no more than its seventh of
-// the row, so a longer label (Urdu, large text) scales down instead of
+// the row, so a longer label (Urdu, large text) ends in an ellipsis instead of
 // overflowing.
 class MyStreakWeek extends StatefulWidget {
   const MyStreakWeek({
-    super.key,
     required this.days,
     required this.labelGap,
+    super.key,
     this.motion,
-    this.selectable = false,
+    this.isSelectable = false,
   });
 
   final List<StreakDay> days;
@@ -42,7 +47,18 @@ class MyStreakWeek extends StatefulWidget {
   final double labelGap;
 
   // Whether a tap on a day checks or unchecks it.
-  final bool selectable;
+  final bool isSelectable;
+
+  // The translation key of each weekday's short name.
+  static const Map<int, String> dayLabelKeys = {
+    DateTime.monday: AppStrings.myStreakDayMon,
+    DateTime.tuesday: AppStrings.myStreakDayTue,
+    DateTime.wednesday: AppStrings.myStreakDayWed,
+    DateTime.thursday: AppStrings.myStreakDayThu,
+    DateTime.friday: AppStrings.myStreakDayFri,
+    DateTime.saturday: AppStrings.myStreakDaySat,
+    DateTime.sunday: AppStrings.myStreakDaySun,
+  };
 
   @override
   State<MyStreakWeek> createState() => _MyStreakWeekState();
@@ -80,7 +96,7 @@ class _MyStreakWeekState extends State<MyStreakWeek> {
               labelGap: widget.labelGap,
               pop: motion?.dayPop[index] ?? 1,
               fill: motion?.dayFill[index] ?? (day.isDone ? 1 : 0),
-              onTap: widget.selectable ? () => _toggle(index) : null,
+              onTap: widget.isSelectable ? () => _toggle(index) : null,
             ),
           ),
       ],
@@ -147,14 +163,16 @@ class _DayState extends State<_Day> with TickerProviderStateMixin {
     }
 
     _fill.value = shown;
-    _fill.springTo(target, SpringConstants.effectsDefault);
-    _bump.springTo(
-      1,
-      SpringConstants.celebration,
-      from: 1,
-      velocity: widget.isKept
-          ? MyStreakConstants.dayTapKick
-          : MyStreakConstants.dayTapDipKick,
+    unawaited(_fill.springTo(target, SpringConstants.effectsDefault));
+    unawaited(
+      _bump.springTo(
+        1,
+        SpringConstants.celebration,
+        from: 1,
+        velocity: widget.isKept
+            ? MyStreakConstants.dayTapKick
+            : MyStreakConstants.dayTapDipKick,
+      ),
     );
   }
 
@@ -170,66 +188,74 @@ class _DayState extends State<_Day> with TickerProviderStateMixin {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Semantics(
-      button: widget.onTap != null,
-      selected: widget.isKept,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: widget.labelGap,
-          children: [
-            AnimatedBuilder(
-              animation: Listenable.merge([_bump, _fill]),
-              builder: (context, child) {
-                final filled = (_tapped ? _fill.value : widget.fill).clamp(
-                  0.0,
-                  1.0,
-                );
+    final label = (MyStreakWeek.dayLabelKeys[widget.day.weekday] ?? '').tr;
+    final day = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: widget.labelGap,
+        children: [
+          AnimatedBuilder(
+            animation: Listenable.merge([_bump, _fill]),
+            builder: (context, child) {
+              final filled = (_tapped ? _fill.value : widget.fill).clamp(
+                0.0,
+                1.0,
+              );
 
-                return Transform.scale(
-                  scale: widget.pop * _bump.value,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
+              return Transform.scale(
+                scale: widget.pop * _bump.value,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color.lerp(
+                      colorScheme.surfaceContainer,
+                      colorScheme.primary,
+                      filled,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.all(
+                      AppSpacing.sHalf,
+                    ),
+                    child: AppIcon(
+                      AppAssets.myStreakCheck,
+                      size: AppIconSize.s24,
                       color: Color.lerp(
-                        colorScheme.surfaceContainer,
-                        colorScheme.primary,
+                        colorScheme.onSurfaceVariant,
+                        colorScheme.onPrimary,
                         filled,
                       ),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.all(
-                        ThemeConstants.spacing2,
-                      ),
-                      child: HomeSvgIcon(
-                        AssetsConstants.myStreakCheck,
-                        size: ThemeConstants.iconSize24,
-                        color: Color.lerp(
-                          colorScheme.onSurfaceVariant,
-                          colorScheme.onPrimary,
-                          filled,
-                        ),
-                      ),
-                    ),
                   ),
-                );
-              },
-            ),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                widget.day.labelKey.tr,
-                maxLines: 1,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: colorScheme.onSurface,
                 ),
-              ),
+              );
+            },
+          ),
+          Text(
+            label,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: colorScheme.onSurface,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
+    );
+
+    return Semantics(
+      button: widget.onTap != null,
+      selected: widget.isKept,
+      label:
+          (widget.isKept
+                  ? AppStrings.myStreakDayKept
+                  : AppStrings.myStreakDayMissed)
+              .trParams({'day': label}),
+      excludeSemantics: true,
+      child: widget.onTap == null ? day : AppTapTarget(child: day),
     );
   }
 }

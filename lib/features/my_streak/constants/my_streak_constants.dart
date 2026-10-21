@@ -1,15 +1,10 @@
 // ────────────────────────────────────────────────────────────────
 // My Streak constants
-// Geometry that only the My Streak screen uses (the shared spacing scale is in
-// core/constants/theme_constants.dart).
+// Geometry and motion that only the My Streak screens use (the shared spacing
+// scale is in core/theme/app_spacing.dart).
 // ────────────────────────────────────────────────────────────────
-import 'dart:ui';
 
-import '../../../core/constants/app_colors.dart';
-
-class MyStreakConstants {
-  MyStreakConstants._();
-
+abstract final class MyStreakConstants {
   // ── Summary card ──
   static const double flameSize = 100;
 
@@ -59,35 +54,12 @@ class MyStreakConstants {
   static const double celebrationStartAfterRoute = 0.4;
 
   // ── Goals ──
-  // A goal's row is its dot, a 70 wide day pill and a 12 high bar. Between two
-  // goals a 32 high divider holds the connector (five 2 wide bars) beside a
-  // hairline.
+  // A goal's row is its dot, a 70 wide day pill and a 12 high bar.
   static const double goalPillWidth = 70;
   static const double goalBarHeight = 12;
-  static const double goalDividerHeight = 32;
-  static const double goalConnectorWidth = 2;
-  static const int goalConnectorSegments = 5;
 
   // ── Rewards ──
   static const double rewardThumbSize = 60;
   static const double illustrationWidth = 160;
   static const double illustrationHeight = 109.014;
-
-  // The yellow baked into explore_no_results.svg, and what this frame draws
-  // it in: the same illustration with the amber `AppColors.warning50`.
-  static const Color _illustrationYellow = Color(0xFFFCCC42);
-  static final Map<Color, Color> illustrationRecolor = {
-    _illustrationYellow: AppColors.warning50,
-  };
-
-  // ── Reward sheet ──
-  // It rises this many logical pixels while fading in (the same on any screen
-  // height), and the scrim dims as much as Material's own sheet barrier.
-  static const double rewardSheetRise = 32;
-  static const double rewardSheetScrimAlpha = 0.54;
-
-  // ── Reward indicators ──
-  static const double indicatorHeight = 4;
-  static const double indicatorWidth = 12;
-  static const double indicatorActiveWidth = 32;
 }

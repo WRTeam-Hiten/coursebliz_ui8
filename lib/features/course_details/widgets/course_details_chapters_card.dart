@@ -1,25 +1,27 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsChaptersCard
 // Figma's "Details Container": the "Course Details" heading with its chapter
-// count | hours line, a hairline, then the chapter list.
+// count | hours line, a hairline, then the chapter list. Each count keeps to
+// one line and ends in an ellipsis when a narrow phone or large text leaves
+// no room.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course_details_chapter.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/course_details/widgets/course_details_chapter_list.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/widgets/hairline.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_icon_label.dart';
-import '../models/course_details_chapter.dart';
-import 'course_details_card.dart';
-import 'course_details_chapter_list.dart';
 
 class CourseDetailsChaptersCard extends StatelessWidget {
   const CourseDetailsChaptersCard({
-    super.key,
     required this.chapters,
     required this.durationHours,
+    super.key,
   });
 
   final List<CourseDetailsChapter> chapters;
@@ -29,64 +31,86 @@ class CourseDetailsChaptersCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final summaryStyle = textTheme.labelMedium?.copyWith(
-      color: colorScheme.onSurface,
-    );
 
-    return CourseDetailsCard(
+    return AppDetailsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing16,
+        spacing: AppSpacing.s4,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing6,
+            spacing: AppSpacing.s1Half,
             children: [
               Text(
-                LabelKeys.courseDetailsHeading.tr,
+                AppStrings.courseDetailsHeading.tr,
                 style: textTheme.titleMedium?.copyWith(
                   color: colorScheme.onSurface,
                 ),
               ),
-              // The two counts scale down on a phone too narrow for them
-              // instead of overflowing.
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: IntrinsicHeight(
-                  child: Row(
-                    spacing: ThemeConstants.spacing12,
-                    children: [
-                      HomeIconLabel(
-                        icon: AssetsConstants.homeBook,
-                        label: LabelKeys.courseDetailsChaptersCount.trParams({
+              IntrinsicHeight(
+                child: Row(
+                  spacing: AppSpacing.s3,
+                  children: [
+                    Flexible(
+                      child: _Count(
+                        icon: AppAssets.homeBook,
+                        label: AppStrings.courseDetailsChaptersCount.trParams({
                           'count': '${chapters.length}',
                         }),
-                        style: summaryStyle,
-                        spacing: ThemeConstants.spacing6,
                       ),
-                      const VerticalDivider(
-                        width: ThemeConstants.dividerThickness,
-                        thickness: ThemeConstants.dividerThickness,
-                      ),
-                      HomeIconLabel(
-                        icon: AssetsConstants.homeSmallTimer,
-                        label: LabelKeys.courseDetailsHoursCount.trParams({
+                    ),
+                    const VerticalDivider(
+                      width: AppStroke.thin,
+                      thickness: AppStroke.thin,
+                    ),
+                    Flexible(
+                      child: _Count(
+                        icon: AppAssets.homeSmallTimer,
+                        label: AppStrings.courseDetailsHoursCount.trParams({
                           'count': '$durationHours',
                         }),
-                        style: summaryStyle,
-                        spacing: ThemeConstants.spacing6,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const Hairline(),
+          const AppHairline(),
           CourseDetailsChapterList(chapters: chapters),
         ],
       ),
+    );
+  }
+}
+
+// A 16 icon and a one-line count, 6 apart.
+class _Count extends StatelessWidget {
+  const _Count({required this.icon, required this.label});
+
+  final String icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.s1Half,
+      children: [
+        AppIcon(icon, size: AppIconSize.s16),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

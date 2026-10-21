@@ -4,42 +4,46 @@
 // heart once the course is a favorite. Favoriting pops the heart past full
 // size on a spring and settles it, fills it in, and flies a ring of specks out
 // of it; un-favoriting dips it and empties it. Tapping is left to the button
-// around it (see FavoritesController.toggle).
+// around it (see FavoritesService.toggle); the heart follows
+// FavoritesService.keys, so it changes wherever the course is hearted.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/constants/spring_constants.dart';
+import 'package:foxora/core/data/favorites_service.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/spring_animation.dart';
 import 'package:get/get.dart';
 
-import '../../core/constants/assets_constants.dart';
-import '../../core/constants/label_keys.dart';
-import '../../core/constants/spring_constants.dart';
-import '../../core/constants/theme_constants.dart';
-import '../../core/theme/app_color_extension.dart';
-import '../../features/favorite_courses/controllers/favorites_controller.dart';
-import '../../features/home/widgets/home_svg_icon.dart';
-import '../utils/spring_animation.dart';
-
 class FavoriteHeartIcon extends StatelessWidget {
-  const FavoriteHeartIcon({super.key, required this.favoriteKey});
+  const FavoriteHeartIcon({required this.favoriteKey, super.key});
 
   final String favoriteKey;
 
   @override
   Widget build(BuildContext context) {
-    final favorites = FavoritesController.to;
+    return ValueListenableBuilder<List<String>>(
+      valueListenable: FavoritesService.instance.keys,
+      builder: (context, keys, _) {
+        final isFavorite = keys.contains(favoriteKey);
 
-    return Obx(() {
-      final isFavorite = favorites.isFavorite(favoriteKey);
-
-      // Read out by the button around it, which names what a tap will do.
-      return Semantics(
-        label:
-            (isFavorite ? LabelKeys.favoriteRemove : LabelKeys.favoriteAdd).tr,
-        child: _HeartMotion(isFavorite: isFavorite),
-      );
-    });
+        // Read out by the button around it, which names what a tap will do.
+        return Semantics(
+          label:
+              (isFavorite ? AppStrings.favoriteRemove : AppStrings.favoriteAdd)
+                  .tr,
+          child: _HeartMotion(isFavorite: isFavorite),
+        );
+      },
+    );
   }
 }
 
@@ -82,22 +86,30 @@ class _HeartMotionState extends State<_HeartMotion>
     }
 
     if (widget.isFavorite) {
-      _pop.springTo(
-        1,
-        SpringConstants.celebration,
-        from: ThemeConstants.heartPopStartScale,
-        velocity: ThemeConstants.heartPopKick,
+      unawaited(
+        _pop.springTo(
+          1,
+          SpringConstants.celebration,
+          from: AppMotion.heartPopStartScale,
+          velocity: AppMotion.heartPopKick,
+        ),
       );
-      _burst.springTo(1, SpringConstants.spatialSlow, from: 0, velocity: 0);
+      unawaited(
+        _burst.springTo(1, SpringConstants.spatialSlow, from: 0, velocity: 0),
+      );
     } else {
-      _pop.springTo(
-        1,
-        SpringConstants.celebration,
-        from: 1,
-        velocity: ThemeConstants.heartDipKick,
+      unawaited(
+        _pop.springTo(
+          1,
+          SpringConstants.celebration,
+          from: 1,
+          velocity: AppMotion.heartDipKick,
+        ),
       );
     }
-    _fill.springTo(widget.isFavorite ? 1 : 0, SpringConstants.effectsDefault);
+    unawaited(
+      _fill.springTo(widget.isFavorite ? 1 : 0, SpringConstants.effectsDefault),
+    );
   }
 
   @override
@@ -111,12 +123,12 @@ class _HeartMotionState extends State<_HeartMotion>
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final burstColors = [colorScheme.error, context.appColorExtension.warning];
+    final burstColors = [colorScheme.error, context.appColors.warning];
 
     return AnimatedBuilder(
       animation: Listenable.merge([_pop, _fill, _burst]),
       builder: (context, _) => SizedBox.square(
-        dimension: ThemeConstants.iconSize18,
+        dimension: AppIconSize.s18,
         child: CustomPaint(
           painter: _BurstPainter(progress: _burst.value, colors: burstColors),
           child: Transform.scale(
@@ -125,16 +137,16 @@ class _HeartMotionState extends State<_HeartMotion>
               children: [
                 Opacity(
                   opacity: 1 - _fill.value,
-                  child: const HomeSvgIcon(
-                    AssetsConstants.homeHeart,
-                    size: ThemeConstants.iconSize18,
+                  child: const AppIcon(
+                    AppAssets.homeHeart,
+                    size: AppIconSize.s18,
                   ),
                 ),
                 Opacity(
                   opacity: _fill.value,
-                  child: HomeSvgIcon(
-                    AssetsConstants.homeHeartFilled,
-                    size: ThemeConstants.iconSize18,
+                  child: AppIcon(
+                    AppAssets.homeHeartFilled,
+                    size: AppIconSize.s18,
                     color: colorScheme.error,
                   ),
                 ),
@@ -164,17 +176,17 @@ class _BurstPainter extends CustomPainter {
 
     final center = size.center(Offset.zero);
     final radius =
-        ThemeConstants.heartBurstDotSize /
+        AppMotion.heartBurstDotSize /
         2 *
-        (1 - (1 - ThemeConstants.heartBurstEndScale) * t);
+        (1 - (1 - AppMotion.heartBurstEndScale) * t);
 
-    for (var i = 0; i < ThemeConstants.heartBurstDots; i++) {
-      final angle = 2 * math.pi * i / ThemeConstants.heartBurstDots;
+    for (var i = 0; i < AppMotion.heartBurstDots; i++) {
+      final angle = 2 * math.pi * i / AppMotion.heartBurstDots;
       canvas.drawCircle(
         center +
             Offset.fromDirection(
               angle,
-              ThemeConstants.heartBurstRadius * progress,
+              AppMotion.heartBurstRadius * progress,
             ),
         radius,
         Paint()..color = colors[i % colors.length].withValues(alpha: alpha),

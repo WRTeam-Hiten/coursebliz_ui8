@@ -1,29 +1,48 @@
-import '../constants/notifications_constants.dart';
+import 'package:flutter/foundation.dart';
 
-// One notification: an illustration, a title with the time it arrived beside
-// it, and a one- or two-line message under it.
+/// What a notification is about; picks the illustration on its card.
+enum NotificationKind { streak, resources, assignment, lecture, discussion }
+
+// One notification: what it is about, a title, when it arrived and a one- or
+// two-line message.
+@immutable
 class NotificationItem {
   const NotificationItem({
-    required this.iconAsset,
+    required this.kind,
     required this.title,
-    required this.time,
+    required this.receivedAt,
     required this.message,
-    this.iconSize = NotificationsConstants.iconFrameSize,
-    this.centerTime = false,
   });
 
-  final String iconAsset;
+  final NotificationKind kind;
 
-  // Content from the backend, not translation keys; `time` is the label the
-  // server (or the repository) already formatted ("Just Now", "5 Min Ago").
+  // Content from the backend, not translation keys.
   final String title;
-  final String time;
   final String message;
 
-  // How big the illustration is drawn inside its 44 frame.
-  final double iconSize;
+  // When the notification arrived; the card shows it relative to now.
+  final DateTime receivedAt;
 
-  // Figma centers the time on the title's line in the last card and tops it
-  // in the others; kept as drawn.
-  final bool centerTime;
+  NotificationItem copyWith({
+    NotificationKind? kind,
+    String? title,
+    DateTime? receivedAt,
+    String? message,
+  }) => NotificationItem(
+    kind: kind ?? this.kind,
+    title: title ?? this.title,
+    receivedAt: receivedAt ?? this.receivedAt,
+    message: message ?? this.message,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is NotificationItem &&
+      other.kind == kind &&
+      other.title == title &&
+      other.receivedAt == receivedAt &&
+      other.message == message;
+
+  @override
+  int get hashCode => Object.hash(kind, title, receivedAt, message);
 }

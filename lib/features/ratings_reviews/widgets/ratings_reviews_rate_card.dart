@@ -3,25 +3,25 @@
 // Figma's "Rate Instructor Container": a flat white radius-16 card with the
 // instructor's photo, name and role, the five rating stars (three picked to
 // start, as drawn; tapping one picks that many), the comment box and the black
-// Submit pill. The picked rating lives in the star row; there is nowhere to
-// send the review yet, so Submit just goes back to the screen before.
+// Submit pill. The demo has nowhere to send the review, so Submit goes back to
+// the screen before and thanks the user with a snackbar.
+// Local state: none (the star row keeps the picked rating).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_snackbar.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/instructor_details.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/ratings_reviews/constants/ratings_reviews_constants.dart';
+import 'package:foxora/features/ratings_reviews/widgets/ratings_reviews_star_picker.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../../instructor_details/models/instructor_details.dart';
-import '../constants/ratings_reviews_constants.dart';
-
 class RatingsReviewsRateCard extends StatelessWidget {
-  const RatingsReviewsRateCard({super.key, required this.instructor});
+  const RatingsReviewsRateCard({required this.instructor, super.key});
 
   final InstructorDetails instructor;
 
@@ -29,24 +29,29 @@ class RatingsReviewsRateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return HomeCard(
+    return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           _InstructorInfo(instructor: instructor),
-          const _StarPicker(),
+          const RatingsReviewsStarPicker(),
           const _CommentField(),
-          CourseDetailsPill(
-            label: LabelKeys.ratingsReviewsSubmit.tr,
+          AppPillButton(
+            label: AppStrings.ratingsReviewsSubmit.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
-            onTap: Get.back,
+            onTap: _submit,
           ),
         ],
       ),
     );
   }
+}
+
+void _submit() {
+  Get.back<void>();
+  AppSnackbar.show(AppStrings.ratingsReviewsThanks.tr);
 }
 
 class _InstructorInfo extends StatelessWidget {
@@ -61,17 +66,17 @@ class _InstructorInfo extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
-        HomeThumbnail(
+        AppThumbnail(
           asset: instructor.imageAsset,
           size: RatingsReviewsConstants.instructorImageSize,
-          radius: ThemeConstants.radius8,
+          radius: AppRadius.sm,
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing2,
+            spacing: AppSpacing.sHalf,
             children: [
               Text(
                 instructor.name,
@@ -97,131 +102,47 @@ class _InstructorInfo extends StatelessWidget {
   }
 }
 
-// Figma's "Rating Slider": five equal buttons 12 apart, the picked ones on
-// the warning tint with an amber star, the rest on a low surface with a grey
-// one. Tapping a star picks that many.
-class _StarPicker extends StatefulWidget {
-  const _StarPicker();
-
-  @override
-  State<_StarPicker> createState() => _StarPickerState();
-}
-
-class _StarPickerState extends State<_StarPicker> {
-  int _rating = RatingsReviewsConstants.initialStarCount;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      spacing: ThemeConstants.spacing12,
-      children: [
-        for (var i = 0; i < RatingsReviewsConstants.starCount; i++)
-          Expanded(
-            child: _StarButton(
-              stars: i + 1,
-              selected: i < _rating,
-              onTap: () => setState(() => _rating = i + 1),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _StarButton extends StatelessWidget {
-  const _StarButton({
-    required this.stars,
-    required this.selected,
-    required this.onTap,
-  });
-
-  // The rating this button picks (1 to 5).
-  final int stars;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(ThemeConstants.radius12);
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: '$stars',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: ThemeConstants.selectionDuration,
-        decoration: BoxDecoration(
-          color: selected
-              ? context.appColorExtension.warningContainer
-              : Theme.of(context).colorScheme.surfaceContainerLow,
-          borderRadius: borderRadius,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          shape: RoundedRectangleBorder(borderRadius: borderRadius),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-              child: Center(
-                child: AnimatedSwitcher(
-                  duration: ThemeConstants.selectionDuration,
-                  child: HomeSvgIcon(
-                    selected
-                        ? AssetsConstants.courseDetailsRatingStar
-                        : AssetsConstants.ratingsReviewsStarEmpty,
-                    key: ValueKey(selected),
-                    size: RatingsReviewsConstants.starIconSize,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// Figma's multi-line "Input Field": a bordered low-surface box, 100 high.
+// Figma's multi-line "Input Field": a bordered low-surface box, at least 100
+// high, the text starting at its top. The field takes the whole box inside
+// the padding, so a tap anywhere there focuses it.
 class _CommentField extends StatelessWidget {
   const _CommentField();
+
+  static const double _verticalPadding = AppSpacing.s3;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final labelStyle = Theme.of(context).textTheme.labelLarge;
 
-    return SizedBox(
-      height: RatingsReviewsConstants.commentFieldHeight,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-          border: Border.all(color: context.appColorExtension.outlineDim),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: context.appColors.outlineDim),
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: AppSpacing.s3Half,
+          vertical: _verticalPadding,
         ),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing14,
-            vertical: ThemeConstants.spacing12,
-          ),
-          child: TextField(
-            maxLines: null,
-            expands: true,
-            textAlignVertical: TextAlignVertical.top,
-            keyboardType: TextInputType.multiline,
-            textCapitalization: TextCapitalization.sentences,
-            style: labelStyle?.copyWith(color: colorScheme.onSurface),
-            decoration: InputDecoration(
-              isCollapsed: true,
-              border: InputBorder.none,
-              hintText: LabelKeys.ratingsReviewsCommentHint.tr,
-              hintStyle: labelStyle?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+        child: TextField(
+          maxLines: null,
+          textAlignVertical: TextAlignVertical.top,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          style: labelStyle?.copyWith(color: colorScheme.onSurface),
+          decoration: InputDecoration(
+            isCollapsed: true,
+            border: InputBorder.none,
+            constraints: const BoxConstraints(
+              minHeight:
+                  RatingsReviewsConstants.commentFieldMinHeight -
+                  2 * _verticalPadding,
+            ),
+            hintText: AppStrings.ratingsReviewsCommentHint.tr,
+            hintStyle: labelStyle?.copyWith(
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
         ),

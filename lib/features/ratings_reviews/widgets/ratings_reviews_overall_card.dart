@@ -4,16 +4,15 @@
 // per-star breakdown bars.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/commons/widgets/app_rating_summary.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/ratings_reviews/models/ratings_reviews_content.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../course_details/widgets/course_details_card.dart';
-import '../../course_details/widgets/course_details_rating_summary.dart';
-import '../models/ratings_reviews_content.dart';
-
 class RatingsReviewsOverallCard extends StatelessWidget {
-  const RatingsReviewsOverallCard({super.key, required this.content});
+  const RatingsReviewsOverallCard({required this.content, super.key});
 
   final RatingsReviewsContent content;
 
@@ -21,18 +20,18 @@ class RatingsReviewsOverallCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return CourseDetailsCard(
+    return AppDetailsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
           Text(
-            LabelKeys.ratingsReviewsOverallRating.tr,
+            AppStrings.ratingsReviewsOverallRating.tr,
             style: theme.textTheme.titleSmall?.copyWith(
               color: theme.colorScheme.onSurface,
             ),
           ),
-          CourseDetailsRatingSummary(
+          AppRatingSummary(
             rating: content.rating,
             reviewsCount: content.reviewsCount,
             bars: content.ratingBars,

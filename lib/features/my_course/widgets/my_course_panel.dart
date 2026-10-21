@@ -7,22 +7,23 @@
 //
 // The panel adds the system navigation inset to its own bottom padding, so
 // the fill reaches the screen's bottom edge.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/spring_curve.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../models/my_course_tab.dart';
-import 'my_course_tabs.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_course/models/my_course_tab.dart';
+import 'package:foxora/features/my_course/widgets/my_course_tabs.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/spring_curve.dart';
 
 class MyCoursePanel extends StatelessWidget {
   const MyCoursePanel({
-    super.key,
     required this.selectedTab,
     required this.onTabSelected,
     required this.child,
+    super.key,
   });
 
   final MyCourseTab selectedTab;
@@ -38,16 +39,16 @@ class MyCoursePanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerLowest,
         border: Border(
-          top: BorderSide(color: context.appColorExtension.outlineDim),
+          top: BorderSide(color: context.appColors.outlineDim),
         ),
       ),
-      child: HomeContentWidth(
+      child: AppContentWidth(
         child: Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
+            AppSpacing.s4,
+            AppSpacing.s4,
+            AppSpacing.s4,
+            AppSpacing.s4 + MediaQuery.paddingOf(context).bottom,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,9 +61,8 @@ class MyCoursePanel extends StatelessWidget {
                 curve: SpringCurve.spatialDefault,
                 alignment: AlignmentDirectional.topStart,
                 child: AnimatedSwitcher(
-                  duration: ThemeConstants.selectionDuration,
+                  duration: AppDurations.selection,
                   layoutBuilder: (current, previous) => Stack(
-                    alignment: AlignmentDirectional.topStart,
                     children: [...previous, ?current],
                   ),
                   child: KeyedSubtree(key: ValueKey(selectedTab), child: child),

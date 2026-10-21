@@ -1,22 +1,23 @@
 // ────────────────────────────────────────────────────────────────
 // MyLearningTopSection
 // White header pinned above the scrolling courses: status-bar space > app bar
-// (the title alone) > the Running / Completed tab strip.
+// (the title alone: a bottom-bar tab has nothing to go back to) > the
+// Running / Completed tab strip.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../../commons/widgets/segmented_tabs.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../constants/my_learning_constants.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_segmented_tabs.dart';
+import 'package:foxora/core/theme/app_layout.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/screen_size.dart';
 
 class MyLearningTopSection extends StatelessWidget {
   const MyLearningTopSection({
-    super.key,
     required this.title,
     required this.tabLabels,
     required this.selectedTab,
+    super.key,
     this.onTabSelected,
   });
 
@@ -31,25 +32,25 @@ class MyLearningTopSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final topPadding = ScreenSize.topInset(
       context,
-      MyLearningConstants.statusBarMinHeight,
+      AppLayout.statusBarMinHeight,
     );
 
     return ColoredBox(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       child: Padding(
         padding: EdgeInsetsDirectional.only(top: topPadding),
-        child: HomeContentWidth(
+        child: AppContentWidth(
           child: Column(
             children: [
               _AppBar(title: title),
               // Figma's "Tab Bar": 16 either side and below, none above.
               Padding(
                 padding: const EdgeInsetsDirectional.only(
-                  start: ThemeConstants.spacing16,
-                  end: ThemeConstants.spacing16,
-                  bottom: ThemeConstants.spacing16,
+                  start: AppSpacing.s4,
+                  end: AppSpacing.s4,
+                  bottom: AppSpacing.s4,
                 ),
-                child: SegmentedTabs(
+                child: AppSegmentedTabs(
                   labels: tabLabels,
                   selectedIndex: selectedTab,
                   onSelected: onTabSelected,
@@ -71,10 +72,10 @@ class _AppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: MyLearningConstants.appBarHeight,
+      height: AppLayout.appBarHeight,
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing16,
+          horizontal: AppSpacing.s4,
         ),
         child: Align(
           alignment: AlignmentDirectional.centerStart,

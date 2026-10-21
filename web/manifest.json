@@ -1,11 +1,11 @@
 {
-    "name": "Coursebliz",
-    "short_name": "Coursebliz",
+    "name": "Foxora",
+    "short_name": "Foxora",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#6E8CFB",
     "theme_color": "#6E8CFB",
-    "description": "Coursebliz, learn from the best tutors around the world.",
+    "description": "Foxora, learn from the best tutors around the world.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -7,16 +7,17 @@
 //
 // Explore tells it when its search is open, and the navigation is hidden for
 // as long as that lasts.
+// Local state: the selected tab, whether Explore is searching, and each tab's
+// scroll controller.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../explore/screens/explore_screen.dart';
-import '../../my_learning/screens/my_learning_screen.dart';
-import '../../profile/screens/profile_screen.dart';
-import '../widgets/home_tab_scaffold.dart';
-import '../widgets/home_tab_stack.dart';
-import 'home_screen.dart';
+import 'package:foxora/core/routes/home_nav_tab.dart';
+import 'package:foxora/features/explore/screens/explore_screen.dart';
+import 'package:foxora/features/home/screens/home_screen.dart';
+import 'package:foxora/features/home/widgets/home_tab_scaffold.dart';
+import 'package:foxora/features/home/widgets/home_tab_stack.dart';
+import 'package:foxora/features/my_learning/screens/my_learning_screen.dart';
+import 'package:foxora/features/profile/screens/profile_screen.dart';
 
 class HomeShellScreen extends StatefulWidget {
   const HomeShellScreen({super.key});
@@ -62,32 +63,27 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
     if (searching != _searching) setState(() => _searching = searching);
   }
 
-  Widget _buildTab(HomeNavTab tab) {
-    return switch (tab) {
-      HomeNavTab.home => const HomeScreen(),
-      HomeNavTab.explore => ExploreScreen(onSearchChanged: _onSearchChanged),
-      HomeNavTab.myLearning => const MyLearningScreen(),
-      HomeNavTab.profile => const ProfileScreen(),
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
-    // Figma's type roles for the whole page: the navigation reads them too.
     // The selected tab's controller is the page's too, which is what a tap on
     // the status bar (iOS) scrolls to the top.
-    return FigmaTextTheme(
-      child: PrimaryScrollController(
-        controller: _scrollControllers[_selected]!,
-        child: HomeTabScaffold(
+    return PrimaryScrollController(
+      controller: _scrollControllers[_selected]!,
+      child: HomeTabScaffold(
+        selected: _selected,
+        onSelected: _select,
+        showNavigation: !_searching,
+        body: HomeTabStack(
           selected: _selected,
-          onSelected: _select,
-          showNavigation: !_searching,
-          body: HomeTabStack(
-            selected: _selected,
-            scrollControllers: _scrollControllers,
-            tabBuilder: _buildTab,
-          ),
+          scrollControllers: _scrollControllers,
+          tabBuilder: (tab) => switch (tab) {
+            HomeNavTab.home => const HomeScreen(),
+            HomeNavTab.explore => ExploreScreen(
+              onSearchChanged: _onSearchChanged,
+            ),
+            HomeNavTab.myLearning => const MyLearningScreen(),
+            HomeNavTab.profile => const ProfileScreen(),
+          },
         ),
       ),
     );

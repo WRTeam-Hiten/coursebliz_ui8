@@ -1,111 +1,71 @@
 // ────────────────────────────────────────────────────────────────
 // StreakRewardSheet
-// Figma's "Reword Bottom sheet", opened by the reward card in the Goal Rewords:
-// the course's cover with the close button over its corner, its rating, title
-// and price with the discount, and the "View Course" and "Claim Reword" pills
-// side by side on the bottom bar. The close button and "Claim Reword" close it;
-// "View Course" closes it and opens the course's details.
-//
+// Figma's "Reword Bottom sheet", opened by a reward card in the Goal Rewards.
+// Layout: the course's square cover with the close button over its corner →
+// its rating, title and price with the discount → the "View Course" and
+// "Claim Reward" pills side by side on the bottom bar. The sheet is as high as
+// its content and never taller than the screen below the status bar; the body
+// scrolls when that leaves it too little room.
+// The close button closes it with no result; each pill closes it with its
+// StreakRewardAction, which the opener carries out.
 // The cover has no heading above it (the close button sits on the image), so
-// this does not use the shared SheetFrame; the sheet is as high as its
-// content.
+// this does not use AppSheetFrame.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_bottom_sheet.dart';
+import 'package:foxora/commons/widgets/app_button.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_image.dart';
+import 'package:foxora/commons/widgets/app_info_divider.dart';
+import 'package:foxora/commons/widgets/app_price_row.dart';
+import 'package:foxora/commons/widgets/app_rating_count_row.dart';
+import 'package:foxora/commons/widgets/app_sheet_bottom_action.dart';
+import 'package:foxora/commons/widgets/app_sheet_close_button.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/models/streak_reward_action.dart';
+import 'package:foxora/features/my_streak/models/streak_reward_details.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../commons/widgets/info_divider.dart';
-import '../../../commons/widgets/rating_count_row.dart';
-import '../../../commons/widgets/sheet_bottom_action.dart';
-import '../../../commons/widgets/sheet_close_button.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_price_row.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/streak_reward_details.dart';
-
 class StreakRewardSheet extends StatelessWidget {
-  const StreakRewardSheet({super.key, required this.details});
+  const StreakRewardSheet({required this.details, super.key});
 
   final StreakRewardDetails details;
 
-  // Fades in while rising a short way, instead of Get.bottomSheet's slide up
-  // from below the screen, which is a long way to travel for a sheet this tall.
-  // Still attached to the bottom edge at full width; the barrier closes it.
-  static void show(StreakRewardDetails details) {
-    Get.generalDialog<void>(
-      barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(
-        Get.context!,
-      ).modalBarrierDismissLabel,
-      barrierColor: Get.theme.colorScheme.scrim.withValues(
-        alpha: MyStreakConstants.rewardSheetScrimAlpha,
-      ),
-      transitionDuration: ThemeConstants.pageTransitionDuration,
-      pageBuilder: (context, animation, secondaryAnimation) {
-        // A dialog route gives no Material, which the pills' text style needs.
-        return Material(
-          type: MaterialType.transparency,
-          child: SafeArea(
-            bottom: false,
-            child: Align(
-              alignment: AlignmentDirectional.bottomCenter,
-              child: StreakRewardSheet(details: details),
-            ),
-          ),
-        );
-      },
-      transitionBuilder: (context, animation, secondaryAnimation, child) {
-        // The same curve both ways: closing plays it backwards, so the sheet
-        // eases out on the way in and eases in on the way out.
-        final eased = animation.drive(
-          CurveTween(curve: ThemeConstants.entranceCurve),
-        );
-
-        return FadeTransition(
-          opacity: eased,
-          child: AnimatedBuilder(
-            animation: eased,
-            child: child,
-            builder: (context, child) => Transform.translate(
-              offset: Offset(
-                0,
-                (1 - eased.value) * MyStreakConstants.rewardSheetRise,
-              ),
-              child: child,
-            ),
-          ),
-        );
-      },
-    );
-  }
+  /// Opens the sheet for [details]; completes with the pill the user picked,
+  /// or null when the sheet was closed another way.
+  static Future<StreakRewardAction?> show(StreakRewardDetails details) =>
+      AppBottomSheet.show<StreakRewardAction>(
+        StreakRewardSheet(details: details),
+      );
 
   @override
   Widget build(BuildContext context) {
-    // The sheet is built under the route, outside the screen's own text theme.
-    return FigmaTextTheme(
-      child: HomeContentWidth(
-        shrinkWrapHeight: true,
+    final media = MediaQuery.of(context);
+
+    return AppContentWidth(
+      shrinkWrapHeight: true,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: media.size.height - media.padding.top,
+        ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surfaceBright,
             borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(ThemeConstants.radius24),
+              top: Radius.circular(AppRadius.xxl),
             ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Scrolls when a short screen leaves the body too little room.
               Flexible(
                 child: SingleChildScrollView(child: _Content(details: details)),
               ),
-              const SheetBottomAction(child: _Actions()),
+              const AppSheetBottomAction(child: _Actions()),
             ],
           ),
         ),
@@ -123,10 +83,10 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           _Cover(imageAsset: details.imageAsset),
           _Header(details: details),
@@ -147,16 +107,16 @@ class _Cover extends StatelessWidget {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: AspectRatio(
             aspectRatio: 1,
-            child: Image.asset(imageAsset, fit: BoxFit.cover),
+            child: AppImage(imageAsset, fit: BoxFit.cover),
           ),
         ),
         const PositionedDirectional(
-          top: ThemeConstants.spacing12,
-          end: ThemeConstants.spacing12,
-          child: SheetCloseButton(),
+          top: AppSpacing.s3,
+          end: AppSpacing.s3,
+          child: AppSheetCloseButton(),
         ),
       ],
     );
@@ -176,15 +136,15 @@ class _Header extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing14,
+      spacing: AppSpacing.s3Half,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: RatingCountRow(
+              child: AppRatingCountRow(
                 rating: details.rating,
                 ratingsCount: details.ratingsCount,
               ),
@@ -219,22 +179,22 @@ class _Price extends StatelessWidget {
       child: IntrinsicHeight(
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
-            HomePriceRow(
+            AppPriceRow(
               price: details.price,
               originalPrice: details.originalPrice,
               priceStyle: textTheme.titleMedium,
               originalPriceStyle: textTheme.labelLarge,
-              spacing: ThemeConstants.spacing8,
+              spacing: AppSpacing.s2,
             ),
-            const InfoDivider(),
+            const AppInfoDivider(),
             Text(
-              LabelKeys.myStreakPercentOff.trParams({
+              AppStrings.myStreakPercentOff.trParams({
                 'count': '${details.discountPercent}',
               }),
               style: textTheme.labelLarge?.copyWith(
-                color: context.appColorExtension.success,
+                color: context.appColors.success,
               ),
             ),
           ],
@@ -244,38 +204,29 @@ class _Price extends StatelessWidget {
   }
 }
 
-void _viewCourse() {
-  Get.back<void>();
-  Get.toNamed(AppRoutes.courseDetails);
-}
-
 // Figma's two equal pills 12 apart: "View Course" on the grey surface under a
-// thin line, "Claim Reword" on the inverse surface.
+// thin line, "Claim Reward" on the inverse surface. Each closes the sheet with
+// its action.
 class _Actions extends StatelessWidget {
   const _Actions();
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    void close(StreakRewardAction action) => Navigator.of(context).pop(action);
 
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
         Expanded(
-          child: CourseDetailsPill(
-            label: LabelKeys.homeViewCourse.tr,
-            color: colorScheme.surfaceContainerLow,
-            labelColor: colorScheme.onSurface,
-            borderColor: colorScheme.surfaceDim,
-            onTap: _viewCourse,
+          child: AppButton.secondary(
+            label: AppStrings.homeViewCourse.tr,
+            onPressed: () => close(StreakRewardAction.viewCourse),
           ),
         ),
         Expanded(
-          child: CourseDetailsPill(
-            label: LabelKeys.myStreakClaimReword.tr,
-            color: colorScheme.inverseSurface,
-            labelColor: colorScheme.onInverseSurface,
-            onTap: Get.back,
+          child: AppButton.dark(
+            label: AppStrings.myStreakClaimReword.tr,
+            onPressed: () => close(StreakRewardAction.claim),
           ),
         ),
       ],

@@ -2,40 +2,39 @@
 // AllInstructorsCard
 // Figma's "Instructor Full Card": white card (radius 24, 12 padding) with the
 // preview media > photo, name and role > about text > divider > students,
-// courses and rating, 12 apart.
+// courses and rating, 12 apart. Tapping it opens the instructor's details.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_icon_label.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/instructor_summary.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/all_instructors/constants/all_instructors_constants.dart';
+import 'package:foxora/features/all_instructors/widgets/all_instructors_preview.dart';
+import 'package:foxora/utils/formatters.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/hairline.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../utils/number_formatters.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_icon_label.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/all_instructors_constants.dart';
-import '../models/all_instructor.dart';
-import 'all_instructors_preview.dart';
-
 class AllInstructorsCard extends StatelessWidget {
-  const AllInstructorsCard({super.key, required this.instructor});
+  const AllInstructorsCard({required this.instructor, super.key});
 
-  final AllInstructor instructor;
+  final InstructorSummary instructor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return HomeCard(
-      radius: ThemeConstants.radius24,
-      onTap: () =>
-          Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
+    return AppCard(
+      radius: AppRadius.xxl,
+      onTap: () => AppNavigator.openInstructorSummary(instructor),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           AllInstructorsPreview(asset: instructor.previewAsset),
           _Info(instructor: instructor),
@@ -45,7 +44,7 @@ class AllInstructorsCard extends StatelessWidget {
               color: theme.colorScheme.onSurface,
             ),
           ),
-          const Hairline(),
+          const AppHairline(),
           _Stats(instructor: instructor),
         ],
       ),
@@ -56,25 +55,26 @@ class AllInstructorsCard extends StatelessWidget {
 class _Info extends StatelessWidget {
   const _Info({required this.instructor});
 
-  final AllInstructor instructor;
+  final InstructorSummary instructor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     // The photo takes the height of the text column, so the row is measured
-    // by that column alone (the photo is a childless AspectRatio, which
-    // contributes no intrinsic size).
+    // by that column alone: the photo is a childless AspectRatio painting a
+    // DecorationImage, which contributes no intrinsic size (an image widget
+    // inside it would report the file's own height and stretch the row).
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           AspectRatio(
             aspectRatio: AllInstructorsConstants.profileAspectRatio,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(ThemeConstants.radius6),
+                borderRadius: BorderRadius.circular(AppRadius.xs),
                 image: DecorationImage(
                   image: AssetImage(instructor.imageAsset),
                   fit: BoxFit.cover,
@@ -85,7 +85,7 @@ class _Info extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: ThemeConstants.spacing2,
+              spacing: AppSpacing.sHalf,
               children: [
                 Text(
                   instructor.name,
@@ -118,7 +118,7 @@ class _Info extends StatelessWidget {
 class _Stats extends StatelessWidget {
   const _Stats({required this.instructor});
 
-  final AllInstructor instructor;
+  final InstructorSummary instructor;
 
   @override
   Widget build(BuildContext context) {
@@ -128,34 +128,56 @@ class _Stats extends StatelessWidget {
     );
 
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
-        HomeIconLabel(
-          icon: AssetsConstants.homeInstructorStudents,
-          label: LabelKeys.homeInstructorStudents.trParams({
+        AppIconLabel(
+          icon: AppAssets.homeInstructorStudents,
+          label: AppStrings.homeInstructorStudents.trParams({
             'count': NumberFormatters.compactCount(instructor.students),
           }),
-          spacing: ThemeConstants.spacing6,
+          spacing: AppSpacing.s1Half,
           style: statStyle,
         ),
-        // Courses fill the space between students and rating; the FittedBox
-        // only steps in when a larger text size or a longer translation would
-        // overflow it.
+        // Courses fill the space between students and rating; the label ends
+        // in an ellipsis when a larger text size or a longer translation
+        // leaves it too little room.
         Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: HomeIconLabel(
-              icon: AssetsConstants.homeInstructorCourses,
-              label: LabelKeys.homeInstructorCourses.trParams({
-                'count': '${instructor.courses}',
-              }),
-              spacing: ThemeConstants.spacing6,
-              style: statStyle,
-            ),
+          child: _CoursesLabel(
+            label: AppStrings.homeInstructorCourses.trParams({
+              'count': '${instructor.courses}',
+            }),
+            style: statStyle,
           ),
         ),
         _Rating(rating: instructor.rating),
+      ],
+    );
+  }
+}
+
+// The courses count as AppIconLabel draws it (16 icon, 6 gap), with the text
+// shrinking into an ellipsis instead of overflowing.
+class _CoursesLabel extends StatelessWidget {
+  const _CoursesLabel({required this.label, required this.style});
+
+  final String label;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.s1Half,
+      children: [
+        const AppIcon(AppAssets.homeInstructorCourses, size: AppIconSize.s16),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
+        ),
       ],
     );
   }
@@ -172,11 +194,11 @@ class _Rating extends StatelessWidget {
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: ThemeConstants.spacing6,
+      spacing: AppSpacing.s1Half,
       children: [
-        const HomeSvgIcon(
-          AssetsConstants.allInstructorsStar,
-          size: ThemeConstants.iconSize18,
+        const AppIcon(
+          AppAssets.allInstructorsStar,
+          size: AppIconSize.s18,
         ),
         Text(
           NumberFormatters.rating(rating),

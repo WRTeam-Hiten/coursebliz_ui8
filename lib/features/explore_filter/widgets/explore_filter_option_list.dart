@@ -3,31 +3,37 @@
 // The option tabs' "Tab View" (Price, Learning level, Duration, Languages):
 // one "Filter Value" row per option. A single-choice tab ends each row with a
 // round radio, a multi-select one (Languages) with a tick box. The picked rows
-// take a soft brand gradient and a filled radio / box.
-//
-// Options are told apart by position, not by text: Figma lists some of them
-// twice.
+// take a soft brand gradient and a filled radio / box. Options are told
+// apart by their position in the list. A short fixed list (at most five
+// rows), so it is a Column.
+// Local state: none (the sheet keeps the picks).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_tap_surface.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 
 class ExploreFilterOptionList extends StatelessWidget {
   const ExploreFilterOptionList({
-    super.key,
     required this.options,
     required this.selected,
-    required this.multiSelect,
+    required this.isMultiSelect,
     required this.onTapped,
+    super.key,
   });
 
+  /// The rows' labels, already translated.
   final List<String> options;
 
-  // The positions of the picked options.
+  /// The positions of the picked options.
   final Set<int> selected;
-  final bool multiSelect;
+
+  /// Whether rows tick (several at once) rather than pick one.
+  final bool isMultiSelect;
+
+  /// Told the position of the tapped row.
   final ValueChanged<int> onTapped;
 
   @override
@@ -38,8 +44,8 @@ class ExploreFilterOptionList extends StatelessWidget {
         for (var i = 0; i < options.length; i++)
           _OptionRow(
             label: options[i],
-            selected: selected.contains(i),
-            multiSelect: multiSelect,
+            isSelected: selected.contains(i),
+            isMultiSelect: isMultiSelect,
             onTap: () => onTapped(i),
           ),
       ],
@@ -53,14 +59,14 @@ class ExploreFilterOptionList extends StatelessWidget {
 class _OptionRow extends StatelessWidget {
   const _OptionRow({
     required this.label,
-    required this.selected,
-    required this.multiSelect,
+    required this.isSelected,
+    required this.isMultiSelect,
     required this.onTap,
   });
 
   final String label;
-  final bool selected;
-  final bool multiSelect;
+  final bool isSelected;
+  final bool isMultiSelect;
   final VoidCallback onTap;
 
   @override
@@ -68,58 +74,56 @@ class _OptionRow extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Semantics(
-      inMutuallyExclusiveGroup: !multiSelect,
-      checked: selected,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: selected ? 1.0 : 0.0),
-        duration: ThemeConstants.selectionDuration,
-        builder: (context, selectedAmount, child) {
-          return DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: [
-                  colorScheme.surfaceBright.withValues(alpha: selectedAmount),
-                  colorScheme.primaryContainer.withValues(
-                    alpha: selectedAmount,
-                  ),
-                ],
-              ),
-            ),
-            child: child,
-          );
-        },
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(
-                ThemeConstants.spacing16,
-              ),
-              child: Row(
-                spacing: ThemeConstants.spacing10,
-                children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
-                  if (multiSelect)
-                    _Check(selected: selected)
-                  else
-                    _Radio(selected: selected),
-                ],
+    final row = Padding(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
+      child: Row(
+        spacing: AppSpacing.s2Half,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colorScheme.onSurface,
               ),
             ),
           ),
-        ),
+          if (isMultiSelect)
+            _Check(isSelected: isSelected)
+          else
+            _Radio(isSelected: isSelected),
+        ],
       ),
+    );
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: isSelected ? 1.0 : 0.0),
+      duration: AppDurations.selection,
+      builder: (context, selectedAmount, child) {
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.centerStart,
+              end: AlignmentDirectional.centerEnd,
+              colors: [
+                colorScheme.surfaceBright.withValues(alpha: selectedAmount),
+                colorScheme.primaryContainer.withValues(alpha: selectedAmount),
+              ],
+            ),
+          ),
+          child: child,
+        );
+      },
+      child: isMultiSelect
+          ? AppTapSurface.check(
+              selected: isSelected,
+              onTap: onTap,
+              child: row,
+            )
+          : AppTapSurface.radio(
+              selected: isSelected,
+              onTap: onTap,
+              child: row,
+            ),
     );
   }
 }
@@ -127,20 +131,18 @@ class _OptionRow extends StatelessWidget {
 // Figma's "Radio": the exported grey ring / filled brand disc, which swap with
 // a short cross-fade.
 class _Radio extends StatelessWidget {
-  const _Radio({required this.selected});
+  const _Radio({required this.isSelected});
 
-  final bool selected;
+  final bool isSelected;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: ThemeConstants.selectionDuration,
-      child: HomeSvgIcon(
-        selected
-            ? AssetsConstants.checkoutRadioSelected
-            : AssetsConstants.checkoutRadio,
-        key: ValueKey(selected),
-        size: ThemeConstants.iconSize24,
+      duration: AppDurations.selection,
+      child: AppIcon(
+        isSelected ? AppAssets.checkoutRadioSelected : AppAssets.checkoutRadio,
+        key: ValueKey(isSelected),
+        size: AppIconSize.s24,
       ),
     );
   }
@@ -151,31 +153,33 @@ class _Radio extends StatelessWidget {
 // box is the brand color and the tick the brand container; otherwise the box
 // is the plain container and the tick dark. Both fade between the two.
 class _Check extends StatelessWidget {
-  const _Check({required this.selected});
+  const _Check({required this.isSelected});
 
-  final bool selected;
+  final bool isSelected;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return AnimatedContainer(
-      duration: ThemeConstants.selectionDuration,
-      width: ThemeConstants.iconSize24,
-      height: ThemeConstants.iconSize24,
+      duration: AppDurations.selection,
+      width: AppIconSize.s24,
+      height: AppIconSize.s24,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? colorScheme.primary : colorScheme.surfaceContainer,
+        color: isSelected ? colorScheme.primary : colorScheme.surfaceContainer,
       ),
       child: TweenAnimationBuilder<Color?>(
         tween: ColorTween(
-          end: selected ? colorScheme.primaryContainer : colorScheme.onSurface,
+          end: isSelected
+              ? colorScheme.primaryContainer
+              : colorScheme.onSurface,
         ),
-        duration: ThemeConstants.selectionDuration,
-        builder: (context, tickColor, _) => HomeSvgIcon(
-          AssetsConstants.exploreFilterCheck,
-          size: ThemeConstants.iconSize18,
+        duration: AppDurations.selection,
+        builder: (context, tickColor, _) => AppIcon(
+          AppAssets.exploreFilterCheck,
+          size: AppIconSize.s18,
           color: tickColor,
         ),
       ),

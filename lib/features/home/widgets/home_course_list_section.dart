@@ -1,40 +1,38 @@
 // ────────────────────────────────────────────────────────────────
 // HomeCourseListSection
 // Gray panel: "Start your learning" heading > course cards (see
-// HomeCourseList).
+// AppCourseGrid).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
-
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_course_grid.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/category_listing.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/features/home/widgets/home_section.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../category_courses/models/category_listing.dart';
-import '../models/home_course.dart';
-import 'home_course_list.dart';
-import 'home_section.dart';
-
 class HomeCourseListSection extends StatelessWidget {
-  const HomeCourseListSection({super.key, required this.courses});
+  const HomeCourseListSection({required this.courses, super.key});
 
-  final List<HomeCourse> courses;
+  final List<Course> courses;
 
   @override
   Widget build(BuildContext context) {
     return HomeSection(
       color: Theme.of(context).colorScheme.surfaceContainerLow,
-      title: LabelKeys.homeCoursesHeading.tr,
-      viewAllIcon: AssetsConstants.homeArrowRightDark,
-      onViewAll: () => Get.toNamed(
-        AppRoutes.categoryCourses,
-        arguments: CategoryListing(
-          title: LabelKeys.homeCoursesHeading.tr,
+      title: AppStrings.homeCoursesHeading.tr,
+      viewAllIcon: AppAssets.homeArrowRightDark,
+      onViewAll: () => AppNavigator.openCourseListing(
+        CategoryListing(
+          title: AppStrings.homeCoursesHeading.tr,
           filters: const [],
           courses: courses,
         ),
       ),
-      child: HomeCourseList(courses: courses),
+      child: AppCourseGrid(courses: courses),
     );
   }
 }

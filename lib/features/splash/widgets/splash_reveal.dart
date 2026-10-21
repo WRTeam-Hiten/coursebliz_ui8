@@ -7,14 +7,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import 'splash_motion.dart';
+import 'package:foxora/features/splash/widgets/splash_motion.dart';
 
 class SplashReveal extends StatelessWidget {
   const SplashReveal({
-    super.key,
     required this.link,
     required this.frame,
     required this.color,
+    super.key,
   });
 
   // Linked to the widget the circle grows from, which it is centered on.

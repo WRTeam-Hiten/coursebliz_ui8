@@ -1,19 +1,19 @@
 // ────────────────────────────────────────────────────────────────
 // MyCourseTabs
 // Figma's "Free Preview" tab strip with its three My Course tabs.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_segmented_tabs.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/features/my_course/models/my_course_tab.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/widgets/segmented_tabs.dart';
-import '../../../core/constants/label_keys.dart';
-import '../models/my_course_tab.dart';
 
 class MyCourseTabs extends StatelessWidget {
   const MyCourseTabs({
-    super.key,
     required this.selectedTab,
     required this.onSelected,
+    super.key,
   });
 
   final MyCourseTab selectedTab;
@@ -21,14 +21,14 @@ class MyCourseTabs extends StatelessWidget {
 
   // In the strip's order: the labels line up with MyCourseTab.values.
   static const List<String> _labels = [
-    LabelKeys.myCourseTabProgress,
-    LabelKeys.myCourseTabDiscussion,
-    LabelKeys.myCourseTabCourseInfo,
+    AppStrings.myCourseTabProgress,
+    AppStrings.myCourseTabDiscussion,
+    AppStrings.myCourseTabCourseInfo,
   ];
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedTabs(
+    return AppSegmentedTabs(
       labels: [for (final label in _labels) label.tr],
       selectedIndex: selectedTab.index,
       onSelected: (index) => onSelected(MyCourseTab.values[index]),

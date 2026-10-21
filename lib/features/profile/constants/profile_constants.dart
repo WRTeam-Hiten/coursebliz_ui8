@@ -1,25 +1,14 @@
 // ────────────────────────────────────────────────────────────────
 // Profile constants
-// Geometry that only the Profile screen uses (the shared spacing scale is in
-// core/constants/theme_constants.dart).
+// Geometry that only the Profile tab uses. The shared tokens live in
+// core/theme (AppSpacing, AppRadius, AppLayout, AppShadows).
 // ────────────────────────────────────────────────────────────────
 
-class ProfileConstants {
-  ProfileConstants._();
-
+abstract final class ProfileConstants {
   // ── Header ──
-  // Figma reserves 58 for the status bar (it grows on taller insets) and 64
-  // for the app bar; the brand-colored band then runs 73 further down, behind
-  // the top of the profile card.
-  static const double statusBarMinHeight = 58;
-  static const double appBarHeight = 64;
+  // Below the app bar (AppLayout) the brand-colored band runs 73 further
+  // down, behind the top of the profile card.
   static const double headerBandHeight = 73;
-  static const double editButtonSize = 40;
-
-  // Figma's "Shadow - L" under the edit button.
-  static const double shadowAlpha = 0.04;
-  static const double shadowOffsetY = 8;
-  static const double shadowBlur = 42;
 
   // ── Profile card ──
   static const double photoSize = 64;

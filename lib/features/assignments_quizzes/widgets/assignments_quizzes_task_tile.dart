@@ -4,25 +4,27 @@
 // "<points> | Due Date - <date>", and a 24px trailing icon (a chevron for an
 // assignment, play for a quiz). An open assignment shows its submission card
 // 8 below the row; tapping an assignment's row opens or closes it, with the
-// chevron turning over, and a quiz's row only answers the tap.
+// chevron turning over, and a quiz's row shows the demo notice.
+// Local state: whether the submission card is open.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_info_divider.dart';
+import 'package:foxora/commons/widgets/app_press_area.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/assignments_quizzes/constants/assignments_quizzes_constants.dart';
+import 'package:foxora/features/assignments_quizzes/models/assignments_quizzes_formatter.dart';
+import 'package:foxora/features/assignments_quizzes/models/assignments_quizzes_task.dart';
+import 'package:foxora/features/assignments_quizzes/widgets/assignments_quizzes_submission_card.dart';
+import 'package:foxora/utils/spring_curve.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/spring_curve.dart';
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../commons/widgets/info_divider.dart';
-import '../../../commons/widgets/press_area.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/assignments_quizzes_constants.dart';
-import '../models/assignments_quizzes_task.dart';
-import 'assignments_quizzes_submission_card.dart';
-
 class AssignmentsQuizzesTaskTile extends StatefulWidget {
-  const AssignmentsQuizzesTaskTile({super.key, required this.task});
+  const AssignmentsQuizzesTaskTile({required this.task, super.key});
 
   final AssignmentsQuizzesTask task;
 
@@ -47,7 +49,7 @@ class _AssignmentsQuizzesTaskTileState
           task: task,
           isOpen: _isOpen,
           onTap: submission == null
-              ? pressOnly
+              ? showDemoNotice
               : () => setState(() => _isOpen = !_isOpen),
         ),
         // The card springs open and shut under the row; it is 8 below it.
@@ -58,10 +60,11 @@ class _AssignmentsQuizzesTaskTileState
           child: submission != null && _isOpen
               ? Padding(
                   padding: const EdgeInsetsDirectional.only(
-                    top: ThemeConstants.spacing8,
+                    top: AppSpacing.s2,
                   ),
                   child: AssignmentsQuizzesSubmissionCard(
                     submission: submission,
+                    dueDate: task.dueDate,
                   ),
                 )
               : const SizedBox(width: double.infinity),
@@ -84,7 +87,7 @@ class _TaskRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressArea(
+    return AppPressArea(
       onTap: onTap,
       child: _TaskRowContent(task: task, isOpen: isOpen),
     );
@@ -103,25 +106,25 @@ class _TaskRowContent extends StatelessWidget {
     final isQuiz = task.kind == AssignmentsQuizzesTaskKind.quiz;
 
     return Row(
-      spacing: ThemeConstants.spacing16,
+      spacing: AppSpacing.s4,
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Padding(
-            padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing12),
+            padding: const EdgeInsetsDirectional.all(AppSpacing.s3),
             // The assignment icon is the My Course "Note" icon (exported in the
             // brand's primary there), drawn in on-surface here.
             child: isQuiz
-                ? const HomeSvgIcon(
-                    AssetsConstants.assignmentsQuizzesQuiz,
-                    size: ThemeConstants.iconSize24,
+                ? const AppIcon(
+                    AppAssets.assignmentsQuizzesQuiz,
+                    size: AppIconSize.s24,
                   )
-                : HomeSvgIcon(
-                    AssetsConstants.myCourseNote,
-                    size: ThemeConstants.iconSize24,
+                : AppIcon(
+                    AppAssets.myCourseNote,
+                    size: AppIconSize.s24,
                     color: theme.colorScheme.onSurface,
                   ),
           ),
@@ -129,7 +132,7 @@ class _TaskRowContent extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing4,
+            spacing: AppSpacing.s1,
             children: [
               Text(
                 task.title,
@@ -142,21 +145,21 @@ class _TaskRowContent extends StatelessWidget {
           ),
         ),
         if (isQuiz)
-          const HomeSvgIcon(
-            AssetsConstants.allInstructorsPlay,
-            size: ThemeConstants.iconSize24,
+          const AppIcon(
+            AppAssets.allInstructorsPlay,
+            size: AppIconSize.s24,
           )
         else
           AnimatedRotation(
             turns: isOpen
                 ? AssignmentsQuizzesConstants.chevronExpandedQuarterTurns / 4
                 : 0,
-            duration: ThemeConstants.selectionDuration,
+            duration: AppDurations.selection,
             // The 18-unit chevron from My Course, scaled up to 24: the same
             // shape and color, its stroke grows from 1.125 to Figma's 1.5.
-            child: const HomeSvgIcon(
-              AssetsConstants.myCourseChevronDown,
-              size: ThemeConstants.iconSize24,
+            child: const AppIcon(
+              AppAssets.myCourseChevronDown,
+              size: AppIconSize.s24,
             ),
           ),
       ],
@@ -165,8 +168,8 @@ class _TaskRowContent extends StatelessWidget {
 }
 
 // "12 Points | Due Date - 12/02/2024": the divider stretches to the text's
-// height. Figma keeps it on one line; on a narrow phone or with large text the
-// whole line shrinks to fit rather than wrapping the date or being cut.
+// height. Figma keeps it on one line; on a narrow phone or with large text
+// each half ends in an ellipsis rather than overflowing.
 class _Info extends StatelessWidget {
   const _Info({required this.task});
 
@@ -179,30 +182,34 @@ class _Info extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
 
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: IntrinsicHeight(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing10,
-          children: [
-            Text(
-              LabelKeys.assignmentsQuizzesPoints.trParams({
+    return IntrinsicHeight(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.s2Half,
+        children: [
+          Flexible(
+            child: Text(
+              AppStrings.assignmentsQuizzesPoints.trParams({
                 'count': '${task.points}',
               }),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: style,
             ),
-            const InfoDivider(),
-            Text(
-              LabelKeys.assignmentsQuizzesDueDate.trParams({
-                'date': task.dueDate,
+          ),
+          const AppInfoDivider(),
+          Flexible(
+            child: Text(
+              AppStrings.assignmentsQuizzesDueDate.trParams({
+                'date': AssignmentsQuizzesFormatter.numericDate(task.dueDate),
               }),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: style,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -1,85 +1,83 @@
 // ────────────────────────────────────────────────────────────────
 // AllCategoriesScreen
 // What Home's "View All" under "Start your learning" opens: a pinned white
-// top bar above a scrolling list of category cards, on the Primary/Fixed
-// page background.
+// top bar (Figma's 72 high) above a scrolling list of category cards, 12
+// apart, on the Primary/Fixed page background.
+// Local state: the loaded categories, the error flag and the id of the
+// newest load.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_empty_state.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/all_categories/models/all_category.dart';
+import 'package:foxora/features/all_categories/repositories/data_repository.dart';
+import 'package:foxora/features/all_categories/widgets/all_categories_item.dart';
+import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../models/all_category.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/all_categories_item.dart';
-import '../widgets/all_categories_top_section.dart';
-
-class AllCategoriesScreen extends StatelessWidget {
+class AllCategoriesScreen extends StatefulWidget {
   const AllCategoriesScreen({super.key});
 
-  static const AllCategoriesRepository _repository = AllCategoriesRepository();
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const AllCategoriesTopSection(),
-              Expanded(child: _List(categories: _repository.getCategories())),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  State<AllCategoriesScreen> createState() => _AllCategoriesScreenState();
 }
 
-// Figma's "List": 16 padding all round, cards 12 apart.
-class _List extends StatelessWidget {
-  const _List({required this.categories});
+class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
+  static const AllCategoriesRepository _repository = AllCategoriesRepository();
 
-  final List<AllCategory> categories;
+  // Figma's app bar on this screen.
+  static const double _appBarHeight = 72;
+
+  List<AllCategory>? _categories;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final categories = await _repository.fetchCategories();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _categories = categories);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the list scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    return SingleChildScrollView(
-      child: FadeSlideIn(
-        child: HomeContentWidth(
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: ThemeConstants.spacing16,
-              top: ThemeConstants.spacing16,
-              end: ThemeConstants.spacing16,
-              bottom: ThemeConstants.spacing16 + bottomInset,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing12,
-              children: [
-                for (final category in categories)
-                  AllCategoriesItem(category: category),
-              ],
-            ),
-          ),
+    return AppScaffold(
+      topBar: AppTopBar(
+        title: AppStrings.allCategoriesTitle.tr,
+        height: _appBarHeight,
+      ),
+      body: AppLoadState<List<AllCategory>>(
+        data: _categories,
+        hasError: _hasError,
+        onRetry: _load,
+        isEmpty: (categories) => categories.isEmpty,
+        empty: AppEmptyState(
+          title: AppStrings.allCategoriesEmptyTitle.tr,
+          message: AppStrings.allCategoriesEmptyMessage.tr,
+        ),
+        builder: (context, categories) => AppScrollBody.builder(
+          itemCount: categories.length,
+          spacing: AppSpacing.s3,
+          itemBuilder: (context, index) =>
+              AllCategoriesItem(category: categories[index]),
         ),
       ),
     );

@@ -1,97 +1,103 @@
 // ────────────────────────────────────────────────────────────────
 // ProfileRepository
-// Dummy Profile data, taken from the Figma design. Swapping in a real API
-// only changes this file — the methods keep returning the same models.
+// Demo Profile data, taken from the Figma design: the learner and the menu
+// cards. Swapping in a real API only changes the method bodies.
 // ────────────────────────────────────────────────────────────────
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../billing_details/widgets/billing_details_sheet.dart';
-import '../../logout/widgets/logout_sheet.dart';
-import '../../system_language/widgets/system_language_sheet.dart';
-import '../models/profile_menu_item.dart';
-import '../models/profile_menu_section.dart';
-import '../models/profile_user.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/app_delays.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/features/profile/models/profile_content.dart';
+import 'package:foxora/features/profile/models/profile_menu_action.dart';
+import 'package:foxora/features/profile/models/profile_menu_item.dart';
+import 'package:foxora/features/profile/models/profile_menu_section.dart';
+import 'package:foxora/features/profile/models/profile_user.dart';
 
 class ProfileRepository {
   const ProfileRepository();
 
-  ProfileUser getUser() => const ProfileUser(
+  /// The signed-in learner and the menu cards, top to bottom. Throws when the
+  /// data cannot be loaded.
+  Future<ProfileContent> fetchContent() async {
+    await Future<void>.delayed(AppDelays.network);
+    return const ProfileContent(user: _user, menuSections: _menuSections);
+  }
+
+  // The same learner the rest of the app shows: six courses in My Learning
+  // (three finished), the 79 day streak and its three rewards.
+  static const ProfileUser _user = ProfileUser(
     name: 'Noah Thompson',
-    email: 'steavermn234@gmail.com',
-    photoAsset: AssetsConstants.profilePhoto,
-    completedCourses: 4,
+    email: 'noah.thompson@example.com',
+    photoAsset: AppAssets.profilePhoto,
+    completedCourses: 3,
     totalCourses: 6,
     certificates: 2,
-    streakDays: 12,
-    rewards: 12,
+    streakDays: 79,
+    rewards: 3,
   );
 
-  List<ProfileMenuSection> getMenuSections() => const [
+  static const List<ProfileMenuSection> _menuSections = [
     ProfileMenuSection(
       items: [
         ProfileMenuItem(
-          iconAsset: AssetsConstants.homeHeart,
-          labelKey: LabelKeys.profileFavorites,
+          iconAsset: AppAssets.homeHeart,
+          labelKey: AppStrings.profileFavorites,
           route: AppRoutes.favoriteCourses,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileBilling,
-          labelKey: LabelKeys.profileBillingDetails,
-          onTap: BillingDetailsSheet.show,
+          iconAsset: AppAssets.profileBilling,
+          labelKey: AppStrings.profileBillingDetails,
+          action: ProfileMenuAction.billingDetails,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileNotifications,
-          labelKey: LabelKeys.profileNotifications,
+          iconAsset: AppAssets.profileNotifications,
+          labelKey: AppStrings.profileNotifications,
           route: AppRoutes.notifications,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.myCourseResources,
-          labelKey: LabelKeys.profilePurchaseHistory,
+          iconAsset: AppAssets.myCourseResources,
+          labelKey: AppStrings.profilePurchaseHistory,
           route: AppRoutes.purchaseHistory,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileLanguage,
-          labelKey: LabelKeys.profileSystemLanguage,
-          onTap: SystemLanguageSheet.show,
+          iconAsset: AppAssets.profileLanguage,
+          labelKey: AppStrings.profileSystemLanguage,
+          action: ProfileMenuAction.systemLanguage,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileDarkMode,
-          labelKey: LabelKeys.profileDarkMode,
+          iconAsset: AppAssets.profileDarkMode,
+          labelKey: AppStrings.profileDarkMode,
           hasToggle: true,
         ),
       ],
     ),
-    // Figma's third row here is a second "Billing Details" (with the file
-    // icon, not the receipt of the first card), kept as drawn; it opens the
-    // same sheet.
+    // Help Center and Privacy Policy have no screen in this template, so they
+    // show the demo notice (the kit has no help icon; both keep the shield).
     ProfileMenuSection(
       items: [
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileShield,
-          labelKey: LabelKeys.profileHelpCenter,
+          iconAsset: AppAssets.profileShield,
+          labelKey: AppStrings.profileHelpCenter,
+          action: ProfileMenuAction.demoNotice,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileShield,
-          labelKey: LabelKeys.profilePrivacyPolicy,
-        ),
-        ProfileMenuItem(
-          iconAsset: AssetsConstants.myCourseResources,
-          labelKey: LabelKeys.profileBillingDetails,
-          onTap: BillingDetailsSheet.show,
+          iconAsset: AppAssets.profileShield,
+          labelKey: AppStrings.profilePrivacyPolicy,
+          action: ProfileMenuAction.demoNotice,
         ),
       ],
     ),
     ProfileMenuSection(
       items: [
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileLogout,
-          labelKey: LabelKeys.profileLogout,
-          onTap: LogoutSheet.show,
+          iconAsset: AppAssets.profileLogout,
+          labelKey: AppStrings.profileLogout,
+          action: ProfileMenuAction.logout,
         ),
         ProfileMenuItem(
-          iconAsset: AssetsConstants.profileDelete,
-          labelKey: LabelKeys.profileDeleteAccount,
+          iconAsset: AppAssets.profileDelete,
+          labelKey: AppStrings.profileDeleteAccount,
+          action: ProfileMenuAction.demoNotice,
         ),
       ],
     ),

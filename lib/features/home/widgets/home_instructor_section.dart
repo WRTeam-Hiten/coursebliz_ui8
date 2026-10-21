@@ -2,37 +2,38 @@
 // HomeInstructorSection
 // White panel: "Our Top Instructors" heading > a horizontal strip of
 // instructor cards (photo, rating, name, role, courses + students) that
-// scrolls edge to edge.
+// scrolls edge to edge. A card opens its instructor's details.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_horizontal_strip.dart';
+import 'package:foxora/commons/widgets/app_icon_label.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/instructor.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/widgets/home_section.dart';
+import 'package:foxora/utils/formatters.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../utils/number_formatters.dart';
-import '../constants/home_constants.dart';
-import '../models/home_instructor.dart';
-import 'home_card.dart';
-import 'home_horizontal_strip.dart';
-import 'home_icon_label.dart';
-import 'home_section.dart';
-import 'home_thumbnail.dart';
-
 class HomeInstructorSection extends StatelessWidget {
-  const HomeInstructorSection({super.key, required this.instructors});
+  const HomeInstructorSection({required this.instructors, super.key});
 
-  final List<HomeInstructor> instructors;
+  final List<Instructor> instructors;
 
   @override
   Widget build(BuildContext context) {
     return HomeSection(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
-      title: LabelKeys.homeInstructorsHeading.tr,
-      onViewAll: () => Get.toNamed(AppRoutes.allInstructors),
+      title: AppStrings.homeInstructorsHeading.tr,
+      onViewAll: () => Get.toNamed<void>(AppRoutes.allInstructors),
       fullBleedChild: true,
-      child: HomeHorizontalStrip(
+      child: AppHorizontalStrip(
         children: [
           for (final instructor in instructors)
             _InstructorCard(instructor: instructor),
@@ -45,19 +46,18 @@ class HomeInstructorSection extends StatelessWidget {
 class _InstructorCard extends StatelessWidget {
   const _InstructorCard({required this.instructor});
 
-  final HomeInstructor instructor;
+  final Instructor instructor;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: HomeConstants.instructorCardWidth,
-      child: HomeCard(
+      child: AppCard(
         borderColor: Theme.of(context).colorScheme.outlineVariant,
-        onTap: () =>
-            Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
+        onTap: () => AppNavigator.openInstructor(instructor),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
             _InstructorInfo(instructor: instructor),
             _InstructorStats(instructor: instructor),
@@ -71,7 +71,7 @@ class _InstructorCard extends StatelessWidget {
 class _InstructorInfo extends StatelessWidget {
   const _InstructorInfo({required this.instructor});
 
-  final HomeInstructor instructor;
+  final Instructor instructor;
 
   @override
   Widget build(BuildContext context) {
@@ -80,20 +80,20 @@ class _InstructorInfo extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
-        HomeThumbnail(
+        AppThumbnail(
           asset: instructor.imageAsset,
           size: HomeConstants.instructorImageSize,
-          radius: ThemeConstants.radius8,
+          radius: AppRadius.sm,
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing8,
+            spacing: AppSpacing.s2,
             children: [
-              HomeIconLabel(
-                icon: AssetsConstants.homeStar,
+              AppIconLabel(
+                icon: AppAssets.homeStar,
                 label: NumberFormatters.rating(instructor.rating),
                 style: textTheme.labelMedium?.copyWith(
                   color: colorScheme.onSurface,
@@ -101,7 +101,7 @@ class _InstructorInfo extends StatelessWidget {
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing2,
+                spacing: AppSpacing.sHalf,
                 children: [
                   Text(
                     instructor.name,
@@ -132,25 +132,25 @@ class _InstructorInfo extends StatelessWidget {
 class _InstructorStats extends StatelessWidget {
   const _InstructorStats({required this.instructor});
 
-  final HomeInstructor instructor;
+  final Instructor instructor;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
         Expanded(
           child: _InstructorStat(
-            icon: AssetsConstants.homeInstructorCourses,
-            label: LabelKeys.homeInstructorCourses.trParams({
+            icon: AppAssets.homeInstructorCourses,
+            label: AppStrings.homeInstructorCourses.trParams({
               'count': '${instructor.courses}',
             }),
           ),
         ),
         Expanded(
           child: _InstructorStat(
-            icon: AssetsConstants.homeInstructorStudents,
-            label: LabelKeys.homeInstructorStudents.trParams({
+            icon: AppAssets.homeInstructorStudents,
+            label: AppStrings.homeInstructorStudents.trParams({
               'count': NumberFormatters.compactCount(instructor.students),
             }),
           ),
@@ -160,8 +160,9 @@ class _InstructorStats extends StatelessWidget {
   }
 }
 
-// Figma keeps each stat on one line at 12; the FittedBox only steps in when
-// a larger text size or a longer translation would overflow its half.
+// Figma keeps each stat on one line in its half of the card. The FittedBox
+// keeps it whole: Figma's own numbers set the figures a pixel wider than the
+// half, so they are scaled to it rather than cut off.
 class _InstructorStat extends StatelessWidget {
   const _InstructorStat({required this.icon, required this.label});
 
@@ -173,10 +174,10 @@ class _InstructorStat extends StatelessWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
-      child: HomeIconLabel(
+      child: AppIconLabel(
         icon: icon,
         label: label,
-        spacing: ThemeConstants.spacing6,
+        spacing: AppSpacing.s1Half,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: Theme.of(context).colorScheme.onSurface,
         ),

@@ -1,90 +1,80 @@
 // ────────────────────────────────────────────────────────────────
 // AssignmentsQuizzesScreen
-// What the assessment badge on My Course's playing lesson opens: a pinned
-// white top bar above a scrolling page of one card per chapter (its
-// assignments and quizzes) and the "Great Going Champ" footer, on the
-// Primary/Fixed page background.
+// What the assessment badge on My Course's playing lesson opens.
+// Layout: pinned white top bar → one card per chapter (its assignments and
+// quizzes), each rising in on its own, and the "Great Going Champ" footer, on
+// the Primary/Fixed page background; an empty state when there are none.
+// Local state: the loaded chapters, the error flag and the request id.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_empty_state.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/assignments_quizzes/models/assignments_quizzes_chapter.dart';
+import 'package:foxora/features/assignments_quizzes/repositories/data_repository.dart';
+import 'package:foxora/features/assignments_quizzes/widgets/assignments_quizzes_chapter_card.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../models/assignments_quizzes_chapter.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/assignments_quizzes_chapter_card.dart';
-import '../widgets/assignments_quizzes_top_section.dart';
-
-class AssignmentsQuizzesScreen extends StatelessWidget {
+class AssignmentsQuizzesScreen extends StatefulWidget {
   const AssignmentsQuizzesScreen({super.key});
 
+  @override
+  State<AssignmentsQuizzesScreen> createState() =>
+      _AssignmentsQuizzesScreenState();
+}
+
+class _AssignmentsQuizzesScreenState extends State<AssignmentsQuizzesScreen> {
   static const AssignmentsQuizzesRepository _repository =
       AssignmentsQuizzesRepository();
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
+  List<AssignmentsQuizzesChapter>? _chapters;
+  bool _hasError = false;
+  int _requestId = 0;
 
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const AssignmentsQuizzesTopSection(),
-              Expanded(child: _Body(chapters: _repository.getChapters())),
-            ],
-          ),
-        ),
-      ),
-    );
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
   }
-}
 
-// Figma's "Body": 16 padding all round, the cards and footer 14 apart.
-class _Body extends StatelessWidget {
-  const _Body({required this.chapters});
-
-  final List<AssignmentsQuizzesChapter> chapters;
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final chapters = await _repository.fetchChapters();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _chapters = chapters);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the page scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    return SingleChildScrollView(
-      child: HomeContentWidth(
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(
-            start: ThemeConstants.spacing16,
-            top: ThemeConstants.spacing16,
-            end: ThemeConstants.spacing16,
-            bottom: ThemeConstants.spacing16 + bottomInset,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing14,
-            children: [
-              for (final chapter in chapters)
-                FadeSlideIn(
-                  child: AssignmentsQuizzesChapterCard(chapter: chapter),
-                ),
-              const _Footer(),
-            ],
-          ),
+    return AppScaffold(
+      topBar: AppTopBar(title: AppStrings.assignmentsQuizzesTitle.tr),
+      body: AppLoadState<List<AssignmentsQuizzesChapter>>(
+        data: _chapters,
+        hasError: _hasError,
+        onRetry: _load,
+        isEmpty: (chapters) => chapters.isEmpty,
+        empty: AppEmptyState(
+          title: AppStrings.assignmentsQuizzesEmptyTitle.tr,
+          message: AppStrings.assignmentsQuizzesEmptyMessage.tr,
+        ),
+        builder: (context, chapters) => AppScrollBody.sections(
+          footer: const _Footer(),
+          children: [
+            for (final chapter in chapters)
+              AssignmentsQuizzesChapterCard(chapter: chapter),
+          ],
         ),
       ),
     );
@@ -100,11 +90,9 @@ class _Footer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        vertical: ThemeConstants.spacing16,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: AppSpacing.s4),
       child: Text(
-        LabelKeys.assignmentsQuizzesFooter.tr,
+        AppStrings.assignmentsQuizzesFooter.tr,
         textAlign: TextAlign.center,
         style: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,

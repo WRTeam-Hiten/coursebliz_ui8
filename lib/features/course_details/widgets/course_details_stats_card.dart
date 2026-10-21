@@ -2,62 +2,62 @@
 // CourseDetailsStatsCard
 // Figma's "Course Stats Container": a 2 x 2 grid of icon + value / name
 // pairs (chapters, milestones, lectures, level).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/commons/widgets/app_icon_stat.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course_details.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/icon_stat.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../models/course_details.dart';
-import 'course_details_card.dart';
-
 class CourseDetailsStatsCard extends StatelessWidget {
-  const CourseDetailsStatsCard({super.key, required this.details});
+  const CourseDetailsStatsCard({required this.details, super.key});
 
   final CourseDetails details;
 
   @override
   Widget build(BuildContext context) {
-    return CourseDetailsCard(
+    return AppDetailsCard(
       child: Column(
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
           Row(
-            spacing: ThemeConstants.spacing14,
+            spacing: AppSpacing.s3Half,
             children: [
               Expanded(
-                child: IconStat(
-                  icon: AssetsConstants.courseDetailsStatChapters,
+                child: AppIconStat(
+                  icon: AppAssets.courseDetailsStatChapters,
                   value: '${details.chapters.length}',
-                  label: LabelKeys.courseDetailsStatChapters.tr,
+                  label: AppStrings.courseDetailsStatChapters.tr,
                 ),
               ),
               Expanded(
-                child: IconStat(
-                  icon: AssetsConstants.courseDetailsStatMilestones,
+                child: AppIconStat(
+                  icon: AppAssets.courseDetailsStatMilestones,
                   value: _plus(details.milestones),
-                  label: LabelKeys.courseDetailsStatMilestones.tr,
+                  label: AppStrings.courseDetailsStatMilestones.tr,
                 ),
               ),
             ],
           ),
           Row(
-            spacing: ThemeConstants.spacing14,
+            spacing: AppSpacing.s3Half,
             children: [
               Expanded(
-                child: IconStat(
-                  icon: AssetsConstants.courseDetailsStatLectures,
+                child: AppIconStat(
+                  icon: AppAssets.courseDetailsStatLectures,
                   value: _plus(details.lectures),
-                  label: LabelKeys.courseDetailsStatLectures.tr,
+                  label: AppStrings.courseDetailsStatLectures.tr,
                 ),
               ),
               Expanded(
-                child: IconStat(
-                  icon: AssetsConstants.courseDetailsStatLevel,
+                child: AppIconStat(
+                  icon: AppAssets.courseDetailsStatLevel,
                   value: details.level,
-                  label: LabelKeys.courseDetailsStatLevel.tr,
+                  label: AppStrings.courseDetailsStatLevel.tr,
                 ),
               ),
             ],
@@ -68,5 +68,5 @@ class CourseDetailsStatsCard extends StatelessWidget {
   }
 
   static String _plus(int count) =>
-      LabelKeys.courseDetailsCountPlus.trParams({'count': '$count'});
+      AppStrings.courseDetailsCountPlus.trParams({'count': '$count'});
 }

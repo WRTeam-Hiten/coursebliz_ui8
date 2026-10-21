@@ -10,11 +10,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import '../constants/splash_constants.dart';
-import 'splash_motion.dart';
+import 'package:foxora/features/splash/constants/splash_constants.dart';
+import 'package:foxora/features/splash/widgets/splash_motion.dart';
 
 class SplashBeam extends StatelessWidget {
-  const SplashBeam({super.key, required this.frame, required this.color});
+  const SplashBeam({required this.frame, required this.color, super.key});
 
   final ValueListenable<SplashFrame> frame;
   final Color color;
@@ -65,26 +65,27 @@ class _BeamPainter extends CustomPainter {
       height: size.longestSide * 2,
     );
 
-    canvas.save();
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.rotate(side * tilt);
-    // Mirrored, the beam travels the other way.
-    canvas.scale(side, 1);
-    canvas.drawRect(
-      beam,
-      Paint()
-        ..shader = ui.Gradient.linear(
-          beam.centerLeft,
-          beam.centerRight,
-          [
-            color.withValues(alpha: 0),
-            color.withValues(alpha: SplashConstants.beamAlpha),
-            color.withValues(alpha: 0),
-          ],
-          const [0, 0.5, 1],
-        ),
-    );
-    canvas.restore();
+    canvas
+      ..save()
+      ..translate(size.width / 2, size.height / 2)
+      ..rotate(side * tilt)
+      // Mirrored, the beam travels the other way.
+      ..scale(side, 1)
+      ..drawRect(
+        beam,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            beam.centerLeft,
+            beam.centerRight,
+            [
+              color.withValues(alpha: 0),
+              color.withValues(alpha: SplashConstants.beamAlpha),
+              color.withValues(alpha: 0),
+            ],
+            const [0, 0.5, 1],
+          ),
+      )
+      ..restore();
   }
 
   @override

@@ -9,38 +9,36 @@
 // one toggle so a change moves the thumb across while the track and thumb
 // change color, instead of cross-fading two pictures. The thumb travels on a
 // spring that carries it a hair past the end before it settles, the colors
-// follow on a calmer one, and while the row is held (`pressed`) the thumb
-// stretches wider under the finger and shrinks back on letting go.
+// follow on a calmer one, and while the row is held the thumb
+// stretches wider under the finger and shrinks back on letting go
+// (`isPressed`).
 //
 // The switch only displays the state; the Dark Mode row takes the tap, which
-// flips the whole app between the light and dark themes (ThemeWave pours the
-// new one out of this switch): GetMaterialApp's ThemeMode is swapped, and every
-// screen rebuilds with the other scheme.
+// flips the whole app between the light and dark themes (AppThemeWave pours the
+// new one out of this switch) through AppThemeController, and every screen
+// rebuilds with the other scheme.
+// Local state: the thumb's position, color and stretch springs.
 // ────────────────────────────────────────────────────────────────
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'dart:async';
 
-import '../../../commons/utils/spring_animation.dart';
-import '../../../commons/widgets/theme_wave.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/spring_constants.dart';
-import '../constants/profile_constants.dart';
+import 'package:flutter/material.dart';
+import 'package:foxora/core/constants/spring_constants.dart';
+import 'package:foxora/features/profile/constants/profile_constants.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/spring_animation.dart';
 
 class ProfileThemeSwitch extends StatefulWidget {
   const ProfileThemeSwitch({
+    required this.isDark,
     super.key,
-    required this.dark,
-    this.pressed = false,
+    this.isPressed = false,
   });
 
-  final bool dark;
+  /// Whether the app is on, or is switching to, its dark theme.
+  final bool isDark;
 
-  // Whether a finger is down on the row that holds the switch.
-  final bool pressed;
-
-  // Whether the app is on, or is switching to, its dark theme (whatever chose
-  // it: the phone's setting or this switch), as the app's theme wave reads it.
-  static bool isDark(BuildContext context) => ThemeWave.isDark(context);
+  /// Whether a finger is down on the row that holds the switch.
+  final bool isPressed;
 
   @override
   State<ProfileThemeSwitch> createState() => _ProfileThemeSwitchState();
@@ -68,7 +66,7 @@ class _ProfileThemeSwitchState extends State<ProfileThemeSwitch>
     value: 1,
   );
 
-  double get _target => widget.dark ? 1 : 0;
+  double get _target => widget.isDark ? 1 : 0;
 
   @override
   void didUpdateWidget(ProfileThemeSwitch oldWidget) {
@@ -76,19 +74,21 @@ class _ProfileThemeSwitchState extends State<ProfileThemeSwitch>
     // A phone set to reduce motion changes the switch without the travel.
     final still = MediaQuery.disableAnimationsOf(context);
 
-    if (widget.dark != oldWidget.dark) {
+    if (widget.isDark != oldWidget.isDark) {
       if (still) {
         _position.value = _target;
         _color.value = _target;
       } else {
-        _position.springTo(_target, SpringConstants.spatialFast);
-        _color.springTo(_target, SpringConstants.effectsDefault);
+        unawaited(_position.springTo(_target, SpringConstants.spatialFast));
+        unawaited(_color.springTo(_target, SpringConstants.effectsDefault));
       }
     }
-    if (widget.pressed != oldWidget.pressed && !still) {
-      _stretch.springTo(
-        widget.pressed ? ProfileConstants.toggleThumbStretch : 1,
-        SpringConstants.spatialFast,
+    if (widget.isPressed != oldWidget.isPressed && !still) {
+      unawaited(
+        _stretch.springTo(
+          widget.isPressed ? ProfileConstants.toggleThumbStretch : 1,
+          SpringConstants.spatialFast,
+        ),
       );
     }
   }
@@ -129,28 +129,13 @@ class _ProfileThemeSwitchState extends State<ProfileThemeSwitch>
               colorProgress,
             )!,
             thumbColor: Color.lerp(
-              AppColors.neutral100,
+              context.appColors.onFixed,
               colorScheme.onPrimary,
               colorProgress,
             )!,
           ),
         );
       },
-    );
-  }
-}
-
-// Rebuilds [builder] whenever the app's theme mode changes, so everything that
-// shows it (the switch, the row's toggled state) moves on the tap.
-class ThemeModeBuilder extends StatelessWidget {
-  const ThemeModeBuilder({super.key, required this.builder});
-
-  final Widget Function(BuildContext context, bool dark) builder;
-
-  @override
-  Widget build(BuildContext context) {
-    return GetBuilder<GetMaterialController>(
-      builder: (_) => builder(context, ProfileThemeSwitch.isDark(context)),
     );
   }
 }

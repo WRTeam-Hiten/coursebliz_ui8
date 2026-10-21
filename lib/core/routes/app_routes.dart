@@ -1,6 +1,9 @@
-class AppRoutes {
-  AppRoutes._();
+// ────────────────────────────────────────────────────────────────
+// AppRoutes
+// The name of every route in the app; AppPages maps each to its screen.
+// ────────────────────────────────────────────────────────────────
 
+abstract final class AppRoutes {
   static const String splash = '/splash';
   static const String onboarding = '/onboarding';
   static const String login = '/login';

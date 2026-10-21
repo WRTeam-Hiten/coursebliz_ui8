@@ -1,54 +1,66 @@
 // ────────────────────────────────────────────────────────────────
 // CheckoutRepository
-// Dummy checkout data, taken from the Figma design. Swapping in a real API
-// only changes this file — the methods keep returning the same models.
+// Demo checkout data, taken from the Figma design. Every method waits the
+// simulated network latency (AppDelays.network); swapping in a real API only
+// changes this file — the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
-import '../../../core/constants/assets_constants.dart';
-import '../../home/models/home_course.dart';
-import '../models/checkout_billing_info.dart';
-import '../models/checkout_order_summary.dart';
-import '../models/checkout_payment_method.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/data/app_delays.dart';
+import 'package:foxora/core/data/billing_repository.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/features/checkout/models/checkout_details.dart';
+import 'package:foxora/features/checkout/models/checkout_order_summary.dart';
+import 'package:foxora/features/checkout/models/checkout_payment_method.dart';
 
 class CheckoutRepository {
   const CheckoutRepository();
 
-  HomeCourse getCourse() => const HomeCourse(
-    imageAsset: AssetsConstants.homeCourseFigma,
-    title: 'Basic of Illustrations Design | Crash-Course',
-    rating: 4.5,
-    durationDays: 12,
-    students: 12300,
-    price: 39.99,
-    originalPrice: 60.99,
-  );
+  // Share of the subtotal charged as tax.
+  static const double _taxRate = 0.10;
 
-  CheckoutBillingInfo getBillingInfo() => const CheckoutBillingInfo(
-    name: 'Jimmy Logen',
-    address: '367 Logen House Silicon valley Road, San Francisco - USA',
-    mobileNumber: '+1 923456787',
-    country: 'United State - (California)',
-  );
+  static const BillingRepository _billing = BillingRepository();
 
-  List<CheckoutPaymentMethod> getPaymentMethods() => const [
+  static const List<CheckoutPaymentMethod> _paymentMethods = [
     CheckoutPaymentMethod(
+      type: CheckoutPaymentType.googlePay,
       name: 'Google Pay',
-      iconAsset: AssetsConstants.checkoutGooglePay,
+      iconAsset: AppAssets.checkoutGooglePay,
     ),
     CheckoutPaymentMethod(
+      type: CheckoutPaymentType.paytm,
       name: 'Paytm',
-      iconAsset: AssetsConstants.checkoutPaytm,
-      isSelected: true,
+      iconAsset: AppAssets.checkoutPaytm,
     ),
     CheckoutPaymentMethod(
+      type: CheckoutPaymentType.phonePe,
       name: 'Phone Pe',
-      iconAsset: AssetsConstants.checkoutPhonePe,
+      iconAsset: AppAssets.checkoutPhonePe,
     ),
   ];
 
-  CheckoutOrderSummary getOrderSummary() => const CheckoutOrderSummary(
-    coursePrice: 60.99,
-    discount: 29,
-    tax: 10,
-    grandTotal: 39,
-  );
+  /// Everything Checkout shows for buying [course]: the user's billing
+  /// details (shared with the Billing Details sheet), the payment methods in
+  /// display order with the user's last-used one picked, and the price
+  /// breakdown, tax included. A real API throws when any of it fails to load.
+  Future<CheckoutDetails> fetchDetails(Course course) async {
+    // The billing details wait the network latency themselves.
+    final billingInfo = await _billing.fetchBillingInfo();
+    return CheckoutDetails(
+      course: course,
+      billingInfo: billingInfo,
+      paymentMethods: _paymentMethods,
+      defaultPaymentType: CheckoutPaymentType.paytm,
+      summary: CheckoutOrderSummary.forCourse(course, taxRate: _taxRate),
+    );
+  }
+
+  /// Charges [summary]'s total to [paymentType] for [course]. The demo
+  /// accepts every payment; a real gateway throws when the charge fails.
+  Future<void> placeOrder({
+    required Course course,
+    required CheckoutOrderSummary summary,
+    required CheckoutPaymentType paymentType,
+  }) async {
+    await Future<void>.delayed(AppDelays.network);
+  }
 }

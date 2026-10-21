@@ -1,8 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // SplashScreen
-// Stack > centered fox mark + brand name > bottom footer credit, both set in
-// Figma's Google Sans Flex type roles so the text looks the same on every
-// device instead of falling back to the platform's own font.
+// Stack > centered fox mark + brand name > bottom footer credit, set in the
+// app's Google Sans Flex type roles. The splash is a fixed brand fill, so it
+// is drawn with the light theme whichever theme mode is in use.
 //
 // It opens with a 3 second sequence (see splash_motion.dart): the fox traces
 // itself and fills like liquid, lands with a squash, the name drops in letter
@@ -22,20 +22,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_brand.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/core/theme/app_text_theme.dart';
+import 'package:foxora/core/theme/app_theme.dart';
+import 'package:foxora/features/splash/constants/splash_constants.dart';
+import 'package:foxora/features/splash/widgets/splash_beam.dart';
+import 'package:foxora/features/splash/widgets/splash_fox_mark.dart';
+import 'package:foxora/features/splash/widgets/splash_motion.dart';
+import 'package:foxora/features/splash/widgets/splash_reveal.dart';
+import 'package:foxora/features/splash/widgets/splash_title.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_brand.dart';
-import '../../../core/theme/color_tokens.dart';
-import '../constants/splash_constants.dart';
-import '../widgets/splash_beam.dart';
-import '../widgets/splash_fox_mark.dart';
-import '../widgets/splash_motion.dart';
-import '../widgets/splash_reveal.dart';
-import '../widgets/splash_title.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -90,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   void _openOnboarding() {
-    if (mounted) Get.offNamed(AppRoutes.onboarding);
+    if (mounted) unawaited(Get.offNamed<void>(AppRoutes.onboarding));
   }
 
   @override
@@ -103,27 +103,41 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return FigmaTextTheme(
-      child: _SplashBody(frame: _frame, markLink: _markLink),
+    // A fixed brand fill: drawn with the light theme in both theme modes, so
+    // it looks the same in each. The circle it opens with is the next
+    // screen's background in the theme actually in use.
+    final revealColor = context.colors.surfaceBright;
+    return Theme(
+      data: AppTheme.light(
+        AppBrand.shipped,
+        AppTextTheme.baseFontFamilyFallback(Localizations.localeOf(context)),
+      ),
+      child: _SplashBody(
+        frame: _frame,
+        markLink: _markLink,
+        revealColor: revealColor,
+      ),
     );
   }
 }
 
 class _SplashBody extends StatelessWidget {
-  const _SplashBody({required this.frame, required this.markLink});
+  const _SplashBody({
+    required this.frame,
+    required this.markLink,
+    required this.revealColor,
+  });
 
   final ValueListenable<SplashFrame> frame;
   final LayerLink markLink;
 
+  // The onboarding screen's own background.
+  final Color revealColor;
+
   @override
   Widget build(BuildContext context) {
-    // Figma resolves this screen's `Primary`/`On Primary` variables to the
-    // Boby (blue) brand mode (#6e8cfb / #f4f6ff), not the app's default
-    // brand — so the scheme is built directly rather than read from Theme.
-    final colorScheme = Theme.of(context).brightness == Brightness.dark
-        ? ColorTokens.darkScheme(AppBrand.boby)
-        : ColorTokens.lightScheme(AppBrand.boby);
-    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = context.colors;
+    final textTheme = context.text;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(
@@ -149,7 +163,7 @@ class _SplashBody extends StatelessWidget {
                     ),
                   ),
                   SplashTitle(
-                    text: LabelKeys.splashBrandName.tr,
+                    text: AppStrings.splashBrandName.tr,
                     style:
                         textTheme.headlineMedium?.copyWith(
                           color: colorScheme.onPrimary,
@@ -171,18 +185,17 @@ class _SplashBody extends StatelessWidget {
               bottom: 0,
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(
-                  ThemeConstants.spacing16,
-                  ThemeConstants.spacing16,
-                  ThemeConstants.spacing16,
-                  ThemeConstants.spacing16 +
-                      MediaQuery.paddingOf(context).bottom,
+                  AppSpacing.s4,
+                  AppSpacing.s4,
+                  AppSpacing.s4,
+                  AppSpacing.s4 + MediaQuery.paddingOf(context).bottom,
                 ),
                 child: _SplashFooter(
                   frame: frame,
                   // Centered text, so on a narrow phone or at a large text size
                   // the credit wraps into even lines instead of one cut off.
                   child: Text(
-                    LabelKeys.splashFooterCredit.tr,
+                    AppStrings.splashFooterCredit.tr,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onPrimary,
@@ -197,8 +210,7 @@ class _SplashBody extends StatelessWidget {
             SplashReveal(
               link: markLink,
               frame: frame,
-              // The onboarding screen's own background.
-              color: colorScheme.surfaceBright,
+              color: revealColor,
             ),
           ],
         ),

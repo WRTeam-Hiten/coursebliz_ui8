@@ -1,24 +1,26 @@
 // ────────────────────────────────────────────────────────────────
 // CheckoutOrderSummaryCard
-// "Order Summery": price / discount / tax lines, a divider, then the
-// dotted-underlined Grand Total line.
+// "Order Summery": list price / discount / tax lines, a divider, then the
+// dotted-underlined Grand Total line. Every amount comes from the
+// CheckoutOrderSummary getters; the card only formats them.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/checkout/models/checkout_order_summary.dart';
+import 'package:foxora/features/checkout/widgets/checkout_section_card.dart';
+import 'package:foxora/utils/formatters.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../utils/number_formatters.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/checkout_constants.dart';
-import '../models/checkout_order_summary.dart';
-import 'checkout_section_card.dart';
-
 class CheckoutOrderSummaryCard extends StatelessWidget {
-  const CheckoutOrderSummaryCard({super.key, required this.summary});
+  const CheckoutOrderSummaryCard({required this.summary, super.key});
 
   final CheckoutOrderSummary summary;
+
+  static const double _receiptWidth = 20.571;
+  static const double _receiptHeight = 18;
 
   @override
   Widget build(BuildContext context) {
@@ -27,41 +29,41 @@ class CheckoutOrderSummaryCard extends StatelessWidget {
     );
 
     return CheckoutSectionCard(
-      title: LabelKeys.checkoutOrderSummary.tr,
-      leading: const HomeSvgIcon(
-        AssetsConstants.checkoutReceipt,
-        size: CheckoutConstants.receiptIconWidth,
-        height: CheckoutConstants.receiptIconHeight,
+      title: AppStrings.checkoutOrderSummary.tr,
+      leading: const AppIcon(
+        AppAssets.checkoutReceipt,
+        size: _receiptWidth,
+        height: _receiptHeight,
       ),
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing16,
+          spacing: AppSpacing.s4,
           children: [
             _SummaryLine(
-              label: LabelKeys.checkoutCoursePrice.tr,
-              amount: summary.coursePrice,
+              label: AppStrings.checkoutCoursePrice.tr,
+              amount: summary.originalPrice,
               style: style,
             ),
             _SummaryLine(
-              label: LabelKeys.checkoutDiscount.tr,
+              label: AppStrings.checkoutDiscount.tr,
               amount: summary.discount,
               style: style,
             ),
             _SummaryLine(
-              label: LabelKeys.checkoutTax.tr,
+              label: AppStrings.checkoutTax.tr,
               amount: summary.tax,
               style: style,
             ),
           ],
         ),
         const Divider(
-          height: ThemeConstants.hairlineThickness,
-          thickness: ThemeConstants.hairlineThickness,
+          height: AppStroke.hairline,
+          thickness: AppStroke.hairline,
         ),
         _SummaryLine(
-          label: LabelKeys.checkoutGrandTotal.tr,
-          amount: summary.grandTotal,
+          label: AppStrings.checkoutGrandTotal.tr,
+          amount: summary.total,
           style: style,
           labelStyle: style?.copyWith(
             decoration: TextDecoration.underline,
@@ -91,7 +93,7 @@ class _SummaryLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing6,
+      spacing: AppSpacing.s1Half,
       children: [
         Expanded(child: Text(label, style: labelStyle ?? style)),
         Text(NumberFormatters.price(amount), style: style),

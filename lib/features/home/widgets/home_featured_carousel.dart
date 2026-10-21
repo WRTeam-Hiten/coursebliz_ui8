@@ -1,33 +1,36 @@
 // ────────────────────────────────────────────────────────────────
 // HomeFeaturedCarousel
 // Horizontal row of featured course cards, the next one peeking in at the
-// edge, overlapping the blue header's bottom edge.
+// edge, overlapping the blue header's bottom edge. Enroll Now opens
+// Checkout for the card's course. A Row in a horizontal scroll view (not a
+// lazy list) so the strip takes the height of its tallest card.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_price_row.dart';
+import 'package:foxora/commons/widgets/app_text_action.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_shadows.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/widgets/home_featured_stats_row.dart';
+import 'package:foxora/utils/formatters.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../utils/number_formatters.dart';
-import '../constants/home_constants.dart';
-import '../models/home_course.dart';
-import 'home_card.dart';
-import 'home_content_width.dart';
-import 'home_featured_stats_row.dart';
-import 'home_price_row.dart';
-import 'home_text_action.dart';
-import 'home_thumbnail.dart';
-
 class HomeFeaturedCarousel extends StatelessWidget {
-  const HomeFeaturedCarousel({super.key, required this.courses});
+  const HomeFeaturedCarousel({required this.courses, super.key});
 
-  final List<HomeCourse> courses;
+  final List<Course> courses;
 
   // Figma's featured container starts 2 above the heading text's bottom
   // edge, so its 16 top padding lands 14 below the text.
-  static const double _topPadding = ThemeConstants.spacing14;
+  static const double _topPadding = AppSpacing.s3Half;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +43,7 @@ class HomeFeaturedCarousel extends StatelessWidget {
       builder: (context, constraints) {
         final cardWidth =
             (constraints.maxWidth -
-                    ThemeConstants.spacing16 -
+                    AppSpacing.s4 -
                     HomeConstants.featuredCardGap -
                     HomeConstants.featuredCardPeek)
                 .clamp(
@@ -49,7 +52,7 @@ class HomeFeaturedCarousel extends StatelessWidget {
                 );
         // On tablets the content column is centered; line the first card up
         // with it while the strip itself scrolls edge to edge.
-        final contentInset = HomeContentWidth.sideInset(
+        final contentInset = AppContentWidth.sideInset(
           context,
           constraints.maxWidth,
         );
@@ -58,10 +61,10 @@ class HomeFeaturedCarousel extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
           padding: EdgeInsetsDirectional.fromSTEB(
-            contentInset + ThemeConstants.spacing16,
+            contentInset + AppSpacing.s4,
             _topPadding,
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16,
+            AppSpacing.s4,
+            AppSpacing.s4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +84,7 @@ class _FeaturedCourseCard extends StatelessWidget {
   const _FeaturedCourseCard({required this.width, required this.course});
 
   final double width;
-  final HomeCourse course;
+  final Course course;
 
   @override
   Widget build(BuildContext context) {
@@ -89,26 +92,17 @@ class _FeaturedCourseCard extends StatelessWidget {
 
     return SizedBox(
       width: width,
-      child: HomeCard(
+      child: AppCard(
         padding: const EdgeInsetsDirectional.fromSTEB(
-          ThemeConstants.spacing12,
-          ThemeConstants.spacing12,
-          ThemeConstants.spacing12,
+          AppSpacing.s3,
+          AppSpacing.s3,
+          AppSpacing.s3,
           HomeConstants.featuredCardBottomPadding,
         ),
-        boxShadow: [
-          // Figma "Shadow - L"
-          BoxShadow(
-            color: colorScheme.shadow.withValues(
-              alpha: HomeConstants.featuredShadowAlpha,
-            ),
-            offset: const Offset(0, HomeConstants.featuredShadowOffsetY),
-            blurRadius: HomeConstants.featuredShadowBlur,
-          ),
-        ],
+        boxShadow: AppShadows.soft(colorScheme),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
             // Figma fixes the header 4 narrower than the card's own content
             // box (24 padding), which is what wraps the title after "|".
@@ -120,13 +114,13 @@ class _FeaturedCourseCard extends StatelessWidget {
               ),
             ),
             const Divider(
-              height: ThemeConstants.hairlineThickness,
-              thickness: ThemeConstants.hairlineThickness,
+              height: AppStroke.hairline,
+              thickness: AppStroke.hairline,
             ),
-            HomeTextAction(
-              label: LabelKeys.homeEnrollNow.tr,
-              icon: AssetsConstants.homeArrowRight,
-              onTap: () => Get.toNamed(AppRoutes.checkout, arguments: course),
+            AppTextAction(
+              label: AppStrings.homeEnrollNow.tr,
+              icon: AppAssets.homeArrowRight,
+              onTap: () => AppNavigator.openCheckout(course),
             ),
           ],
         ),
@@ -138,7 +132,7 @@ class _FeaturedCourseCard extends StatelessWidget {
 class _FeaturedCourseInfo extends StatelessWidget {
   const _FeaturedCourseInfo({required this.course});
 
-  final HomeCourse course;
+  final Course course;
 
   @override
   Widget build(BuildContext context) {
@@ -149,21 +143,20 @@ class _FeaturedCourseInfo extends StatelessWidget {
     );
 
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
-        HomeThumbnail(
+        AppThumbnail.bordered(
           asset: course.imageAsset,
           size: HomeConstants.featuredThumbSize,
-          bordered: true,
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing12,
+            spacing: AppSpacing.s3,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing6,
+                spacing: AppSpacing.s1Half,
                 children: [
                   Text(
                     course.title,
@@ -175,7 +168,7 @@ class _FeaturedCourseInfo extends StatelessWidget {
                   ),
                   HomeFeaturedStatsRow(
                     rating: NumberFormatters.rating(course.rating),
-                    duration: LabelKeys.homeDurationDays.trParams({
+                    duration: AppStrings.homeDurationDays.trParams({
                       'count': '${course.durationDays}',
                     }),
                     students: NumberFormatters.compactCount(course.students),
@@ -184,7 +177,7 @@ class _FeaturedCourseInfo extends StatelessWidget {
                   ),
                 ],
               ),
-              HomePriceRow(
+              AppPriceRow(
                 price: course.price,
                 originalPrice: course.originalPrice,
                 priceStyle: textTheme.labelLarge,

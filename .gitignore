@@ -49,3 +49,6 @@ app.*.map.json
 
 # Firebase Hosting deploy cache
 .firebase/
+
+# Screenshot test output (copied into Documentation/screenshots)
+/test/screenshots/goldens/

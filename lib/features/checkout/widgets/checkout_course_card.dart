@@ -4,41 +4,42 @@
 // students and the price pair, on a white radius-16 card.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../../home/models/home_course.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_course_stats_row.dart';
-import '../../home/widgets/home_price_row.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../constants/checkout_constants.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_course_stats_row.dart';
+import 'package:foxora/commons/widgets/app_price_row.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 
 class CheckoutCourseCard extends StatelessWidget {
-  const CheckoutCourseCard({super.key, required this.course});
+  const CheckoutCourseCard({required this.course, super.key});
 
-  final HomeCourse course;
+  final Course course;
+
+  // Figma's square thumbnail stretches to the card's 90px content height.
+  static const double _thumbSize = 90;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return HomeCard(
+    return AppCard(
       child: Row(
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
-          HomeThumbnail(
+          AppThumbnail(
             asset: course.imageAsset,
-            size: CheckoutConstants.courseThumbSize,
+            size: _thumbSize,
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: ThemeConstants.spacing12,
+              spacing: AppSpacing.s3,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: ThemeConstants.spacing8,
+                  spacing: AppSpacing.s2,
                   children: [
                     Text(
                       course.title,
@@ -46,10 +47,10 @@ class CheckoutCourseCard extends StatelessWidget {
                         color: colorScheme.onSurface,
                       ),
                     ),
-                    HomeCourseStatsRow(course: course),
+                    AppCourseStatsRow(course: course),
                   ],
                 ),
-                HomePriceRow(
+                AppPriceRow(
                   price: course.price,
                   originalPrice: course.originalPrice,
                   priceStyle: textTheme.bodyMedium,

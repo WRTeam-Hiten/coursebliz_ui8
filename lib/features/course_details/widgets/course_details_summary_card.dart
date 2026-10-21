@@ -4,29 +4,30 @@
 // description between two hairlines, then the category chip with the Share
 // and like buttons. Course Info's version has neither the price nor the like
 // button (`hasPrice`, no `favoriteKey`).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_price_row.dart';
+import 'package:foxora/commons/widgets/app_rating_count_row.dart';
+import 'package:foxora/commons/widgets/app_spring_press.dart';
+import 'package:foxora/commons/widgets/app_tap_target.dart';
+import 'package:foxora/commons/widgets/favorite_heart_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/favorites_service.dart';
+import 'package:foxora/core/data/models/course_details.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../commons/widgets/favorite_heart_icon.dart';
-import '../../../commons/widgets/hairline.dart';
-import '../../../commons/widgets/rating_count_row.dart';
-import '../../../commons/widgets/spring_press.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../favorite_courses/controllers/favorites_controller.dart';
-import '../../home/widgets/home_price_row.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../models/course_details.dart';
-import 'course_details_card.dart';
 
 class CourseDetailsSummaryCard extends StatelessWidget {
   const CourseDetailsSummaryCard({
-    super.key,
     required this.details,
+    super.key,
     this.hasPrice = true,
     this.favoriteKey,
   });
@@ -34,7 +35,7 @@ class CourseDetailsSummaryCard extends StatelessWidget {
   final CourseDetails details;
   final bool hasPrice;
 
-  // What the like button favorites the course by (HomeCourse.favoriteKey);
+  // What the like button favorites the course by (Course.favoriteKey);
   // without one there is no like button.
   final String? favoriteKey;
 
@@ -42,21 +43,21 @@ class CourseDetailsSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return CourseDetailsCard(
-      radius: ThemeConstants.radius20,
+    return AppDetailsCard(
+      radius: AppRadius.xl,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing14,
+            spacing: AppSpacing.s3Half,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: ThemeConstants.spacing12,
+                spacing: AppSpacing.s3,
                 children: [
-                  RatingCountRow(
+                  AppRatingCountRow(
                     rating: details.rating,
                     ratingsCount: details.ratingsCount,
                   ),
@@ -69,23 +70,23 @@ class CourseDetailsSummaryCard extends StatelessWidget {
                 ],
               ),
               if (hasPrice)
-                HomePriceRow(
+                AppPriceRow(
                   price: details.price,
                   originalPrice: details.originalPrice,
                   priceStyle: textTheme.labelLarge,
                   originalPriceStyle: textTheme.labelMedium,
-                  spacing: ThemeConstants.spacing8,
+                  spacing: AppSpacing.s2,
                 ),
             ],
           ),
-          const Hairline(),
+          const AppHairline(),
           Text(
             details.description,
             style: textTheme.bodyMedium?.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
-          const Hairline(),
+          const AppHairline(),
           _Actions(category: details.category, favoriteKey: favoriteKey),
         ],
       ),
@@ -93,6 +94,8 @@ class CourseDetailsSummaryCard extends StatelessWidget {
   }
 }
 
+// The category chip, then the Share and like pills. The row answers taps 44
+// high, so the 34 pills' grown tap targets reach past its edges.
 class _Actions extends StatelessWidget {
   const _Actions({required this.category, required this.favoriteKey});
 
@@ -105,28 +108,27 @@ class _Actions extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final favoriteKey = this.favoriteKey;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      spacing: ThemeConstants.spacing12,
-      children: [
-        // Scales down rather than overflowing when a long category meets a
-        // narrow phone.
-        Flexible(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: ThemeConstants.spacing14,
-                vertical: ThemeConstants.spacing8,
+    return AppTapTarget(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: AppSpacing.s3,
+        children: [
+          // A long category on a narrow phone ends in an ellipsis.
+          Flexible(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacing.s3Half,
+                  vertical: AppSpacing.s2,
+                ),
                 child: Text(
                   category,
                   maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.primary,
                   ),
@@ -134,51 +136,52 @@ class _Actions extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        Row(
-          spacing: ThemeConstants.spacing12,
-          children: [
-            _OutlinedPill(
-              onTap: pressOnly,
-              padding: const EdgeInsetsDirectional.only(
-                start: ThemeConstants.spacing8,
-                end: ThemeConstants.spacing14,
-                top: ThemeConstants.spacing8,
-                bottom: ThemeConstants.spacing8,
-              ),
-              child: Row(
-                spacing: ThemeConstants.spacing10,
-                children: [
-                  const HomeSvgIcon(
-                    AssetsConstants.myCourseShare,
-                    size: ThemeConstants.iconSize18,
-                  ),
-                  Text(
-                    LabelKeys.courseDetailsShare.tr,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (favoriteKey != null)
+          Row(
+            spacing: AppSpacing.s3,
+            children: [
               _OutlinedPill(
-                onTap: () => FavoritesController.to.toggle(favoriteKey),
-                padding: const EdgeInsetsDirectional.all(
-                  ThemeConstants.spacing8,
+                onTap: showDemoNotice,
+                padding: const EdgeInsetsDirectional.only(
+                  start: AppSpacing.s2,
+                  end: AppSpacing.s3Half,
+                  top: AppSpacing.s2,
+                  bottom: AppSpacing.s2,
                 ),
-                child: FavoriteHeartIcon(favoriteKey: favoriteKey),
+                child: Row(
+                  spacing: AppSpacing.s2Half,
+                  children: [
+                    const AppIcon(
+                      AppAssets.myCourseShare,
+                      size: AppIconSize.s18,
+                    ),
+                    Text(
+                      AppStrings.courseDetailsShare.tr,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-          ],
-        ),
-      ],
+              if (favoriteKey != null)
+                _OutlinedPill(
+                  onTap: () => FavoritesService.instance.toggle(favoriteKey),
+                  padding: const EdgeInsetsDirectional.all(
+                    AppSpacing.s2,
+                  ),
+                  child: FavoriteHeartIcon(favoriteKey: favoriteKey),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
 
 // The low-surface pill with a 1px outline that the Share and like buttons
-// share; it ripples when `onTap` is given.
+// share; it ripples when `onTap` is given. Drawn 34 high, it answers taps
+// across 44 (AppTapTarget).
 class _OutlinedPill extends StatelessWidget {
   const _OutlinedPill({required this.padding, required this.child, this.onTap});
 
@@ -188,30 +191,35 @@ class _OutlinedPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(ThemeConstants.radiusPill);
+    final borderRadius = BorderRadius.circular(AppRadius.pill);
 
-    return SpringPress.builder(
-      enabled: onTap != null,
-      // The ripple needs a Material of its own above the fill, or it paints
-      // under it.
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: borderRadius,
-          child: Padding(padding: padding, child: child),
-        ),
-      ),
-      builder: (context, pressAmount, ink) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: SpringPress.pressedFill(
-            Theme.of(context).colorScheme.surfaceContainerLow,
-            pressAmount,
+    return Semantics(
+      button: true,
+      child: AppTapTarget(
+        child: AppSpringPress.builder(
+          enabled: onTap != null,
+          // The ripple needs a Material of its own above the fill, or it paints
+          // under it.
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: borderRadius,
+              child: Padding(padding: padding, child: child),
+            ),
           ),
-          borderRadius: borderRadius,
-          border: Border.all(color: context.appColorExtension.outlineDim),
+          builder: (context, pressAmount, ink) => DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppSpringPress.pressedFill(
+                Theme.of(context).colorScheme.surfaceContainerLow,
+                pressAmount,
+              ),
+              borderRadius: borderRadius,
+              border: Border.all(color: context.appColors.outlineDim),
+            ),
+            child: ink,
+          ),
         ),
-        child: ink,
       ),
     );
   }

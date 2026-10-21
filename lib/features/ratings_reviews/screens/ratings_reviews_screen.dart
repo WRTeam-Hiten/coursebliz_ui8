@@ -3,113 +3,107 @@
 // What "View All Reviews" opens, on Course Details and on the Instructor
 // Details About tab: a pinned white top bar above a scrolling page of the
 // overall rating, every review and the "No More Reviews" footer, on the
-// Primary/Fixed page background. It shows the course or instructor that was
-// passed in; an instructor's page also starts with the card for rating them
-// (see CourseDetailsScreen and InstructorDetailsAboutTab).
+// Primary/Fixed page background. An instructor's page also starts with the
+// card for rating them.
+//
+// The route's argument is the CourseDetails or InstructorDetails whose
+// reviews are loaded; any other argument shows the error state.
+// Local state: the loaded reviews, the error flag and the id of the newest
+// load.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course_details.dart';
+import 'package:foxora/core/data/models/instructor_details.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/ratings_reviews/models/ratings_reviews_content.dart';
+import 'package:foxora/features/ratings_reviews/repositories/data_repository.dart';
+import 'package:foxora/features/ratings_reviews/widgets/ratings_reviews_list_card.dart';
+import 'package:foxora/features/ratings_reviews/widgets/ratings_reviews_overall_card.dart';
+import 'package:foxora/features/ratings_reviews/widgets/ratings_reviews_rate_card.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../course_details/models/course_details.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../instructor_details/models/instructor_details.dart';
-import '../../instructor_details/repositories/data_repository.dart';
-import '../models/ratings_reviews_content.dart';
-import '../widgets/ratings_reviews_list_card.dart';
-import '../widgets/ratings_reviews_overall_card.dart';
-import '../widgets/ratings_reviews_rate_card.dart';
-import '../widgets/ratings_reviews_top_section.dart';
-
-class RatingsReviewsScreen extends StatelessWidget {
+class RatingsReviewsScreen extends StatefulWidget {
   const RatingsReviewsScreen({super.key});
 
-  static const InstructorDetailsRepository _repository =
-      InstructorDetailsRepository();
-
-  // The course or instructor whose reviews were opened; the default
-  // instructor only covers opening the route without either.
-  static RatingsReviewsContent _contentFor(Object? arguments) {
-    if (arguments is CourseDetails) {
-      return RatingsReviewsContent.fromCourse(arguments);
-    }
-    return RatingsReviewsContent.fromInstructor(
-      arguments is InstructorDetails
-          ? arguments
-          : _repository.getInstructorDetails(null),
-    );
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const RatingsReviewsTopSection(),
-              Expanded(child: _Body(content: _contentFor(ModalRoute.settingsOf(context)?.arguments))),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  State<RatingsReviewsScreen> createState() => _RatingsReviewsScreenState();
 }
 
-// Figma's "Body": 16 padding all round, the cards and footer 14 apart.
-class _Body extends StatelessWidget {
-  const _Body({required this.content});
+class _RatingsReviewsScreenState extends State<RatingsReviewsScreen> {
+  static const RatingsReviewsRepository _repository =
+      RatingsReviewsRepository();
 
-  final RatingsReviewsContent content;
+  // This screen's own route arguments, read once: Get.arguments would be the
+  // top route's while another screen or sheet covers this one.
+  Object? _arguments;
+
+  RatingsReviewsContent? _content;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_requestId > 0) return;
+    _arguments = ModalRoute.settingsOf(context)?.arguments;
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    final Future<RatingsReviewsContent> request;
+    switch (_arguments) {
+      case final CourseDetails course:
+        request = _repository.fetchCourseReviews(course);
+      case final InstructorDetails instructor:
+        request = _repository.fetchInstructorReviews(instructor);
+      default:
+        // Only reached on opening (there is no retry), before the first build.
+        _hasError = true;
+        return;
+    }
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final content = await request;
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _content = content);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
+
+  bool get _hasValidArguments =>
+      _arguments is CourseDetails || _arguments is InstructorDetails;
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the page scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-    final instructor = content.instructor;
-
-    return SingleChildScrollView(
-      child: HomeContentWidth(
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(
-            start: ThemeConstants.spacing16,
-            top: ThemeConstants.spacing16,
-            end: ThemeConstants.spacing16,
-            bottom: ThemeConstants.spacing16 + bottomInset,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing14,
+    return AppScaffold(
+      topBar: AppTopBar(title: AppStrings.ratingsReviewsTitle.tr),
+      body: AppLoadState<RatingsReviewsContent>(
+        data: _content,
+        hasError: _hasError,
+        onRetry: _hasValidArguments ? _load : null,
+        builder: (context, content) {
+          final instructor = content.instructor;
+          // Figma's "Body": the cards and the footer 14 apart.
+          return AppScrollBody.sections(
+            footer: const _Footer(),
             children: [
               if (instructor != null)
-                FadeSlideIn(
-                  child: RatingsReviewsRateCard(instructor: instructor),
-                ),
-              FadeSlideIn(child: RatingsReviewsOverallCard(content: content)),
-              FadeSlideIn(
-                child: RatingsReviewsListCard(reviews: content.reviews),
-              ),
-              const _Footer(),
+                RatingsReviewsRateCard(instructor: instructor),
+              RatingsReviewsOverallCard(content: content),
+              RatingsReviewsListCard(reviews: content.reviews),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -124,11 +118,9 @@ class _Footer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        vertical: ThemeConstants.spacing16,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: AppSpacing.s4),
       child: Text(
-        LabelKeys.ratingsReviewsNoMore.tr,
+        AppStrings.ratingsReviewsNoMore.tr,
         textAlign: TextAlign.center,
         style: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurface,

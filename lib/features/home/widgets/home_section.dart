@@ -2,23 +2,23 @@
 // HomeSection
 // Figma's full-width panel every Home section below the header shares:
 // background color, 16 padding, a "Category Heading" (title + optional
-// "View All", see HomeSectionHeading) and 14 of space before the content.
+// "View All", see AppSectionHeader) and 14 of space before the content.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import 'home_content_width.dart';
-import 'home_section_heading.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_section_header.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 
 class HomeSection extends StatelessWidget {
   const HomeSection({
-    super.key,
     required this.color,
     required this.title,
     required this.child,
+    super.key,
     this.showViewAll = true,
-    this.viewAllIcon = AssetsConstants.homeArrowRight,
+    this.viewAllIcon = AppAssets.homeArrowRight,
     this.onViewAll,
     this.fullBleedChild = false,
     this.topRadius = 0,
@@ -47,7 +47,7 @@ class HomeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final heading = HomeSectionHeading(
+    final heading = AppSectionHeader(
       title: title,
       showViewAll: showViewAll,
       viewAllIcon: viewAllIcon,
@@ -62,34 +62,34 @@ class HomeSection extends StatelessWidget {
       child: fullBleedChild
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing14,
+              spacing: AppSpacing.s3Half,
               children: [
-                HomeContentWidth(
+                AppContentWidth(
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(
-                      start: ThemeConstants.spacing16,
-                      top: ThemeConstants.spacing16,
-                      end: ThemeConstants.spacing16,
+                      start: AppSpacing.s4,
+                      top: AppSpacing.s4,
+                      end: AppSpacing.s4,
                     ),
                     child: heading,
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
-                    bottom: ThemeConstants.spacing16,
+                    bottom: AppSpacing.s4,
                   ),
                   child: child,
                 ),
               ],
             )
-          : HomeContentWidth(
+          : AppContentWidth(
               child: Padding(
                 padding: const EdgeInsetsDirectional.all(
-                  ThemeConstants.spacing16,
+                  AppSpacing.s4,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: ThemeConstants.spacing14,
+                  spacing: AppSpacing.s3Half,
                   children: [heading, child],
                 ),
               ),

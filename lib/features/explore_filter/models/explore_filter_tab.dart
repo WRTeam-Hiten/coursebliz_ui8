@@ -1,17 +1,18 @@
-import '../../../core/constants/label_keys.dart';
+import 'package:foxora/core/constants/app_strings.dart';
 
-// The tabs of the filter sheet's left rail, top to bottom.
+/// The tabs of the filter sheet's rail, top to bottom.
 enum ExploreFilterTab {
-  categories(LabelKeys.exploreFilterTabCategories, multiSelect: true),
-  price(LabelKeys.exploreFilterTabPrice),
-  learningLevel(LabelKeys.exploreFilterTabLearningLevel),
-  languages(LabelKeys.exploreFilterTabLanguages, multiSelect: true),
-  duration(LabelKeys.exploreFilterTabDuration);
+  categories(AppStrings.exploreFilterTabCategories, isMultiSelect: true),
+  price(AppStrings.exploreFilterTabPrice),
+  learningLevel(AppStrings.exploreFilterTabLearningLevel),
+  languages(AppStrings.exploreFilterTabLanguages, isMultiSelect: true),
+  duration(AppStrings.exploreFilterTabDuration);
 
-  const ExploreFilterTab(this.labelKey, {this.multiSelect = false});
+  const ExploreFilterTab(this.labelKey, {this.isMultiSelect = false});
 
+  /// The translation key of the tab's label.
   final String labelKey;
 
-  // Whether several options can be ticked at once (the others take one).
-  final bool multiSelect;
+  /// Whether several options can be ticked at once (the others take one).
+  final bool isMultiSelect;
 }

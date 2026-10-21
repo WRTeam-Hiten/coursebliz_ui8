@@ -1,175 +1,144 @@
-# Coursebliz
+# Foxora
 
-A Flutter UI kit for an online-course learning app (browse and search courses, enroll, learn chapter by chapter,
-track streaks, certificates and purchases) targeting Android, iOS and Web, with light/dark themes and a landscape
-layout.
+A Flutter UI kit for an online-course learning app: browse and search courses, enroll and check out, learn chapter by
+chapter, take assignments and quizzes, keep a streak, earn certificates and manage a profile. It runs on Android, iOS
+and the web, in light and dark mode, in English and Urdu (right to left), on phones, tablets and in landscape.
 
-Live web demo: <https://coursebliz.web.app>
+**Full documentation:** open [`Documentation/index.html`](Documentation/index.html) in any browser (it works offline).
+It covers installation step by step, building releases, customising the app, the architecture, connecting a backend,
+screenshots, credits and licenses.
 
 ## Tech stack
 
-- Flutter 3.47.x (stable) / Dart SDK `^3.12.2`
-- GetX (`get`) for navigation/routing, translations and the favorites controller
+- Flutter 3.47.x (stable; built and tested with 3.47.5) / Dart SDK `^3.12.2`
+- State: `StatefulWidget` + `setState` per screen; shared state in singleton services with a `ValueNotifier`
+  (e.g. `FavoritesService`)
+- GetX (`get`) only for routing, translations and theme mode
 - `flutter_svg` for icons and illustrations
-- `firebase_core` for Firebase initialisation, and Firebase Hosting for the web demo
-- `device_preview` 3 (WRTeam fork) for the web demo inside a simulated phone/tablet
-- Material 3 theme with three brand palettes (`default`, `boby`, `muny`; the app ships on `boby`), light and dark,
-  and Material 3 Expressive spring animations
-- Google Sans Flex variable font, with Noto Naskh Arabic as the fallback for Urdu (`assets/fonts/`)
-- Custom localization (`lib/core/translations/`) with `assets/languages/en.json` and `assets/languages/ur.json`; the
-  chosen language is remembered with `shared_preferences`
-- No backend and no API keys: every screen runs on dummy data from its feature's repository
+- `shared_preferences` to remember the chosen language and theme
+- `device_preview` (WRTeam fork, a git dependency) to show the web build inside a phone frame; Android and iOS run as a
+  normal app
+- `flutter_localizations` for right-to-left layout and Material strings in Urdu
+- Material 3 theme built from design tokens, with three brand palettes (`AppBrand.defaultBrand`, `boby`, `muny`; the
+  app ships on `boby`, `AppBrand.shipped`) and spring animations
+- Google Sans Flex, with Noto Naskh Arabic as the fallback for Urdu (both SIL OFL 1.1, in `assets/fonts/`)
+- No backend, no third-party service and no API keys: every screen loads demo data from a repository (each feature's
+  `repositories/` and `lib/core/data/`) with a simulated delay (`AppDelays.network`)
 
 ## What's inside
 
-22 routes (`lib/core/routes/app_routes.dart`) plus bottom sheets for the filter, billing, language, logout,
-certificate, chapter and reward flows:
+22 routes (`lib/core/routes/app_routes.dart`) plus 9 bottom sheets (filter, forgot password, billing details,
+certificates, chapters, assignment submission, streak reward, language, logout):
 
 - **Start:** splash, onboarding, login, create account, reset link sent
-- **Main tabs:** home, explore (with a five-tab filter sheet), my learning, profile. They are tabs of one screen
-  (`HomeShellScreen`, route `/home`) behind a bottom bar, or a side rail on a short landscape screen, not four
-  routes: picking a tab swaps it in at once and plays its entrance animations. A tab is built the first time it is
-  opened and kept, so it still has its scroll position, its search and its picked list when you come back. Explore
-  hides the bar while you search. The route's argument (a `HomeNavTab`) says which tab it opens on
-- **Courses:** category listings, all categories, course details, course info, ratings & reviews, checkout,
-  my course (chapters, assignments & quizzes, resources)
-- **People:** all instructors, instructor details
-- **Profile:** favorite courses, purchase history, billing details, system language (English or Urdu, which flips the
-  whole app to right to left), notifications, dark mode switch
-- **Engagement:** my streak and the streak celebration screen
+- **Main tabs:** Home, Explore, My Learning, Profile, as tabs of one screen (route `/home`) behind a bottom bar, or a
+  side rail on a short landscape screen
+- **Courses:** category courses, all categories, course details, course info, ratings & reviews, checkout, my course
+  (video, chapters, discussion), assignments & quizzes, resources
+- **Instructors:** all instructors, instructor details
+- **Profile:** favorite courses, notifications, purchase history, billing details, system language, dark mode switch
+- **Engagement:** my streak, streak celebration
 
-Login, sign-up, checkout and the profile settings are display-only: the sign-in buttons go straight to Home and
-nothing is sent to a server.
+Simulated in the template: login accepts any email address and any password, sign-up accepts any valid details, social
+login and Skip For Now go straight to Home, and password reset, payments (slide to pay), video playback (preview image),
+downloads, sharing, certificates and notifications are demo flows. Buttons that need a backend show a "This is a demo"
+message. Favorites are kept in memory while the app runs.
 
-## Prerequisites
+## Requirements
 
-- Flutter SDK 3.47+ (channel stable), tested with 3.47.7. Verify with `flutter --version`
-- Dart SDK `^3.12.2` (bundled with the above Flutter version)
-- Git and network access to GitHub, because `device_preview` is fetched from a git repository
-- Xcode (for iOS builds) with CocoaPods installed
-- Android Studio / Android SDK (for Android builds)
-- A configured device or simulator/emulator, or Chrome for web
+- Flutter SDK 3.47+ (stable channel). Check with `flutter --version`
+- Dart SDK `^3.12.2` (bundled with Flutter)
+- Android Studio or VS Code with the Flutter plugin; the Android SDK for Android builds (compile and target SDK 36)
+- A Mac with Xcode and CocoaPods for iOS builds (iOS 13.0+)
+- Git and access to GitHub, because `device_preview` is fetched from a git repository
 
-## Setup
-
-Clone the repository and install dependencies:
+## Getting started
 
 ```bash
 flutter pub get
-```
 
-The Firebase config files are already in the repository and point to the `coursebliz` Firebase project, so the app
-runs as-is. To use your own project, see [Firebase](#firebase).
-
-iOS only — install CocoaPods dependencies:
-
-```bash
+# iOS only (macOS)
 cd ios && pod install && cd ..
+
+flutter devices          # list emulators, phones and browsers
+flutter run              # run on the selected device
+flutter run -d chrome    # run on the web, inside Device Preview
 ```
-
-## Running the app
-
-```bash
-# List available devices
-flutter devices
-
-# Run on a connected device/simulator/emulator
-flutter run
-
-# Run on Chrome (web, inside Device Preview)
-flutter run -d chrome
-```
-
-Device Preview is on for web builds only (`enabled: kIsWeb` in `lib/main.dart`); Android and iOS run as a normal
-app. In the preview, the toolbar switches the simulated device and light/dark. The preview also overrides the
-browser's Reduce motion setting so the animations stay on in the demo.
 
 ## Building
 
 ```bash
-# Android APK
-flutter build apk
-
-# Android App Bundle
-flutter build appbundle
-
-# iOS (requires macOS + Xcode)
-flutter build ios
-
-# Web
-flutter build web
+flutter build apk --release         # Android APK
+flutter build appbundle --release   # Android App Bundle (Google Play)
+flutter build ipa --release         # iOS (macOS + Xcode)
+flutter build web --release         # Web, output in build/web
 ```
 
-## Deploying the web demo
+Release signing on Android reads `android/key.properties` (copy `android/key.properties.example` and fill it in). Without
+that file, release builds fall back to the debug key so they still build.
 
-`firebase.json` serves `build/web` on Firebase Hosting with a single-page-app rewrite. There is no `.firebaserc`, so
-pass the project:
-
-```bash
-flutter build web --release && firebase deploy --only hosting --project coursebliz
-```
-
-## Firebase
-
-The app calls `Firebase.initializeApp` at startup but uses no Firebase service beyond that, so there is no
-authentication, database or push setup to do. To connect your own Firebase project, run
-[`flutterfire configure`](https://firebase.flutter.dev/docs/cli/), which regenerates:
-
-- `lib/firebase_options.dart`
-- `android/app/google-services.json`
-- `ios/Runner/GoogleService-Info.plist`
-
-Then update the `projectId` and app ids in `firebase.json` and the `--project` flag above.
-
-## Other useful commands
-
-```bash
-# Static analysis
-flutter analyze
-
-# Format
-dart format lib
-```
+The web build can optionally be hosted on Firebase Hosting with the included `firebase.json` (the app itself uses no
+Firebase): `firebase deploy --only hosting --project <your-firebase-project-id>`.
 
 ## Project structure
 
-The codebase follows a feature-first structure under `lib/`:
-
 ```
 lib/
-├── core/            # Theme (brands, colour tokens, text theme), constants, routes (GetX), translations
-├── commons/         # Shared widgets (spring animations, sheets, tabs, hairlines) and utils (screen size, springs)
-├── features/        # One folder per feature (screens/, widgets/, models/, repositories/, constants/)
-├── utils/           # Global utilities (number formatters)
-├── firebase_options.dart
-└── main.dart
-assets/              # fonts/ (Google Sans Flex), images/ (SVG and PNG), languages/ (en, ur)
+├── main.dart        # bootstrap: Device Preview (web), translations, theme mode, runApp
+├── app.dart         # GetMaterialApp: themes, locales, routes
+├── core/
+│   ├── config/      # app_config.dart (version shown in the app)
+│   ├── constants/   # app_strings, app_assets, category_ids, course_ids, spring_constants
+│   ├── data/        # shared repositories and services (course catalogue, course and instructor details,
+│   │                #   billing, favorites, app_delays) + models/
+│   ├── localization/# app_translations.dart
+│   ├── routes/      # app_routes, app_pages, app_navigator, home_nav_tab, transitions
+│   └── theme/       # app_palette, app_color_scheme, app_colors_extension, app_text_theme, app_spacing,
+│                    #   app_layout, app_motion, app_shadows, app_svg_colors, app_brand, app_theme,
+│                    #   app_theme_controller
+├── commons/widgets/ # 81 shared App* widgets + widgets.dart barrel
+├── features/        # one folder per feature: screens/, widgets/, models/, repositories/, constants/
+└── utils/           # extensions/ (context.colors, context.appColors, context.text), formatters,
+                     #   validators, tap_feedback, spring and layout helpers
+test/                # helpers/ (pump_app, test_routes), layout_test, widget_test, screenshots/
+assets/              # fonts/, images/, languages/ (en.json, ur.json)
+design/logo/         # foxora_logo.svg
+Documentation/       # offline buyer documentation (index.html + screenshots/)
 ```
 
-Each feature keeps its own geometry and sizes in its `constants/` folder, and its dummy data in
-`repositories/data_repository.dart`.
-
-## Customisation
+## Customisation (quick reference)
 
 | To change… | Edit |
 |---|---|
-| App name | the `app_name` key in `assets/languages/*.json`, `android:label` in `android/app/src/main/AndroidManifest.xml`, `CFBundleDisplayName` in `ios/Runner/Info.plist`, `<title>` in `web/index.html`, `name` / `short_name` / `description` in `web/manifest.json`, and `appName` in the `DevicePreviewToolbar` in `lib/main.dart` |
-| Brand name shown in the app (splash, profile) | the `splash_brand_name` and `profile_app_name` keys in `assets/languages/*.json`, and the logos `assets/images/foxora_logo.svg` and `app_Logo.svg` |
-| Package / bundle ID | `namespace` and `applicationId` in `android/app/build.gradle.kts`, `PRODUCT_BUNDLE_IDENTIFIER` in Xcode (currently `com.wrteam.coursebliz` on both; change it in Firebase too, by running `flutterfire configure` with the new ID, and make the release key in `android/key.properties` as in `android/key.properties.example`) |
-| App icon / favicon | Android: `android/app/src/main/res/mipmap-*/`; iOS: `ios/Runner/Assets.xcassets/AppIcon.appiconset/`; Web: `web/favicon.png`, `web/icons/` and the colours in `web/manifest.json` |
-| Colours | `lib/core/constants/app_colors.dart` (palette), `lib/core/theme/color_tokens.dart` (semantic colours per brand and light/dark), `lib/core/theme/app_brand.dart` (the brands) |
-| Active brand / theme mode | `AppBrand.boby` and `themeMode` in `lib/main.dart` |
-| Typography | `lib/core/theme/app_text_theme.dart`; font files in `assets/fonts/` + `pubspec.yaml` |
-| Spacing, radii, icon sizes | `lib/core/constants/theme_constants.dart`; screen-specific values in each feature's `constants/` |
-| Animations | `lib/core/constants/spring_constants.dart`, `lib/core/routes/spring_page_transition.dart`, and the helpers in `lib/commons/utils/` |
-| Texts / add a language | `assets/languages/<code>.json`, then register it in `lib/core/translations/app_translations.dart` (English and Urdu are offered in the System Language sheet; its Apply Now switches the whole app and the choice is
-remembered) |
-| Routes | `lib/core/routes/app_routes.dart` and `app_pages.dart` |
-| Bottom-bar tabs | the four tabs in `lib/features/home/screens/home_shell_screen.dart` (which tab is built for which `HomeNavTab`), the bar and rail items in `lib/features/home/widgets/home_nav_item.dart` |
-| Images and icons | `assets/images/`, referenced through `lib/core/constants/assets_constants.dart` |
-| Screen data | each feature's `repositories/data_repository.dart` (dummy data you can swap for your API) |
+| App name | `android:label` in `android/app/src/main/AndroidManifest.xml`, `CFBundleDisplayName` / `CFBundleName` in `ios/Runner/Info.plist`, `<title>` and meta tags in `web/index.html`, `web/manifest.json`, the `splash_brand_name` and `profile_app_name` keys in `assets/languages/*.json`, and `appName` in `DevicePreviewToolbar` in `lib/main.dart` |
+| Package id / bundle id | `namespace` and `applicationId` in `android/app/build.gradle.kts` (and move `android/app/src/main/kotlin/com/wrteam/foxora/MainActivity.kt` to the matching folder), `PRODUCT_BUNDLE_IDENTIFIER` in Xcode (currently `com.wrteam.foxora`) |
+| Colors / brand | `lib/core/theme/app_palette.dart`, `lib/core/theme/app_color_scheme.dart`, `lib/core/theme/app_brand.dart` (`AppBrand.shipped`); the two `AppTheme` calls in `lib/app.dart` |
+| Fonts | `assets/fonts/`, `pubspec.yaml`, `lib/core/theme/app_text_theme.dart` (`fontFamily`, `fallbackFontFamily`) |
+| Spacing, radii, icon sizes | `lib/core/theme/app_spacing.dart` |
+| Texts | `assets/languages/<code>.json`, keys in `lib/core/constants/app_strings.dart` |
+| Add a language | a new `assets/languages/<code>.json`, `supportedLocales` and `load()` in `lib/core/localization/app_translations.dart`, `SystemLanguage.supported` in `lib/features/system_language/models/system_language.dart` |
+| Version shown in the app | `lib/core/config/app_config.dart` (keep in step with `version:` in `pubspec.yaml`) |
+| Default theme mode | `lib/core/theme/app_theme_controller.dart` |
+| Demo data | each feature's `repositories/` and `lib/core/data/` |
+
+Logo, launcher icons, splash screen and connecting a real API are described in `Documentation/index.html`.
+
+## Quality checks
+
+```bash
+flutter analyze     # very_good_analysis rules: No issues found!
+flutter test        # opens every screen and sheet on 4 test devices (phone; small phone, dark,
+                    #   Urdu, 1.3x text; tablet; landscape phone)
+dart format lib test
+
+# Regenerate the documentation screenshots (into test/screenshots/goldens/)
+flutter test test/screenshots --update-goldens --dart-define=SCREENSHOTS=true
+```
 
 ## Credits
 
-Made with WRTeam.Design. Typeface: Google Sans Flex (SIL Open Font License 1.1, see
-`assets/fonts/GoogleSansFlex-OFL.txt`).
+Designed and built by WRTeam. Packages: `get` (MIT), `flutter_svg` (MIT), `shared_preferences` (BSD-3-Clause),
+`device_preview` (MIT, web demo only), Flutter SDK incl. `flutter_localizations`, `flutter_web_plugins` and
+`flutter_test` (BSD-3-Clause), `very_good_analysis` (MIT, development only). Fonts: Google Sans Flex and Noto Naskh
+Arabic (SIL Open Font License 1.1, see `assets/fonts/`). Images, icons and illustrations by WRTeam for this item;
+payment brand logos are trademarks of their owners.

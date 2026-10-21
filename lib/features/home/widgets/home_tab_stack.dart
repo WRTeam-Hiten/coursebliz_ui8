@@ -9,26 +9,28 @@
 // Picking another tab swaps them at once: the old tab is gone in that frame, so
 // none of it is seen while the new one comes in. What moves is the new tab's
 // own entrance. Each time a tab is shown again it tells what is inside it (see
-// TabArrival), so the entrances that played when a tab's page was built play
+// AppTabArrival), so the entrances that played when a tab's page was built play
 // again.
 //
 // A tab that is put away is not drawn, takes no touches or focus and its
 // animations pause. Each tab has its own primary scroll controller, for its
 // whole life, so the tabs' lists do not all attach to one and none loses its
 // place when another tab is selected.
+// Local state: the tabs opened so far, each with a count of the
+// times it has been shown again.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../../commons/widgets/tab_arrival.dart';
-import 'home_nav_item.dart';
+import 'package:foxora/commons/widgets/app_tab_arrival.dart';
+import 'package:foxora/core/routes/home_nav_tab.dart';
 
 class HomeTabStack extends StatefulWidget {
   const HomeTabStack({
-    super.key,
     required this.selected,
     required this.scrollControllers,
     required this.tabBuilder,
+    super.key,
   });
 
   final HomeNavTab selected;
@@ -99,11 +101,11 @@ class _HomeTabStackState extends State<HomeTabStack> {
 // One tab in the stack. A tab that is not selected is put away.
 class _TabLayer extends StatelessWidget {
   const _TabLayer({
-    super.key,
     required this.selected,
     required this.arrivals,
     required this.scrollController,
     required this.child,
+    super.key,
   });
 
   final bool selected;
@@ -121,7 +123,7 @@ class _TabLayer extends StatelessWidget {
           excluding: !selected,
           child: PrimaryScrollController(
             controller: scrollController,
-            child: TabArrival(arrivals: arrivals, child: child),
+            child: AppTabArrival(arrivals: arrivals, child: child),
           ),
         ),
       ),

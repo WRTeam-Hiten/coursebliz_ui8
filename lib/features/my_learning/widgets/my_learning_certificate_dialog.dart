@@ -6,55 +6,53 @@
 // Do it later" under it. Two white pieces stacked with no gap inside one
 // 24-radius clip, so the corners where they meet (at the dashed seam) are
 // notched like a ticket. Figma draws only the card, so it keeps 16 clear of
-// the sides. Download and the share targets only answer a tap with the press
-// squeeze, as there is nothing to download or share to yet;
-// "I'll Do it later" (or a tap outside) closes it.
+// the sides. Download and the share targets are demo actions (a tap shows
+// the demo notice); "I'll Do it later" (or a tap outside) closes it.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_dashed_divider.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_tap_target.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_learning/constants/my_learning_constants.dart';
+import 'package:foxora/features/my_learning/models/my_learning_share_target.dart';
+import 'package:foxora/features/my_learning/widgets/my_learning_certificate_preview.dart';
+import 'package:foxora/features/my_learning/widgets/my_learning_share_target_tile.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../commons/widgets/dashed_line.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../commons/widgets/press_area.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_learning_constants.dart';
-import '../models/my_learning_share_target.dart';
-import '../repositories/data_repository.dart';
-
 class MyLearningCertificateDialog extends StatelessWidget {
-  const MyLearningCertificateDialog({super.key});
+  const MyLearningCertificateDialog({required this.targets, super.key});
 
-  static const MyLearningRepository _repository = MyLearningRepository();
+  /// The networks the certificate can be shared on.
+  final List<MyLearningShareTarget> targets;
 
-  static void show() {
-    Get.dialog(const MyLearningCertificateDialog());
-  }
+  /// Opens the dialog over the current screen; completes when it closes.
+  static Future<void> show(List<MyLearningShareTarget> targets) =>
+      Get.dialog<void>(MyLearningCertificateDialog(targets: targets));
 
   @override
   Widget build(BuildContext context) {
-    // The dialog is built under the route, outside the screen's own text theme
-    // and without a Material (which the text and the ripple need).
+    // A dialog route has no Material of its own, which the text and the
+    // ripple need.
     return Material(
       type: MaterialType.transparency,
-      child: FigmaTextTheme(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: MyLearningConstants.certificateMaxWidth,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: MyLearningConstants.certificateMaxWidth,
+          ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(
+              AppSpacing.s4,
             ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(
-                ThemeConstants.spacing16,
-              ),
-              // The card scrolls when a short screen leaves it too little room.
-              child: SingleChildScrollView(
-                child: _Card(targets: _repository.getShareTargets()),
-              ),
+            // The card scrolls when a short screen leaves it too little room.
+            child: SingleChildScrollView(
+              child: _Card(targets: targets),
             ),
           ),
         ),
@@ -71,18 +69,18 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(ThemeConstants.radius24),
+      borderRadius: BorderRadius.circular(AppRadius.xxl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Preview(),
+          const MyLearningCertificatePreview(),
           // Figma's 330 line inside the 358 card.
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: ThemeConstants.spacing14,
+              horizontal: AppSpacing.s3Half,
             ),
-            child: DashedLine(
+            child: AppDashedDivider(
               color: Theme.of(context).colorScheme.outline,
               dash: MyLearningConstants.certificateDash,
             ),
@@ -90,67 +88,6 @@ class _Card extends StatelessWidget {
           _Details(targets: targets),
         ],
       ),
-    );
-  }
-}
-
-// Figma's "Content Background": the certificate on white, 16 round, with the
-// image set a touch larger than its frame and clipped by it.
-class _Preview extends StatelessWidget {
-  const _Preview();
-
-  @override
-  Widget build(BuildContext context) {
-    final surface = Theme.of(context).colorScheme.surfaceContainerLowest;
-
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(ThemeConstants.radius16),
-          child: AspectRatio(
-            aspectRatio: MyLearningConstants.certificateAspectRatio,
-            child: ColoredBox(
-              color: surface,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  return Stack(
-                    children: [
-                      PositionedDirectional(
-                        start:
-                            constraints.maxWidth *
-                            MyLearningConstants.certificateImageStartFactor,
-                        top: 0,
-                        width:
-                            constraints.maxWidth *
-                            MyLearningConstants.certificateImageWidthFactor,
-                        height:
-                            constraints.maxHeight *
-                            MyLearningConstants.certificateImageHeightFactor,
-                        child: Image.asset(
-                          AssetsConstants.myLearningCertificate,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
-        // The seam falls between two device pixels, and two anti-aliased edges
-        // meeting there would let the scrim show through as a hairline (and
-        // fill in the dashed line's gaps). A strip of the same white across
-        // the straight part of the seam, under the dashed line, covers it.
-        PositionedDirectional(
-          start: ThemeConstants.radius16,
-          end: ThemeConstants.radius16,
-          bottom: -MyLearningConstants.certificateSeamOverlap,
-          height: 2 * MyLearningConstants.certificateSeamOverlap,
-          child: ColoredBox(color: surface),
-        ),
-      ],
     );
   }
 }
@@ -168,7 +105,7 @@ class _Details extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -190,80 +127,13 @@ class _ShareGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
           for (final target in targets)
-            Expanded(child: _ShareTarget(target: target)),
-        ],
-      ),
-    );
-  }
-}
-
-class _ShareTarget extends StatelessWidget {
-  const _ShareTarget({required this.target});
-
-  final MyLearningShareTarget target;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return PressArea(
-      onTap: pressOnly,
-      child: Row(
-        spacing: ThemeConstants.spacing12,
-        children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(
-                ThemeConstants.spacing12,
-              ),
-              child: SizedBox.square(
-                dimension: ThemeConstants.iconSize24,
-                child: Center(
-                  child: HomeSvgIcon(
-                    target.iconAsset,
-                    size: MyLearningConstants.shareLogoSize,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // A narrow card or a larger text size scales the two lines down
-          // instead of wrapping them.
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing2,
-                children: [
-                  Text(
-                    LabelKeys.myLearningShareOn.tr,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  Text(
-                    target.name,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+            Expanded(child: MyLearningShareTargetTile(target: target)),
         ],
       ),
     );
@@ -282,52 +152,55 @@ class _Actions extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.only(
-        start: ThemeConstants.spacing16,
-        top: ThemeConstants.spacing12,
-        end: ThemeConstants.spacing16,
-        bottom: ThemeConstants.spacing16,
+        start: AppSpacing.s4,
+        top: AppSpacing.s3,
+        end: AppSpacing.s4,
+        bottom: AppSpacing.s4,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing16,
+        spacing: AppSpacing.s4,
         children: [
-          CourseDetailsPill(
-            label: LabelKeys.myLearningDownload.tr,
+          AppPillButton(
+            label: AppStrings.myLearningDownload.tr,
             color: colorScheme.inverseSurface,
             labelColor: colorScheme.onInverseSurface,
-            trailing: HomeSvgIcon(
-              AssetsConstants.myLearningDownload,
-              size: ThemeConstants.iconSize20,
+            trailing: AppIcon(
+              AppAssets.myLearningDownload,
+              size: AppIconSize.s20,
               color: colorScheme.onInverseSurface,
             ),
-            onTap: pressOnly,
+            onTap: showDemoNotice,
           ),
-          Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: Get.back,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: ThemeConstants.spacing16,
-                ),
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      spacing: ThemeConstants.spacing10,
-                      children: [
-                        Text(
-                          LabelKeys.myLearningLater.tr,
+          // Answers taps across 44 high without growing the line.
+          AppTapTarget(
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: () => Navigator.of(context).pop(),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: AppSpacing.s4,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: AppSpacing.s2Half,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          AppStrings.myLearningLater.tr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: colorScheme.onSurface,
                           ),
                         ),
-                        const HomeSvgIcon(
-                          AssetsConstants.homeArrowRight,
-                          size: ThemeConstants.iconSize18,
-                        ),
-                      ],
-                    ),
+                      ),
+                      const AppIcon(
+                        AppAssets.homeArrowRight,
+                        size: AppIconSize.s18,
+                      ),
+                    ],
                   ),
                 ),
               ),

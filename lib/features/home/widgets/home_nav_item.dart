@@ -11,61 +11,25 @@
 // to the brand color, and the tab it leaves fades out. An item that is built
 // selected (the bar appearing, or the app opening on that tab) plays the same
 // arrival. A phone set to reduce motion shows the selection at once.
+// Local state: the pill's width and fade and the icon's pop springs.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/spring_constants.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/models/home_nav_entry.dart';
+import 'package:foxora/utils/spring_animation.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/utils/spring_animation.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/spring_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../constants/home_constants.dart';
-import 'home_svg_icon.dart';
-
-enum HomeNavTab { home, explore, myLearning, profile }
-
-class HomeNavEntry {
-  const HomeNavEntry({
-    required this.tab,
-    required this.icon,
-    required this.label,
-  });
-
-  final HomeNavTab tab;
-  final String icon;
-  final String label;
-
-  static const List<HomeNavEntry> all = [
-    HomeNavEntry(
-      tab: HomeNavTab.home,
-      icon: AssetsConstants.homeNavHome,
-      label: LabelKeys.homeNavHome,
-    ),
-    HomeNavEntry(
-      tab: HomeNavTab.explore,
-      icon: AssetsConstants.homeNavExplore,
-      label: LabelKeys.homeNavExplore,
-    ),
-    HomeNavEntry(
-      tab: HomeNavTab.myLearning,
-      icon: AssetsConstants.homeNavMyLearning,
-      label: LabelKeys.homeNavMyLearning,
-    ),
-    HomeNavEntry(
-      tab: HomeNavTab.profile,
-      icon: AssetsConstants.homeNavProfile,
-      label: LabelKeys.homeNavProfile,
-    ),
-  ];
-}
 
 class HomeNavItem extends StatefulWidget {
   const HomeNavItem({
-    super.key,
     required this.tab,
     required this.isSelected,
     required this.onTap,
+    super.key,
   });
 
   final HomeNavEntry tab;
@@ -130,28 +94,34 @@ class _HomeNavItemState extends State<HomeNavItem>
     } else if (widget.isSelected) {
       _select();
     } else {
-      _pill.springTo(
-        HomeConstants.navPillStartScale,
-        SpringConstants.spatialDefault,
+      unawaited(
+        _pill.springTo(
+          HomeConstants.navPillStartScale,
+          SpringConstants.spatialDefault,
+        ),
       );
-      _fade.springTo(0, SpringConstants.effectsFast);
+      unawaited(_fade.springTo(0, SpringConstants.effectsFast));
     }
   }
 
   // The pill grows in from its start width, the icon pops from small, kicked.
   void _select() {
-    _pill.springTo(
-      1,
-      SpringConstants.spatialDefault,
-      from: HomeConstants.navPillStartScale,
-      velocity: 0,
+    unawaited(
+      _pill.springTo(
+        1,
+        SpringConstants.spatialDefault,
+        from: HomeConstants.navPillStartScale,
+        velocity: 0,
+      ),
     );
-    _fade.springTo(1, SpringConstants.effectsFast);
-    _pop.springTo(
-      1,
-      SpringConstants.celebration,
-      from: HomeConstants.navIconStartScale,
-      velocity: HomeConstants.navIconPopKick,
+    unawaited(_fade.springTo(1, SpringConstants.effectsFast));
+    unawaited(
+      _pop.springTo(
+        1,
+        SpringConstants.celebration,
+        from: HomeConstants.navIconStartScale,
+        velocity: HomeConstants.navIconPopKick,
+      ),
     );
   }
 
@@ -167,7 +137,7 @@ class _HomeNavItemState extends State<HomeNavItem>
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     // Tapping the tab you are on does nothing.
-    final VoidCallback? onTap = widget.isSelected ? null : widget.onTap;
+    final onTap = widget.isSelected ? null : widget.onTap;
 
     // The whole item (label included) takes the tap; the ripple is the pill's.
     // min: the bar is offered the Scaffold's whole height, which a default
@@ -180,7 +150,7 @@ class _HomeNavItemState extends State<HomeNavItem>
         onTap: onTap,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing4,
+          spacing: AppSpacing.s1,
           children: [
             // The pill fills its share of the row up to Figma's 77.5.
             ConstrainedBox(
@@ -224,17 +194,17 @@ class _HomeNavItemState extends State<HomeNavItem>
                         onTap: onTap,
                         child: Padding(
                           padding: const EdgeInsetsDirectional.symmetric(
-                            horizontal: ThemeConstants.spacing16,
-                            vertical: ThemeConstants.spacing8,
+                            horizontal: AppSpacing.s4,
+                            vertical: AppSpacing.s2,
                           ),
                           child: Center(
                             child: AnimatedBuilder(
                               animation: Listenable.merge([_fade, _pop]),
                               builder: (context, _) => Transform.scale(
                                 scale: _pop.value,
-                                child: HomeSvgIcon(
+                                child: AppIcon(
                                   widget.tab.icon,
-                                  size: ThemeConstants.iconSize24,
+                                  size: AppIconSize.s24,
                                   color: Color.lerp(
                                     colorScheme.onSurface,
                                     colorScheme.primary,
@@ -251,8 +221,9 @@ class _HomeNavItemState extends State<HomeNavItem>
                 ),
               ),
             ),
-            // Figma keeps each label on one line; a larger text size shrinks
-            // it to its tab instead of overflowing into the next.
+            // Figma keeps each label on one line under its pill; the rail's
+            // pill is narrower than "My Learning", so a label is scaled to its
+            // tab rather than wrapped under the next one.
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(

@@ -1,54 +1,67 @@
 // ────────────────────────────────────────────────────────────────
 // MyLearningCourseList
-// Figma's "List": the course cards in a scrolling area, 16 round them and 12
-// apart — one column on phones, two on tablets, in a column that stops
-// growing past the tablet max width. With the bottom bar showing, the Scaffold
-// has already taken the system navigation inset off the area's end.
+// Figma's "List": the course cards in a lazily built scrolling list, 16 round
+// them and 12 apart — one column on phones, two to a row once the content
+// column is wide enough, in a column that stops growing past the tablet max
+// width. With the bottom bar showing, the Scaffold has already taken the
+// system navigation inset off the area's end.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
-import 'package:flutter/material.dart';
+import 'dart:math' as math;
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/constants/home_constants.dart';
-import '../../home/widgets/home_content_width.dart';
+import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/core/theme/app_layout.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_learning/constants/my_learning_constants.dart';
 
 class MyLearningCourseList extends StatelessWidget {
-  const MyLearningCourseList({super.key, required this.cards});
+  const MyLearningCourseList({
+    required this.itemCount,
+    required this.itemBuilder,
+    super.key,
+  });
 
-  final List<Widget> cards;
+  /// How many course cards there are.
+  final int itemCount;
+
+  /// Builds the card at an index; called only for the rows in or near view.
+  final IndexedWidgetBuilder itemBuilder;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: HomeContentWidth(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
-          child: FadeSlideIn(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final columns =
-                    constraints.maxWidth >=
-                        HomeConstants.courseTwoColumnMinWidth
-                    ? HomeConstants.courseTwoColumns
-                    : 1;
-                final itemWidth =
-                    (constraints.maxWidth -
-                        ThemeConstants.spacing12 * (columns - 1)) /
-                    columns;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // The content column AppScrollBody lays the cards in: capped at the
+        // tablet width, inside the side insets, less its 16 a side.
+        final padding = MediaQuery.paddingOf(context);
+        final contentWidth =
+            math.min(
+              AppLayout.contentMaxWidth,
+              constraints.maxWidth - padding.left - padding.right,
+            ) -
+            2 * AppSpacing.s4;
+        final columns = contentWidth >= MyLearningConstants.twoColumnMinWidth
+            ? MyLearningConstants.twoColumns
+            : 1;
 
-                return Wrap(
-                  spacing: ThemeConstants.spacing12,
-                  runSpacing: ThemeConstants.spacing12,
-                  children: [
-                    for (final card in cards)
-                      SizedBox(width: itemWidth, child: card),
-                  ],
-                );
-              },
-            ),
+        return AppScrollBody.builder(
+          spacing: AppSpacing.s3,
+          itemCount: (itemCount / columns).ceil(),
+          itemBuilder: (context, row) => Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.s3,
+            children: [
+              for (var column = 0; column < columns; column++)
+                Expanded(
+                  child: row * columns + column < itemCount
+                      ? itemBuilder(context, row * columns + column)
+                      : const SizedBox.shrink(),
+                ),
+            ],
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

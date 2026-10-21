@@ -1,93 +1,99 @@
 // ────────────────────────────────────────────────────────────────
 // AssignmentsQuizzesSubmissionSheet
 // Figma's "Chapter Details" bottom sheet, opened by the "Upload Your
-// Submission" button: a heading (title, "Pending | Due Date - ..." and a close
-// button) over the assignment title field and the dashed upload box, and the
-// disabled "Submit" pill on its own bar at the foot. The close button and
-// Submit close it; the upload box has no file picker yet, so it only answers
-// the tap.
+// Submission" button.
+// Layout: heading (title, "Pending | Due Date - …" and a close button) →
+// the submission form (title field and dashed upload box) → the disabled
+// "Submit" pill on its own bar at the foot. The sheet is Figma's 520 high
+// plus the system navigation inset, and never taller than the screen leaves
+// above the keyboard (a landscape phone, large text), where the form scrolls.
+// A tap outside the title field closes the keyboard. Submit stays disabled
+// (it takes no taps and reads as a disabled button): the template has no
+// upload to send.
+// The heading's status line is two-toned and its action bar has no shadow,
+// so this does not use AppSheetFrame.
+// Local state: none (the form keeps its own).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_bottom_sheet.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_info_divider.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_sheet_bottom_action.dart';
+import 'package:foxora/commons/widgets/app_sheet_close_button.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_layout.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/assignments_quizzes/models/assignments_quizzes_formatter.dart';
+import 'package:foxora/features/assignments_quizzes/widgets/assignments_quizzes_submission_form.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../commons/widgets/spring_bottom_sheet.dart';
-import '../../../commons/widgets/spring_press.dart';
-import '../../../commons/widgets/dashed_border.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../commons/widgets/info_divider.dart';
-import '../../../commons/widgets/sheet_bottom_action.dart';
-import '../../../commons/widgets/sheet_close_button.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/assignments_quizzes_constants.dart';
-import '../models/assignments_quizzes_task.dart';
-
 class AssignmentsQuizzesSubmissionSheet extends StatelessWidget {
-  const AssignmentsQuizzesSubmissionSheet({
-    super.key,
-    required this.submission,
-  });
+  const AssignmentsQuizzesSubmissionSheet({required this.dueDate, super.key});
 
-  final AssignmentsQuizzesSubmission submission;
+  // When the assignment is due, shown in the heading.
+  final DateTime dueDate;
 
-  static void show(AssignmentsQuizzesSubmission submission) {
-    SpringBottomSheet.show(
-      AssignmentsQuizzesSubmissionSheet(submission: submission),
+  /// Opens the sheet for an assignment due on [dueDate]; completes when it
+  /// closes.
+  static Future<void> show({required DateTime dueDate}) {
+    return AppBottomSheet.show<void>(
+      AssignmentsQuizzesSubmissionSheet(dueDate: dueDate),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    // The sheet is built under the route, outside the screen's own text theme.
-    return FigmaTextTheme(
+    final media = MediaQuery.of(context);
+    final keyboard = media.viewInsets.bottom;
+    // The most the sheet may take: the screen below the status bar and above
+    // the keyboard.
+    final maxHeight = media.size.height - media.padding.top - keyboard;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: context.hideKeyboard,
       child: Padding(
         // Lifts the sheet clear of the keyboard while the title is typed.
-        padding: EdgeInsetsDirectional.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: HomeContentWidth(
+        padding: EdgeInsetsDirectional.only(bottom: keyboard),
+        child: AppContentWidth(
           shrinkWrapHeight: true,
-          child: _Frame(submission: submission),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: SizedBox(
+              height: AppLayout.sheetHeight + media.padding.bottom,
+              child: _Frame(dueDate: dueDate),
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-// The white sheet, 24 round at the top. It is as high as Figma's frame, plus
-// the system navigation inset, which the bottom bar's own background covers.
+// The white sheet, 24 round at the top: heading, form and bottom bar.
 class _Frame extends StatelessWidget {
-  const _Frame({required this.submission});
+  const _Frame({required this.dueDate});
 
-  final AssignmentsQuizzesSubmission submission;
+  final DateTime dueDate;
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
-
-    return SizedBox(
-      height: AssignmentsQuizzesConstants.sheetHeight + bottomInset,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceBright,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(ThemeConstants.radius24),
-          ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceBright,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadius.xxl),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Heading(submission: submission),
-            const Expanded(child: _Body()),
-            const _BottomAction(),
-          ],
-        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Heading(dueDate: dueDate),
+          const Expanded(child: AssignmentsQuizzesSubmissionForm()),
+          const _BottomAction(),
+        ],
       ),
     );
   }
@@ -96,48 +102,48 @@ class _Frame extends StatelessWidget {
 // Figma's "Heading Bottomsheet": 16 padding, the info and the close button 10
 // apart.
 class _Heading extends StatelessWidget {
-  const _Heading({required this.submission});
+  const _Heading({required this.dueDate});
 
-  final AssignmentsQuizzesSubmission submission;
+  final DateTime dueDate;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: ThemeConstants.spacing10,
+        spacing: AppSpacing.s2Half,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: ThemeConstants.spacing4,
+              spacing: AppSpacing.s1,
               children: [
                 Text(
-                  LabelKeys.assignmentsQuizzesSheetTitle.tr,
+                  AppStrings.assignmentsQuizzesSheetTitle.tr,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: theme.colorScheme.onSurface,
                   ),
                 ),
-                _Status(dueDate: submission.dueDate),
+                _Status(dueDate: dueDate),
               ],
             ),
           ),
-          const SheetCloseButton(),
+          const AppSheetCloseButton(),
         ],
       ),
     );
   }
 }
 
-// "Pending | Due Date - 32st July 2024": the divider stretches to the text's
-// height.
+// "Pending | Due Date - 24th October 2026": the divider stretches to the
+// text's height.
 class _Status extends StatelessWidget {
   const _Status({required this.dueDate});
 
-  final String dueDate;
+  final DateTime dueDate;
 
   @override
   Widget build(BuildContext context) {
@@ -147,18 +153,18 @@ class _Status extends StatelessWidget {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing10,
+        spacing: AppSpacing.s2Half,
         children: [
           Text(
-            LabelKeys.assignmentsQuizzesSheetStatusPending.tr,
-            style: labelStyle?.copyWith(
-              color: context.appColorExtension.warning,
-            ),
+            AppStrings.assignmentsQuizzesSheetStatusPending.tr,
+            style: labelStyle?.copyWith(color: context.appColors.warning),
           ),
-          const InfoDivider(),
+          const AppInfoDivider(),
           Expanded(
             child: Text(
-              LabelKeys.assignmentsQuizzesDueDate.trParams({'date': dueDate}),
+              AppStrings.assignmentsQuizzesDueDate.trParams({
+                'date': AssignmentsQuizzesFormatter.longDate(dueDate),
+              }),
               style: labelStyle?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -170,126 +176,8 @@ class _Status extends StatelessWidget {
   }
 }
 
-// Figma's "Assignments": 16 padding, the title field and the upload box 12
-// apart. It scrolls when a keyboard leaves it too little room.
-class _Body extends StatelessWidget {
-  const _Body();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      padding: EdgeInsetsDirectional.all(ThemeConstants.spacing16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
-        children: [_TitleField(), _UploadBox()],
-      ),
-    );
-  }
-}
-
-// Figma's single-line "Input Field": a bordered low-surface box, 48 high.
-class _TitleField extends StatelessWidget {
-  const _TitleField();
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final labelStyle = Theme.of(context).textTheme.labelLarge;
-
-    return SizedBox(
-      height: AssignmentsQuizzesConstants.titleFieldHeight,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-          border: Border.all(color: context.appColorExtension.outlineDim),
-        ),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing14,
-            vertical: ThemeConstants.spacing12,
-          ),
-          // The field wraps its one line, centered in the box (a
-          // textAlignVertical would move the typed text but not the hint).
-          child: Center(
-            child: TextField(
-              textCapitalization: TextCapitalization.sentences,
-              style: labelStyle?.copyWith(color: colorScheme.onSurface),
-              decoration: InputDecoration(
-                isCollapsed: true,
-                border: InputBorder.none,
-                hintText: LabelKeys.assignmentsQuizzesSheetTitleHint.tr,
-                hintStyle: labelStyle?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// Figma's dashed "Item": the upload arrow over "Upload Assignment", centered
-// in a 100 high box.
-class _UploadBox extends StatelessWidget {
-  const _UploadBox();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return SizedBox(
-      height: AssignmentsQuizzesConstants.uploadBoxHeight,
-      child: SpringPress(
-        pressedScale: ThemeConstants.pressScaleWide,
-        child: DashedBorder(
-          color: context.appColorExtension.outlineDim,
-          fill: theme.colorScheme.surfaceContainerLow,
-          radius: ThemeConstants.radius12,
-          dash: AssignmentsQuizzesConstants.uploadBoxDash,
-          // The ripple needs a Material of its own above the painted fill.
-          child: Material(
-            type: MaterialType.transparency,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(ThemeConstants.radius12),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: pressOnly,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.all(
-                  ThemeConstants.spacing12,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: ThemeConstants.spacing12,
-                  children: [
-                    const HomeSvgIcon(
-                      AssetsConstants.assignmentsQuizzesUpload,
-                      size: ThemeConstants.iconSize24,
-                    ),
-                    Text(
-                      LabelKeys.assignmentsQuizzesSheetUploadFile.tr,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// Figma's "Bottom Action": the "Submit" pill, grayed out as in Figma.
+// Figma's "Bottom Action": the "Submit" pill, grayed out as in Figma. It is
+// disabled: it takes no taps and reads as a disabled button.
 class _BottomAction extends StatelessWidget {
   const _BottomAction();
 
@@ -297,12 +185,15 @@ class _BottomAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return SheetBottomAction(
-      child: CourseDetailsPill(
-        label: LabelKeys.assignmentsQuizzesSheetSubmit.tr,
-        color: colorScheme.surfaceDim,
-        labelColor: colorScheme.onSurfaceVariant,
-        onTap: Get.back,
+    return AppSheetBottomAction(
+      child: Semantics(
+        button: true,
+        enabled: false,
+        child: AppPillButton(
+          label: AppStrings.assignmentsQuizzesSheetSubmit.tr,
+          color: colorScheme.surfaceDim,
+          labelColor: colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }

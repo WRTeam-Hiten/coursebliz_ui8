@@ -3,24 +3,24 @@
 // The two small white cards under the profile card: the learning streak (on a
 // warning-tinted icon box) and the rewards earned (on a brand-tinted one). Both
 // open My Streak.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/profile/constants/profile_constants.dart';
+import 'package:foxora/features/profile/models/profile_user.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/profile_constants.dart';
-import '../models/profile_user.dart';
-
-void _openMyStreak() => Get.toNamed(AppRoutes.myStreak);
+void _openMyStreak() => Get.toNamed<void>(AppRoutes.myStreak);
 
 class ProfileQuickActions extends StatelessWidget {
-  const ProfileQuickActions({super.key, required this.user});
+  const ProfileQuickActions({required this.user, super.key});
 
   final ProfileUser user;
 
@@ -28,29 +28,29 @@ class ProfileQuickActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: ThemeConstants.spacing16,
+        horizontal: AppSpacing.s4,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: ThemeConstants.spacing16,
+        spacing: AppSpacing.s4,
         children: [
           Expanded(
             child: _StatCard(
-              iconAsset: AssetsConstants.profileStreak,
-              iconBackground: context.appColorExtension.warningContainer,
-              value: LabelKeys.profileStreakDays.trParams({
+              iconAsset: AppAssets.profileStreak,
+              iconBackground: context.appColors.warningContainer,
+              value: AppStrings.profileStreakDays.trParams({
                 'count': '${user.streakDays}',
               }),
-              label: LabelKeys.profileStreak.tr,
+              label: AppStrings.profileStreak.tr,
               onTap: _openMyStreak,
             ),
           ),
           Expanded(
             child: _StatCard(
-              iconAsset: AssetsConstants.profileGift,
+              iconAsset: AppAssets.profileGift,
               iconBackground: Theme.of(context).colorScheme.primaryContainer,
               value: '${user.rewards}',
-              label: LabelKeys.profileRewards.tr,
+              label: AppStrings.profileRewards.tr,
               onTap: _openMyStreak,
             ),
           ),
@@ -80,49 +80,49 @@ class _StatCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return HomeCard(
-      radius: ThemeConstants.radius12,
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+    return AppCard(
+      radius: AppRadius.md,
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s2),
       onTap: onTap,
       child: Row(
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           SizedBox.square(
             dimension: ProfileConstants.statIconBoxSize,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: iconBackground,
-                borderRadius: BorderRadius.circular(ThemeConstants.radius8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
               child: Center(
-                child: HomeSvgIcon(iconAsset, size: ThemeConstants.iconSize24),
+                child: AppIcon(iconAsset, size: AppIconSize.s24),
               ),
             ),
           ),
-          // Figma keeps each figure and caption on one line; a larger text
-          // size shrinks them to the card instead of overflowing.
+          // Figma keeps each figure and caption on one line; one with no room
+          // left ends in an ellipsis.
           Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing2,
-                children: [
-                  Text(
-                    value,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colorScheme.onSurface,
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.sHalf,
+              children: [
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colorScheme.onSurface,
                   ),
-                  Text(
-                    label,
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                ),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],

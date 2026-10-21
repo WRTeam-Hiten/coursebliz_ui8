@@ -11,21 +11,20 @@
 // Explore, My Learning or Profile would leave the app; it goes to Home instead,
 // and leaves the app from Home. While the navigation is hidden the body
 // handles back itself (Explore leaves its search).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import 'home_bottom_nav_bar.dart';
-import 'home_nav_rail.dart';
-
-export 'home_nav_item.dart' show HomeNavTab;
+import 'package:foxora/core/routes/home_nav_tab.dart';
+import 'package:foxora/features/home/widgets/home_bottom_nav_bar.dart';
+import 'package:foxora/features/home/widgets/home_nav_rail.dart';
+import 'package:foxora/utils/screen_size.dart';
 
 class HomeTabScaffold extends StatelessWidget {
   const HomeTabScaffold({
-    super.key,
     required this.selected,
     required this.onSelected,
     required this.body,
+    super.key,
     this.showNavigation = true,
   });
 

@@ -2,15 +2,15 @@
 // HomeFooter
 // White panel closing the page: the muted "Learn, Grow ..." tagline over the
 // logo and app version.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/core/config/app_config.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/widgets/home_footer_logo.dart';
 import 'package:get/get.dart';
-
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../constants/home_constants.dart';
-import 'home_content_width.dart';
-import 'home_footer_logo.dart';
 
 class HomeFooter extends StatelessWidget {
   const HomeFooter({super.key});
@@ -22,32 +22,32 @@ class HomeFooter extends StatelessWidget {
 
     return ColoredBox(
       color: colorScheme.surfaceContainerLowest,
-      child: HomeContentWidth(
+      child: AppContentWidth(
         child: Padding(
           // Figma pads the bottom by 72 so the content clears the nav bar drawn
           // over the footer; here the bar sits below the list, so it matches
           // the top padding instead.
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing16,
-            vertical: ThemeConstants.spacing24,
+            horizontal: AppSpacing.s4,
+            vertical: AppSpacing.s6,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing16,
+            spacing: AppSpacing.s4,
             children: [
               Text(
-                LabelKeys.homeFooterTagline.tr,
+                AppStrings.homeFooterTagline.tr,
                 style: textTheme.headlineMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
               Row(
-                spacing: ThemeConstants.spacing8,
+                spacing: AppSpacing.s2,
                 children: [
                   const HomeFooterLogo(),
                   Text(
-                    LabelKeys.homeFooterVersion.trParams({
-                      'version': HomeConstants.appVersion,
+                    AppStrings.homeFooterVersion.trParams({
+                      'version': AppConfig.displayedAppVersion,
                     }),
                     style: textTheme.titleMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,

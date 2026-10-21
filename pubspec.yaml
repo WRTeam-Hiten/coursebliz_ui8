@@ -1,5 +1,5 @@
-name: coursebliz_ui8
-description: "A new Flutter project."
+name: foxora
+description: "Foxora, a Flutter UI kit for an online-course learning app."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -28,42 +28,34 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  flutter:
-    sdk: flutter
-  # The generated web plugin registrant imports this; no web plugin pulls it in
-  # any more (firebase_core_web 3.x dropped it), so `flutter build web` fails
-  # without a direct dependency.
-  flutter_web_plugins:
-    sdk: flutter
-  # Right-to-left text direction and Material strings for Urdu.
-  flutter_localizations:
-    sdk: flutter
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  flutter_bloc: ^9.1.1
-  get: ^4.7.3
-  flutter_svg: ^2.2.1
-  firebase_core: ^4.15.0
-  # Remembers the language picked in System Language.
-  shared_preferences: ^2.5.3
+  # Shows the app inside a phone/tablet frame on the web demo only (a WRTeam
+  # fork of device_preview with Flutter 3.x fixes).
   device_preview:
     git:
       url: https://github.com/wrteam-aayush/flutter_device_preview.git
       ref: release/v3
       path: device_preview
+  flutter:
+    sdk: flutter
+  # Right-to-left text direction and Material strings for Urdu.
+  flutter_localizations:
+    sdk: flutter
+  flutter_svg: ^2.2.1
+  # The generated web plugin registrant imports this, so `flutter build web`
+  # needs it as a direct dependency.
+  flutter_web_plugins:
+    sdk: flutter
+  # Routing, translations and theme mode (GetMaterialApp).
+  get: ^4.7.3
+  # Remembers the language and theme picked in the app.
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^6.0.0
+  # The lint rules (see analysis_options.yaml).
+  very_good_analysis: ^10.3.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

@@ -1,85 +1,47 @@
 // ────────────────────────────────────────────────────────────────
 // CategoryCoursesTopSection
-// White header pinned above the list: status-bar space > app bar (back
-// button + category title) > search field with the round filter button, which
-// opens the Explore filter sheet.
+// White header pinned above the list: the pushed-screen top bar (back button
+// and category title, Figma's 72 high) over the search field with the round
+// filter button. The screen drives both: the field's text
+// (`searchController`) and what the filter button does (`onFilter`).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../explore_filter/widgets/explore_filter_sheet.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../constants/category_courses_constants.dart';
-import 'category_courses_back_arrow.dart';
-import 'category_courses_icon_button.dart';
-import 'category_courses_search_bar.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_search_bar.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
 
 class CategoryCoursesTopSection extends StatelessWidget {
-  const CategoryCoursesTopSection({super.key, required this.title});
+  const CategoryCoursesTopSection({
+    required this.title,
+    required this.searchController,
+    required this.onFilter,
+    super.key,
+  });
 
+  /// The listing's title (a category name or a section heading).
   final String title;
+  final TextEditingController searchController;
+  final VoidCallback onFilter;
+
+  // Figma's app bar above a listing's search field.
+  static const double _appBarHeight = 72;
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = ScreenSize.topInset(
-      context,
-      CategoryCoursesConstants.statusBarMinHeight,
-    );
-
     return ColoredBox(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
-      child: Padding(
-        padding: EdgeInsetsDirectional.only(top: topPadding),
-        child: HomeContentWidth(
-          child: Column(
-            children: [
-              _AppBar(title: title),
-              const CategoryCoursesSearchBar(
-                onFilterPressed: ExploreFilterSheet.show,
-              ),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTopBar(title: title, height: _appBarHeight),
+          AppContentWidth(
+            child: AppSearchBar(
+              controller: searchController,
+              onFilterPressed: onFilter,
+            ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AppBar extends StatelessWidget {
-  const _AppBar({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: CategoryCoursesConstants.appBarHeight,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing16,
-        ),
-        child: Row(
-          spacing: ThemeConstants.spacing16,
-          children: [
-            CategoryCoursesIconButton(
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-              onPressed: Get.back,
-              child: const CategoryCoursesBackArrow(),
-            ),
-            Expanded(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }

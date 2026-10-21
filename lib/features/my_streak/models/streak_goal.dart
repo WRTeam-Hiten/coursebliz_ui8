@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
+
 // One streak goal ("75 Day's") and how far the user is towards it. The goal
 // list draws its dot, bar and connector from `progress` alone: a reached goal
 // gets the flame and a full bar, one under way the active dot and a part-filled
 // bar, one not started the idle dot and an empty bar.
+@immutable
 class StreakGoal {
   const StreakGoal({
     required this.days,
@@ -21,4 +24,21 @@ class StreakGoal {
 
   bool get isReached => progress >= 1;
   bool get isStarted => progress > 0;
+
+  StreakGoal copyWith({int? days, double? progress, bool? isHighlighted}) =>
+      StreakGoal(
+        days: days ?? this.days,
+        progress: progress ?? this.progress,
+        isHighlighted: isHighlighted ?? this.isHighlighted,
+      );
+
+  @override
+  bool operator ==(Object other) =>
+      other is StreakGoal &&
+      other.days == days &&
+      other.progress == progress &&
+      other.isHighlighted == isHighlighted;
+
+  @override
+  int get hashCode => Object.hash(days, progress, isHighlighted);
 }

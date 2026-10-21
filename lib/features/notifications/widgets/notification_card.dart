@@ -1,31 +1,32 @@
 // ────────────────────────────────────────────────────────────────
 // NotificationCard
 // Figma's "Notification Card": a white 12-radius card holding the icon tile
-// and, beside it, the title with its time and the message under them. There is
-// nothing for a notification to open yet, so a tap only ripples.
+// and, beside it, the title with how long ago it arrived and the message under
+// them. A notification has no page of its own in this template, so a tap shows
+// the demo notice.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_card.dart';
-import '../models/notification_item.dart';
-import 'notification_icon.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/notifications/models/notification_item.dart';
+import 'package:foxora/features/notifications/models/notification_time_formatter.dart';
+import 'package:foxora/features/notifications/widgets/notification_icon.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 
 class NotificationCard extends StatelessWidget {
-  const NotificationCard({super.key, required this.item});
+  const NotificationCard({required this.item, super.key});
 
   final NotificationItem item;
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
-      radius: ThemeConstants.radius12,
-      onTap: pressOnly,
+    return AppCard(
+      radius: AppRadius.md,
+      onTap: showDemoNotice,
       child: Row(
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
-          NotificationIcon(item: item),
+          NotificationIcon(kind: item.kind),
           Expanded(child: _Info(item: item)),
         ],
       ),
@@ -44,16 +45,19 @@ class _Info extends StatelessWidget {
     final muted = theme.textTheme.labelMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    // Figma centers the time on the title's line in the discussion card and
+    // tops it in the others.
+    final isTimeCentered = item.kind == NotificationKind.discussion;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing6,
+      spacing: AppSpacing.s1Half,
       children: [
         Row(
-          crossAxisAlignment: item.centerTime
+          crossAxisAlignment: isTimeCentered
               ? CrossAxisAlignment.center
               : CrossAxisAlignment.start,
-          spacing: ThemeConstants.spacing10,
+          spacing: AppSpacing.s2Half,
           children: [
             Expanded(
               child: Text(
@@ -63,7 +67,11 @@ class _Info extends StatelessWidget {
                 ),
               ),
             ),
-            Text(item.time, softWrap: false, style: muted),
+            Text(
+              NotificationTimeFormatter.relative(item.receivedAt),
+              softWrap: false,
+              style: muted,
+            ),
           ],
         ),
         Text(item.message, style: muted),
