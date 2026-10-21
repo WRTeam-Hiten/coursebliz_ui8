@@ -2,28 +2,28 @@
 // ProfileMenuList
 // The menu cards stacked 12 apart on a 16 gutter, closed by the app name and
 // version.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/core/config/app_config.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/profile/models/profile_menu_section.dart';
+import 'package:foxora/features/profile/widgets/profile_menu_card.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/constants/home_constants.dart';
-import '../models/profile_menu_section.dart';
-import 'profile_menu_card.dart';
-
 class ProfileMenuList extends StatelessWidget {
-  const ProfileMenuList({super.key, required this.sections});
+  const ProfileMenuList({required this.sections, super.key});
 
   final List<ProfileMenuSection> sections;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           for (final section in sections) ProfileMenuCard(section: section),
           const _VersionFooter(),
@@ -44,14 +44,14 @@ class _VersionFooter extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        vertical: ThemeConstants.spacing16,
+        vertical: AppSpacing.s4,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        spacing: ThemeConstants.spacing8,
+        spacing: AppSpacing.s2,
         children: [
-          Text(LabelKeys.profileAppName.tr, style: style),
-          Text(HomeConstants.appVersion, style: style),
+          Text(AppStrings.profileAppName.tr, style: style),
+          Text(AppConfig.displayedAppVersion, style: style),
         ],
       ),
     );

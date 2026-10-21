@@ -2,12 +2,13 @@
 // InstructorDetailsStatusBar
 // Figma's white "Status Bar" strip above the cover. It is only the space for
 // the system status bar (Figma's own 9:41 clock and battery are the
-// device's), and it stays put while the page scrolls under it.
+// device's), and it stays put while the page scrolls under it. It is the
+// lowest surface, as the white cards and top bars are.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../category_courses/constants/category_courses_constants.dart';
+import 'package:foxora/core/theme/app_layout.dart';
+import 'package:foxora/utils/screen_size.dart';
 
 class InstructorDetailsStatusBar extends StatelessWidget {
   const InstructorDetailsStatusBar({super.key});
@@ -20,7 +21,7 @@ class InstructorDetailsStatusBar extends StatelessWidget {
         width: double.infinity,
         height: ScreenSize.topInset(
           context,
-          CategoryCoursesConstants.statusBarMinHeight,
+          AppLayout.statusBarMinHeight,
         ),
       ),
     );

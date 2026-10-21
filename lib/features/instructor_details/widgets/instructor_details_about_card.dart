@@ -4,14 +4,13 @@
 // instructor's introduction.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../course_details/widgets/course_details_card.dart';
-
 class InstructorDetailsAboutCard extends StatelessWidget {
-  const InstructorDetailsAboutCard({super.key, required this.about});
+  const InstructorDetailsAboutCard({required this.about, super.key});
 
   final String about;
 
@@ -19,14 +18,14 @@ class InstructorDetailsAboutCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return CourseDetailsCard(
-      radius: ThemeConstants.radius20,
+    return AppDetailsCard(
+      radius: AppRadius.xl,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
           Text(
-            LabelKeys.instructorDetailsAboutHeading.tr,
+            AppStrings.instructorDetailsAboutHeading.tr,
             style: theme.textTheme.titleMedium?.copyWith(
               color: theme.colorScheme.onSurface,
             ),

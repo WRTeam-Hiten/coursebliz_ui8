@@ -4,39 +4,38 @@
 // "Success" on the success one.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/purchase_history/models/purchase_item.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../models/purchase_item.dart';
-
 class PurchaseHistoryStatusChip extends StatelessWidget {
-  const PurchaseHistoryStatusChip({super.key, required this.status});
+  const PurchaseHistoryStatusChip({required this.status, super.key});
 
   final PurchaseStatus status;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.appColorExtension;
+    final colors = context.appColors;
     final isPending = status == PurchaseStatus.pending;
     final foreground = isPending ? colors.warning : colors.success;
     final background = isPending
         ? colors.warningContainer
         : colors.successContainer;
     final label = isPending
-        ? LabelKeys.purchaseHistoryStatusPending
-        : LabelKeys.purchaseHistoryStatusSuccess;
+        ? AppStrings.purchaseHistoryStatusPending
+        : AppStrings.purchaseHistoryStatusSuccess;
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius6),
+        borderRadius: BorderRadius.circular(AppRadius.xs),
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing12,
-          vertical: ThemeConstants.spacing6,
+          horizontal: AppSpacing.s3,
+          vertical: AppSpacing.s1Half,
         ),
         child: Text(
           label.tr,

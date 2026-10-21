@@ -1,24 +1,23 @@
 // ────────────────────────────────────────────────────────────────
 // My Learning constants
-// Geometry that only the My Learning screen uses (the shared spacing scale is
-// in core/constants/theme_constants.dart).
+// Geometry that only the My Learning tab uses. The shared tokens live in
+// core/theme (AppSpacing, AppRadius, AppLayout).
 // ────────────────────────────────────────────────────────────────
 
-class MyLearningConstants {
-  MyLearningConstants._();
-
-  // ── Top section ──
-  // Figma reserves 58 for the status bar (it grows on taller insets); the app
-  // bar (the title alone, as My Learning is a bottom-bar tab with nothing to
-  // go back to) is 64.
-  static const double statusBarMinHeight = 58;
-  static const double appBarHeight = 64;
+abstract final class MyLearningConstants {
+  // ── Course list ──
+  // The cards sit two to a row once the content column is this wide.
+  static const double twoColumnMinWidth = 600;
+  static const int twoColumns = 2;
 
   // ── Course card ──
   // Figma stretches the divider between a chapter's lectures and assessments
   // to its 15 high line of text (Home's is 16), which makes the chapter row
   // 39 and the card 155.
   static const double chapterStatDividerHeight = 15;
+
+  // The side padding of a finished course's action button.
+  static const double actionHorizontalPadding = 16;
 
   // ── Certificate dialog ──
   // Figma's card is 358 wide on a 390 screen (16 either side) and stops there

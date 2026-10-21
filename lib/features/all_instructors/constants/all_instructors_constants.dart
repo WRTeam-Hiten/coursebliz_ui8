@@ -1,7 +1,7 @@
 // ────────────────────────────────────────────────────────────────
 // All instructors constants
 // Geometry that only the instructor listing uses (the shared spacing scale is
-// in core/constants/theme_constants.dart).
+// in core/theme/app_spacing.dart).
 // ────────────────────────────────────────────────────────────────
 
 class AllInstructorsConstants {

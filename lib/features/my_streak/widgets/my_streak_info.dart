@@ -11,22 +11,21 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/widgets/streak_celebration_motion.dart';
 import 'package:get/get.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_streak_constants.dart';
-import 'streak_celebration_motion.dart';
 
 class MyStreakInfo extends StatelessWidget {
   const MyStreakInfo({
-    super.key,
     required this.days,
     required this.flameSize,
     required this.titleColor,
     required this.messageColor,
+    super.key,
     this.flameColor,
     this.motion,
   });
@@ -57,18 +56,18 @@ class MyStreakInfo extends StatelessWidget {
     );
     final motion = this.motion;
 
-    Widget flame = HomeSvgIcon(
-      AssetsConstants.profileStreak,
+    Widget flame = AppIcon(
+      AppAssets.profileStreak,
       size: flameSize,
       color: flameColor,
     );
     Widget title = Text(
-      LabelKeys.myStreakDaysTitle.trParams({'count': '$days'}),
+      AppStrings.myStreakDaysTitle.trParams({'count': '$days'}),
       textAlign: TextAlign.center,
       style: titleStyle,
     );
     Widget message = Text(
-      LabelKeys.myStreakMessage.tr,
+      AppStrings.myStreakMessage.tr,
       textAlign: TextAlign.center,
       style: textTheme.bodyMedium?.copyWith(color: messageColor),
     );
@@ -98,12 +97,12 @@ class MyStreakInfo extends StatelessWidget {
     }
 
     return Column(
-      spacing: ThemeConstants.spacing8,
+      spacing: AppSpacing.s2,
       children: [
         flame,
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing6,
+          spacing: AppSpacing.s1Half,
           children: [title, message],
         ),
       ],
@@ -130,7 +129,7 @@ class _RollingTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final parts = LabelKeys.myStreakDaysTitle.tr.split(_placeholder);
+    final parts = AppStrings.myStreakDaysTitle.tr.split(_placeholder);
     final before = parts.first;
     final after = parts.skip(1).join(_placeholder);
     final roll = motion.count.clamp(0.0, 1.0);
@@ -159,6 +158,8 @@ class _RollingTitle extends StatelessWidget {
       ),
     );
 
+    // The rolling count is built from separate pieces that cannot wrap, so the
+    // headline number art scales down on a narrow screen instead.
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(

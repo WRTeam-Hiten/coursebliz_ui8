@@ -1,85 +1,109 @@
 // ────────────────────────────────────────────────────────────────
 // AllInstructorsScreen
 // What Home's "View All" under "Our Top Instructors" opens: a pinned white
-// top bar above a scrolling list of instructor cards, on the Primary/Fixed
-// page background.
+// top bar (back button, title, bare filter icon) above a scrolling list of
+// instructor cards, 14 apart, on the Primary/Fixed page background.
+// Instructors have no filter in the demo, so the filter icon shows the demo
+// notice.
+// Local state: the loaded instructors, the error flag and the id of the
+// newest load.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_empty_state.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_press_area.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_tap_target.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/instructor_summary.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/all_instructors/repositories/data_repository.dart';
+import 'package:foxora/features/all_instructors/widgets/all_instructors_card.dart';
+import 'package:foxora/utils/tap_feedback.dart';
+import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../models/all_instructor.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/all_instructors_card.dart';
-import '../widgets/all_instructors_top_section.dart';
-
-class AllInstructorsScreen extends StatelessWidget {
+class AllInstructorsScreen extends StatefulWidget {
   const AllInstructorsScreen({super.key});
 
+  @override
+  State<AllInstructorsScreen> createState() => _AllInstructorsScreenState();
+}
+
+class _AllInstructorsScreenState extends State<AllInstructorsScreen> {
   static const AllInstructorsRepository _repository =
       AllInstructorsRepository();
 
+  List<InstructorSummary>? _instructors;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final instructors = await _repository.fetchInstructors();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _instructors = instructors);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const AllInstructorsTopSection(),
-              Expanded(child: _List(instructors: _repository.getInstructors())),
-            ],
-          ),
+    return AppScaffold(
+      topBar: AppTopBar(
+        title: AppStrings.allInstructorsTitle.tr,
+        trailing: const _FilterButton(),
+      ),
+      body: AppLoadState<List<InstructorSummary>>(
+        data: _instructors,
+        hasError: _hasError,
+        onRetry: _load,
+        isEmpty: (instructors) => instructors.isEmpty,
+        empty: AppEmptyState(
+          title: AppStrings.allInstructorsEmptyTitle.tr,
+          message: AppStrings.allInstructorsEmptyMessage.tr,
+        ),
+        builder: (context, instructors) => AppScrollBody.builder(
+          itemCount: instructors.length,
+          itemBuilder: (context, index) =>
+              AllInstructorsCard(instructor: instructors[index]),
         ),
       ),
     );
   }
 }
 
-// Figma's "List": 16 padding all round, cards 14 apart.
-class _List extends StatelessWidget {
-  const _List({required this.instructors});
-
-  final List<AllInstructor> instructors;
+// The design's bare filter icon; it answers taps across 44 and says it is a
+// demo.
+class _FilterButton extends StatelessWidget {
+  const _FilterButton();
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the list scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    return SingleChildScrollView(
-      child: FadeSlideIn(
-        child: HomeContentWidth(
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: ThemeConstants.spacing16,
-              top: ThemeConstants.spacing16,
-              end: ThemeConstants.spacing16,
-              bottom: ThemeConstants.spacing16 + bottomInset,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing14,
-              children: [
-                for (final instructor in instructors)
-                  AllInstructorsCard(instructor: instructor),
-              ],
-            ),
+    return AppTapTarget(
+      child: Tooltip(
+        message: AppStrings.categoryCoursesFilter.tr,
+        child: const AppPressArea(
+          onTap: showDemoNotice,
+          radius: AppRadius.pill,
+          child: AppIcon(
+            AppAssets.categoryCoursesFilter,
+            size: AppIconSize.s24,
           ),
         ),
       ),

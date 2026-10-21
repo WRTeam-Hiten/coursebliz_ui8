@@ -2,35 +2,37 @@
 // ProfileInfoCard
 // White card at the top of the page: the round photo beside the name, email
 // and share button, with the courses done and certificates earned under them.
+// Sharing is a demo action (a tap shows the demo notice).
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_image.dart';
+import 'package:foxora/commons/widgets/app_round_button.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/profile/constants/profile_constants.dart';
+import 'package:foxora/features/profile/models/profile_user.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../commons/widgets/round_button.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/profile_constants.dart';
-import '../models/profile_user.dart';
-
 class ProfileInfoCard extends StatelessWidget {
-  const ProfileInfoCard({super.key, required this.user});
+  const ProfileInfoCard({required this.user, super.key});
 
   final ProfileUser user;
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+    return AppCard(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Row(
-        spacing: ThemeConstants.spacing16,
+        spacing: AppSpacing.s4,
         children: [
           ClipOval(
-            child: Image.asset(
+            child: AppImage(
               user.photoAsset,
               width: ProfileConstants.photoSize,
               height: ProfileConstants.photoSize,
@@ -40,7 +42,7 @@ class ProfileInfoCard extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing8,
+              spacing: AppSpacing.s2,
               children: [
                 _Details(name: user.name, email: user.email),
                 _Stats(user: user),
@@ -66,12 +68,12 @@ class _Details extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing10,
+      spacing: AppSpacing.s2Half,
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing2,
+            spacing: AppSpacing.sHalf,
             children: [
               // Figma has room for one line; a larger text size or a longer
               // name wraps onto a second one rather than being cut off.
@@ -107,14 +109,15 @@ class _ShareButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RoundButton(
+    return AppRoundButton(
       color: Theme.of(context).colorScheme.surfaceContainerLow,
-      borderColor: context.appColorExtension.outlineDim,
-      padding: ThemeConstants.spacing8,
-      onTap: pressOnly,
-      child: const HomeSvgIcon(
-        AssetsConstants.myCourseShare,
-        size: ThemeConstants.iconSize18,
+      borderColor: context.appColors.outlineDim,
+      padding: AppSpacing.s2,
+      onTap: showDemoNotice,
+      semanticLabel: AppStrings.commonShare.tr,
+      child: const AppIcon(
+        AppAssets.myCourseShare,
+        size: AppIconSize.s18,
       ),
     );
   }
@@ -128,18 +131,18 @@ class _Stats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: ThemeConstants.spacing16,
+      spacing: AppSpacing.s4,
       children: [
         Expanded(
           child: _Stat(
             value: '${user.completedCourses}/${user.totalCourses}',
-            label: LabelKeys.profileCourses.tr,
+            label: AppStrings.profileCourses.tr,
           ),
         ),
         Expanded(
           child: _Stat(
             value: '${user.certificates}',
-            label: LabelKeys.profileCertificates.tr,
+            label: AppStrings.profileCertificates.tr,
           ),
         ),
       ],
@@ -147,8 +150,8 @@ class _Stats extends StatelessWidget {
   }
 }
 
-// A bold figure with its muted caption. Figma keeps it on one line; a larger
-// text size shrinks it to its half of the row instead of overflowing.
+// A bold figure with its muted caption on one line; a caption with no room
+// left ends in an ellipsis.
 class _Stat extends StatelessWidget {
   const _Stat({required this.value, required this.label});
 
@@ -160,26 +163,24 @@ class _Stat extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: Row(
-        spacing: ThemeConstants.spacing4,
-        children: [
-          Text(
-            value,
-            style: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurface,
-            ),
-          ),
-          Text(
+    return Row(
+      spacing: AppSpacing.s1,
+      children: [
+        Text(
+          value,
+          style: textTheme.titleMedium?.copyWith(color: colorScheme.onSurface),
+        ),
+        Flexible(
+          child: Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: textTheme.labelMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

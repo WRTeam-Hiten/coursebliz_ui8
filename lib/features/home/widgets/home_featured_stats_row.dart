@@ -2,30 +2,27 @@
 // HomeFeaturedStatsRow
 // Rating | duration | students, separated by hairline dividers.
 //
-// Figma lays the row out with fixed 12/11/12 gaps between its three groups
-// and it barely fits within the card's own 328-wide Figma canvas. Once the
-// card is narrowed to keep the next card peeking in on a phone narrower
-// than Figma's 390 canvas, those fixed gaps leave no room for the trailing
-// student count, which rendered as blank space. So this measures the
-// icons/divider/text that can't shrink, then spends whatever's left on the
-// three gaps (scaled down together, floored at a legible minimum) so the
-// student count always has room to render.
+// Figma lays the row out with fixed 12/11/12 gaps between its three groups,
+// which barely fit its 328-wide card; the card narrows on phones narrower
+// than Figma's 390 canvas. So the icons, divider and labels are measured and
+// whatever width is left is spent on the three gaps, scaled down together
+// (floored at a legible minimum), so the student count always has room.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../constants/home_constants.dart';
-import 'home_icon_label.dart';
+import 'package:foxora/commons/widgets/app_icon_label.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
 
 class HomeFeaturedStatsRow extends StatelessWidget {
   const HomeFeaturedStatsRow({
-    super.key,
     required this.rating,
     required this.duration,
     required this.students,
     required this.statStyle,
     required this.ratingColor,
+    super.key,
   });
 
   final String rating;
@@ -36,9 +33,7 @@ class HomeFeaturedStatsRow extends StatelessWidget {
 
   // 3 icons + the divider + the three tight icon-to-text gaps.
   static const double _fixedWidth =
-      3 * ThemeConstants.iconSize16 +
-      ThemeConstants.dividerThickness +
-      3 * ThemeConstants.spacing4;
+      3 * AppIconSize.s16 + AppStroke.thin + 3 * AppSpacing.s1;
 
   @override
   Widget build(BuildContext context) {
@@ -75,35 +70,35 @@ class HomeFeaturedStatsRow extends StatelessWidget {
           for (final g in HomeConstants.featuredStatGaps) g * scale,
         ];
 
-        // Even with the gaps at their minimum a very narrow card can't fit the
-        // three groups, so the row shrinks as a whole instead of overflowing.
+        // Kept as one line of figures: when even the smallest gaps leave too
+        // little room (a very narrow card), the row scales down as a whole.
         return FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
           child: Row(
             children: [
-              HomeIconLabel(
-                icon: AssetsConstants.homeStar,
+              AppIconLabel(
+                icon: AppAssets.homeStar,
                 label: rating,
                 style: ratingStyle,
               ),
               SizedBox(width: gaps[0]),
               const SizedBox(
-                height: ThemeConstants.iconSize16,
+                height: AppIconSize.s16,
                 child: VerticalDivider(
-                  width: ThemeConstants.dividerThickness,
-                  thickness: ThemeConstants.dividerThickness,
+                  width: AppStroke.thin,
+                  thickness: AppStroke.thin,
                 ),
               ),
               SizedBox(width: gaps[1]),
-              HomeIconLabel(
-                icon: AssetsConstants.homeTimer,
+              AppIconLabel(
+                icon: AppAssets.homeTimer,
                 label: duration,
                 style: statStyle,
               ),
               SizedBox(width: gaps[2]),
-              HomeIconLabel(
-                icon: AssetsConstants.homeUsers,
+              AppIconLabel(
+                icon: AppAssets.homeUsers,
                 label: students,
                 style: statStyle,
               ),

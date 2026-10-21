@@ -9,7 +9,7 @@ import 'dart:ui';
 
 import 'package:flutter/physics.dart';
 
-import '../../../commons/utils/drop_bounce.dart';
+import 'package:foxora/utils/drop_bounce.dart';
 
 // When something starts and when it is done.
 typedef SplashSpan = ({double start, double end});
@@ -35,7 +35,7 @@ class SplashConstants {
   static const double titleGap = 12;
 
   // ── The whole sequence ──
-  static const double duration = 3.0;
+  static const double duration = 3;
   // What the splash looks like once everything has arrived, before it opens
   // into the next screen: shown at once on a phone set to reduce motion.
   static const double restAt = 2.55;
@@ -45,8 +45,6 @@ class SplashConstants {
   // images loading) would otherwise carry the clock past the whole opening and
   // leave only the end; capped, it plays in slow motion instead.
   static const Duration maxStep = Duration(milliseconds: 34);
-  // How long the next screen takes to fade in over the finished splash.
-  static const Duration handoffDuration = Duration(milliseconds: 300);
 
   // ── Glow behind the fox ──
   static const SplashSpan glowRise = (start: 0, end: 0.5);

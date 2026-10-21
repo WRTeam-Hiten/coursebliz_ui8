@@ -13,14 +13,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-
-import '../../../commons/utils/svg_path_data.dart';
-import '../constants/fox_mark_paths.dart';
-import '../constants/splash_constants.dart';
-import 'splash_motion.dart';
+import 'package:foxora/features/splash/constants/fox_mark_paths.dart';
+import 'package:foxora/features/splash/constants/splash_constants.dart';
+import 'package:foxora/features/splash/widgets/splash_motion.dart';
+import 'package:foxora/utils/svg_path_data.dart';
 
 class SplashFoxMark extends StatelessWidget {
-  const SplashFoxMark({super.key, required this.frame, required this.color});
+  const SplashFoxMark({required this.frame, required this.color, super.key});
 
   final ValueListenable<SplashFrame> frame;
   final Color color;
@@ -94,7 +93,7 @@ class _FoxMark {
   ];
   static final List<double> _lengths = [
     for (final contours in _contours)
-      contours.fold(0.0, (total, contour) => total + contour.length),
+      contours.fold(0, (total, contour) => total + contour.length),
   ];
 
   // The first [share] (0 to 1) of piece [index]'s outline, drawn from where it
@@ -129,10 +128,11 @@ class _MarkPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final current = frame.value;
 
-    canvas.save();
-    canvas.translate(_feet.dx, _feet.dy);
-    canvas.scale(current.markScaleX, current.markScaleY);
-    canvas.translate(-_feet.dx, -_feet.dy);
+    canvas
+      ..save()
+      ..translate(_feet.dx, _feet.dy)
+      ..scale(current.markScaleX, current.markScaleY)
+      ..translate(-_feet.dx, -_feet.dy);
 
     _paintOutline(canvas, current);
     _paintFill(canvas, current);
@@ -164,18 +164,19 @@ class _MarkPainter extends CustomPainter {
     if (current.fill < 1) canvas.clipPath(_liquid(current));
     for (var i = 0; i < _FoxMark.pieces.length; i++) {
       if (i == FoxMarkPaths.tailIndex) {
-        canvas.save();
-        canvas.translate(
-          SplashConstants.tailPivot.dx,
-          SplashConstants.tailPivot.dy,
-        );
-        canvas.rotate(current.tailAngle);
-        canvas.translate(
-          -SplashConstants.tailPivot.dx,
-          -SplashConstants.tailPivot.dy,
-        );
-        canvas.drawPath(_FoxMark.pieces[i], fill);
-        canvas.restore();
+        canvas
+          ..save()
+          ..translate(
+            SplashConstants.tailPivot.dx,
+            SplashConstants.tailPivot.dy,
+          )
+          ..rotate(current.tailAngle)
+          ..translate(
+            -SplashConstants.tailPivot.dx,
+            -SplashConstants.tailPivot.dy,
+          )
+          ..drawPath(_FoxMark.pieces[i], fill)
+          ..restore();
       } else {
         canvas.drawPath(_FoxMark.pieces[i], fill);
       }

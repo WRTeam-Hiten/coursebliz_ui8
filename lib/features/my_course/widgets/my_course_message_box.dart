@@ -2,23 +2,23 @@
 // MyCourseMessageBox
 // Figma's "Message Sendbox", pinned to the bottom of the Discussion tab: a
 // "Type Message" pill and a round send button on a white bar under a hairline
-// top border. The pill takes typing and the send button clears it (there is no
-// chat to post to yet).
+// top border (AppStickyBar, without its shadow). The pill takes typing and the
+// send button clears it (the demo chat has nowhere to post to). The send icon
+// mirrors in right-to-left layouts.
 //
 // The bar adds the system navigation inset to its own bottom padding, so its
 // fill reaches the screen's bottom edge.
+// Local state: the message being typed.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_round_button.dart';
+import 'package:foxora/commons/widgets/app_sticky_bar.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_course/constants/my_course_constants.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/widgets/round_button.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_course_constants.dart';
 
 class MyCourseMessageBox extends StatefulWidget {
   const MyCourseMessageBox({super.key});
@@ -43,32 +43,16 @@ class _MyCourseMessageBoxState extends State<MyCourseMessageBox> {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLowest,
-        border: Border(
-          top: BorderSide(color: context.appColorExtension.outlineDim),
-        ),
-      ),
-      child: HomeContentWidth(
-        shrinkWrapHeight: true,
-        child: Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
+    return AppStickyBar(
+      showShadow: false,
+      child: Row(
+        spacing: AppSpacing.s3,
+        children: [
+          Expanded(
+            child: _Input(controller: _controller, onSubmitted: _send),
           ),
-          child: Row(
-            spacing: ThemeConstants.spacing12,
-            children: [
-              Expanded(
-                child: _Input(controller: _controller, onSubmitted: _send),
-              ),
-              _SendButton(onTap: _send),
-            ],
-          ),
-        ),
+          _SendButton(onTap: _send),
+        ],
       ),
     );
   }
@@ -88,7 +72,7 @@ class _Input extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
@@ -96,8 +80,8 @@ class _Input extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing14,
-            vertical: ThemeConstants.spacing12,
+            horizontal: AppSpacing.s3Half,
+            vertical: AppSpacing.s3,
           ),
           // A Row, not an Align, so the pill keeps its own height instead of
           // filling the bar's.
@@ -114,7 +98,7 @@ class _Input extends StatelessWidget {
                   decoration: InputDecoration(
                     isCollapsed: true,
                     border: InputBorder.none,
-                    hintText: LabelKeys.myCourseTypeMessage.tr,
+                    hintText: AppStrings.myCourseTypeMessage.tr,
                     hintMaxLines: 1,
                     hintStyle: theme.textTheme.labelLarge?.copyWith(
                       color: colorScheme.onSurfaceVariant,
@@ -137,13 +121,14 @@ class _SendButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RoundButton(
+    return AppRoundButton(
       color: Theme.of(context).colorScheme.primary,
-      padding: ThemeConstants.spacing12,
+      padding: AppSpacing.s3,
       onTap: onTap,
-      child: const HomeSvgIcon(
-        AssetsConstants.myCourseSend,
-        size: ThemeConstants.iconSize24,
+      semanticLabel: AppStrings.commonSendMessage.tr,
+      child: const AppIcon(
+        AppAssets.myCourseSend,
+        size: AppIconSize.s24,
       ),
     );
   }

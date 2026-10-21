@@ -8,21 +8,21 @@
 //
 // The bar adds the system navigation inset to its own bottom padding — a
 // Scaffold strips that inset from the body once it has a bottom bar.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../constants/home_constants.dart';
-import 'home_content_width.dart';
-import 'home_nav_item.dart';
-
-export 'home_nav_item.dart' show HomeNavTab;
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/core/routes/home_nav_tab.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/models/home_nav_entry.dart';
+import 'package:foxora/features/home/widgets/home_nav_item.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
-    super.key,
     required this.selected,
     required this.onSelected,
+    super.key,
   });
 
   final HomeNavTab selected;
@@ -46,19 +46,18 @@ class HomeBottomNavBar extends StatelessWidget {
           ),
         ],
       ),
-      child: HomeContentWidth(
+      child: AppContentWidth(
         shrinkWrapHeight: true,
         child: Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
-            ThemeConstants.spacing16,
-            ThemeConstants.spacing12,
-            ThemeConstants.spacing16,
-            HomeConstants.navBottomPadding +
-                MediaQuery.paddingOf(context).bottom,
+            AppSpacing.s4,
+            AppSpacing.s3,
+            AppSpacing.s4,
+            AppSpacing.s3Half + MediaQuery.paddingOf(context).bottom,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing16,
+            spacing: AppSpacing.s4,
             children: [
               for (final tab in HomeNavEntry.all)
                 Expanded(

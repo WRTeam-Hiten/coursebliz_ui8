@@ -1,38 +1,37 @@
 // ────────────────────────────────────────────────────────────────
 // HomeRecommendedSection
 // Tinted panel: "Recommended for you" heading > a horizontal strip of tall
-// course cards (see HomeRecommendedStrip) that scrolls edge to edge.
+// course cards (see AppCourseStrip) that scrolls edge to edge.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_course_strip.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/category_listing.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/features/home/widgets/home_section.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/label_keys.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../category_courses/models/category_listing.dart';
-import '../models/home_course.dart';
-import 'home_recommended_strip.dart';
-import 'home_section.dart';
-
 class HomeRecommendedSection extends StatelessWidget {
-  const HomeRecommendedSection({super.key, required this.courses});
+  const HomeRecommendedSection({required this.courses, super.key});
 
-  final List<HomeCourse> courses;
+  final List<Course> courses;
 
   @override
   Widget build(BuildContext context) {
     return HomeSection(
       color: Theme.of(context).colorScheme.primaryFixed,
-      title: LabelKeys.homeRecommendedHeading.tr,
-      onViewAll: () => Get.toNamed(
-        AppRoutes.categoryCourses,
-        arguments: CategoryListing(
-          title: LabelKeys.homeRecommendedHeading.tr,
+      title: AppStrings.homeRecommendedHeading.tr,
+      onViewAll: () => AppNavigator.openCourseListing(
+        CategoryListing(
+          title: AppStrings.homeRecommendedHeading.tr,
           filters: const [],
           courses: courses,
         ),
       ),
       fullBleedChild: true,
-      child: HomeRecommendedStrip(courses: courses),
+      child: AppCourseStrip(courses: courses),
     );
   }
 }

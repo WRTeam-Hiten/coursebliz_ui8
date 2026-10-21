@@ -14,14 +14,14 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import 'splash_motion.dart';
+import 'package:foxora/features/splash/widgets/splash_motion.dart';
 
 class SplashTitle extends StatefulWidget {
   const SplashTitle({
-    super.key,
     required this.text,
     required this.style,
     required this.frame,
+    super.key,
   });
 
   final String text;
@@ -117,7 +117,9 @@ class _TitlePainter extends CustomPainter {
   final List<Rect> letters;
 
   // Only its alpha is used, as the strength of a layer.
-  static const Color _opaque = Color(0xFF000000);
+  static const Color _opaque = Color(
+    0xFF000000,
+  ); // layer mask: only the alpha is read, never drawn as a color
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -136,11 +138,12 @@ class _TitlePainter extends CustomPainter {
       final letter = current.letter(i);
       if (letter.opacity <= 0 || box.isEmpty) continue;
 
-      canvas.save();
-      canvas.translate(box.center.dx, baseline + letter.dy);
-      canvas.scale(letter.scaleX, letter.scaleY);
-      canvas.translate(-box.center.dx, -baseline);
-      canvas.clipRect(box);
+      canvas
+        ..save()
+        ..translate(box.center.dx, baseline + letter.dy)
+        ..scale(letter.scaleX, letter.scaleY)
+        ..translate(-box.center.dx, -baseline)
+        ..clipRect(box);
       // A letter that is still fading in is drawn into a layer, so the fade
       // is of the whole letter.
       final fading = letter.opacity < 1;

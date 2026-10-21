@@ -1,7 +1,7 @@
 // ────────────────────────────────────────────────────────────────
 // Instructor Details constants
 // Geometry that only the Instructor Details screen uses (the shared spacing
-// scale is in core/constants/theme_constants.dart).
+// scale is in core/theme/app_spacing.dart).
 // ────────────────────────────────────────────────────────────────
 
 class InstructorDetailsConstants {

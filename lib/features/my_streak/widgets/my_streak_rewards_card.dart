@@ -1,62 +1,93 @@
 // ────────────────────────────────────────────────────────────────
 // MyStreakRewardsCard
-// Figma's "Goal Rewords", in the two designs it comes in. With a reward the
-// heading carries "View All" above the reward card and the dots counting the
-// rewards; with none it is the illustration and "Re Rewords Found". Which one
-// shows follows `rewards`, so a reward arriving from the backend swaps the
-// design with no other change. "View All" opens the rewards as a course list.
+// Figma's "Goal Rewords", in the two designs it comes in. With rewards the
+// heading carries "View All" above the reward cards, which page sideways one
+// swipe at a time (AppSwipePager) over the bars counting them; a single
+// reward shows its card alone, without bars. With none it is the illustration
+// and "No Rewards Found". Which one shows follows `rewards`, so a reward
+// arriving from the backend swaps the design with no other change. "View All"
+// opens the rewards as a course list.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_page_indicator.dart';
+import 'package:foxora/commons/widgets/app_section_header.dart';
+import 'package:foxora/commons/widgets/app_snackbar.dart';
+import 'package:foxora/commons/widgets/app_swipe_pager.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/models/streak_reward.dart';
+import 'package:foxora/features/my_streak/repositories/data_repository.dart';
+import 'package:foxora/features/my_streak/widgets/my_streak_reward_card.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_section_heading.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/streak_reward.dart';
-import '../repositories/data_repository.dart';
-import 'my_streak_reward_card.dart';
-import 'my_streak_reward_indicators.dart';
-
 class MyStreakRewardsCard extends StatelessWidget {
-  const MyStreakRewardsCard({super.key, required this.rewards});
+  const MyStreakRewardsCard({required this.rewards, super.key});
 
   final List<StreakReward> rewards;
 
   static const MyStreakRepository _repository = MyStreakRepository();
 
+  Future<void> _viewAll() async {
+    try {
+      final listing = await _repository.fetchRewardsListing(
+        title: AppStrings.myStreakRewardsTitle.tr,
+        rewards: rewards,
+      );
+      await AppNavigator.openCourseListing(listing);
+    } on Object {
+      AppSnackbar.show(AppStrings.commonErrorMessage.tr);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final hasRewards = rewards.isNotEmpty;
 
-    return HomeCard(
-      radius: ThemeConstants.radius24,
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+    return AppCard(
+      radius: AppRadius.xxl,
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
-          HomeSectionHeading(
-            title: LabelKeys.myStreakRewardsTitle.tr,
+          AppSectionHeader(
+            title: AppStrings.myStreakRewardsTitle.tr,
             showViewAll: hasRewards,
-            onViewAll: () => Get.toNamed(
-              AppRoutes.categoryCourses,
-              arguments: _repository.getRewardsListing(
-                title: LabelKeys.myStreakRewardsTitle.tr,
-                rewards: rewards,
-              ),
-            ),
+            onViewAll: () => unawaited(_viewAll()),
           ),
-          if (hasRewards) ...[
-            MyStreakRewardCard(reward: rewards.first),
-            MyStreakRewardIndicators(count: rewards.length),
-          ] else
+          if (rewards.length == 1)
+            MyStreakRewardCard(reward: rewards.single)
+          else if (hasRewards)
+            _RewardPager(rewards: rewards)
+          else
             const _NoRewards(),
         ],
+      ),
+    );
+  }
+}
+
+// The reward cards side by side, one swipe apart, with the bars 14 under them.
+class _RewardPager extends StatelessWidget {
+  const _RewardPager({required this.rewards});
+
+  final List<StreakReward> rewards;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppSwipePager(
+      pages: [for (final reward in rewards) MyStreakRewardCard(reward: reward)],
+      indicatorBuilder: (context, position) => Padding(
+        padding: const EdgeInsetsDirectional.only(top: AppSpacing.s3Half),
+        child: AppPageIndicator.bars(count: rewards.length, position: position),
       ),
     );
   }
@@ -65,32 +96,36 @@ class MyStreakRewardsCard extends StatelessWidget {
 class _NoRewards extends StatelessWidget {
   const _NoRewards();
 
+  // The illustration's yellow accent as baked into explore_no_results.svg,
+  // matched so this frame can draw it in the theme's warning amber.
+  static const Color _exportedYellow = Color(0xFFFCCC42); // SVG export color
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Column(
-      spacing: ThemeConstants.spacing14,
+      spacing: AppSpacing.s3Half,
       children: [
-        HomeSvgIcon(
-          AssetsConstants.exploreNoResults,
+        AppIcon(
+          AppAssets.exploreNoResults,
           size: MyStreakConstants.illustrationWidth,
           height: MyStreakConstants.illustrationHeight,
-          recolor: MyStreakConstants.illustrationRecolor,
+          recolor: {_exportedYellow: context.appColors.warning},
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing6,
+          spacing: AppSpacing.s1Half,
           children: [
             Text(
-              LabelKeys.myStreakRewardsEmptyTitle.tr,
+              AppStrings.myStreakRewardsEmptyTitle.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleSmall?.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
             ),
             Text(
-              LabelKeys.myStreakRewardsEmptyMessage.tr,
+              AppStrings.myStreakRewardsEmptyMessage.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.labelMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

@@ -12,14 +12,19 @@
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/widgets.dart';
 
+/// Scroll physics that snap to a fixed stride (a card width plus its gap).
 class PageStrideScrollPhysics extends ScrollPhysics {
+  /// Snaps to multiples of [stride].
   const PageStrideScrollPhysics({
     required this.stride,
     this.snapSpring,
     super.parent,
   });
 
+  /// The distance between snap points.
   final ValueGetter<double> stride;
+
+  /// The spring that settles on a snap point.
   final ValueGetter<SpringDescription?>? snapSpring;
 
   @override

@@ -1,99 +1,89 @@
 // ────────────────────────────────────────────────────────────────
 // FavoriteCoursesScreen
-// What the "Favorites" row on the Profile tab opens: a pinned white top bar
-// above a scrolling list of the courses hearted anywhere in the app (the list
-// follows the hearts as they change), on the Primary/Fixed page background.
-// With no favorite yet it says so, in the same illustration the empty Explore
-// search uses.
+// What the "Favorites" row on the Profile tab opens.
+// Layout: pinned white top bar → the courses hearted anywhere in the app as
+// course cards, on the Primary/Fixed page background. With no favorites it
+// shows the empty state in the illustration the empty Explore search uses.
+// Local state: the loaded courses, the error flag and the current request id.
+// The list reloads whenever a heart changes (FavoritesService.keys).
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_course_grid.dart';
+import 'package:foxora/commons/widgets/app_empty_state.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/favorites_service.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/features/favorite_courses/repositories/data_repository.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../explore/widgets/explore_no_results.dart';
-import '../../home/models/home_course.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_course_list.dart';
-import '../controllers/favorites_controller.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/favorite_courses_top_section.dart';
-
-class FavoriteCoursesScreen extends StatelessWidget {
+class FavoriteCoursesScreen extends StatefulWidget {
   const FavoriteCoursesScreen({super.key});
 
+  @override
+  State<FavoriteCoursesScreen> createState() => _FavoriteCoursesScreenState();
+}
+
+class _FavoriteCoursesScreenState extends State<FavoriteCoursesScreen> {
   static const FavoriteCoursesRepository _repository =
       FavoriteCoursesRepository();
 
+  final ValueNotifier<List<String>> _keys = FavoritesService.instance.keys;
+
+  List<Course>? _courses;
+  bool _hasError = false;
+  int _requestId = 0;
+
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const FavoriteCoursesTopSection(),
-              Expanded(
-                child: Obx(() {
-                  final courses = _repository.getCourses(
-                    FavoritesController.to.keys,
-                  );
-
-                  return courses.isEmpty
-                      ? ExploreNoResults(
-                          title: LabelKeys.favoriteCoursesEmptyTitle.tr,
-                          message: LabelKeys.favoriteCoursesEmptyMessage.tr,
-                        )
-                      : _List(courses: courses);
-                }),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void initState() {
+    super.initState();
+    _keys.addListener(_onKeysChanged);
+    unawaited(_load());
   }
-}
 
-// Figma's "List": 16 padding all round around the cards.
-class _List extends StatelessWidget {
-  const _List({required this.courses});
+  @override
+  void dispose() {
+    _keys.removeListener(_onKeysChanged);
+    super.dispose();
+  }
 
-  final List<HomeCourse> courses;
+  void _onKeysChanged() => unawaited(_load());
+
+  // Keeps the courses on screen while a heart change reloads them, so the
+  // list does not blink through the loader.
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final courses = await _repository.fetchCourses(_keys.value);
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _courses = courses);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the list scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    return SingleChildScrollView(
-      child: FadeSlideIn(
-        child: HomeContentWidth(
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: ThemeConstants.spacing16,
-              top: ThemeConstants.spacing16,
-              end: ThemeConstants.spacing16,
-              bottom: ThemeConstants.spacing16 + bottomInset,
-            ),
-            child: HomeCourseList(courses: courses),
-          ),
+    return AppScaffold(
+      topBar: AppTopBar(title: AppStrings.favoriteCoursesTitle.tr),
+      body: AppLoadState<List<Course>>(
+        data: _courses,
+        hasError: _hasError,
+        onRetry: _load,
+        isEmpty: (courses) => courses.isEmpty,
+        empty: AppEmptyState(
+          title: AppStrings.favoriteCoursesEmptyTitle.tr,
+          message: AppStrings.favoriteCoursesEmptyMessage.tr,
         ),
+        builder: (context, courses) =>
+            AppScrollBody(child: AppCourseGrid(courses: courses)),
       ),
     );
   }

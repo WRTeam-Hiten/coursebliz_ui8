@@ -15,10 +15,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/utils/spring_curve.dart';
 import 'package:get/get.dart';
-
-import '../../commons/utils/spring_curve.dart';
-import '../constants/theme_constants.dart';
 
 class SpringPageTransition extends CustomTransition {
   // A page that slides in.
@@ -121,8 +120,8 @@ class _SpringPageTransitionState extends State<_SpringPageTransition> {
         final covered = _secondary.value;
 
         // Under another page: a little smaller and dimmer.
-        Widget page = Transform.scale(
-          scale: 1 - (1 - ThemeConstants.pageBehindScale) * covered,
+        final Widget page = Transform.scale(
+          scale: 1 - (1 - AppMotion.pageBehindScale) * covered,
           child: Stack(
             fit: StackFit.passthrough,
             children: [
@@ -131,8 +130,7 @@ class _SpringPageTransitionState extends State<_SpringPageTransition> {
                 child: IgnorePointer(
                   child: Opacity(
                     opacity:
-                        ThemeConstants.pageBehindDimAlpha *
-                        covered.clamp(0.0, 1.0),
+                        AppMotion.pageBehindDimAlpha * covered.clamp(0.0, 1.0),
                     child: ColoredBox(color: scrim),
                   ),
                 ),
@@ -147,7 +145,7 @@ class _SpringPageTransitionState extends State<_SpringPageTransition> {
 
         // Opening: the share of the width still to cross, which never goes
         // below 0, so the page stops dead on arriving instead of overshooting.
-        final toGo = math.max(0.0, 1 - arrival);
+        final toGo = math.max<double>(0, 1 - arrival);
         return FractionalTranslation(
           translation: Offset(rtl ? -toGo : toGo, 0),
           child: DecoratedBox(
@@ -155,15 +153,15 @@ class _SpringPageTransitionState extends State<_SpringPageTransition> {
               boxShadow: [
                 BoxShadow(
                   color: scrim.withValues(
-                    alpha: toGo > 0 ? ThemeConstants.pageShadowAlpha : 0,
+                    alpha: toGo > 0 ? AppMotion.pageShadowAlpha : 0,
                   ),
                   offset: Offset(
                     rtl
-                        ? ThemeConstants.pageShadowOffset
-                        : -ThemeConstants.pageShadowOffset,
+                        ? AppMotion.pageShadowOffset
+                        : -AppMotion.pageShadowOffset,
                     0,
                   ),
-                  blurRadius: ThemeConstants.pageShadowBlur,
+                  blurRadius: AppMotion.pageShadowBlur,
                 ),
               ],
             ),

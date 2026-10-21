@@ -4,25 +4,24 @@
 // low-surface rows (Resources, Course Certificates, Share this course, Rate
 // this course), each a 24px icon beside a line of body text, 12 apart.
 // Resources opens its page, Course Certificates its sheet and Rate this course
-// the Ratings & Reviews screen; Share has nowhere to go yet, so it only answers
-// the tap.
+// the Ratings & Reviews screen; Share answers with the demo notice.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course_details.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/tap_feedback.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../course_certificates/widgets/course_certificates_sheet.dart';
-import '../../course_details/models/course_details.dart';
-import '../../home/widgets/home_svg_icon.dart';
-
-void _openResources() => Get.toNamed(AppRoutes.resources);
+void _openResources() => Get.toNamed<void>(AppRoutes.resources);
 
 class MyCourseInfoActions extends StatelessWidget {
-  const MyCourseInfoActions({super.key, required this.details});
+  const MyCourseInfoActions({required this.details, super.key});
 
   // The course whose reviews Rate this course opens.
   final CourseDetails details;
@@ -32,30 +31,30 @@ class MyCourseInfoActions extends StatelessWidget {
     // In the order the list draws them.
     final actions = <({String icon, String label, VoidCallback onTap})>[
       (
-        icon: AssetsConstants.myCourseResources,
-        label: LabelKeys.myCourseInfoResources,
+        icon: AppAssets.myCourseResources,
+        label: AppStrings.myCourseInfoResources,
         onTap: _openResources,
       ),
       (
-        icon: AssetsConstants.myCourseCertificates,
-        label: LabelKeys.myCourseInfoCertificates,
-        onTap: CourseCertificatesSheet.show,
+        icon: AppAssets.myCourseCertificates,
+        label: AppStrings.myCourseInfoCertificates,
+        onTap: AppNavigator.showCertificates,
       ),
       (
-        icon: AssetsConstants.myCourseShareCourse,
-        label: LabelKeys.myCourseInfoShare,
-        onTap: pressOnly,
+        icon: AppAssets.myCourseShareCourse,
+        label: AppStrings.myCourseInfoShare,
+        onTap: showDemoNotice,
       ),
       (
-        icon: AssetsConstants.myCourseRate,
-        label: LabelKeys.myCourseInfoRate,
-        onTap: () => Get.toNamed(AppRoutes.ratingsReviews, arguments: details),
+        icon: AppAssets.myCourseRate,
+        label: AppStrings.myCourseInfoRate,
+        onTap: () => AppNavigator.openCourseReviews(details),
       ),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
         for (final action in actions)
           _ActionRow(
@@ -85,23 +84,23 @@ class _ActionRow extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         // The ripple is drawn over the row's fill, clipped to its corners by
         // the InkWell itself (a clip around the row would shift its pixels).
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            borderRadius: BorderRadius.circular(ThemeConstants.radius12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsetsDirectional.all(
-                ThemeConstants.spacing12,
+                AppSpacing.s3,
               ),
               child: Row(
-                spacing: ThemeConstants.spacing12,
+                spacing: AppSpacing.s3,
                 children: [
-                  HomeSvgIcon(icon, size: ThemeConstants.iconSize24),
+                  AppIcon(icon, size: AppIconSize.s24),
                   Expanded(
                     child: Text(
                       label,

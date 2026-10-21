@@ -5,19 +5,18 @@
 // 12 apart.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/assignments_quizzes/constants/assignments_quizzes_constants.dart';
+import 'package:foxora/features/assignments_quizzes/models/assignments_quizzes_chapter.dart';
+import 'package:foxora/features/assignments_quizzes/widgets/assignments_quizzes_task_tile.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/hairline.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/assignments_quizzes_constants.dart';
-import '../models/assignments_quizzes_chapter.dart';
-import 'assignments_quizzes_task_tile.dart';
-
 class AssignmentsQuizzesChapterCard extends StatelessWidget {
-  const AssignmentsQuizzesChapterCard({super.key, required this.chapter});
+  const AssignmentsQuizzesChapterCard({required this.chapter, super.key});
 
   final AssignmentsQuizzesChapter chapter;
 
@@ -26,19 +25,19 @@ class AssignmentsQuizzesChapterCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing16,
-          vertical: ThemeConstants.spacing12,
+          horizontal: AppSpacing.s4,
+          vertical: AppSpacing.s3,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
             _Header(chapter: chapter),
-            const Hairline(),
+            const AppHairline(),
             for (final task in chapter.tasks)
               AssignmentsQuizzesTaskTile(task: task),
           ],
@@ -60,7 +59,7 @@ class _Header extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: ThemeConstants.spacing4,
+      spacing: AppSpacing.s1,
       children: [
         Text(
           chapter.title,
@@ -70,12 +69,12 @@ class _Header extends StatelessWidget {
         ),
         Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing4,
+          spacing: AppSpacing.s1,
           children: [
             // One icon in two colors: the brand's primary for the current
             // chapter, on-surface for the rest.
-            HomeSvgIcon(
-              AssetsConstants.assignmentsQuizzesChapter,
+            AppIcon(
+              AppAssets.assignmentsQuizzesChapter,
               size: AssignmentsQuizzesConstants.chapterIconWidth,
               height: AssignmentsQuizzesConstants.chapterIconHeight,
               color: chapter.isCurrent
@@ -84,8 +83,8 @@ class _Header extends StatelessWidget {
             ),
             Text(
               chapter.isCurrent
-                  ? LabelKeys.assignmentsQuizzesCurrentChapter.tr
-                  : LabelKeys.assignmentsQuizzesChapterNumber.trParams({
+                  ? AppStrings.assignmentsQuizzesCurrentChapter.tr
+                  : AppStrings.assignmentsQuizzesChapterNumber.trParams({
                       'number': '${chapter.number}',
                     }),
               style: theme.textTheme.labelSmall?.copyWith(

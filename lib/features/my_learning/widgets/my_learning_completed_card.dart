@@ -2,22 +2,22 @@
 // MyLearningCompletedCard
 // Figma's "Running Course Card" in its Completed form: the course (thumbnail,
 // title, chapters done, hours left), a hairline, and the course's next-step
-// buttons in place of the chapter row. The course row is Home's "Keep it Up"
-// card's. `onActionTap` is the action button's tap.
+// buttons in place of the chapter row. `onActionTap` is the action button's
+// tap.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/widgets/hairline.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_running_course_info.dart';
-import '../models/my_learning_completed_course.dart';
-import 'my_learning_completed_actions.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_running_course_info.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_learning/models/my_learning_completed_course.dart';
+import 'package:foxora/features/my_learning/widgets/my_learning_completed_actions.dart';
 
 class MyLearningCompletedCard extends StatelessWidget {
   const MyLearningCompletedCard({
-    super.key,
     required this.course,
+    super.key,
     this.onActionTap,
   });
 
@@ -26,23 +26,24 @@ class MyLearningCompletedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+    return AppCard(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
-          HomeRunningCourseInfo(
-            imageAsset: course.imageAsset,
-            title: course.title,
-            completedChapters: course.completedChapters,
-            totalChapters: course.totalChapters,
-            hoursLeft: course.hoursLeft,
+          AppRunningCourseInfo(
+            imageAsset: course.course.imageAsset,
+            title: course.course.title,
+            completedChapters: course.course.completedChapters,
+            totalChapters: course.course.totalChapters,
+            hoursLeft: course.course.hoursLeft,
           ),
-          const Hairline(),
+          const AppHairline(),
           MyLearningCompletedActions(
             action: course.action,
             iconAsset: course.iconAsset,
+            iconLabel: course.iconLabel,
             onActionTap: onActionTap,
           ),
         ],

@@ -4,31 +4,32 @@
 // (the title alone, as Explore is a bottom-bar tab with nothing to go back
 // to) > search field with the round filter button.
 //
-// While searching (`searchLayout`) the app bar goes and the search bar takes
+// While searching (`isSearchLayout`) the app bar goes and the search bar takes
 // its search layout: a back button, then the active field, then the filter.
+// Local state: none (the screen owns the field's controller and focus).
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../category_courses/constants/category_courses_constants.dart';
-import '../../category_courses/widgets/category_courses_search_bar.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../constants/explore_constants.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_search_bar.dart';
+import 'package:foxora/core/theme/app_layout.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/screen_size.dart';
 
 class ExploreTopSection extends StatelessWidget {
   const ExploreTopSection({
-    super.key,
     required this.title,
-    required this.searchLayout,
+    required this.isSearchLayout,
     required this.controller,
     required this.focusNode,
     required this.onBack,
     required this.onFilter,
+    super.key,
   });
 
   final String title;
-  final bool searchLayout;
+
+  /// Whether the search layout shows (no app bar; back button in the bar).
+  final bool isSearchLayout;
   final TextEditingController controller;
   final FocusNode focusNode;
   final VoidCallback onBack;
@@ -36,31 +37,31 @@ class ExploreTopSection extends StatelessWidget {
 
   // Keyed so the search bar (and the field's focus in it) survives the app bar
   // above it coming and going.
-  static const _searchBarKey = ValueKey('explore-search-bar');
+  static const ValueKey<String> _searchBarKey = ValueKey('explore-search-bar');
 
   @override
   Widget build(BuildContext context) {
     final topPadding = ScreenSize.topInset(
       context,
-      CategoryCoursesConstants.statusBarMinHeight,
+      AppLayout.statusBarMinHeight,
     );
 
     return ColoredBox(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       child: Padding(
         padding: EdgeInsetsDirectional.only(top: topPadding),
-        child: HomeContentWidth(
+        child: AppContentWidth(
           child: Column(
             children: [
-              if (!searchLayout) _AppBar(title: title),
+              if (!isSearchLayout) _AppBar(title: title),
               // Explore's round filter button is 48 (12 around the icon).
-              CategoryCoursesSearchBar(
+              AppSearchBar(
                 key: _searchBarKey,
-                filterPadding: ThemeConstants.spacing12,
+                filterPadding: AppSpacing.s3,
                 controller: controller,
                 focusNode: focusNode,
-                active: searchLayout,
-                onBack: searchLayout ? onBack : null,
+                active: isSearchLayout,
+                onBack: isSearchLayout ? onBack : null,
                 onFilterPressed: onFilter,
               ),
             ],
@@ -71,6 +72,8 @@ class ExploreTopSection extends StatelessWidget {
   }
 }
 
+// The title alone, at least the 64 of a pushed screen's bar (it grows with
+// very large text instead of clipping it).
 class _AppBar extends StatelessWidget {
   const _AppBar({required this.title});
 
@@ -78,11 +81,11 @@ class _AppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: ExploreConstants.appBarHeight,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppLayout.appBarHeight),
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: ThemeConstants.spacing16,
+          horizontal: AppSpacing.s4,
         ),
         child: Align(
           alignment: AlignmentDirectional.centerStart,

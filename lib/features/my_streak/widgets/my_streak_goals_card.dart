@@ -3,39 +3,38 @@
 // Figma's "Streak Goals": the goals as a vertical path, each with its dot, a
 // day pill and a progress bar, and a connector between one goal and the next.
 // A reached goal shows the flame and a full bar, one under way the active dot
-// and a part-filled bar, the rest the idle dot and an empty bar. Drawn
-// static, as in Figma.
+// and a part-filled bar, the rest the idle dot and an empty bar. Each bar
+// fills from empty to its goal's progress when the card appears.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_section_header.dart';
+import 'package:foxora/commons/widgets/app_spring_fill.dart';
+import 'package:foxora/commons/widgets/app_step_connector.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/models/streak_goal.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/hairline.dart';
-import '../../../commons/widgets/spring_fill.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_section_heading.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/streak_goal.dart';
-
 class MyStreakGoalsCard extends StatelessWidget {
-  const MyStreakGoalsCard({super.key, required this.goals});
+  const MyStreakGoalsCard({required this.goals, super.key});
 
   final List<StreakGoal> goals;
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
-      radius: ThemeConstants.radius24,
-      padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+    return AppCard(
+      radius: AppRadius.xxl,
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
-          HomeSectionHeading(
-            title: LabelKeys.myStreakGoalsTitle.tr,
+          AppSectionHeader(
+            title: AppStrings.myStreakGoalsTitle.tr,
             showViewAll: false,
           ),
           _Goals(goals: goals),
@@ -59,7 +58,13 @@ class _Goals extends StatelessWidget {
       children: [
         for (var i = 0; i < goals.length; i++) ...[
           _GoalItem(goal: goals[i]),
-          if (i < goals.length - 1) _GoalDivider(goal: goals[i]),
+          // The connector is solid once the goal above it is reached, dashed
+          // in the brand color while it is under way and grey before that.
+          if (i < goals.length - 1)
+            if (goals[i].isReached)
+              const AppStepConnector.solid()
+            else
+              AppStepConnector.dashed(isLit: goals[i].isStarted),
         ],
       ],
     );
@@ -74,7 +79,7 @@ class _GoalItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
         _GoalDot(goal: goal),
         _GoalPill(goal: goal),
@@ -92,18 +97,16 @@ class _GoalDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (goal.isReached) {
-      return HomeSvgIcon(
-        AssetsConstants.homeStreak,
-        size: ThemeConstants.iconSize24,
+      return AppIcon(
+        AppAssets.homeStreak,
+        size: AppIconSize.s24,
         color: Theme.of(context).colorScheme.primary,
       );
     }
 
-    return HomeSvgIcon(
-      goal.isStarted
-          ? AssetsConstants.homeStatusActive
-          : AssetsConstants.homeStatusIdle,
-      size: ThemeConstants.iconSize24,
+    return AppIcon(
+      goal.isStarted ? AppAssets.homeStatusActive : AppAssets.homeStatusIdle,
+      size: AppIconSize.s24,
     );
   }
 }
@@ -125,25 +128,21 @@ class _GoalPill extends StatelessWidget {
           color: goal.isHighlighted
               ? colorScheme.primaryContainer
               : colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing8,
-            vertical: ThemeConstants.spacing4,
+            horizontal: AppSpacing.s2,
+            vertical: AppSpacing.s1,
           ),
-          // Scales down for a longer label or larger text instead of
-          // wrapping inside the 70.
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              LabelKeys.homeDurationDays.trParams({'count': '${goal.days}'}),
-              maxLines: 1,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: goal.isHighlighted
-                    ? colorScheme.primary
-                    : colorScheme.onSurface,
-              ),
+          // A longer label or larger text wraps inside the 70.
+          child: Text(
+            AppStrings.homeDurationDays.trParams({'count': '${goal.days}'}),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: goal.isHighlighted
+                  ? colorScheme.primary
+                  : colorScheme.onSurface,
             ),
           ),
         ),
@@ -160,7 +159,7 @@ class _GoalBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final pill = BorderRadius.circular(ThemeConstants.radiusPill);
+    final pill = BorderRadius.circular(AppRadius.pill);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -172,7 +171,7 @@ class _GoalBar extends StatelessWidget {
       child: SizedBox(
         height: MyStreakConstants.goalBarHeight,
         // Fills from empty to the goal's progress when the card appears.
-        child: SpringFill(
+        child: AppSpringFill(
           builder: (context, fill) => FractionallySizedBox(
             alignment: AlignmentDirectional.centerStart,
             widthFactor: (goal.progress * fill).clamp(0.0, 1.0),
@@ -185,68 +184,6 @@ class _GoalBar extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-// The 32 between two goals: the connector under the dot and a hairline running
-// on to the card's edge. The connector is a solid line once the goal above it
-// is reached, dashed in the brand color while it is under way and dashed grey
-// while it is not started.
-class _GoalDivider extends StatelessWidget {
-  const _GoalDivider({required this.goal});
-
-  final StreakGoal goal;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: MyStreakConstants.goalDividerHeight,
-      child: Row(
-        spacing: ThemeConstants.spacing12,
-        children: [
-          SizedBox(
-            width: ThemeConstants.iconSize24,
-            child: _GoalConnector(goal: goal),
-          ),
-          const Expanded(child: Hairline()),
-        ],
-      ),
-    );
-  }
-}
-
-class _GoalConnector extends StatelessWidget {
-  const _GoalConnector({required this.goal});
-
-  final StreakGoal goal;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    // Figma draws the solid line as the same five bars with no gap. Touching
-    // bars each anti-alias their fractional edge, which shows as faint seams,
-    // so it is one bar here.
-    final segments = goal.isReached
-        ? 1
-        : MyStreakConstants.goalConnectorSegments;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      spacing: ThemeConstants.spacing2,
-      children: [
-        for (var i = 0; i < segments; i++)
-          Expanded(
-            child: SizedBox(
-              width: MyStreakConstants.goalConnectorWidth,
-              child: ColoredBox(
-                color: goal.isStarted
-                    ? colorScheme.primary
-                    : colorScheme.surfaceContainer,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

@@ -1,9 +1,8 @@
 // ────────────────────────────────────────────────────────────────
 // FoxMarkPaths
 // The five pieces of the Foxora fox mark, as the `d` of each SVG path in
-// assets/images/foxora_logo.svg (the splash used to draw that file whole). They
-// are kept as path data so the splash can trace, fill and move each piece
-// itself, which an SVG picture cannot. All five fit the mark's own box,
+// design/logo/foxora_logo.svg. They are kept as path data so the splash can
+// trace, fill and move each piece itself, which an SVG picture cannot. All five fit the mark's own box,
 // SplashConstants.markWidth by markHeight, with the origin at its top left.
 // ────────────────────────────────────────────────────────────────
 

@@ -1,47 +1,43 @@
 // ────────────────────────────────────────────────────────────────
 // CheckoutPaymentCard
 // "Choose Payment Option": one row per method (rounded logo, name, radio).
-// Exactly one method can be selected; tapping a row moves the selection to
-// it. Figma designs Paytm as the selected one, so that is the starting state
-// (the method flagged `isSelected`).
+// Exactly one method is selected; tapping a row reports it through
+// `onSelected`, and the screen that owns the selection rebuilds the card.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_tap_surface.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_motion.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/checkout/models/checkout_payment_method.dart';
+import 'package:foxora/features/checkout/widgets/checkout_section_card.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../constants/checkout_constants.dart';
-import '../models/checkout_payment_method.dart';
-import 'checkout_section_card.dart';
-
-class CheckoutPaymentCard extends StatefulWidget {
-  const CheckoutPaymentCard({super.key, required this.methods});
+class CheckoutPaymentCard extends StatelessWidget {
+  const CheckoutPaymentCard({
+    required this.methods,
+    required this.selected,
+    required this.onSelected,
+    super.key,
+  });
 
   final List<CheckoutPaymentMethod> methods;
-
-  @override
-  State<CheckoutPaymentCard> createState() => _CheckoutPaymentCardState();
-}
-
-class _CheckoutPaymentCardState extends State<CheckoutPaymentCard> {
-  // -1 when no method starts selected.
-  late int _selectedIndex = widget.methods.indexWhere(
-    (method) => method.isSelected,
-  );
+  final CheckoutPaymentType selected;
+  final ValueChanged<CheckoutPaymentType> onSelected;
 
   @override
   Widget build(BuildContext context) {
     return CheckoutSectionCard(
-      title: LabelKeys.checkoutPaymentOption.tr,
+      title: AppStrings.checkoutPaymentOption.tr,
       children: [
-        for (final (index, method) in widget.methods.indexed)
+        for (final method in methods)
           _PaymentItem(
             method: method,
-            isSelected: index == _selectedIndex,
-            onTap: () => setState(() => _selectedIndex = index),
+            isSelected: method.type == selected,
+            onTap: () => onSelected(method.type),
           ),
       ],
     );
@@ -59,49 +55,43 @@ class _PaymentItem extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
+  static const double _iconSize = 38;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    // The card behind paints over the page's Material, so the ripple needs
-    // a Material of its own to show.
-    return Semantics(
-      inMutuallyExclusiveGroup: true,
-      checked: isSelected,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(ThemeConstants.radius8),
-          child: Row(
-            spacing: ThemeConstants.spacing14,
-            children: [
-              HomeThumbnail(
-                asset: method.iconAsset,
-                size: CheckoutConstants.paymentIconSize,
-                radius: ThemeConstants.radius8,
-              ),
-              Expanded(
-                child: Text(
-                  method.name,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-              ),
-              AnimatedSwitcher(
-                duration: ThemeConstants.selectionDuration,
-                child: HomeSvgIcon(
-                  isSelected
-                      ? AssetsConstants.checkoutRadioSelected
-                      : AssetsConstants.checkoutRadio,
-                  key: ValueKey(isSelected),
-                  size: ThemeConstants.iconSize24,
-                ),
-              ),
-            ],
+    return AppTapSurface.radio(
+      selected: isSelected,
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+      child: Row(
+        spacing: AppSpacing.s3Half,
+        children: [
+          AppThumbnail(
+            asset: method.iconAsset,
+            size: _iconSize,
+            radius: AppRadius.sm,
           ),
-        ),
+          Expanded(
+            child: Text(
+              method.name,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+          AnimatedSwitcher(
+            duration: AppDurations.selection,
+            child: AppIcon(
+              isSelected
+                  ? AppAssets.checkoutRadioSelected
+                  : AppAssets.checkoutRadio,
+              key: ValueKey(isSelected),
+              size: AppIconSize.s24,
+            ),
+          ),
+        ],
       ),
     );
   }

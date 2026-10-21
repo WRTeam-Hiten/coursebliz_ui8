@@ -1,98 +1,103 @@
 // ────────────────────────────────────────────────────────────────
 // StreakCelebrationScreen
 // Figma's full-screen "My Streak" on the brand blue: the moment the day's
-// streak is earned. A white round back button on top, the big flame with
-// "23 Day's Streak" and the week in a white card centered in the page, and the
-// black "Continue Learning" pill at the bottom, which opens My Learning. Drawn
-// as in Figma, once its
-// pieces have played in: the flame pops, the count ticks over from the day
-// before, the week's days check in one by one and the pill rises last (see
-// StreakCelebrationMotion).
+// streak is earned.
+// Layout: the white round back button on the page (AppTopBar.bare) → the big
+// flame with "23 Day Streak" and the week in a white card, centered in the
+// page → the black "Continue Learning" pill at the bottom, which opens My
+// Learning. Its pieces play in once the page has arrived: the flame pops, the
+// count ticks over from the day before, the week's days check in one by one
+// and the pill rises last (StreakCelebrationStage).
+// Opened with the streak (a MyStreak) as its argument; without one it loads
+// the streak itself.
+// Local state: the streak, the error flag and the request id.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/routes/home_nav_tab.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/models/my_streak.dart';
+import 'package:foxora/features/my_streak/repositories/data_repository.dart';
+import 'package:foxora/features/my_streak/widgets/my_streak_info.dart';
+import 'package:foxora/features/my_streak/widgets/my_streak_week.dart';
+import 'package:foxora/features/my_streak/widgets/streak_celebration_stage.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/screen_size.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../category_courses/widgets/category_courses_back_arrow.dart';
-import '../../category_courses/widgets/category_courses_icon_button.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_nav_item.dart' show HomeNavTab;
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/my_streak.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/my_streak_info.dart';
-import '../widgets/my_streak_week.dart';
-import '../widgets/streak_celebration_motion.dart';
-
-class StreakCelebrationScreen extends StatelessWidget {
+class StreakCelebrationScreen extends StatefulWidget {
   const StreakCelebrationScreen({super.key});
 
-  static const MyStreakRepository _repository = MyStreakRepository();
-
   @override
-  Widget build(BuildContext context) {
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        // The page is the brand blue in light and dark alike, so the status
-        // bar icons are light on it either way.
-        value: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: Colors.transparent,
-        ),
-        child: Scaffold(
-          backgroundColor: Theme.of(context).colorScheme.primary,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const _TopBar(),
-              Expanded(child: _Body(streak: _repository.getStreak())),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  State<StreakCelebrationScreen> createState() =>
+      _StreakCelebrationScreenState();
 }
 
-// Figma's "Top App bar": status-bar space above the white round back button,
-// on the page itself (no white bar, no title).
-class _TopBar extends StatelessWidget {
-  const _TopBar();
+class _StreakCelebrationScreenState extends State<StreakCelebrationScreen> {
+  static const MyStreakRepository _repository = MyStreakRepository();
+
+  MyStreak? _streak;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final arguments = Get.arguments;
+    if (arguments is MyStreak) {
+      _streak = arguments;
+    } else {
+      unawaited(_load());
+    }
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final streak = await _repository.fetchStreak();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _streak = streak);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = ScreenSize.topInset(
-      context,
-      ThemeConstants.statusBarMinHeight,
-    );
+    final theme = Theme.of(context);
 
-    return Padding(
-      padding: EdgeInsetsDirectional.only(top: topPadding),
-      child: HomeContentWidth(
-        child: SizedBox(
-          height: ThemeConstants.appBarHeight,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: ThemeConstants.spacing16,
-            ),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: CategoryCoursesIconButton(
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: Get.back,
-                color: Theme.of(context).colorScheme.surfaceContainerLowest,
-                child: const CategoryCoursesBackArrow(),
-              ),
-            ),
+    return AppScaffold(
+      backgroundColor: theme.colorScheme.primary,
+      // The page is the brand blue in light and dark alike, so the status
+      // bar icons are light on it either way.
+      overlayStyle: SystemUiOverlayStyle.light,
+      topBar: const AppTopBar.bare(),
+      // The loader spins in the page's light tone, not the brand blue it
+      // sits on.
+      body: Theme(
+        data: theme.copyWith(
+          progressIndicatorTheme: theme.progressIndicatorTheme.copyWith(
+            color: theme.colorScheme.onPrimary,
           ),
+        ),
+        child: AppLoadState<MyStreak>(
+          data: _streak,
+          hasError: _hasError,
+          onRetry: _load,
+          builder: (context, streak) => _Body(streak: streak),
         ),
       ),
     );
@@ -100,7 +105,8 @@ class _TopBar extends StatelessWidget {
 }
 
 // Figma's "Body": 16 padding, the streak centered in what the pill leaves,
-// 14 above the pill. On a short screen the page scrolls rather than squeezing.
+// 14 above the pill. On a short screen the page scrolls rather than squeezing,
+// so it is a fill-remaining sliver rather than an AppScrollBody.
 class _Body extends StatelessWidget {
   const _Body({required this.streak});
 
@@ -117,26 +123,26 @@ class _Body extends StatelessWidget {
       slivers: [
         SliverFillRemaining(
           hasScrollBody: false,
-          child: HomeContentWidth(
+          child: AppContentWidth(
             child: Padding(
               padding: EdgeInsetsDirectional.only(
-                start: ThemeConstants.spacing16,
-                top: ThemeConstants.spacing16,
-                end: ThemeConstants.spacing16,
-                bottom: ThemeConstants.spacing16 + bottomInset,
+                start: AppSpacing.s4,
+                top: AppSpacing.s4,
+                end: AppSpacing.s4,
+                bottom: AppSpacing.s4 + bottomInset,
               ),
               child: StreakCelebrationStage(
                 kept: [for (final day in streak.week) day.isDone],
                 builder: (context, motion) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: ThemeConstants.spacing14,
+                  spacing: AppSpacing.s3Half,
                   children: [
                     Expanded(
                       child: Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: ThemeConstants.spacing24,
+                          spacing: AppSpacing.s6,
                           children: [
                             MyStreakInfo(
                               days: streak.days,
@@ -153,15 +159,15 @@ class _Body extends StatelessWidget {
                               opacity: motion.weekFade.clamp(0.0, 1.0),
                               child: Transform.translate(
                                 offset: Offset(0, motion.weekRise),
-                                child: HomeCard(
+                                child: AppCard(
                                   padding: const EdgeInsetsDirectional.all(
-                                    ThemeConstants.spacing16,
+                                    AppSpacing.s4,
                                   ),
                                   child: MyStreakWeek(
                                     days: streak.week,
-                                    labelGap: ThemeConstants.spacing4,
+                                    labelGap: AppSpacing.s1,
                                     motion: motion,
-                                    selectable: true,
+                                    isSelectable: true,
                                   ),
                                 ),
                               ),
@@ -174,17 +180,15 @@ class _Body extends StatelessWidget {
                       opacity: motion.buttonFade.clamp(0.0, 1.0),
                       child: Transform.translate(
                         offset: Offset(0, motion.buttonRise),
-                        child: CourseDetailsPill(
-                          label: LabelKeys.myStreakContinueLearning.tr,
+                        child: AppPillButton(
+                          label: AppStrings.myStreakContinueLearning.tr,
                           color: colorScheme.inverseSurface,
                           labelColor: colorScheme.onInverseSurface,
-                          onTap: () => Get.offAllNamed(
-                            AppRoutes.home,
-                            arguments: HomeNavTab.myLearning,
-                          ),
-                          trailing: HomeSvgIcon(
-                            AssetsConstants.homeArrowRight,
-                            size: ThemeConstants.iconSize20,
+                          onTap: () =>
+                              AppNavigator.openHomeTab(HomeNavTab.myLearning),
+                          trailing: AppIcon(
+                            AppAssets.homeArrowRight,
+                            size: AppIconSize.s20,
                             color: colorScheme.onInverseSurface,
                           ),
                         ),

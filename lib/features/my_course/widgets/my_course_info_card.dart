@@ -4,27 +4,25 @@
 // the 90 square thumbnail beside the title, the duration / students line and,
 // at the bottom, the rating with its review count and a "More" action. The
 // whole card is a button that opens the Course Info page of the same course.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_rating_count_row.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_course/constants/my_course_constants.dart';
+import 'package:foxora/features/my_course/models/my_course_info.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/formatters.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/rating_count_row.dart';
-import '../../../commons/widgets/scale_down_to_width.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../../utils/number_formatters.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_icon_label.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../constants/my_course_constants.dart';
-import '../models/my_course_info.dart';
-
 class MyCourseInfoCard extends StatelessWidget {
-  const MyCourseInfoCard({super.key, required this.info});
+  const MyCourseInfoCard({required this.info, super.key});
 
   final MyCourseInfo info;
 
@@ -32,13 +30,13 @@ class MyCourseInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return HomeCard(
-      borderColor: context.appColorExtension.outlineDim,
-      onTap: () => Get.toNamed(AppRoutes.courseInfo, arguments: info.details),
+    return AppCard(
+      borderColor: context.appColors.outlineDim,
+      onTap: () => AppNavigator.openCourseInfo(info.details),
       child: Row(
-        spacing: ThemeConstants.spacing14,
+        spacing: AppSpacing.s3Half,
         children: [
-          HomeThumbnail(
+          AppThumbnail(
             asset: info.imageAsset,
             size: MyCourseConstants.infoCardContentHeight,
           ),
@@ -49,11 +47,11 @@ class MyCourseInfoCard extends StatelessWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: ThemeConstants.spacing12,
+                spacing: AppSpacing.s3,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: ThemeConstants.spacing8,
+                    spacing: AppSpacing.s2,
                     children: [
                       Text(
                         info.title,
@@ -75,9 +73,8 @@ class MyCourseInfoCard extends StatelessWidget {
   }
 }
 
-// Duration, then the students taking the rest of the line. On a column
-// narrower than the two need (a small phone, or larger text) the line scales
-// down to fit rather than overflowing.
+// Duration, then the students. Each keeps to one line and ends in an
+// ellipsis when a small phone or larger text leaves no room.
 class _Stats extends StatelessWidget {
   const _Stats({required this.info});
 
@@ -85,39 +82,61 @@ class _Stats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.labelMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-
-    return ScaleDownToWidth(
-      child: IntrinsicWidth(
-        child: Row(
-          spacing: ThemeConstants.spacing10,
-          children: [
-            HomeIconLabel(
-              icon: AssetsConstants.homeTimer,
-              label: LabelKeys.homeDurationDays.trParams({
-                'count': '${info.durationDays}',
-              }),
-              style: style,
-            ),
-            Expanded(
-              child: HomeIconLabel(
-                icon: AssetsConstants.homeUsers,
-                label: NumberFormatters.compactCount(info.students),
-                style: style,
-              ),
-            ),
-          ],
+    return Row(
+      spacing: AppSpacing.s2Half,
+      children: [
+        Flexible(
+          child: _Stat(
+            icon: AppAssets.homeTimer,
+            label: AppStrings.homeDurationDays.trParams({
+              'count': '${info.durationDays}',
+            }),
+          ),
         ),
-      ),
+        Flexible(
+          child: _Stat(
+            icon: AppAssets.homeUsers,
+            label: NumberFormatters.compactCount(info.students),
+          ),
+        ),
+      ],
     );
   }
 }
 
-// The rating and review count take the slack; "More" keeps its natural width at
-// the end. The rating scales down when the column is too narrow for both.
+// A 16 icon and a one-line label, 4 apart.
+class _Stat extends StatelessWidget {
+  const _Stat({required this.icon, required this.label});
+
+  final String icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.s1,
+      children: [
+        AppIcon(icon, size: AppIconSize.s16),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// The rating and review count at the start, "More" at the end. When the
+// column is too narrow for both, "More" wraps under the rating.
 class _RatingRow extends StatelessWidget {
   const _RatingRow({required this.info});
 
@@ -127,36 +146,39 @@ class _RatingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Row(
-      spacing: ThemeConstants.spacing20,
-      children: [
-        Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: RatingCountRow(
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.s5,
+        runSpacing: AppSpacing.s2,
+        children: [
+          // The rating row fills its width; this keeps it to its content.
+          IntrinsicWidth(
+            child: AppRatingCountRow(
               rating: info.rating,
               ratingsCount: info.ratingsCount,
             ),
           ),
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: ThemeConstants.spacing6,
-          children: [
-            Text(
-              LabelKeys.myCourseInfoMore.tr,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.s1Half,
+            children: [
+              Text(
+                AppStrings.myCourseInfoMore.tr,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            const HomeSvgIcon(
-              AssetsConstants.myCourseArrowRight,
-              size: ThemeConstants.iconSize16,
-            ),
-          ],
-        ),
-      ],
+              const AppIcon(
+                AppAssets.myCourseArrowRight,
+                size: AppIconSize.s16,
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

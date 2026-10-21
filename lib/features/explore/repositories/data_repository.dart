@@ -1,109 +1,39 @@
 // ────────────────────────────────────────────────────────────────
 // ExploreRepository
-// Dummy Explore data, taken from the Figma design. Swapping in a real API
-// only changes this file — the methods keep returning the same models.
+// Explore's data, read from the shared course catalogue
+// (CourseCatalogRepository): the "Most Recommended" strip, the "Art & Design"
+// section under it (that category's listing, with its filter chips) and the
+// search over every course the app lists. Swapping in a real API only changes
+// the catalogue; the methods keep returning the same models.
 // ────────────────────────────────────────────────────────────────
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/course_ids.dart';
-import '../../home/models/home_course.dart';
+import 'package:foxora/core/constants/category_ids.dart';
+import 'package:foxora/core/data/course_catalog_repository.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/data/models/course_filter.dart';
+import 'package:foxora/features/explore/models/explore_browse.dart';
 
 class ExploreRepository {
   const ExploreRepository();
 
-  List<String> getFilters() => const [
-    'Figma',
-    'Adobe Express',
-    'Canva',
-    'Photoshop',
-    'Illustration',
-  ];
+  static const CourseCatalogRepository _catalog = CourseCatalogRepository();
 
-  List<HomeCourse> getRecommendedCourses() => const [
-    HomeCourse(
-      imageAsset: AssetsConstants.homeRecommended1,
-      id: CourseIds.advanceUxDesign,
-      title: 'Advance UX Design Crash Course | Figma',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-    HomeCourse(
-      imageAsset: AssetsConstants.homeRecommended2,
-      id: CourseIds.graphicsAssetsDesign,
-      title: 'Basic Of Graphics and Assets Design',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-    HomeCourse(
-      imageAsset: AssetsConstants.homeRecommended3,
-      id: CourseIds.productDesignBasics,
-      title: 'Product Design Basics',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-    HomeCourse(
-      imageAsset: AssetsConstants.homeFeatured3,
-      id: CourseIds.advanceGraphicDesign,
-      title: 'Advance Graphic Design Crash Course',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-  ];
-
-  // The courses whose title contains `query`, ignoring case. Figma's search
-  // results are the category list's own cards, so that list is what is
-  // searched; a real API would search every course.
-  List<HomeCourse> searchCourses(String query) {
-    final needle = query.trim().toLowerCase();
-    return [
-      for (final course in getCategoryCourses())
-        if (course.title.toLowerCase().contains(needle)) course,
-    ];
+  /// The browse view: the "Most Recommended" courses and the Art & Design
+  /// listing, fetched together after the network delay (AppDelays.network).
+  /// Throws whatever the catalogue throws when either cannot be loaded.
+  Future<ExploreBrowse> fetchBrowse() async {
+    final (recommended, listing) = await (
+      _catalog.fetchRecommendedCourses(),
+      _catalog.fetchListing(CategoryIds.artDesign),
+    ).wait;
+    return ExploreBrowse(recommended: recommended, listing: listing);
   }
 
-  String getCategoryTitle() => 'Art & Design';
-
-  List<HomeCourse> getCategoryCourses() => const [
-    HomeCourse(
-      imageAsset: AssetsConstants.homeCourseIllustrations,
-      id: CourseIds.basicIllustrationsDesign,
-      title: 'Basic of Illustrations Design | Crash-Course',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-    HomeCourse(
-      imageAsset: AssetsConstants.homeCourseFigma,
-      id: CourseIds.basicFigmaDesign,
-      title: 'Basic of Figma Design | Crash-Course',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-    HomeCourse(
-      imageAsset: AssetsConstants.homeCourseLogo,
-      id: CourseIds.basicLogoDesign,
-      title: 'Basic of Logo Design | Crash-Course',
-      rating: 4.5,
-      durationDays: 12,
-      students: 12300,
-      price: 39.99,
-      originalPrice: 60.99,
-    ),
-  ];
+  /// The courses whose title contains [query] (ignoring case; an empty one
+  /// takes every course) and that pass [filter], out of every course the app
+  /// lists, after the network delay. A course listed in several places comes
+  /// once. Throws whatever the catalogue throws when the search fails.
+  Future<List<Course>> searchCourses({
+    String query = '',
+    CourseFilter filter = CourseFilter.none,
+  }) => _catalog.searchCourses(query: query, filter: filter);
 }

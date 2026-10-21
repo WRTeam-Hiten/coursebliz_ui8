@@ -1,17 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxora/app.dart';
+import 'package:foxora/core/localization/app_translations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:coursebliz_ui8/core/translations/app_translations.dart';
-import 'package:coursebliz_ui8/main.dart';
 
 void main() {
   testWidgets('The app opens on the splash and moves on to onboarding', (
-    WidgetTester tester,
+    tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
     await AppTranslations.load();
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const App());
 
     // The splash plays for its few seconds on its own clock, which moves on by
     // at most 34 ms a frame, so it takes that many frames of 34 ms to finish;

@@ -7,36 +7,35 @@
 // row picks the other, and Apply Now closes the sheet and switches the whole
 // app to it (Urdu also turns the layout right to left).
 // ────────────────────────────────────────────────────────────────
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'dart:async';
 
-import '../../../commons/widgets/spring_bottom_sheet.dart';
-import '../../../commons/widgets/sheet_frame.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/translations/app_translations.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../constants/system_language_constants.dart';
-import '../models/system_language.dart';
-import '../repositories/data_repository.dart';
-import 'system_language_item.dart';
+import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_bottom_sheet.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_sheet_frame.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/localization/app_translations.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/system_language/models/system_language.dart';
+import 'package:foxora/features/system_language/widgets/system_language_item.dart';
+import 'package:get/get.dart';
 
 class SystemLanguageSheet extends StatefulWidget {
   const SystemLanguageSheet({super.key});
 
-  static void show() {
-    SpringBottomSheet.show(const SystemLanguageSheet());
-  }
+  /// Opens the sheet; completes when it is closed.
+  static Future<void> show() =>
+      AppBottomSheet.show<void>(const SystemLanguageSheet());
 
   @override
   State<SystemLanguageSheet> createState() => _SystemLanguageSheetState();
 }
 
 class _SystemLanguageSheetState extends State<SystemLanguageSheet> {
-  static const SystemLanguageRepository _repository =
-      SystemLanguageRepository();
+  // Figma's sheet is 520 high and holds exactly five language rows.
+  static const int _figmaRowCount = 5;
 
-  late final List<SystemLanguage> _languages = _repository.getLanguages();
+  final List<SystemLanguage> _languages = SystemLanguage.supported;
 
   // The row that is picked; the one in use to begin with.
   late int _selected = _languages.indexWhere(
@@ -46,8 +45,8 @@ class _SystemLanguageSheetState extends State<SystemLanguageSheet> {
   );
 
   void _apply() {
-    Get.back();
-    AppTranslations.changeLocale(_languages[_selected].locale);
+    Get.back<void>();
+    unawaited(AppTranslations.changeLocale(_languages[_selected].locale));
   }
 
   @override
@@ -57,21 +56,19 @@ class _SystemLanguageSheetState extends State<SystemLanguageSheet> {
     // Figma's sheet is as high as its five rows need; it is one row shorter
     // for each row fewer (and taller for each more), so it never leaves an
     // empty gap or hides a row behind a scroll.
-    final extraRows = _languages.length - SystemLanguageConstants.figmaRowCount;
+    final extraRows = _languages.length - _figmaRowCount;
 
-    return SheetFrame(
-      extraHeight:
-          extraRows *
-          (SystemLanguageConstants.rowHeight + ThemeConstants.spacing12),
-      title: LabelKeys.systemLanguageTitle.tr,
-      subtitle: LabelKeys.systemLanguageSubtitle.tr,
+    return AppSheetFrame(
+      extraHeight: extraRows * (SystemLanguageItem.height + AppSpacing.s3),
+      title: AppStrings.systemLanguageTitle.tr,
+      subtitle: AppStrings.systemLanguageSubtitle.tr,
       body: _Body(
         languages: _languages,
         selected: _selected,
         onSelected: (index) => setState(() => _selected = index),
       ),
-      action: CourseDetailsPill(
-        label: LabelKeys.systemLanguageApply.tr,
+      action: AppPillButton(
+        label: AppStrings.systemLanguageApply.tr,
         color: colorScheme.inverseSurface,
         labelColor: colorScheme.onInverseSurface,
         onTap: _apply,
@@ -97,10 +94,10 @@ class _Body extends StatelessWidget {
     return ColoredBox(
       color: Theme.of(context).colorScheme.surface,
       child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+        padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing12,
+          spacing: AppSpacing.s3,
           children: [
             for (final (index, language) in languages.indexed)
               SystemLanguageItem(

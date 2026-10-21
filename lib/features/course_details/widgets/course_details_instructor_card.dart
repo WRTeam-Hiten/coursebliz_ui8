@@ -1,56 +1,55 @@
 // ────────────────────────────────────────────────────────────────
 // CourseDetailsInstructorCard
 // Figma's "Instructor Container": a flat white radius-12 card with the
-// instructor's photo, name + rating and role. It opens the instructor's profile.
+// instructor's photo, name + rating and role. It opens the instructor's
+// profile.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../utils/number_formatters.dart';
-import '../../home/models/home_instructor.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../constants/course_details_constants.dart';
-import 'course_details_card.dart';
+import 'package:foxora/commons/widgets/app_details_card.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/data/models/instructor.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/course_details/constants/course_details_constants.dart';
+import 'package:foxora/utils/formatters.dart';
 
 class CourseDetailsInstructorCard extends StatelessWidget {
-  const CourseDetailsInstructorCard({super.key, required this.instructor});
+  const CourseDetailsInstructorCard({required this.instructor, super.key});
 
-  final HomeInstructor instructor;
+  final Instructor instructor;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return CourseDetailsCard(
-      radius: ThemeConstants.radius12,
+    return AppDetailsCard(
+      radius: AppRadius.md,
       hasShadow: false,
-      onTap: () =>
-          Get.toNamed(AppRoutes.instructorDetails, arguments: instructor),
+      onTap: () => AppNavigator.openInstructor(instructor),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
-          HomeThumbnail(
+          AppThumbnail(
             asset: instructor.imageAsset,
             size: CourseDetailsConstants.instructorImageSize,
-            radius: ThemeConstants.radius8,
+            radius: AppRadius.sm,
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing4,
+              spacing: AppSpacing.s1,
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
                     end: CourseDetailsConstants.instructorRatingEndInset,
                   ),
                   child: Row(
-                    spacing: ThemeConstants.spacing10,
+                    spacing: AppSpacing.s2Half,
                     children: [
                       Expanded(
                         child: Text(
@@ -63,11 +62,11 @@ class CourseDetailsInstructorCard extends StatelessWidget {
                         ),
                       ),
                       Row(
-                        spacing: ThemeConstants.spacing4,
+                        spacing: AppSpacing.s1,
                         children: [
-                          const HomeSvgIcon(
-                            AssetsConstants.homeStar,
-                            size: ThemeConstants.iconSize16,
+                          const AppIcon(
+                            AppAssets.homeStar,
+                            size: AppIconSize.s16,
                           ),
                           Text(
                             NumberFormatters.rating(instructor.rating),

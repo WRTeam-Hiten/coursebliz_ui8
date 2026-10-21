@@ -1,110 +1,91 @@
 // ────────────────────────────────────────────────────────────────
 // HomeTopSection
 // Blue header (avatar, greeting, streak) > hero heading > horizontal
-// featured course cards overlapping the header's bottom edge
+// featured course cards overlapping the blue's rounded bottom edge. The blue
+// is as tall as the header and heading need (a larger text size or a narrow
+// phone wraps the heading further) and runs on behind the top of the cards.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_image.dart';
+import 'package:foxora/commons/widgets/app_spring_press.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/models/home_user.dart';
+import 'package:foxora/features/home/widgets/home_featured_carousel.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/screen_size.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../../commons/widgets/spring_press.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../constants/home_constants.dart';
-import '../models/home_course.dart';
-import '../models/home_user.dart';
-import 'home_content_width.dart';
-import 'home_featured_carousel.dart';
-import 'home_svg_icon.dart';
-
-// White text on the brand-blue header. The header is `primary` in light and
-// dark alike, so its text is theme-invariant.
-const Color _onBrandHeader = AppColors.neutral100;
 
 class HomeTopSection extends StatelessWidget {
   const HomeTopSection({
-    super.key,
     required this.user,
     required this.featuredCourses,
+    super.key,
   });
 
   final HomeUser user;
-  final List<HomeCourse> featuredCourses;
-
-  // How tall the hero heading needs to be: Figma's two lines, or more when a
-  // larger text size or a narrower phone wraps it onto another line. The blue
-  // header and the cards on it move down by the extra, so no line is cut off.
-  static double _heroHeadingHeight(BuildContext context, double maxWidth) {
-    final padding = MediaQuery.paddingOf(context);
-    final columnWidth = math.min(
-      ThemeConstants.contentMaxWidth,
-      maxWidth - padding.left - padding.right,
-    );
-    final painter = TextPainter(
-      text: TextSpan(
-        text: LabelKeys.homeHeroTitle.tr,
-        style: Theme.of(context).textTheme.headlineSmall,
-      ),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: columnWidth - 2 * ThemeConstants.spacing16);
-    final height = painter.height;
-    painter.dispose();
-    return math.max(HomeConstants.heroHeadingHeight, height);
-  }
+  final List<Course> featuredCourses;
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = ScreenSize.topInset(
-      context,
-      HomeConstants.statusBarMinHeight,
-    );
+    final brand = Theme.of(context).colorScheme.primary;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final heroHeight = _heroHeadingHeight(context, constraints.maxWidth);
-
-        return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ColoredBox(
+          color: brand,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: ScreenSize.topInset(
+                  context,
+                  HomeConstants.statusBarMinHeight,
+                ),
+              ),
+              AppContentWidth(child: _Header(user: user)),
+              const AppContentWidth(child: _HeroHeading()),
+            ],
+          ),
+        ),
+        Stack(
+          clipBehavior: Clip.none,
           children: [
-            // ── Blue background (runs 38 under the featured cards) ──
+            // The blue runs on behind the top of the cards, ending in rounded
+            // corners. It starts a pixel up, under the blue above, so the two
+            // fills meet without a seam.
             PositionedDirectional(
-              top: 0,
+              top: -_seamOverlap,
               start: 0,
               end: 0,
-              height:
-                  topPadding +
-                  HomeConstants.headerHeight +
-                  HomeConstants.headingHeight +
-                  heroHeight -
-                  HomeConstants.heroHeadingHeight,
+              height: HomeConstants.headerRunOn + _seamOverlap,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: brand,
                   borderRadius: const BorderRadius.vertical(
-                    bottom: Radius.circular(ThemeConstants.radius16),
+                    bottom: Radius.circular(AppRadius.lg),
                   ),
                 ),
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: topPadding),
-                HomeContentWidth(child: _Header(user: user)),
-                HomeContentWidth(child: _HeroHeading(height: heroHeight)),
-                HomeFeaturedCarousel(courses: featuredCourses),
-              ],
-            ),
+            HomeFeaturedCarousel(courses: featuredCourses),
           ],
-        );
-      },
+        ),
+      ],
     );
   }
+
+  // How far the rounded run-on reaches up under the blue above it (any value
+  // of at least a device pixel does).
+  static const double _seamOverlap = 1;
 }
 
 class _Header extends StatelessWidget {
@@ -119,11 +100,11 @@ class _Header extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: ThemeConstants.spacing16,
-        vertical: ThemeConstants.spacing12,
+        horizontal: AppSpacing.s4,
+        vertical: AppSpacing.s3,
       ),
       child: Row(
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           Container(
             width: HomeConstants.avatarSize,
@@ -137,19 +118,19 @@ class _Header extends StatelessWidget {
               border: Border.all(color: colorScheme.onPrimary),
             ),
             child: ClipOval(
-              child: Image.asset(user.avatarAsset, fit: BoxFit.cover),
+              child: AppImage(user.avatarAsset, fit: BoxFit.cover),
             ),
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              spacing: ThemeConstants.spacing2,
+              spacing: AppSpacing.sHalf,
               children: [
                 Text(
-                  LabelKeys.homeGreeting.tr,
+                  AppStrings.homeGreeting.tr,
                   style: textTheme.labelMedium?.copyWith(
-                    color: AppColorsBoby.primary70,
+                    color: context.appColors.brandFixed70,
                   ),
                 ),
                 Text(
@@ -177,30 +158,30 @@ class _StreakChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    final borderRadius = BorderRadius.circular(ThemeConstants.radius12);
+    final borderRadius = BorderRadius.circular(AppRadius.md);
 
-    return SpringPress.builder(
+    return AppSpringPress.builder(
       // The ripple sits inside the fill, so the chip keeps its exact size.
       child: Material(
         type: MaterialType.transparency,
         shape: RoundedRectangleBorder(borderRadius: borderRadius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => Get.toNamed(AppRoutes.myStreak),
+          onTap: () => Get.toNamed<void>(AppRoutes.myStreak),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
-              ThemeConstants.spacing12,
-              ThemeConstants.spacing12,
+              AppSpacing.s3,
+              AppSpacing.s3,
               HomeConstants.streakChipEndPadding,
-              ThemeConstants.spacing12,
+              AppSpacing.s3,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: ThemeConstants.spacing8,
+              spacing: AppSpacing.s2,
               children: [
-                const HomeSvgIcon(
-                  AssetsConstants.homeStreak,
-                  size: ThemeConstants.iconSize18,
+                const AppIcon(
+                  AppAssets.homeStreak,
+                  size: AppIconSize.s18,
                 ),
                 Text(
                   '$days',
@@ -215,7 +196,7 @@ class _StreakChip extends StatelessWidget {
       ),
       builder: (context, pressAmount, ink) => DecoratedBox(
         decoration: BoxDecoration(
-          color: SpringPress.pressedFill(
+          color: AppSpringPress.pressedFill(
             colorScheme.surfaceContainerLowest,
             pressAmount,
           ),
@@ -228,27 +209,31 @@ class _StreakChip extends StatelessWidget {
 }
 
 class _HeroHeading extends StatelessWidget {
-  const _HeroHeading({required this.height});
-
-  final double height;
+  const _HeroHeading();
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsetsDirectional.only(
-        start: ThemeConstants.spacing16,
-        end: ThemeConstants.spacing16,
-        top: ThemeConstants.spacing16,
+        start: AppSpacing.s4,
+        end: AppSpacing.s4,
+        top: AppSpacing.s4,
       ),
-      child: SizedBox(
-        height: height,
+      // Figma's two lines at least, centered in them; more lines grow it.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: HomeConstants.heroHeadingMinHeight,
+        ),
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: Text(
-            LabelKeys.homeHeroTitle.tr,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(color: _onBrandHeader),
+            AppStrings.homeHeroTitle.tr,
+            style:
+                Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(
+                  color: context.appColors.onFixed,
+                ),
           ),
         ),
       ),

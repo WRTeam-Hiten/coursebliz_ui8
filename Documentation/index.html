@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxora Documentation</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f6fa;
+    --text: #1b1b1b;
+    --muted: #5a5a5a;
+    --line: #e4e4e4;
+    --accent: #4a63d9;
+    --accent-soft: #eef1ff;
+    --code-bg: #f1f2f6;
+    --note-bg: #fff8e6;
+    --note-line: #e8b931;
+    --ok-bg: #eaf7f1;
+    --ok-line: #0b825a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121317;
+      --bg-soft: #1b1d23;
+      --text: #ececec;
+      --muted: #a6a6a6;
+      --line: #2e3038;
+      --accent: #8fa3ff;
+      --accent-soft: #23283d;
+      --code-bg: #1f2128;
+      --note-bg: #2b2616;
+      --note-line: #c99a1c;
+      --ok-bg: #15281f;
+      --ok-line: #3fb984;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .layout { display: flex; max-width: 1240px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: flex-start;
+    width: 270px; flex: 0 0 270px; height: 100vh; overflow-y: auto;
+    padding: 28px 18px 40px; border-right: 1px solid var(--line); background: var(--bg-soft);
+  }
+  nav.toc .brand { font-size: 22px; font-weight: 700; margin: 0 0 2px; }
+  nav.toc .version { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+  nav.toc li { margin: 1px 0; }
+  nav.toc a {
+    display: block; padding: 5px 10px; border-radius: 6px;
+    color: var(--text); text-decoration: none; font-size: 14.5px;
+  }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc ol ol { padding-left: 12px; }
+  nav.toc ol ol a { font-size: 13.5px; color: var(--muted); padding: 3px 10px; }
+  main { flex: 1; min-width: 0; padding: 36px 48px 80px; }
+  header.hero { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 8px; }
+  header.hero h1 { font-size: 36px; margin: 0 0 6px; }
+  header.hero p { color: var(--muted); margin: 0; }
+  h2 { font-size: 27px; margin: 56px 0 14px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font-size: 20px; margin: 30px 0 10px; scroll-margin-top: 16px; }
+  h4 { font-size: 16.5px; margin: 22px 0 8px; }
+  a { color: var(--accent); }
+  code {
+    font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+    font-size: 0.9em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: var(--code-bg); padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; border: 1px solid var(--line); line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; font-size: 14px; overflow-wrap: normal; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--bg-soft); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .note, .ok, .warn {
+    border: 1px solid var(--note-line); background: var(--note-bg);
+    padding: 12px 16px; border-radius: 6px; margin: 16px 0;
+  }
+  .ok { border-color: var(--ok-line); background: var(--ok-bg); }
+  .result { color: var(--muted); font-size: 15px; margin: 4px 0 14px; }
+  .result::before { content: "Expected result: "; font-weight: 600; color: var(--ok-line); }
+  ol.steps > li { margin-bottom: 14px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px;
+    border-radius: 10px; background: var(--accent-soft); color: var(--accent); margin-right: 6px;
+  }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 28px; }
+
+  /* Screenshots: a light / dark switch (no script) over a responsive grid. */
+  .shots-switch { position: absolute; opacity: 0; pointer-events: none; }
+  .shots-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 8px 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); }
+  .shots-tabs label { cursor: pointer; padding: 5px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  #shots-light:checked ~ .shots-tabs label[for="shots-light"],
+  #shots-dark:checked ~ .shots-tabs label[for="shots-dark"] { background: var(--accent); color: var(--bg); }
+  #shots-light:focus-visible ~ .shots-tabs label[for="shots-light"],
+  #shots-dark:focus-visible ~ .shots-tabs label[for="shots-dark"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .shots { display: none; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px 18px; }
+  #shots-light:checked ~ .shots-light, #shots-dark:checked ~ .shots-dark { display: grid; }
+  .shots figure { margin: 0; }
+  .shots img {
+    display: block; width: 100%; height: auto; aspect-ratio: 414 / 896;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft);
+  }
+  .shots figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); }
+  .shots figcaption b { color: var(--text); font-weight: 600; }
+
+  footer { margin-top: 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { position: static; width: auto; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 24px 16px 60px; }
+    header.hero h1 { font-size: 30px; }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  }
+  @media print {
+    nav.toc { display: none; }
+    main { padding: 0; }
+    .shots-tabs { display: none; }
+    .shots { display: grid !important; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Table of contents">
+  <p class="brand">Foxora</p>
+  <div class="version">Flutter UI Kit &middot; Version 1.0.0</div>
+  <ol>
+    <li><a href="#introduction">1. Introduction</a>
+      <ol>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screens</a></li>
+      </ol>
+    </li>
+    <li><a href="#requirements">2. Requirements</a></li>
+    <li><a href="#installation">3. Installation</a>
+      <ol>
+        <li><a href="#install-flutter">Install Flutter and an IDE</a></li>
+        <li><a href="#open-project">Open the project</a></li>
+        <li><a href="#run-android-emulator">Android emulator</a></li>
+        <li><a href="#run-android-phone">Android phone</a></li>
+        <li><a href="#run-ios">iOS simulator / iPhone</a></li>
+        <li><a href="#run-web">Chrome (web)</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol>
+    </li>
+    <li><a href="#building">4. Building releases</a>
+      <ol>
+        <li><a href="#android-signing">Android release signing</a></li>
+        <li><a href="#build-apk">APK and App Bundle</a></li>
+        <li><a href="#build-ios">IPA (iOS)</a></li>
+        <li><a href="#build-web">Web</a></li>
+      </ol>
+    </li>
+    <li><a href="#customise">5. Customise</a>
+      <ol>
+        <li><a href="#c-app-name">App name</a></li>
+        <li><a href="#c-package-id">Package id / bundle identifier</a></li>
+        <li><a href="#c-colors">Colors and brand</a></li>
+        <li><a href="#c-fonts">Fonts</a></li>
+        <li><a href="#c-logo">Logo</a></li>
+        <li><a href="#c-launcher-icon">Launcher icon</a></li>
+        <li><a href="#c-splash">Splash screen</a></li>
+        <li><a href="#c-translations">Translations and languages</a></li>
+        <li><a href="#c-theme-mode">Default theme mode</a></li>
+        <li><a href="#c-version">App version</a></li>
+        <li><a href="#c-demo-data">Demo data</a></li>
+        <li><a href="#c-more">More things you can change</a></li>
+      </ol>
+    </li>
+    <li><a href="#structure">6. Folder structure</a></li>
+    <li><a href="#architecture">7. Architecture</a>
+      <ol>
+        <li><a href="#a-state">State</a></li>
+        <li><a href="#a-navigation">Navigation</a></li>
+        <li><a href="#a-theme">Theme tokens</a></li>
+        <li><a href="#a-widgets">Shared widgets</a></li>
+      </ol>
+    </li>
+    <li><a href="#backend">8. Connecting a backend</a></li>
+    <li><a href="#quality">9. Quality checks</a></li>
+    <li><a href="#third-party">10. Third-party services</a></li>
+    <li><a href="#simulated">11. What is simulated</a></li>
+    <li><a href="#screenshots">12. Screenshots</a></li>
+    <li><a href="#credits">13. Credits and licenses</a></li>
+    <li><a href="#changelog">14. Changelog</a></li>
+    <li><a href="#support">15. Support</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Foxora</h1>
+  <p>A Flutter UI kit for an online-course learning app &mdash; Android, iOS and Web. Documentation for version 1.0.0.</p>
+</header>
+
+<p>Thank you for purchasing Foxora. This guide takes you from unzipping the download to running the app, building a release, and making it your own. Each step says what you should see when it works. If you are new to Flutter, read the sections in order; if you are a developer, jump straight to <a href="#customise">Customise</a>, <a href="#architecture">Architecture</a> or <a href="#backend">Connecting a backend</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="introduction">1. Introduction</h2>
+
+<p><strong>Foxora</strong> is a complete user interface for an online-learning app: people browse and search courses, read course details, enroll and pay, learn chapter by chapter, take assignments and quizzes, keep a learning streak, earn certificates and manage their profile. It is written in Flutter, so the same code runs on Android, iOS and the web.</p>
+
+<p>Foxora is a <strong>UI kit / app template</strong>. It has no server: every screen loads demo data from a local repository class, so you can run it immediately and then connect it to your own backend. See <a href="#simulated">What is simulated</a>.</p>
+
+<h3 id="features">Features</h3>
+<ul>
+  <li>22 routes plus 9 bottom sheets, covering the whole learner journey (listed below).</li>
+  <li><strong>Light and dark mode</strong>, switched from the Dark Mode toggle on the Profile tab (the new theme pours out of the switch); the choice is remembered on the next launch. Until the user picks one, the app follows the phone's own setting.</li>
+  <li><strong>English and Urdu</strong>. Urdu is right-to-left, and the whole layout mirrors when it is picked. The chosen language is remembered.</li>
+  <li><strong>Responsive</strong>: phone, tablet and landscape layouts (on a short landscape screen the bottom bar becomes a side rail), large text sizes, and the web.</li>
+  <li>On the web the app is shown inside a phone frame (Device Preview), so it looks like a phone demo in a browser. Android and iOS run as a normal full-screen app.</li>
+  <li>Every data screen has a loading, an error (with &ldquo;Try Again&rdquo;) and an empty state.</li>
+  <li>Material 3 theme built from design tokens (a raw palette, semantic color roles and three brand palettes), with spring-based animations and page transitions.</li>
+  <li>Clean, feature-first code: each feature has its own <code>screens/</code>, <code>widgets/</code>, <code>models/</code>, <code>repositories/</code> and <code>constants/</code> folders, and screens are built from 81 shared <code>App*</code> widgets.</li>
+  <li><code>flutter analyze</code> reports no issues (very_good_analysis rules), and the included tests open every screen on four device setups.</li>
+  <li>No third-party service and no API keys needed.</li>
+</ul>
+
+<h3 id="screens">Screens</h3>
+<p>Routes are named in <code>lib/core/routes/app_routes.dart</code> (<code>AppRoutes</code>) and mapped to their screens in <code>lib/core/routes/app_pages.dart</code> (<code>AppPages</code>).</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Area</th><th>Screen</th><th>Route</th><th>Feature folder</th></tr>
+  <tr><td rowspan="5">Start</td><td>Splash (animated logo)</td><td><code>/splash</code></td><td><code>splash/</code></td></tr>
+  <tr><td>Onboarding (3 pages)</td><td><code>/onboarding</code></td><td><code>onboarding/</code></td></tr>
+  <tr><td>Login</td><td><code>/login</code></td><td><code>auth/</code></td></tr>
+  <tr><td>Create account</td><td><code>/create-account</code></td><td><code>auth/</code></td></tr>
+  <tr><td>Reset link sent</td><td><code>/reset-link-sent</code></td><td><code>auth/</code></td></tr>
+  <tr><td>Main tabs</td><td>Home, Explore, My Learning, Profile &mdash; four tabs of one screen (<code>HomeShellScreen</code>) behind a bottom bar, or a side rail in landscape. The route's argument (a <code>HomeNavTab</code>) picks the tab it opens on.</td><td><code>/home</code></td><td><code>home/</code>, <code>explore/</code>, <code>my_learning/</code>, <code>profile/</code></td></tr>
+  <tr><td rowspan="9">Courses</td><td>Category courses</td><td><code>/category-courses</code></td><td><code>category_courses/</code></td></tr>
+  <tr><td>All categories</td><td><code>/all-categories</code></td><td><code>all_categories/</code></td></tr>
+  <tr><td>Course details</td><td><code>/course-details</code></td><td><code>course_details/</code></td></tr>
+  <tr><td>Course info</td><td><code>/course-info</code></td><td><code>course_details/</code></td></tr>
+  <tr><td>Ratings &amp; reviews</td><td><code>/ratings-reviews</code></td><td><code>ratings_reviews/</code></td></tr>
+  <tr><td>Checkout (slide to pay)</td><td><code>/checkout</code></td><td><code>checkout/</code></td></tr>
+  <tr><td>My course (video player, chapters, discussion)</td><td><code>/my-course</code></td><td><code>my_course/</code></td></tr>
+  <tr><td>Assignments &amp; quizzes</td><td><code>/assignments-quizzes</code></td><td><code>assignments_quizzes/</code></td></tr>
+  <tr><td>Resources</td><td><code>/resources</code></td><td><code>resources/</code></td></tr>
+  <tr><td rowspan="2">Instructors</td><td>All instructors</td><td><code>/all-instructors</code></td><td><code>all_instructors/</code></td></tr>
+  <tr><td>Instructor details</td><td><code>/instructor-details</code></td><td><code>instructor_details/</code></td></tr>
+  <tr><td rowspan="3">Profile</td><td>Favorite courses</td><td><code>/favorite-courses</code></td><td><code>favorite_courses/</code></td></tr>
+  <tr><td>Notifications</td><td><code>/notifications</code></td><td><code>notifications/</code></td></tr>
+  <tr><td>Purchase history</td><td><code>/purchase-history</code></td><td><code>purchase_history/</code></td></tr>
+  <tr><td rowspan="2">Engagement</td><td>My streak</td><td><code>/my-streak</code></td><td><code>my_streak/</code></td></tr>
+  <tr><td>Streak celebration</td><td><code>/streak-celebration</code></td><td><code>my_streak/</code></td></tr>
+</table>
+</div>
+
+<p><strong>Bottom sheets</strong> (each lives in its feature's <code>widgets/</code> folder and opens on springs through <code>AppBottomSheet</code>):</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Sheet</th><th>File</th></tr>
+  <tr><td>Explore filter (five filter tabs)</td><td><code>lib/features/explore_filter/widgets/explore_filter_sheet.dart</code></td></tr>
+  <tr><td>Forgot password</td><td><code>lib/features/auth/widgets/forgot_password_sheet.dart</code></td></tr>
+  <tr><td>Billing details</td><td><code>lib/features/checkout/widgets/billing_details_sheet.dart</code></td></tr>
+  <tr><td>Course certificates</td><td><code>lib/features/course_certificates/widgets/course_certificates_sheet.dart</code></td></tr>
+  <tr><td>Course chapters</td><td><code>lib/features/my_course/widgets/my_course_chapter_sheet.dart</code></td></tr>
+  <tr><td>Assignment submission</td><td><code>lib/features/assignments_quizzes/widgets/assignments_quizzes_submission_sheet.dart</code></td></tr>
+  <tr><td>Streak reward</td><td><code>lib/features/my_streak/widgets/streak_reward_sheet.dart</code></td></tr>
+  <tr><td>System language</td><td><code>lib/features/system_language/widgets/system_language_sheet.dart</code></td></tr>
+  <tr><td>Logout</td><td><code>lib/features/logout/widgets/logout_sheet.dart</code></td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="requirements">2. Requirements</h2>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Item</th><th>Version / notes</th></tr>
+  <tr><td>Flutter SDK</td><td><strong>3.47.x, stable channel</strong> or a newer stable. Built and tested with Flutter 3.47.5 (Dart 3.13.4). Check yours with <code>flutter --version</code>.</td></tr>
+  <tr><td>Dart SDK</td><td><code>^3.12.2</code> (set under <code>environment: sdk:</code> in <code>pubspec.yaml</code>; Dart comes bundled with Flutter).</td></tr>
+  <tr><td>Editor (IDE)</td><td><strong>Android Studio</strong> (with the Flutter and Dart plugins) <em>or</em> <strong>Visual Studio Code</strong> (with the Flutter extension).</td></tr>
+  <tr><td>Android</td><td>Android SDK installed through Android Studio. The app compiles and targets <strong>API 36</strong> (<code>compileSdk = 36</code>, <code>targetSdk = 36</code> in <code>android/app/build.gradle.kts</code>); the minimum Android version is Flutter's default.</td></tr>
+  <tr><td>iOS</td><td>A Mac with <strong>Xcode</strong> (latest stable) and <strong>CocoaPods</strong>. Minimum iOS version: 13.0. An Apple Developer account is needed to install on a real iPhone for longer than a test session and to publish.</td></tr>
+  <tr><td>Web</td><td>Google Chrome.</td></tr>
+  <tr><td>Internet (first setup only)</td><td>Needed for <code>flutter pub get</code>. One package (<code>device_preview</code>) is downloaded from GitHub, so <strong>Git</strong> must be installed and GitHub reachable.</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="installation">3. Installation</h2>
+
+<h3 id="install-flutter">3.1 Install Flutter and an IDE</h3>
+<p>If you already build Flutter apps, skip to <a href="#open-project">3.2</a>.</p>
+<ol class="steps">
+  <li><strong>Install Git</strong> from git-scm.com (Windows) or with Xcode's command-line tools (macOS: run <code>xcode-select --install</code>).
+    <div class="result">Running <code>git --version</code> in a terminal prints a version number.</div></li>
+  <li><strong>Install Flutter</strong> by following the official guide at docs.flutter.dev &rarr; <em>Get started</em> &rarr; <em>Install</em> for your operating system. Choose the <em>stable</em> channel and add Flutter's <code>bin</code> folder to your PATH as the guide explains.
+    <div class="result">Running <code>flutter --version</code> shows <code>Flutter 3.47.x &bull; channel stable</code> (or newer).</div></li>
+  <li><strong>Install an IDE.</strong>
+    <ul>
+      <li><strong>Android Studio</strong> (recommended for beginners, needed anyway for the Android SDK): install it from developer.android.com/studio, open it, go to <em>Settings &rarr; Plugins</em>, install <strong>Flutter</strong> (Dart is installed with it) and restart.</li>
+      <li><strong>VS Code</strong>: install it from code.visualstudio.com, open the Extensions panel and install <strong>Flutter</strong> (by Dart Code). You still need Android Studio once to install the Android SDK and an emulator.</li>
+    </ul>
+    <div class="result">In the IDE, <em>File &rarr; New</em> offers a "Flutter project" option (Android Studio), or the command palette lists "Flutter:" commands (VS Code).</div></li>
+  <li><strong>Install the Android SDK</strong>: open Android Studio &rarr; <em>More Actions &rarr; SDK Manager</em> and install the latest Android SDK Platform and the <em>Android SDK Command-line Tools</em>. Then accept the licenses in a terminal:
+<pre><code>flutter doctor --android-licenses</code></pre>
+    Type <code>y</code> for each license.</li>
+  <li><strong>macOS only, for iOS</strong>: install Xcode from the Mac App Store, open it once to finish installing components, then run:
+<pre><code>sudo xcodebuild -runFirstLaunch
+sudo gem install cocoapods      # or: brew install cocoapods</code></pre></li>
+  <li><strong>Check everything</strong>:
+<pre><code>flutter doctor</code></pre>
+    <div class="result">Green check marks for Flutter, Android toolchain, and (on a Mac) Xcode, plus Chrome. A warning for a platform you don't plan to use (for example Xcode on Windows) is fine.</div></li>
+</ol>
+
+<h3 id="open-project">3.2 Unzip and open the project</h3>
+<ol class="steps">
+  <li><strong>Unzip</strong> the downloaded package into a folder whose path has <strong>no spaces or special characters</strong> if possible (for example <code>C:\projects\foxora</code> or <code>~/projects/foxora</code>).
+    <div class="result">The folder contains <code>lib/</code>, <code>assets/</code>, <code>android/</code>, <code>ios/</code>, <code>web/</code>, <code>test/</code>, <code>pubspec.yaml</code>, <code>README.md</code> and <code>Documentation/</code>.</div></li>
+  <li><strong>Open it in your IDE</strong>.
+    <ul>
+      <li>Android Studio: <em>File &rarr; Open</em>, select the project folder (the one containing <code>pubspec.yaml</code>), click <em>OK</em>.</li>
+      <li>VS Code: <em>File &rarr; Open Folder</em>, select the same folder.</li>
+    </ul>
+    <div class="result">The project tree shows <code>lib/main.dart</code>. The IDE may show a banner offering to run "Pub get".</div></li>
+  <li><strong>Download the packages.</strong> Click "Pub get" in the banner, or open the IDE's terminal (in the project folder) and run:
+<pre><code>flutter pub get</code></pre>
+    <div class="result">The command ends with <code>Got dependencies!</code> (or <code>Changed N dependencies!</code>) and the red underlines in the code disappear.</div></li>
+  <li><strong>iOS only (on a Mac)</strong>, install the iOS pods once:
+<pre><code>cd ios
+pod install
+cd ..</code></pre>
+    <div class="result"><code>Pod installation complete!</code>. (Running the app from Flutter also does this automatically.)</div></li>
+</ol>
+
+<h3 id="run-android-emulator">3.3 Run on an Android emulator</h3>
+<ol class="steps">
+  <li>In Android Studio open <em>Tools &rarr; Device Manager</em> (or <em>More Actions &rarr; Virtual Device Manager</em> on the welcome screen), click <em>Create device</em>, choose a phone (for example Pixel 8), pick a recent system image (download it if asked) and finish.</li>
+  <li>Start the emulator with the &#9654; button next to it.
+    <div class="result">An Android phone window boots to its home screen.</div></li>
+  <li>Select the emulator in the device drop-down of your IDE and press <strong>Run</strong> (&#9654;), or in a terminal:
+<pre><code>flutter devices      # lists the emulator, e.g. "sdk gphone64"
+flutter run</code></pre>
+    <div class="result">The first build takes a few minutes. Then Foxora opens on the emulator with the animated splash screen, followed by onboarding.</div></li>
+</ol>
+
+<h3 id="run-android-phone">3.4 Run on a physical Android phone</h3>
+<ol class="steps">
+  <li>On the phone, open <em>Settings &rarr; About phone</em> and tap <em>Build number</em> seven times to enable Developer options.</li>
+  <li>Open <em>Settings &rarr; System &rarr; Developer options</em> and turn on <strong>USB debugging</strong>.</li>
+  <li>Connect the phone with a USB cable and accept the "Allow USB debugging?" prompt on the phone. (On Windows you may need your phone maker's USB driver.)
+    <div class="result"><code>flutter devices</code> lists your phone by its model name.</div></li>
+  <li>Select the phone in the IDE and press Run, or run <code>flutter run</code>. To try the faster, final-quality version use <code>flutter run --release</code>.
+    <div class="result">Foxora is installed and opens on the phone. It stays installed as "Foxora" in the app drawer.</div></li>
+</ol>
+
+<h3 id="run-ios">3.5 Run on the iOS simulator or an iPhone (Mac only)</h3>
+<ol class="steps">
+  <li><strong>Simulator</strong>: run <code>open -a Simulator</code> (or Xcode &rarr; <em>Open Developer Tool &rarr; Simulator</em>), then <code>flutter run</code>, or pick the simulator in your IDE.
+    <div class="result">An iPhone simulator opens and Foxora starts with the splash screen.</div></li>
+  <li><strong>Real iPhone</strong>: connect it with a cable and trust the computer. Open <code>ios/Runner.xcworkspace</code> in Xcode (the <em>.xcworkspace</em>, not the .xcodeproj), select the <em>Runner</em> target &rarr; <em>Signing &amp; Capabilities</em>, tick <em>Automatically manage signing</em> and pick your <strong>Team</strong> (sign in with your Apple ID under <em>Xcode &rarr; Settings &rarr; Accounts</em> if the list is empty). The project ships without a team so you can use your own.</li>
+  <li>If Xcode says the bundle identifier is taken, change it to your own (see <a href="#c-package-id">Package id / bundle identifier</a>).</li>
+  <li>On the iPhone, turn on <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em> if asked, then run <code>flutter run</code> (or press Run in Xcode).
+    <div class="result">Foxora installs and opens on the iPhone. The first time, you may need to trust your developer certificate in <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>.</div></li>
+</ol>
+
+<h3 id="run-web">3.6 Run in Chrome (web)</h3>
+<ol class="steps">
+  <li>Select <strong>Chrome (web)</strong> in the IDE's device list and press Run, or:
+<pre><code>flutter run -d chrome</code></pre>
+    <div class="result">Chrome opens and shows Foxora inside a phone frame (Device Preview). Its toolbar lets you switch the simulated device (phone or tablet), orientation and light/dark mode.</div></li>
+</ol>
+<div class="note">Device Preview is turned on for the web only (<code>enabled: kIsWeb</code> in <code>DevicePreview.enable(&hellip;)</code> in <code>lib/main.dart</code>). On Android and iOS the app runs full screen as a normal app. To show the web build without the phone frame, change that line to <code>enabled: false</code>, or remove Device Preview completely (see <a href="#third-party">Third-party services</a>).</div>
+
+<h3 id="troubleshooting">3.7 Troubleshooting</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td><code>flutter pub get</code> fails on <code>device_preview</code></td><td>Install Git and make sure github.com is reachable (no proxy/firewall blocking it), then run it again.</td></tr>
+  <tr><td>"No devices found"</td><td>Start an emulator/simulator first, or check the USB cable and USB debugging. Run <code>flutter devices</code> to see what Flutter detects.</td></tr>
+  <tr><td>Android license / SDK errors</td><td>Run <code>flutter doctor --android-licenses</code> and install the SDK Command-line Tools from the SDK Manager.</td></tr>
+  <tr><td>iOS "pod install" or CocoaPods errors</td><td>Run <code>cd ios &amp;&amp; pod repo update &amp;&amp; pod install &amp;&amp; cd ..</code>.</td></tr>
+  <tr><td>Strange build errors after changing files</td><td>Run <code>flutter clean</code> then <code>flutter pub get</code> and build again.</td></tr>
+  <tr><td>Dart SDK version error</td><td>Your Flutter is too old. Run <code>flutter upgrade</code> (stable channel).</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="building">4. Building releases</h2>
+
+<p>Set the version before each release in <code>pubspec.yaml</code>: <code>version: 1.0.0+1</code> means version name 1.0.0 and build number 1. Increase the build number for every upload to the stores, and keep the version shown inside the app in step (see <a href="#c-version">App version</a>).</p>
+
+<h3 id="android-signing">4.1 Android release signing</h3>
+<p>Google Play requires your app to be signed with your own key. The project is already set up for this in <code>android/app/build.gradle.kts</code>: when <code>android/key.properties</code> exists, release builds are signed with that key; <strong>when it doesn't, they fall back to the debug key</strong>, so a release build still works for testing (but cannot be uploaded to Play).</p>
+<ol class="steps">
+  <li>Create a keystore (once). From the <code>android/app</code> folder:
+<pre><code>keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre>
+    Answer the questions and remember the passwords. (<code>keytool</code> ships with Android Studio's Java; on Windows it is in <code>C:\Program Files\Android\Android Studio\jbr\bin</code>.)
+    <div class="result">A file <code>android/app/upload-keystore.jks</code> exists.</div></li>
+  <li>Copy <code>android/key.properties.example</code> to <code>android/key.properties</code> and fill it in:
+<pre><code>storePassword=&lt;the keystore password&gt;
+keyPassword=&lt;the key password&gt;
+keyAlias=upload
+storeFile=app/upload-keystore.jks</code></pre>
+    <code>storeFile</code> is relative to the <code>android/</code> folder.</li>
+  <li>Keep <code>key.properties</code> and the <code>.jks</code> file private and backed up. Never share them or commit them to a public repository; if you lose the key you cannot update your app.</li>
+</ol>
+
+<h3 id="build-apk">4.2 APK and App Bundle</h3>
+<pre><code># APK, to install directly on phones
+flutter build apk --release
+
+# App Bundle, to upload to Google Play
+flutter build appbundle --release</code></pre>
+<div class="result">The APK is at <code>build/app/outputs/flutter-apk/app-release.apk</code>; the bundle at <code>build/app/outputs/bundle/release/app-release.aab</code>.</div>
+<p>Before publishing, change the package id (see <a href="#c-package-id">5.2</a>) &mdash; Play does not accept an id that another app already uses.</p>
+
+<h3 id="build-ios">4.3 IPA (iOS, Mac only)</h3>
+<ol class="steps">
+  <li>Set your Team and bundle identifier in Xcode (see <a href="#run-ios">3.5</a> and <a href="#c-package-id">5.2</a>).</li>
+  <li>Build the archive:
+<pre><code>flutter build ipa --release</code></pre>
+    <div class="result">An Xcode archive at <code>build/ios/archive/Runner.xcarchive</code> and, if signing is set up for distribution, an <code>.ipa</code> in <code>build/ios/ipa/</code>.</div></li>
+  <li>Upload with the <strong>Transporter</strong> app, or open the archive in Xcode (<em>Window &rarr; Organizer</em>) and click <em>Distribute App</em>.</li>
+</ol>
+
+<h3 id="build-web">4.4 Web</h3>
+<pre><code>flutter build web --release</code></pre>
+<div class="result">A static website in <code>build/web/</code>. Upload the contents of that folder to any web host. If the site is not served at the domain root, build with <code>--base-href /your-path/</code>.</div>
+<p><strong>Optional: Firebase Hosting.</strong> The included <code>firebase.json</code> serves <code>build/web</code> on Firebase Hosting with a single-page-app rewrite. It is only for hosting the web demo; the app itself uses no Firebase. To use it, install the Firebase CLI, sign in, and run:</p>
+<pre><code>flutter build web --release
+firebase deploy --only hosting --project &lt;your-firebase-project-id&gt;</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="customise">5. Customise</h2>
+
+<p>After any change below, stop the app and run it again (a full restart, not hot reload), and for icons/names also uninstall the old app from the device first.</p>
+
+<h3 id="c-app-name">5.1 App name</h3>
+<p>The name "Foxora" appears in these places. Change each one:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Where it shows</th><th>File</th><th>What to change</th></tr>
+  <tr><td>Android home screen</td><td><code>android/app/src/main/AndroidManifest.xml</code></td><td><code>android:label="Foxora"</code></td></tr>
+  <tr><td>iOS home screen</td><td><code>ios/Runner/Info.plist</code></td><td><code>CFBundleDisplayName</code> (shown name, now <code>Foxora</code>) and <code>CFBundleName</code> (short name, max 15 characters, now <code>foxora</code>)</td></tr>
+  <tr><td>Browser tab / web</td><td><code>web/index.html</code></td><td><code>&lt;title&gt;</code>, the <code>apple-mobile-web-app-title</code> and <code>description</code> meta tags</td></tr>
+  <tr><td>Installed web app</td><td><code>web/manifest.json</code></td><td><code>name</code>, <code>short_name</code>, <code>description</code></td></tr>
+  <tr><td>Splash screen and the logo of the sign-in screens</td><td><code>assets/languages/en.json</code> and <code>ur.json</code></td><td>the value of <code>splash_brand_name</code></td></tr>
+  <tr><td>Profile tab footer</td><td><code>assets/languages/en.json</code> and <code>ur.json</code></td><td>the value of <code>profile_app_name</code> (Urdu has its own spelling)</td></tr>
+  <tr><td>Web Device Preview toolbar</td><td><code>lib/main.dart</code></td><td><code>DevicePreviewToolbar(appName: 'Foxora')</code></td></tr>
+</table>
+</div>
+
+<h3 id="c-package-id">5.2 Package id / bundle identifier</h3>
+<p>The app's unique id is <code>com.wrteam.foxora</code> on both Android and iOS. Replace it with your own, for example <code>com.yourcompany.yourapp</code> (lowercase letters, digits and dots only).</p>
+
+<h4>Android</h4>
+<ol class="steps">
+  <li>In <code>android/app/build.gradle.kts</code> change both <code>namespace = "com.wrteam.foxora"</code> and <code>applicationId = "com.wrteam.foxora"</code>.</li>
+  <li>Move <code>MainActivity.kt</code> to a folder that matches the new id. It is now at:
+<pre><code>android/app/src/main/kotlin/com/wrteam/foxora/MainActivity.kt</code></pre>
+    For <code>com.yourcompany.yourapp</code> move it to <code>android/app/src/main/kotlin/com/yourcompany/yourapp/MainActivity.kt</code> and delete the old empty folders.</li>
+  <li>Change the first line of <code>MainActivity.kt</code> to <code>package com.yourcompany.yourapp</code>.</li>
+  <li>Run <code>flutter clean</code> and run the app again.
+    <div class="result">The app builds and installs next to (not over) the old one, because it has a new id.</div></li>
+</ol>
+
+<h4>iOS</h4>
+<ol class="steps">
+  <li>Open <code>ios/Runner.xcworkspace</code> in Xcode, select the <em>Runner</em> target &rarr; <em>Signing &amp; Capabilities</em> (or <em>General</em>) and change <strong>Bundle Identifier</strong>. Do this for the Debug, Release and Profile configurations if Xcode shows them separately.</li>
+  <li>Select the <em>RunnerTests</em> target and set its bundle identifier to <code>&lt;your id&gt;.RunnerTests</code>.</li>
+  <li>Alternatively, without Xcode, replace every <code>com.wrteam.foxora</code> on the <code>PRODUCT_BUNDLE_IDENTIFIER</code> lines of <code>ios/Runner.xcodeproj/project.pbxproj</code> (there are six lines: three <code>com.wrteam.foxora</code> for Runner and three <code>com.wrteam.foxora.RunnerTests</code>).</li>
+</ol>
+
+<h3 id="c-colors">5.3 Colors and brand</h3>
+<p>Colors are layered, so you change them in one place and the whole app follows, in both light and dark mode:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>File</th><th>What it holds</th></tr>
+  <tr><td><code>lib/core/theme/app_palette.dart</code></td><td>The raw palette: tonal scales from 0 (black) to 100 (white), tone 50 being the main color. <code>AppPalette</code> holds Neutral, Success, Warning and Error; <code>AppPaletteDefault</code>, <code>AppPaletteBoby</code> and <code>AppPaletteMuny</code> each hold one brand's Primary and Secondary scale. This is the only file with raw color values.</td></tr>
+  <tr><td><code>lib/core/theme/app_color_scheme.dart</code></td><td><code>AppColorScheme</code>: maps the palette to Material's semantic roles (primary, surface, outline, error&hellip;) for the light and dark <code>ColorScheme</code> of each brand.</td></tr>
+  <tr><td><code>lib/core/theme/app_colors_extension.dart</code></td><td><code>AppColorsExtension</code>: the extra roles Material's <code>ColorScheme</code> has no slot for (extra outline levels, Success, Warning, fixed colors), each with a light and a dark value.</td></tr>
+  <tr><td><code>lib/core/theme/app_brand.dart</code></td><td>The brands (<code>AppBrand.defaultBrand</code> violet, <code>AppBrand.boby</code> blue, <code>AppBrand.muny</code> sky blue) and <code>AppBrand.shipped</code>, the brand the app ships with (<code>boby</code>). <code>AppTheme</code>, <code>AppColorScheme</code> and the splash screen use <code>shipped</code> by default.</td></tr>
+  <tr><td><code>lib/app.dart</code></td><td>Builds the two themes from <code>AppBrand.shipped</code>: <code>AppTheme.light(AppBrand.shipped, &hellip;)</code> and <code>AppTheme.dark(AppBrand.shipped, &hellip;)</code>.</td></tr>
+  <tr><td><code>lib/core/theme/app_svg_colors.dart</code></td><td>The colors baked into the exported SVG icons, which <code>AppIcon</code> swaps for theme colors so icons follow brand and theme.</td></tr>
+</table>
+</div>
+<p><strong>Quickest way to rebrand:</strong> edit the Primary and Secondary values of <code>AppPaletteBoby</code> in <code>lib/core/theme/app_palette.dart</code> (keep tone 50 as your main brand color, lighter tones above it and darker below). To switch to another brand instead, set <code>AppBrand.shipped</code> in <code>app_brand.dart</code> to it; the whole app follows. Also update <code>background_color</code> and <code>theme_color</code> (now <code>#6E8CFB</code>) in <code>web/manifest.json</code>.</p>
+
+<h3 id="c-fonts">5.4 Fonts</h3>
+<p>The app uses <strong>Google Sans Flex</strong> for text and <strong>Noto Naskh Arabic</strong> as the fallback for Urdu letters, both as variable fonts. Font files are in <code>assets/fonts/</code> and declared in <code>pubspec.yaml</code> under <code>flutter: fonts:</code> (families <code>GoogleSansFlex</code> and <code>NotoNaskhArabic</code>; the one variable file is listed once per weight 400&ndash;700); the family names are set in <code>lib/core/theme/app_text_theme.dart</code> (<code>AppTextTheme.fontFamily</code> and <code>AppTextTheme.fallbackFontFamily</code>).</p>
+<ol class="steps">
+  <li>Copy your font files (<code>.ttf</code> or <code>.otf</code>) into <code>assets/fonts/</code>, with their license file.</li>
+  <li>In <code>pubspec.yaml</code> add a family, for example:
+<pre><code>    - family: MyFont
+      fonts:
+        - asset: assets/fonts/MyFont-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/MyFont-Bold.ttf
+          weight: 700</code></pre>
+    and remove the family you no longer use.</li>
+  <li>In <code>lib/core/theme/app_text_theme.dart</code> set <code>fontFamily = 'MyFont'</code>. If you add a language whose letters your font lacks, set <code>fallbackFontFamily</code> to a font that has them.</li>
+  <li>Run <code>flutter pub get</code> and restart the app.</li>
+</ol>
+<p>Font sizes, weights and line heights of each text style are in the same <code>app_text_theme.dart</code>. The sign-in, create-account, reset-link and onboarding screens and the forgot-password sheet use the platform's own font (<code>AppPlatformTextTheme</code>).</p>
+
+<h3 id="c-logo">5.5 Logo</h3>
+<p>The source of the logo is <code>design/logo/foxora_logo.svg</code>.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Where</th><th>File</th></tr>
+  <tr><td>Login, Create account and Reset link sent screens</td><td><code>assets/images/login_logo.svg</code> (<code>AppAssets.loginLogo</code>, drawn by <code>AppAuthLogo</code> in <code>lib/commons/widgets/app_auth_logo.dart</code> with the <code>splash_brand_name</code> text under it). Replace the file with your SVG, keeping the name.</td></tr>
+  <tr><td>Animated splash screen</td><td>The fox mark is drawn piece by piece from SVG path data in <code>lib/features/splash/constants/fox_mark_paths.dart</code> (<code>FoxMarkPaths.data</code>), so it can be traced and animated. Paste the <code>d</code> attribute of each <code>&lt;path&gt;</code> of your own SVG into that list, and set the mark's size (<code>markWidth</code>, <code>markHeight</code>) in <code>lib/features/splash/constants/splash_constants.dart</code> to your SVG's <code>viewBox</code> size. The brand name under it comes from the <code>splash_brand_name</code> translation key.</td></tr>
+  <tr><td>Home footer logo</td><td><code>assets/images/home_footer_logo_1.svg</code> &hellip; <code>home_footer_logo_7.svg</code>, placed by <code>lib/features/home/widgets/home_footer_logo.dart</code>.</td></tr>
+</table>
+</div>
+<p>All image paths are constants in <code>lib/core/constants/app_assets.dart</code> (<code>AppAssets</code>).</p>
+
+<h3 id="c-launcher-icon">5.6 Launcher icon</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Platform</th><th>Files to replace</th></tr>
+  <tr><td>Android</td><td><code>android/app/src/main/res/mipmap-mdpi</code>, <code>-hdpi</code>, <code>-xhdpi</code>, <code>-xxhdpi</code>, <code>-xxxhdpi</code> (<code>ic_launcher.png</code> in each) and the adaptive icon <code>mipmap-anydpi-v26/ic_launcher.xml</code>. The easiest way: in Android Studio right-click <code>android/app/src/main/res</code> &rarr; <em>New &rarr; Image Asset</em>, pick your 1024&times;1024 image and let it overwrite <code>ic_launcher</code>.</td></tr>
+  <tr><td>iOS</td><td><code>ios/Runner/Assets.xcassets/AppIcon.appiconset/</code>. Open it in Xcode and drag in your images, or replace each PNG with one of the same pixel size and name. Use a square image with no transparency.</td></tr>
+  <tr><td>Web</td><td><code>web/favicon.png</code> and <code>web/icons/Icon-192.png</code>, <code>Icon-512.png</code>, <code>Icon-maskable-192.png</code>, <code>Icon-maskable-512.png</code> (same sizes).</td></tr>
+</table>
+</div>
+<p>Tip: the free <code>flutter_launcher_icons</code> package can generate all of these from one image. Add it as a dev dependency if you prefer that route.</p>
+
+<h3 id="c-splash">5.7 Splash screen</h3>
+<p>There are two parts:</p>
+<ul>
+  <li><strong>Native launch screen</strong> (shown for a moment while the app loads):
+    <ul>
+      <li>Android: <code>android/app/src/main/res/drawable/launch_background.xml</code> and <code>drawable-v21/launch_background.xml</code> (background color and an optional centered image), with the themes in <code>res/values/styles.xml</code> (light) and <code>res/values-night/styles.xml</code> (dark).</li>
+      <li>iOS: <code>ios/Runner/Base.lproj/LaunchScreen.storyboard</code> and the images in <code>ios/Runner/Assets.xcassets/LaunchImage.imageset/</code> (edit in Xcode).</li>
+    </ul>
+  </li>
+  <li><strong>Animated Flutter splash</strong> (the logo animation that follows): <code>lib/features/splash/</code>. Timing and sizes are in <code>constants/splash_constants.dart</code>, the logo in <code>constants/fox_mark_paths.dart</code> (see <a href="#c-logo">Logo</a>), the animation pieces in <code>widgets/</code>. When it finishes it opens Onboarding (<code>screens/splash_screen.dart</code>).</li>
+</ul>
+
+<h3 id="c-translations">5.8 Translations and adding a language</h3>
+<p>Every text in the app comes from a language file: <code>assets/languages/en.json</code> (English) and <code>assets/languages/ur.json</code> (Urdu). Each line is a key and its text, for example <code>"onboarding_get_started": "Get Started"</code>. The keys are listed as constants in <code>lib/core/constants/app_strings.dart</code> (<code>AppStrings</code>) and used in code as <code>AppStrings.onboardingGetStarted.tr</code>. Texts with a value use <code>@name</code> placeholders, filled with <code>.trParams({...})</code>.</p>
+<p><strong>To change a text</strong>, edit its value in both JSON files and restart the app.</p>
+<p><strong>To add a text</strong>, add the key to every JSON file, add a constant for it in <code>lib/core/constants/app_strings.dart</code>, and use it with <code>.tr</code>.</p>
+<p><strong>To add a language</strong> (example: French):</p>
+<ol class="steps">
+  <li>Copy <code>assets/languages/en.json</code> to <code>assets/languages/fr.json</code> and translate the values (keep the keys).</li>
+  <li>In <code>lib/core/localization/app_translations.dart</code> add the locale to <code>supportedLocales</code> and load its file in <code>load()</code>:
+<pre><code>static const Locale frLocale = Locale('fr', 'FR');
+static const List&lt;Locale&gt; supportedLocales = [enLocale, urLocale, frLocale];
+
+// inside load():
+_keys = {
+  'en_US': await _loadLanguage('en'),
+  'ur_PK': await _loadLanguage('ur'),
+  'fr_FR': await _loadLanguage('fr'),
+};</code></pre></li>
+  <li>Offer it in the System Language sheet: add an entry to <code>SystemLanguage.supported</code> in <code>lib/features/system_language/models/system_language.dart</code> with its name (written in that language), a round flag image (add it to <code>assets/images/</code> and a constant to <code>lib/core/constants/app_assets.dart</code>) and <code>AppTranslations.frLocale</code>.</li>
+  <li>Restart the app, open Profile &rarr; System Language, pick the new language and tap Apply Now.
+    <div class="result">The whole app switches to French, and it opens in French next time.</div></li>
+</ol>
+<p>Right-to-left languages (Arabic, Urdu, Hebrew, Persian) mirror automatically. If your new language uses letters that Google Sans Flex lacks, see <a href="#c-fonts">Fonts</a> (<code>fallbackFontFamily</code>). The app opens in the language picked last time, or in English on the first launch.</p>
+
+<h3 id="c-theme-mode">5.9 Default theme mode</h3>
+<p>On first launch the app follows the phone's light/dark setting. After the user flips the Dark Mode switch on the Profile tab, that choice is remembered. To start in a fixed mode instead, change <code>ThemeMode.system</code> to <code>ThemeMode.light</code> or <code>ThemeMode.dark</code> in <code>lib/core/theme/app_theme_controller.dart</code>: in the starting value of <code>mode</code> and in the two fallbacks in <code>load()</code> (the <code>orElse</code> and the <code>catch</code>).</p>
+
+<h3 id="c-version">5.10 App version</h3>
+<p>The store version is <code>version:</code> in <code>pubspec.yaml</code>. The version <em>shown inside the app</em> (the Home footer and the Profile tab) is <code>AppConfig.displayedAppVersion</code> in <code>lib/core/config/app_config.dart</code>. Keep the two in step when you release.</p>
+
+<h3 id="c-demo-data">5.11 Demo data</h3>
+<p>All names, courses, prices, instructors, reviews, notifications and so on come from repository classes:</p>
+<ul>
+  <li><strong>Each feature's</strong> <code>lib/features/&lt;feature&gt;/repositories/data_repository.dart</code> (for example <code>NotificationsRepository</code>, <code>PurchaseHistoryRepository</code>, <code>ProfileRepository</code>). Some features keep larger data next to it: <code>home/repositories/home_data.dart</code> (<code>HomeData</code>: the learner, e.g. the name &ldquo;Noah Thompson&rdquo;, the category grid, the running course, top instructors), <code>my_course/repositories/my_course_data.dart</code> and <code>my_streak/repositories/my_streak_data.dart</code>.</li>
+  <li><strong>Shared data</strong> in <code>lib/core/data/</code>: the course catalogue (<code>course_catalog_data.dart</code>, served by <code>CourseCatalogRepository</code>), course details (<code>course_details_data.dart</code> / <code>CourseDetailsRepository</code>), instructor details (<code>instructor_details_data.dart</code> / <code>InstructorDetailsRepository</code>) and billing (<code>BillingRepository</code>). Shared models are in <code>lib/core/data/models/</code>; ids in <code>lib/core/constants/category_ids.dart</code> and <code>course_ids.dart</code>.</li>
+</ul>
+<p>Every repository method returns a <code>Future</code> and first waits <code>AppDelays.network</code> (400&nbsp;ms, in <code>lib/core/data/app_delays.dart</code>) so the loading states show as they would against a real server. Edit the values to change what the screens show. Demo images are in <code>assets/images/</code>. To load real data, see <a href="#backend">Connecting a backend</a>.</p>
+
+<h3 id="c-more">5.12 More things you can change</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>To change&hellip;</th><th>Edit</th></tr>
+  <tr><td>Spacing, corner radii, icon sizes, strokes</td><td><code>lib/core/theme/app_spacing.dart</code> (<code>AppSpacing</code>, <code>AppRadius</code>, <code>AppIconSize</code>, <code>AppStroke</code>); content width and header heights in <code>app_layout.dart</code>; shadows in <code>app_shadows.dart</code>; screen-specific sizes in each feature's <code>constants/</code> folder</td></tr>
+  <tr><td>Animations and page transitions</td><td><code>lib/core/constants/spring_constants.dart</code>, <code>lib/core/theme/app_motion.dart</code>, <code>lib/core/routes/spring_page_transition.dart</code>, <code>lib/core/routes/route_durations.dart</code>, and the helpers in <code>lib/utils/</code> (<code>spring_animation.dart</code>, <code>spring_curve.dart</code>, <code>drop_bounce.dart</code>)</td></tr>
+  <tr><td>Routes / screens</td><td><code>lib/core/routes/app_routes.dart</code> and <code>app_pages.dart</code>; typed helpers in <code>app_navigator.dart</code></td></tr>
+  <tr><td>Bottom-bar tabs</td><td><code>lib/core/routes/home_nav_tab.dart</code> (<code>HomeNavTab</code>), <code>lib/features/home/screens/home_shell_screen.dart</code>, <code>lib/features/home/widgets/home_bottom_nav_bar.dart</code>, <code>home_nav_item.dart</code> and <code>home_nav_rail.dart</code> (landscape)</td></tr>
+  <tr><td>The "This is a demo" message</td><td>the <code>demo_action_message</code> key in the language files; shown by <code>AppSnackbar.showDemo()</code> in <code>lib/commons/widgets/app_snackbar.dart</code>, which buttons call through <code>showDemoNotice</code> in <code>lib/utils/tap_feedback.dart</code></td></tr>
+  <tr><td>Form validation messages and rules</td><td><code>lib/utils/validators.dart</code> (<code>Validators</code>) and the <code>validation_*</code> keys</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="structure">6. Folder structure</h2>
+<pre><code>foxora/
+├── android/                 Android project (build.gradle.kts, AndroidManifest.xml, icons, key.properties.example)
+├── ios/                     iOS project (Runner.xcworkspace, Info.plist, AppIcon, LaunchScreen)
+├── web/                     index.html, manifest.json, favicon and web icons
+├── assets/
+│   ├── fonts/               Google Sans Flex, Noto Naskh Arabic + their OFL licenses
+│   ├── images/              SVG, WebP and PNG images and icons
+│   └── languages/           en.json, ur.json
+├── design/logo/foxora_logo.svg   the logo source
+├── lib/
+│   ├── main.dart            bootstrap: Device Preview (web), loads translations and theme mode, runs App
+│   ├── app.dart             App: the GetMaterialApp (themes, locales, routes)
+│   ├── core/
+│   │   ├── config/          app_config.dart (version shown in the app)
+│   │   ├── constants/       app_strings (translation keys), app_assets (asset paths),
+│   │   │                    category_ids, course_ids, spring_constants
+│   │   ├── data/            shared repositories and services: course_catalog_*, course_details_*,
+│   │   │   │                instructor_details_*, billing_repository, favorites_service, app_delays
+│   │   │   └── models/      shared models (Course, CourseDetails, Instructor, Review, …)
+│   │   ├── localization/    app_translations.dart (languages, loads the JSON files)
+│   │   ├── routes/          app_routes, app_pages, app_navigator, home_nav_tab,
+│   │   │                    route_durations, spring_page_transition
+│   │   └── theme/           app_palette, app_color_scheme, app_colors_extension, app_text_theme,
+│   │                        app_spacing, app_layout, app_motion, app_shadows, app_svg_colors,
+│   │                        app_brand, app_theme, app_theme_controller
+│   ├── commons/
+│   │   └── widgets/         81 shared App* widgets + widgets.dart (one import for all)
+│   ├── features/            one folder per feature (see the list below)
+│   │   └── &lt;feature&gt;/
+│   │       ├── screens/     full screens (one per route)
+│   │       ├── widgets/     the screen's parts and its bottom sheets
+│   │       ├── models/      the feature's own data classes
+│   │       ├── repositories/data_repository.dart   demo data
+│   │       └── constants/   this feature's sizes and values
+│   └── utils/
+│       ├── extensions/      context_extensions.dart + extensions.dart (context.colors, context.text …)
+│       ├── formatters.dart, validators.dart, tap_feedback.dart
+│       └── screen_size, frame_order, spring_animation, spring_curve, drop_bounce, svg_path_data
+├── test/
+│   ├── helpers/             pump_app.dart (test devices, real theme and locale), test_routes.dart
+│   ├── layout_test.dart     opens every screen and sheet on four devices
+│   ├── widget_test.dart     the app starts on the splash and reaches onboarding
+│   └── screenshots/         screenshots_test.dart (the documentation images)
+├── Documentation/           this documentation and its screenshots/
+├── analysis_options.yaml    lint rules (very_good_analysis)
+├── firebase.json            optional: Firebase Hosting for the web build
+├── pubspec.yaml             packages, fonts, assets, version
+├── CHANGELOG.md
+└── README.md</code></pre>
+
+<p><strong>Feature folders</strong> (<code>lib/features/</code>):</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Folder</th><th>What it holds</th></tr>
+  <tr><td><code>splash</code></td><td>Animated logo splash</td></tr>
+  <tr><td><code>onboarding</code></td><td>The three onboarding pages</td></tr>
+  <tr><td><code>auth</code></td><td>Login, create account, reset link sent, and the forgot password sheet</td></tr>
+  <tr><td><code>home</code></td><td>The tab shell (bottom bar / side rail) and the Home tab</td></tr>
+  <tr><td><code>explore</code></td><td>The Explore tab: browse and search</td></tr>
+  <tr><td><code>explore_filter</code></td><td>The course filter sheet</td></tr>
+  <tr><td><code>all_categories</code>, <code>category_courses</code></td><td>The category list and one category's courses</td></tr>
+  <tr><td><code>course_details</code></td><td>Course details and course info</td></tr>
+  <tr><td><code>ratings_reviews</code></td><td>Course and instructor ratings and reviews</td></tr>
+  <tr><td><code>checkout</code></td><td>Checkout, slide to pay, and the billing details sheet</td></tr>
+  <tr><td><code>my_course</code></td><td>The course player, chapters sheet, info, progress and discussion tabs</td></tr>
+  <tr><td><code>my_learning</code></td><td>The My Learning tab (ongoing and completed courses, certificate dialog)</td></tr>
+  <tr><td><code>assignments_quizzes</code>, <code>resources</code></td><td>Assignments and quizzes (with the submission sheet), lecture resources</td></tr>
+  <tr><td><code>course_certificates</code></td><td>The certificates sheet</td></tr>
+  <tr><td><code>all_instructors</code>, <code>instructor_details</code></td><td>The instructor list and one instructor's page</td></tr>
+  <tr><td><code>my_streak</code></td><td>My streak, the streak celebration and the reward sheet</td></tr>
+  <tr><td><code>profile</code></td><td>The Profile tab</td></tr>
+  <tr><td><code>favorite_courses</code>, <code>notifications</code>, <code>purchase_history</code></td><td>The Profile pages</td></tr>
+  <tr><td><code>system_language</code>, <code>logout</code></td><td>The language sheet and the logout sheet</td></tr>
+</table>
+</div>
+<p>A feature never imports another feature's widgets, models or repositories: shared code lives in <code>lib/core/</code> and <code>lib/commons/</code>, and screens and sheets of other features are opened through <code>AppNavigator</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="architecture">7. Architecture</h2>
+
+<h3 id="a-state">7.1 State</h3>
+<ul>
+  <li><strong>Screens are <code>StatefulWidget</code>s with <code>setState</code>.</strong> A screen asks its repository for data in <code>initState</code>, keeps the result and an error flag, and hands them to <code>AppLoadState</code>, which shows the loader, the error state with &ldquo;Try Again&rdquo;, the empty state, or the content.</li>
+  <li><strong>Shared state lives in singleton services with a <code>ValueNotifier</code></strong>, read with <code>ValueListenableBuilder</code>. Example: <code>FavoritesService.instance</code> (<code>lib/core/data/favorites_service.dart</code>) holds the hearted courses, so a course favorited on one screen shows as favorited everywhere. The theme mode works the same way (<code>AppThemeController.mode</code>).</li>
+  <li><strong>GetX is used only for routing, translations and theme mode</strong> (<code>GetMaterialApp</code>, <code>Get.toNamed</code>, <code>.tr</code>, <code>Get.changeThemeMode</code>). There are no GetX controllers.</li>
+  <li>The language and theme are saved with <code>shared_preferences</code> (<code>AppTranslations.changeLocale</code>, <code>AppThemeController.change</code>).</li>
+</ul>
+
+<h3 id="a-navigation">7.2 Navigation</h3>
+<ul>
+  <li>Every route name is a constant in <code>AppRoutes</code> (<code>lib/core/routes/app_routes.dart</code>); <code>AppPages.pages</code> (<code>app_pages.dart</code>) maps each to its screen and its page transition (<code>spring_page_transition.dart</code>, durations in <code>route_durations.dart</code>).</li>
+  <li><code>AppNavigator</code> (<code>app_navigator.dart</code>) has a typed helper for every screen and sheet one feature opens from another, for example <code>AppNavigator.openCourseDetails(course)</code>, <code>AppNavigator.openHomeTab(HomeNavTab.explore)</code> or <code>AppNavigator.showBillingDetails()</code>, so callers always pass the argument the destination reads.</li>
+  <li>The start route is <code>AppRoutes.splash</code> (set in <code>lib/app.dart</code>).</li>
+</ul>
+
+<h3 id="a-theme">7.3 Theme tokens and context extensions</h3>
+<p>Widgets never use raw colors, font sizes or pixel values. They read the theme through the extensions in <code>lib/utils/extensions/context_extensions.dart</code> (import <code>package:foxora/utils/extensions/extensions.dart</code>):</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Accessor</th><th>Gives</th></tr>
+  <tr><td><code>context.colors</code></td><td>Material's <code>ColorScheme</code> (primary, surface, onSurface, outline&hellip;)</td></tr>
+  <tr><td><code>context.appColors</code></td><td>The extra roles of <code>AppColorsExtension</code> (success, warning, extra outlines, fixed colors)</td></tr>
+  <tr><td><code>context.text</code></td><td>The <code>TextTheme</code> built in <code>app_text_theme.dart</code></td></tr>
+  <tr><td><code>context.theme</code>, <code>context.isDark</code>, <code>context.isRtl</code>, <code>context.isTablet</code></td><td>The whole theme, dark mode, right-to-left, shortest side &ge; 600</td></tr>
+</table>
+</div>
+<p>Sizes come from <code>AppSpacing</code> (a 4-point scale: <code>AppSpacing.s4</code> is 16), <code>AppRadius</code>, <code>AppIconSize</code> and <code>AppStroke</code> in <code>app_spacing.dart</code>, and gaps from <code>AppGap</code> (<code>const AppGap.s4()</code>). <code>AppTheme</code> (<code>app_theme.dart</code>) puts it all together for light and dark.</p>
+
+<h3 id="a-widgets">7.4 Shared widgets</h3>
+<p>Screens are built from the shared widgets in <code>lib/commons/widgets/</code>. Import one file, or all of them with <code>package:foxora/commons/widgets/widgets.dart</code>. These are the 81 widgets it exports:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Widget</th><th>Purpose</th></tr>
+  <tr><th colspan="2">Page layout</th></tr>
+  <tr><td><code>AppScaffold</code></td><td>Shell of a routed page: optional pinned top bar, body, optional sticky bottom bar.</td></tr>
+  <tr><td><code>AppTopBar</code></td><td>Header of a pushed screen: status-bar space, round back button, title, optional trailing widget.</td></tr>
+  <tr><td><code>AppBackArrow</code></td><td>The 24&nbsp;px back arrow, tinted to the theme and mirrored in right-to-left.</td></tr>
+  <tr><td><code>AppScrollBody</code></td><td>Scrolling page body: width capped on tablets, 16 padding, clear of the gesture bar.</td></tr>
+  <tr><td><code>AppContentWidth</code></td><td>Centers content and caps it at the tablet width; keeps clear of landscape side insets.</td></tr>
+  <tr><td><code>AppStickyBar</code></td><td>Bar pinned to the foot of a page or sheet that holds its main action.</td></tr>
+  <tr><td><code>AppStatusBarStrip</code></td><td>Strip that reserves the status-bar space above a video player.</td></tr>
+  <tr><td><code>AppSectionHeader</code></td><td>Bold section title with an optional &ldquo;View All&rdquo; and arrow.</td></tr>
+  <tr><td><code>AppHorizontalStrip</code></td><td>Row of cards that scrolls sideways edge to edge.</td></tr>
+  <tr><td><code>AppGap</code></td><td>Space on the spacing scale between two children of a Row or Column.</td></tr>
+  <tr><td><code>AppScaleDownToWidth</code></td><td>Scales its child down uniformly to fit the width offered, never up.</td></tr>
+  <tr><th colspan="2">Loading, empty and error states</th></tr>
+  <tr><td><code>AppLoadState</code></td><td>Shows the loader, error, empty state or content of a page that loads data.</td></tr>
+  <tr><td><code>AppLoader</code></td><td>Progress spinner, centered for a page or <code>.inline</code> in a busy button.</td></tr>
+  <tr><td><code>AppEmptyState</code></td><td>Whole-page empty state (illustration, title, message).</td></tr>
+  <tr><td><code>AppEmptyStateMessage</code></td><td>The empty-state content alone, for a list that shows it in place of its items.</td></tr>
+  <tr><td><code>AppErrorState</code></td><td>What a page shows when its data could not load, with a &ldquo;Try Again&rdquo; button.</td></tr>
+  <tr><th colspan="2">Sheets and messages</th></tr>
+  <tr><td><code>AppBottomSheet</code></td><td>Opens a bottom sheet on springs; a drag down closes it or springs it back.</td></tr>
+  <tr><td><code>AppSheetFrame</code></td><td>Sheet frame: heading with subtitle and close button, body, one action at the foot.</td></tr>
+  <tr><td><code>AppSheetBottomAction</code></td><td>The action bar at the foot of a bottom sheet.</td></tr>
+  <tr><td><code>AppSheetCloseButton</code></td><td>Round close button in a sheet's heading.</td></tr>
+  <tr><td><code>AppSnackbar</code></td><td>The app's one way to show a short message, including the demo notice (<code>showDemo()</code>).</td></tr>
+  <tr><th colspan="2">Buttons and taps</th></tr>
+  <tr><td><code>AppButton</code></td><td>Text buttons: <code>.primary</code>, <code>.dark</code>, <code>.secondary</code>, <code>.tonal</code>, <code>.pill</code>, <code>.outlined</code>, <code>.medium</code>, <code>.small</code>, <code>.smallOutlined</code>, <code>.smallPrimary</code>.</td></tr>
+  <tr><td><code>AppPillButton</code></td><td>Full-width pill with a bold label and optional icon (Free Preview, Enroll Now, Submit).</td></tr>
+  <tr><td><code>AppIconButton</code></td><td>Round 40&nbsp;px icon button (the back arrow, the filter button).</td></tr>
+  <tr><td><code>AppRoundButton</code></td><td>Round icon button of any color that squeezes while held.</td></tr>
+  <tr><td><code>AppButtonSurface</code></td><td>8-radius button shell that ripples and squeezes (like and Enroll Now buttons).</td></tr>
+  <tr><td><code>AppTextAction</code></td><td>Centered &ldquo;label + arrow&rdquo; call to action that closes a card.</td></tr>
+  <tr><td><code>AppPressArea</code></td><td>Makes a row or tile tappable without changing its look (squeeze and ripple).</td></tr>
+  <tr><td><code>AppTapSurface</code></td><td>Tappable surface of a selectable option: radio row, check row, chip or tab.</td></tr>
+  <tr><td><code>AppTapTarget</code></td><td>Gives a small control a tap area of at least 44&times;44 without changing its layout.</td></tr>
+  <tr><td><code>AppSegmentedTabs</code></td><td>Equal tabs on a pill with a highlight that slides on springs.</td></tr>
+  <tr><td><code>AppFilterChips</code></td><td>Sideways-scrolling row of pill chips with one picked.</td></tr>
+  <tr><th colspan="2">Inputs</th></tr>
+  <tr><td><code>AppTextField</code></td><td>Input field with label, prefix icon, suffix or password toggle, and validation message.</td></tr>
+  <tr><td><code>AppSearchBar</code></td><td>Search field with the round filter button beside it.</td></tr>
+  <tr><td><code>AppInputEmailIcon</code></td><td>The envelope icon of an email field, in the color of the field's state.</td></tr>
+  <tr><td><code>AppInputFieldIcon</code></td><td>The user, lock and eye-slash icons of an input field.</td></tr>
+  <tr><td><code>AppInputVisibilityIcon</code></td><td>Show/hide icon of a password field.</td></tr>
+  <tr><th colspan="2">Display</th></tr>
+  <tr><td><code>AppImage</code></td><td>Draws a bundled raster, a bundled SVG or a network image, with placeholder and fallback.</td></tr>
+  <tr><td><code>AppIcon</code></td><td>SVG icon recolored to the theme, mirrored in right-to-left where it points along the text.</td></tr>
+  <tr><td><code>AppIconLabel</code></td><td>16&nbsp;px icon with a text (rating, duration, students&hellip;).</td></tr>
+  <tr><td><code>AppIconStat</code></td><td>Icon tile beside a bold value over its name (stats cards).</td></tr>
+  <tr><td><code>AppCard</code></td><td>Rounded white card with optional outline and tap.</td></tr>
+  <tr><td><code>AppDetailsCard</code></td><td>Content card of the details pages, with the soft shadow.</td></tr>
+  <tr><td><code>AppThumbnail</code></td><td>Square rounded course image; <code>.bordered</code> adds a thin edge.</td></tr>
+  <tr><td><code>AppAuthLogo</code></td><td>The logo and brand name above the sign-in screens' card.</td></tr>
+  <tr><td><code>AppCertificate</code></td><td>The certificate preview (envelope, sheets and badge).</td></tr>
+  <tr><td><code>AppBulletItem</code></td><td>Ticked list row (course outcomes, instructor skills).</td></tr>
+  <tr><td><code>AppInfoField</code></td><td>Small grey key over its value (billing details).</td></tr>
+  <tr><td><code>AppFooterNote</code></td><td>Centered muted closing line of a panel.</td></tr>
+  <tr><td><code>AppPageIndicator</code></td><td>Page marks that stretch and darken as a pager is swiped.</td></tr>
+  <tr><td><code>AppHairline</code></td><td>0.5 divider line that takes no layout height.</td></tr>
+  <tr><td><code>AppDashedDivider</code></td><td>Dashed divider line.</td></tr>
+  <tr><td><code>AppDashedBorder</code></td><td>Rounded box with a dashed outline.</td></tr>
+  <tr><td><code>AppInfoDivider</code></td><td>Thin vertical line between two facts on one row.</td></tr>
+  <tr><td><code>AppStepDivider</code></td><td>Thin vertical divider between two small stats.</td></tr>
+  <tr><td><code>AppStepConnector</code></td><td>Dashed or solid connector between steps of a vertical path (chapters, streak goals).</td></tr>
+  <tr><th colspan="2">Courses, chapters and reviews</th></tr>
+  <tr><td><code>AppCourseGrid</code></td><td>Course cards, one column on phones and two on tablets.</td></tr>
+  <tr><td><code>AppCourseStrip</code></td><td>Sideways strip of tall course cards (recommended courses).</td></tr>
+  <tr><td><code>AppCourseButtons</code></td><td>Like + &ldquo;Enroll Now&rdquo; (or play + &ldquo;View Course&rdquo; for an owned course).</td></tr>
+  <tr><td><code>AppCourseActions</code></td><td>Free Preview and Enroll Now pills side by side.</td></tr>
+  <tr><td><code>AppCourseStatsRow</code></td><td>Rating, duration and students line of a course card.</td></tr>
+  <tr><td><code>AppPriceRow</code></td><td>Price followed by the struck-through original price.</td></tr>
+  <tr><td><code>AppRunningCourseInfo</code></td><td>Thumbnail, title and progress line of a course in progress.</td></tr>
+  <tr><td><code>AppChapterRow</code></td><td>One chapter: status dot, title, lecture/assessment counts and a round button.</td></tr>
+  <tr><td><code>AppChapterStatus</code></td><td>Enum: completed, in progress or locked (picks the dot and button).</td></tr>
+  <tr><td><code>AppRatingCountRow</code></td><td>Star, score and rating count on one line.</td></tr>
+  <tr><td><code>AppRatingSummary</code></td><td>Average score beside the per-star breakdown bars.</td></tr>
+  <tr><td><code>AppReviewTile</code></td><td>One review: avatar, name, time ago, stars and comment.</td></tr>
+  <tr><td><code>AppReviewsCard</code></td><td>&ldquo;Rating &amp; Reviews&rdquo; card with a swipeable review preview and &ldquo;View All&rdquo;.</td></tr>
+  <tr><td><code>FavoriteHeartIcon</code></td><td>The heart of a like button, animated when a course is favorited.</td></tr>
+  <tr><th colspan="2">Motion</th></tr>
+  <tr><td><code>AppFadeSlideIn</code></td><td>One-shot entrance: fades in while rising into place.</td></tr>
+  <tr><td><code>AppSpringPopIn</code></td><td>One-shot entrance for a card or chip: grows past full size and settles.</td></tr>
+  <tr><td><code>AppSpringPress</code></td><td>Press feedback: squeezes while held, springs back on release.</td></tr>
+  <tr><td><code>AppSpringBuilder</code></td><td>Implicit animation that follows a target number on a spring.</td></tr>
+  <tr><td><code>AppSpringFill</code></td><td>Drives a progress bar's first fill on a spring.</td></tr>
+  <tr><td><code>AppSpringTabIndicator</code></td><td>Tab-strip highlight whose edges slide on their own springs.</td></tr>
+  <tr><td><code>AppSwipePager</code></td><td>Side-by-side pages that slide one swipe at a time, with an indicator.</td></tr>
+  <tr><td><code>AppTabArrival</code></td><td>Tells widgets in a kept-alive tab that the tab came back into view, to replay entrances.</td></tr>
+  <tr><td><code>AppThemeWave</code></td><td>Wraps the app so a theme switch pours out of the Dark Mode switch.</td></tr>
+  <tr><td><code>AppPlatformTextTheme</code></td><td>Draws its subtree with the platform-font text scale (sign-in and onboarding screens).</td></tr>
+  <tr><td><code>PageStrideScrollPhysics</code></td><td>Page scrolling where one page is a set stride wide (pages a gap apart).</td></tr>
+</table>
+</div>
+<p>The same folder also holds seven internal parts used by the widgets above and not exported: <code>app_button_content.dart</code>, <code>app_button_style.dart</code>, <code>app_chapter_action.dart</code>, <code>app_chapter_counts.dart</code>, <code>app_text_field_box.dart</code>, <code>app_text_field_visibility_toggle.dart</code> and <code>app_theme_wave_painter.dart</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="backend">8. Connecting a backend</h2>
+<p>Screens never contain data. They ask a repository, which today returns demo values after a simulated delay. For example <code>NotificationsRepository</code> in <code>lib/features/notifications/repositories/data_repository.dart</code>:</p>
+<pre><code>Future&lt;List&lt;NotificationItem&gt;&gt; fetchNotifications() async {
+  await Future&lt;void&gt;.delayed(AppDelays.network);
+  final now = DateTime.now();
+  return [
+    NotificationItem(kind: NotificationKind.streak, title: 'Don’t miss today’s streak', ...),
+    ...
+  ];
+}</code></pre>
+<p>The screen already handles every outcome: it shows <code>AppLoader</code> while the future runs, <code>AppErrorState</code> with &ldquo;Try Again&rdquo; when it throws, <code>AppEmptyState</code> when the list is empty, and the content otherwise (all through <code>AppLoadState</code>). So connecting your API only means <strong>replacing the method bodies</strong>:</p>
+<ol class="steps">
+  <li>Add an HTTP client package (for example <code>http</code> or <code>dio</code>) to <code>pubspec.yaml</code>.</li>
+  <li>Add a <code>fromJson</code> factory to the models you load (each feature's <code>models/</code>, shared ones in <code>lib/core/data/models/</code>).</li>
+  <li>In the repository, replace the delay and the demo list with your request, map the JSON to the same model classes, and throw when the request fails. Keep the method signature, so the screens don't change.</li>
+  <li>Shared data (the course catalogue, course details, instructor details, billing) lives in the repositories of <code>lib/core/data/</code>; replace those once and every screen that shows courses follows. Favorites are kept by <code>FavoritesService</code>: load and save them there.</li>
+  <li>Wire up the actions that currently go straight to the next screen or show the demo message (login, sign-up, checkout, downloads&hellip;; see <a href="#simulated">What is simulated</a>). For example <code>CheckoutRepository.placeOrder</code> is the place to call your payment backend.</li>
+  <li>When everything is connected, delete <code>lib/core/data/app_delays.dart</code> and the <code>*_data.dart</code> demo files you no longer use.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="quality">9. Quality checks</h2>
+<p>Run these from the project folder after any change:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Command</th><th>What it checks</th><th>Expected result</th></tr>
+  <tr><td><code>flutter analyze</code></td><td>Static analysis with the very_good_analysis rules (<code>analysis_options.yaml</code>)</td><td><code>No issues found!</code></td></tr>
+  <tr><td><code>flutter test</code></td><td><code>test/layout_test.dart</code> opens every route, every Home tab and the sheets other features open (filter, billing details, logout, language, certificates) on four test devices: a phone; a small phone in dark mode, Urdu (right to left) and 1.3&times; text; a tablet; and a phone in landscape. Any overflow or exception fails the test. <code>test/widget_test.dart</code> checks the app starts on the splash and reaches onboarding.</td><td><code>All tests passed!</code> (the screenshot tests show as skipped)</td></tr>
+  <tr><td><code>dart format lib test</code></td><td>Formats the code</td><td>Files formatted</td></tr>
+</table>
+</div>
+<p><strong>Regenerate the screenshots</strong> (after changing the design):</p>
+<pre><code>flutter test test/screenshots --update-goldens --dart-define=SCREENSHOTS=true</code></pre>
+<div class="result">PNG files for the Home tabs and the main screens in light and dark mode land in <code>test/screenshots/goldens/</code> (828&times;1792: a 414&times;896 phone at 2&times;), named like the files in <code>Documentation/screenshots/</code>. Those are the same images scaled to 414&times;896, the size the marketplace preview asks for.</div>
+
+<!-- ============================================================ -->
+<h2 id="third-party">10. Third-party services</h2>
+<div class="ok"><strong>Foxora uses no third-party service and needs no API key.</strong> It does not contain Firebase, Google Maps, analytics, ads, payment gateways or push notifications. It runs fully offline on demo data.</div>
+<p>If you add a service of your own (for example Firebase Authentication or Firestore, a payment gateway such as Stripe or Razorpay, Google Maps, or push notifications), you must create an account with that provider and use <strong>your own keys</strong>, following the provider's documentation. <strong>These services are billed by their providers and may incur usage costs</strong>; they are not part of this item and not covered by its support.</p>
+<p><strong>Device Preview</strong> (<code>device_preview</code>) is a package, not a service: it only draws the phone frame of the web demo and never contacts a server. It is fetched from GitHub (a git dependency). To remove it: delete the <code>device_preview:</code> entry (with its <code>git:</code> lines) from <code>pubspec.yaml</code>; in <code>lib/main.dart</code> delete its import and the two calls <code>DevicePreview.enable(&hellip;)</code> and <code>await DevicePreview.maybeController?.update(&hellip;)</code> (and the now unused <code>package:flutter/foundation.dart</code> import); then run <code>flutter pub get</code>. The web build then runs full width like a normal web app.</p>
+<p><strong>Firebase Hosting</strong> is mentioned in this project only because <code>firebase.json</code> lets you host the <em>web build</em> there (see <a href="#build-web">Web</a>). It is optional; any static web host works, and the app never contacts Firebase.</p>
+<p>The payment logos on the checkout screen (Google Pay, Paytm, PhonePe) are display only; no payment provider is connected.</p>
+
+<!-- ============================================================ -->
+<h2 id="simulated">11. What is simulated</h2>
+<p>Foxora is a front-end template. These features are <strong>demo flows</strong> &mdash; they look and animate like the real thing but send nothing to a server:</p>
+<ul>
+  <li><strong>All data</strong> (courses, categories, instructors, reviews, purchases, notifications, streaks, the user profile) comes from the demo repositories (each feature's <code>repositories/</code> and <code>lib/core/data/</code>), with a short simulated network delay.</li>
+  <li><strong>Login</strong> accepts any well-formed email address and any password, and opens Home. <strong>Create account</strong> accepts any valid details (a name, an email, a password of at least 8 characters typed twice) and opens Home. <strong>Login with Apple / Google</strong> and <strong>Skip For Now</strong> go straight to Home. No account is created.</li>
+  <li><strong>Password reset</strong>: the Forgot password sheet opens the &ldquo;reset link sent&rdquo; screen; no email is sent.</li>
+  <li><strong>Payments</strong>: Checkout's &ldquo;slide to pay&rdquo; completes without charging anything.</li>
+  <li><strong>Video playback</strong>: the My course player shows the lesson's preview image and controls; there is no real video stream.</li>
+  <li><strong>Downloads, sharing, certificates, notifications</strong>, assignment uploads, editing the profile, the terms and privacy links and similar actions are not connected: the certificate preview opens, but downloading or sharing it, opening a notification or tapping a video control shows a short message, <em>&ldquo;This is a demo: this action isn't connected yet.&rdquo;</em></li>
+  <li><strong>Favorites</strong> (the heart on courses) work across the whole app while it is open (kept in memory by <code>FavoritesService</code>) but are not saved.</li>
+  <li>The chosen language and theme <strong>are</strong> saved on the device (with <code>shared_preferences</code>).</li>
+</ul>
+<p>For the live web preview: <strong>login accepts any email address and any password</strong> (or tap Skip For Now), so no demo credentials are needed.</p>
+
+<!-- ============================================================ -->
+<h2 id="screenshots">12. Screenshots</h2>
+<p>The main screens and flows in the order of the learner journey: onboarding &rarr; login &rarr; create account &rarr; home &rarr; explore &rarr; category &rarr; course details &rarr; checkout &rarr; my course &rarr; my learning &rarr; my streak &rarr; profile, followed by the other pages. The images are in <code>Documentation/screenshots/</code>. Switch between light and dark mode:</p>
+
+<input type="radio" name="shots-mode" id="shots-light" class="shots-switch" checked>
+<input type="radio" name="shots-mode" id="shots-dark" class="shots-switch">
+<div class="shots-tabs" role="group" aria-label="Screenshot theme">
+  <label for="shots-light">Light</label>
+  <label for="shots-dark">Dark</label>
+</div>
+
+<div class="shots shots-light">
+  <figure><img src="screenshots/light_onboarding.png" alt="Onboarding, light mode" width="414" height="896" loading="lazy"><figcaption><b>1. Onboarding</b></figcaption></figure>
+  <figure><img src="screenshots/light_login.png" alt="Login, light mode" width="414" height="896" loading="lazy"><figcaption><b>2. Login</b></figcaption></figure>
+  <figure><img src="screenshots/light_create_account.png" alt="Create account, light mode" width="414" height="896" loading="lazy"><figcaption><b>3. Create account</b></figcaption></figure>
+  <figure><img src="screenshots/light_home_home.png" alt="Home tab, light mode" width="414" height="896" loading="lazy"><figcaption><b>4. Home</b></figcaption></figure>
+  <figure><img src="screenshots/light_home_explore.png" alt="Explore tab, light mode" width="414" height="896" loading="lazy"><figcaption><b>5. Explore</b></figcaption></figure>
+  <figure><img src="screenshots/light_all_categories.png" alt="All categories, light mode" width="414" height="896" loading="lazy"><figcaption><b>6. All categories</b></figcaption></figure>
+  <figure><img src="screenshots/light_category_courses.png" alt="Category courses, light mode" width="414" height="896" loading="lazy"><figcaption><b>7. Category courses</b></figcaption></figure>
+  <figure><img src="screenshots/light_course_details.png" alt="Course details, light mode" width="414" height="896" loading="lazy"><figcaption><b>8. Course details</b></figcaption></figure>
+  <figure><img src="screenshots/light_checkout.png" alt="Checkout, light mode" width="414" height="896" loading="lazy"><figcaption><b>9. Checkout</b></figcaption></figure>
+  <figure><img src="screenshots/light_my_course.png" alt="My course, light mode" width="414" height="896" loading="lazy"><figcaption><b>10. My course</b></figcaption></figure>
+  <figure><img src="screenshots/light_home_my_learning.png" alt="My Learning tab, light mode" width="414" height="896" loading="lazy"><figcaption><b>11. My Learning</b></figcaption></figure>
+  <figure><img src="screenshots/light_my_streak.png" alt="My streak, light mode" width="414" height="896" loading="lazy"><figcaption><b>12. My streak</b></figcaption></figure>
+  <figure><img src="screenshots/light_home_profile.png" alt="Profile tab, light mode" width="414" height="896" loading="lazy"><figcaption><b>13. Profile</b></figcaption></figure>
+  <figure><img src="screenshots/light_instructor_details.png" alt="Instructor details, light mode" width="414" height="896" loading="lazy"><figcaption><b>14. Instructor details</b></figcaption></figure>
+  <figure><img src="screenshots/light_ratings_reviews.png" alt="Ratings and reviews, light mode" width="414" height="896" loading="lazy"><figcaption><b>15. Ratings &amp; reviews</b></figcaption></figure>
+  <figure><img src="screenshots/light_notifications.png" alt="Notifications, light mode" width="414" height="896" loading="lazy"><figcaption><b>16. Notifications</b></figcaption></figure>
+  <figure><img src="screenshots/light_purchase_history.png" alt="Purchase history, light mode" width="414" height="896" loading="lazy"><figcaption><b>17. Purchase history</b></figcaption></figure>
+  <figure><img src="screenshots/light_favorite_courses.png" alt="Favorite courses, light mode" width="414" height="896" loading="lazy"><figcaption><b>18. Favorite courses</b></figcaption></figure>
+  <figure><img src="screenshots/light_assignments_quizzes.png" alt="Assignments and quizzes, light mode" width="414" height="896" loading="lazy"><figcaption><b>19. Assignments &amp; quizzes</b></figcaption></figure>
+  <figure><img src="screenshots/light_resources.png" alt="Resources, light mode" width="414" height="896" loading="lazy"><figcaption><b>20. Resources</b></figcaption></figure>
+</div>
+
+<div class="shots shots-dark">
+  <figure><img src="screenshots/dark_onboarding.png" alt="Onboarding, dark mode" width="414" height="896" loading="lazy"><figcaption><b>1. Onboarding</b></figcaption></figure>
+  <figure><img src="screenshots/dark_login.png" alt="Login, dark mode" width="414" height="896" loading="lazy"><figcaption><b>2. Login</b></figcaption></figure>
+  <figure><img src="screenshots/dark_create_account.png" alt="Create account, dark mode" width="414" height="896" loading="lazy"><figcaption><b>3. Create account</b></figcaption></figure>
+  <figure><img src="screenshots/dark_home_home.png" alt="Home tab, dark mode" width="414" height="896" loading="lazy"><figcaption><b>4. Home</b></figcaption></figure>
+  <figure><img src="screenshots/dark_home_explore.png" alt="Explore tab, dark mode" width="414" height="896" loading="lazy"><figcaption><b>5. Explore</b></figcaption></figure>
+  <figure><img src="screenshots/dark_all_categories.png" alt="All categories, dark mode" width="414" height="896" loading="lazy"><figcaption><b>6. All categories</b></figcaption></figure>
+  <figure><img src="screenshots/dark_category_courses.png" alt="Category courses, dark mode" width="414" height="896" loading="lazy"><figcaption><b>7. Category courses</b></figcaption></figure>
+  <figure><img src="screenshots/dark_course_details.png" alt="Course details, dark mode" width="414" height="896" loading="lazy"><figcaption><b>8. Course details</b></figcaption></figure>
+  <figure><img src="screenshots/dark_checkout.png" alt="Checkout, dark mode" width="414" height="896" loading="lazy"><figcaption><b>9. Checkout</b></figcaption></figure>
+  <figure><img src="screenshots/dark_my_course.png" alt="My course, dark mode" width="414" height="896" loading="lazy"><figcaption><b>10. My course</b></figcaption></figure>
+  <figure><img src="screenshots/dark_home_my_learning.png" alt="My Learning tab, dark mode" width="414" height="896" loading="lazy"><figcaption><b>11. My Learning</b></figcaption></figure>
+  <figure><img src="screenshots/dark_my_streak.png" alt="My streak, dark mode" width="414" height="896" loading="lazy"><figcaption><b>12. My streak</b></figcaption></figure>
+  <figure><img src="screenshots/dark_home_profile.png" alt="Profile tab, dark mode" width="414" height="896" loading="lazy"><figcaption><b>13. Profile</b></figcaption></figure>
+  <figure><img src="screenshots/dark_instructor_details.png" alt="Instructor details, dark mode" width="414" height="896" loading="lazy"><figcaption><b>14. Instructor details</b></figcaption></figure>
+  <figure><img src="screenshots/dark_ratings_reviews.png" alt="Ratings and reviews, dark mode" width="414" height="896" loading="lazy"><figcaption><b>15. Ratings &amp; reviews</b></figcaption></figure>
+  <figure><img src="screenshots/dark_notifications.png" alt="Notifications, dark mode" width="414" height="896" loading="lazy"><figcaption><b>16. Notifications</b></figcaption></figure>
+  <figure><img src="screenshots/dark_purchase_history.png" alt="Purchase history, dark mode" width="414" height="896" loading="lazy"><figcaption><b>17. Purchase history</b></figcaption></figure>
+  <figure><img src="screenshots/dark_favorite_courses.png" alt="Favorite courses, dark mode" width="414" height="896" loading="lazy"><figcaption><b>18. Favorite courses</b></figcaption></figure>
+  <figure><img src="screenshots/dark_assignments_quizzes.png" alt="Assignments and quizzes, dark mode" width="414" height="896" loading="lazy"><figcaption><b>19. Assignments &amp; quizzes</b></figcaption></figure>
+  <figure><img src="screenshots/dark_resources.png" alt="Resources, dark mode" width="414" height="896" loading="lazy"><figcaption><b>20. Resources</b></figcaption></figure>
+</div>
+
+<p class="note">You can also see every screen yourself in a minute: run <code>flutter run -d chrome</code> (see <a href="#run-web">3.6</a>) and use the Device Preview toolbar to switch devices and light/dark mode. To make new images, see <a href="#quality">Quality checks</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="credits">13. Credits and licenses</h2>
+
+<h3>Packages</h3>
+<p>Listed in <code>pubspec.yaml</code>:</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Package</th><th>Used for</th><th>Source</th><th>License</th></tr>
+  <tr><td>Flutter SDK (incl. <code>flutter_localizations</code>, <code>flutter_web_plugins</code>)</td><td>The framework; right-to-left and Material strings for Urdu; web plugin registration</td><td>flutter.dev</td><td>BSD-3-Clause</td></tr>
+  <tr><td><code>get</code></td><td>Routing, translations, theme mode</td><td>pub.dev/packages/get</td><td>MIT</td></tr>
+  <tr><td><code>flutter_svg</code></td><td>SVG icons and illustrations</td><td>pub.dev/packages/flutter_svg</td><td>MIT</td></tr>
+  <tr><td><code>shared_preferences</code></td><td>Remembers the language and theme</td><td>pub.dev/packages/shared_preferences</td><td>BSD-3-Clause</td></tr>
+  <tr><td><code>device_preview</code> (git dependency, WRTeam fork)</td><td>Phone frame for the web demo only (removable, see <a href="#third-party">Third-party services</a>)</td><td>github.com/wrteam-aayush/flutter_device_preview (fork of pub.dev/packages/device_preview)</td><td>MIT</td></tr>
+  <tr><td><code>flutter_test</code> (development only)</td><td>Widget and layout tests</td><td>Flutter SDK</td><td>BSD-3-Clause</td></tr>
+  <tr><td><code>very_good_analysis</code> (development only)</td><td>Lint rules</td><td>pub.dev/packages/very_good_analysis</td><td>MIT</td></tr>
+</table>
+</div>
+
+<h3>Fonts</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Font</th><th>Source</th><th>License</th></tr>
+  <tr><td>Google Sans Flex</td><td>Google Fonts</td><td>SIL Open Font License 1.1 &mdash; <code>assets/fonts/GoogleSansFlex-OFL.txt</code></td></tr>
+  <tr><td>Noto Naskh Arabic</td><td>Google Fonts</td><td>SIL Open Font License 1.1 &mdash; <code>assets/fonts/NotoNaskhArabic-OFL.txt</code></td></tr>
+</table>
+</div>
+
+<h3>Images, icons and illustrations</h3>
+<p>The images, icons, illustrations and logos in <code>assets/images/</code>, the logo in <code>design/logo/</code> and the app icons were made by WRTeam for this item and are included under your marketplace license. Payment-method logos (Google Pay, Paytm, PhonePe) are trademarks of their owners and are shown only as placeholders in the checkout design; replace or remove them as your use requires.</p>
+
+<!-- ============================================================ -->
+<h2 id="changelog">14. Changelog</h2>
+<p>Also in <code>CHANGELOG.md</code> in the project root.</p>
+<h3>1.0.0 &mdash; Initial release</h3>
+<ul>
+  <li>First release of Foxora: 22 routes and 9 bottom sheets covering onboarding, sign-in, course browsing, search and filters, course details, checkout, My Course (video, chapters, discussion), My Learning, assignments and quizzes, resources, streaks and rewards, certificates, instructors, profile and settings.</li>
+  <li>Light and dark themes, English and Urdu (right to left).</li>
+  <li>Phone, tablet, landscape and web layouts.</li>
+  <li>Demo repositories with loading, error and empty states; layout tests on four device setups.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="support">15. Support</h2>
+<p>Contact us through the item's <strong>support tab on the marketplace</strong>. Please include your Flutter version (<code>flutter --version</code>), the platform (Android, iOS or web), the steps to reproduce the problem and any error message.</p>
+<p>Support covers questions about the item, help with the setup in this guide, and bugs in the included code. It does not cover customisation work, integrating a backend or third-party services, or problems in code you have changed.</p>
+
+<footer>Foxora &middot; Flutter UI Kit &middot; Version 1.0.0 &middot; Made by WRTeam</footer>
+</main>
+</div>
+</body>
+</html>

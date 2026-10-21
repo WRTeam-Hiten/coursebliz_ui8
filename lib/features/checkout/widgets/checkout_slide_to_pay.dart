@@ -1,36 +1,42 @@
 // ────────────────────────────────────────────────────────────────
 // CheckoutSlideToPay
-// Figma's "Pay Now" slider: a pill track holding a dark round indicator and
-// a centered label. Dragging the indicator to the far end confirms; letting
-// go short of CheckoutConstants.slideCompleteThreshold springs it back.
+// Figma's "Pay Now" slider: a pill track (CheckoutSlideTrack: the fill and
+// the centered label) holding a dark round indicator (CheckoutSlideThumb).
+// Dragging the indicator to the far end confirms; letting go short of
+// CheckoutConstants.slideCompleteThreshold springs it back.
 //
 // The indicator moves on a spring: let go short of the end and it returns
 // carrying the speed the finger had, and it goes a little past either end
 // before it settles. Confirming fills the track behind it with the brand color
 // as it goes, "Pay Now" gives way to "Paid", and the arrow turns into a check.
 //
-// There is no payment flow behind it yet, so after confirming it calls
-// `onCompleted`, waits a beat and slides back to the start. Screen-reader
-// users get a plain tap action instead of a drag. A phone set to reduce motion
-// has the indicator follow the finger and jump to where it is going.
+// After confirming it calls `onCompleted`, waits a beat and slides back to
+// the start. Screen-reader users get a plain tap action instead of a drag. A
+// phone set to reduce motion has the indicator follow the finger and jump to
+// where it is going.
+// Local state: the indicator's position, the paid amount and whether a
+// confirmed slide is still settling.
 // ────────────────────────────────────────────────────────────────
-import 'dart:math' as math;
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/constants/spring_constants.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/checkout/constants/checkout_constants.dart';
+import 'package:foxora/features/checkout/widgets/checkout_slide_thumb.dart';
+import 'package:foxora/features/checkout/widgets/checkout_slide_track.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/spring_animation.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/utils/spring_animation.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/spring_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/checkout_constants.dart';
-
 class CheckoutSlideToPay extends StatefulWidget {
-  const CheckoutSlideToPay({super.key, this.onCompleted});
+  const CheckoutSlideToPay({super.key, this.amountLabel, this.onCompleted});
 
+  /// The formatted amount being paid, read out after "Pay Now".
+  final String? amountLabel;
+
+  /// Called once the slider has been slid all the way across.
   final VoidCallback? onCompleted;
 
   @override
@@ -63,8 +69,7 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
   }
 
   // The end of the track is on the left in right-to-left layouts.
-  double _towardsEnd(double delta) =>
-      Directionality.of(context) == TextDirection.rtl ? -delta : delta;
+  double _towardsEnd(double delta) => context.isRtl ? -delta : delta;
 
   void _onDragStart(DragStartDetails details) {
     if (!_isCompleting) _progress.stop();
@@ -81,9 +86,9 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
   void _onDragEnd(double velocity) {
     if (_isCompleting) return;
     if (_progress.value >= CheckoutConstants.slideCompleteThreshold) {
-      _complete(velocity: velocity);
+      unawaited(_complete(velocity: velocity));
     } else {
-      _moveTo(0, velocity: velocity);
+      unawaited(_moveTo(0, velocity: velocity));
     }
   }
 
@@ -105,7 +110,7 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
     if (MediaQuery.disableAnimationsOf(context)) {
       _paid.value = end;
     } else {
-      _paid.springTo(end, SpringConstants.effectsDefault);
+      unawaited(_paid.springTo(end, SpringConstants.effectsDefault));
     }
   }
 
@@ -124,36 +129,28 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    // The circle follows onSurface, which is near-white in dark mode, and the
-    // arrow's light tint (onPrimary) would vanish on it, so there the arrow and
-    // the check that replaces it take the page black instead.
-    final onIndicator = theme.brightness == Brightness.dark
-        ? colorScheme.surface
-        : colorScheme.onPrimary;
-
-    // The 1px outline is drawn inside the 8 padding, as Figma's stroke is,
-    // so the slider is 40 + 2 x 8 = 56 tall. The fill reaches the outline.
-    const fillInset = ThemeConstants.spacing8 - ThemeConstants.dividerThickness;
+    final colors = context.colors;
 
     return Semantics(
       button: true,
-      label: LabelKeys.checkoutPayNow.tr,
-      onTap: _complete,
+      label: AppStrings.checkoutPayNow.tr,
+      value: widget.amountLabel,
+      onTap: () => unawaited(_complete()),
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
-          border: Border.all(color: colorScheme.surfaceDim),
+          color: colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          border: Border.all(color: colors.surfaceDim),
         ),
         // The fill and the indicator are clipped to the pill, as the
-        // indicator goes a little past the end while it settles.
+        // indicator goes a little past the end while it settles. The 1px
+        // outline is drawn inside the 8 padding, as Figma's stroke is, so the
+        // slider is 40 + 2 x 8 = 56 tall.
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(ThemeConstants.radiusPill),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           child: Padding(
-            padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
+            padding: const EdgeInsetsDirectional.all(AppSpacing.s2),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final maxExtent =
@@ -166,85 +163,19 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
                     builder: (context, child) {
                       final progress = _progress.value;
                       final paid = _paid.value.clamp(0.0, 1.0);
-                      final offset = progress * maxExtent;
 
                       return Stack(
                         clipBehavior: Clip.none,
                         children: [
-                          // The brand color fills the track up to the
-                          // indicator, and as far past it as the track does at
-                          // rest: out into the padding, inside the outline.
-                          PositionedDirectional(
-                            start: -fillInset,
-                            top: -fillInset,
-                            bottom: -fillInset,
-                            width: math.max(
-                              0,
-                              offset +
-                                  CheckoutConstants.slideIndicatorSize +
-                                  2 * fillInset,
-                            ),
-                            child: Opacity(
-                              opacity:
-                                  (progress *
-                                          CheckoutConstants.slideFillFadeSpeed)
-                                      .clamp(0.0, 1.0),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: colorScheme.primary,
-                                  borderRadius: BorderRadius.circular(
-                                    ThemeConstants.radiusPill,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          // Figma's label box ends one indicator width short of
-                          // the slider's end, which puts the text slightly
-                          // off-center. It fades out as the indicator covers
-                          // it, and "Paid" takes its place once confirmed.
                           Positioned.fill(
-                            child: Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                start:
-                                    CheckoutConstants.slideIndicatorSize +
-                                    ThemeConstants.spacing12,
-                                end: CheckoutConstants.slideIndicatorSize,
-                              ),
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  Opacity(
-                                    opacity:
-                                        (1 -
-                                                progress *
-                                                    CheckoutConstants
-                                                        .slideLabelFadeSpeed)
-                                            .clamp(0.0, 1.0),
-                                    child: Text(
-                                      LabelKeys.checkoutPayNow.tr,
-                                      style: theme.textTheme.labelLarge
-                                          ?.copyWith(
-                                            color: colorScheme.onSurface,
-                                          ),
-                                    ),
-                                  ),
-                                  Opacity(
-                                    opacity: paid,
-                                    child: Text(
-                                      LabelKeys.checkoutPaid.tr,
-                                      style: theme.textTheme.labelLarge
-                                          ?.copyWith(
-                                            color: colorScheme.onPrimary,
-                                          ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            child: CheckoutSlideTrack(
+                              progress: progress,
+                              paid: paid,
+                              maxExtent: maxExtent,
                             ),
                           ),
                           PositionedDirectional(
-                            start: offset,
+                            start: progress * maxExtent,
                             child: GestureDetector(
                               onHorizontalDragStart: _onDragStart,
                               onHorizontalDragUpdate: (details) =>
@@ -254,59 +185,7 @@ class _CheckoutSlideToPayState extends State<CheckoutSlideToPay>
                                     maxExtent,
                               ),
                               onHorizontalDragCancel: () => _onDragEnd(0),
-                              child: SizedBox.square(
-                                dimension: CheckoutConstants.slideIndicatorSize,
-                                child: Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    HomeSvgIcon(
-                                      AssetsConstants.checkoutSlideIndicator,
-                                      size:
-                                          CheckoutConstants.slideIndicatorSize,
-                                      recolor:
-                                          theme.brightness == Brightness.dark
-                                          ? {
-                                              AppColorsDefault.primary90:
-                                                  colorScheme.surface,
-                                            }
-                                          : null,
-                                    ),
-                                    // The arrow gives way to a check: a disc
-                                    // the circle's color covers it as it fades
-                                    // in, and the check grows on that.
-                                    Opacity(
-                                      opacity: paid,
-                                      child: DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: colorScheme.onSurface,
-                                        ),
-                                        child: SizedBox.square(
-                                          dimension: CheckoutConstants
-                                              .slideIndicatorSize,
-                                        ),
-                                      ),
-                                    ),
-                                    Opacity(
-                                      opacity: paid,
-                                      child: Transform.scale(
-                                        scale:
-                                            CheckoutConstants
-                                                .slideCheckStartScale +
-                                            (1 -
-                                                    CheckoutConstants
-                                                        .slideCheckStartScale) *
-                                                paid,
-                                        child: HomeSvgIcon(
-                                          AssetsConstants.myStreakCheck,
-                                          size: ThemeConstants.iconSize24,
-                                          color: onIndicator,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                              child: CheckoutSlideThumb(paid: paid),
                             ),
                           ),
                         ],

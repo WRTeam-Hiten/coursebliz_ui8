@@ -5,18 +5,20 @@
 // page. It is as wide as the bar's pill plus its margin, and adds the system
 // inset on its own side (a notch) to that width, with its background running
 // under it. What a tab does and how it animates is HomeNavItem's.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../constants/home_constants.dart';
-import 'home_nav_item.dart';
+import 'package:foxora/core/routes/home_nav_tab.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/home/constants/home_constants.dart';
+import 'package:foxora/features/home/models/home_nav_entry.dart';
+import 'package:foxora/features/home/widgets/home_nav_item.dart';
 
 class HomeNavRail extends StatelessWidget {
   const HomeNavRail({
-    super.key,
     required this.selected,
     required this.onSelected,
+    super.key,
   });
 
   final HomeNavTab selected;
@@ -60,12 +62,12 @@ class HomeNavRail extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: ThemeConstants.spacing8,
-                  vertical: ThemeConstants.spacing12,
+                  horizontal: AppSpacing.s2,
+                  vertical: AppSpacing.s3,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: ThemeConstants.spacing12,
+                  spacing: AppSpacing.s3,
                   children: [
                     for (final tab in HomeNavEntry.all)
                       HomeNavItem(

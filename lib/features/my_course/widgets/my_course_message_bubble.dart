@@ -7,17 +7,17 @@
 //
 // The pieces of a message sit 6 apart on one line (wrapping only when text is
 // large); a long text wraps at the bubble's maximum width.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../constants/my_course_constants.dart';
-import '../models/my_course_message.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_course/constants/my_course_constants.dart';
+import 'package:foxora/features/my_course/models/my_course_message.dart';
 
 class MyCourseMessageBubble extends StatelessWidget {
   const MyCourseMessageBubble({
-    super.key,
     required this.message,
+    super.key,
     this.isOwn = false,
     this.hasTail = false,
   });
@@ -31,13 +31,13 @@ class MyCourseMessageBubble extends StatelessWidget {
 
   static const BorderRadiusGeometry _incomingTail =
       BorderRadiusDirectional.only(
-        topEnd: Radius.circular(ThemeConstants.radiusPill),
-        bottomEnd: Radius.circular(ThemeConstants.radiusPill),
-        bottomStart: Radius.circular(ThemeConstants.radius12),
+        topEnd: Radius.circular(AppRadius.pill),
+        bottomEnd: Radius.circular(AppRadius.pill),
+        bottomStart: Radius.circular(AppRadius.md),
       );
   static const BorderRadiusGeometry _own = BorderRadiusDirectional.only(
-    topStart: Radius.circular(ThemeConstants.radiusPill),
-    bottomStart: Radius.circular(ThemeConstants.radiusPill),
+    topStart: Radius.circular(AppRadius.pill),
+    bottomStart: Radius.circular(AppRadius.pill),
     bottomEnd: Radius.circular(MyCourseConstants.ownMessageCornerRadius),
   );
 
@@ -60,15 +60,15 @@ class MyCourseMessageBubble extends StatelessWidget {
               ? _own
               : hasTail
               ? _incomingTail
-              : BorderRadius.circular(ThemeConstants.radius12),
+              : BorderRadius.circular(AppRadius.md),
         ),
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing16,
-            vertical: ThemeConstants.spacing12,
+            horizontal: AppSpacing.s4,
+            vertical: AppSpacing.s3,
           ),
           child: Wrap(
-            spacing: ThemeConstants.spacing6,
+            spacing: AppSpacing.s1Half,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               for (final part in message.parts)

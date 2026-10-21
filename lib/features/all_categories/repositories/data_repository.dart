@@ -1,122 +1,131 @@
 // ────────────────────────────────────────────────────────────────
 // AllCategoriesRepository
-// Dummy category data, taken from the Figma design. Swapping in a real API
-// only changes this file — the methods keep returning the same models.
+// Demo category data, taken from the Figma design. Swapping in a real API
+// only changes this file; the method keeps returning the same models.
 // ────────────────────────────────────────────────────────────────
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/category_ids.dart';
-import '../models/all_category.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/category_ids.dart';
+import 'package:foxora/core/data/app_delays.dart';
+import 'package:foxora/features/all_categories/models/all_category.dart';
 
 class AllCategoriesRepository {
   const AllCategoriesRepository();
 
-  List<AllCategory> getCategories() => const [
+  /// Every category with its course count, in display order, after the
+  /// network delay (AppDelays.network). A real API throws when the list
+  /// cannot be loaded.
+  Future<List<AllCategory>> fetchCategories() async {
+    await Future<void>.delayed(AppDelays.network);
+    return _categories;
+  }
+
+  static const List<AllCategory> _categories = [
     AllCategory(
-      iconAsset: AssetsConstants.homeCatLanguage,
+      iconAsset: AppAssets.homeCatLanguage,
       name: 'Languages',
-      courseCount: 12,
+      courseCount: 16,
       id: CategoryIds.languageLearning,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatProgramming,
-      name: 'Programing & Coding',
-      courseCount: 12,
+      iconAsset: AppAssets.homeCatProgramming,
+      name: 'Programming & Coding',
+      courseCount: 24,
       id: CategoryIds.programmingCoding,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatDesign,
+      iconAsset: AppAssets.homeCatDesign,
       name: 'Art & Designing',
-      courseCount: 12,
+      courseCount: 21,
       id: CategoryIds.artDesign,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatAi,
+      iconAsset: AppAssets.homeCatAi,
       name: 'Artificial Intelligence',
-      courseCount: 12,
+      courseCount: 13,
       id: CategoryIds.artificialIntelligence,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatFinance,
+      iconAsset: AppAssets.homeCatFinance,
       name: 'Finance Accounting',
       courseCount: 12,
       id: CategoryIds.financeAccounting,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatBusiness,
+      iconAsset: AppAssets.homeCatBusiness,
       name: 'Business Management',
-      courseCount: 12,
+      courseCount: 18,
       id: CategoryIds.businessManagement,
     ),
     // The same pages 2 and 3 as Home's category grid, so "View All" lists
     // every category the grid pages through.
     AllCategory(
-      iconAsset: AssetsConstants.homeCatAi,
+      iconAsset: AppAssets.homeCatAi,
       name: 'Data Science',
       courseCount: 9,
       id: CategoryIds.dataScience,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatProgramming,
+      iconAsset: AppAssets.homeCatProgramming,
       name: 'Web & Mobile Apps',
       courseCount: 14,
       id: CategoryIds.webMobileApps,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatDesign,
+      iconAsset: AppAssets.homeCatDesign,
       name: 'UI & UX Design',
       courseCount: 10,
       id: CategoryIds.uiUxDesign,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatBusiness,
+      iconAsset: AppAssets.homeCatBusiness,
       name: 'Digital Marketing',
       courseCount: 11,
       id: CategoryIds.digitalMarketing,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatFinance,
+      iconAsset: AppAssets.homeCatFinance,
       name: 'Stock Trading',
       courseCount: 8,
       id: CategoryIds.stockTrading,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatLanguage,
+      iconAsset: AppAssets.homeCatLanguage,
       name: 'Spoken English',
       courseCount: 13,
       id: CategoryIds.spokenEnglish,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatAi,
+      iconAsset: AppAssets.homeCatAi,
       name: 'Machine Learning',
       courseCount: 7,
       id: CategoryIds.machineLearning,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatProgramming,
+      iconAsset: AppAssets.homeCatProgramming,
       name: 'Game Coding',
       courseCount: 6,
       id: CategoryIds.gameCoding,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatDesign,
+      iconAsset: AppAssets.homeCatDesign,
       name: 'Photo & Video',
-      courseCount: 10,
+      courseCount: 17,
       id: CategoryIds.photoVideo,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatBusiness,
+      iconAsset: AppAssets.homeCatBusiness,
       name: 'Sales & Startups',
-      courseCount: 9,
+      courseCount: 5,
       id: CategoryIds.salesStartups,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatFinance,
+      iconAsset: AppAssets.homeCatFinance,
       name: 'Personal Finance',
       courseCount: 11,
       id: CategoryIds.personalFinance,
     ),
     AllCategory(
-      iconAsset: AssetsConstants.homeCatLanguage,
+      iconAsset: AppAssets.homeCatLanguage,
       name: 'World Languages',
       courseCount: 15,
       id: CategoryIds.worldLanguages,

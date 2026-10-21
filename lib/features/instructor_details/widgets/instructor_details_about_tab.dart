@@ -4,20 +4,19 @@
 // introduction, the top skills and the Rating & Reviews card, one under the
 // other. The card's "View All Reviews" opens the Ratings & Reviews screen for
 // this instructor.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../course_details/widgets/course_details_reviews_card.dart';
-import '../models/instructor_details.dart';
-import 'instructor_details_about_card.dart';
-import 'instructor_details_skills_card.dart';
-import 'instructor_details_stats_card.dart';
+import 'package:foxora/commons/widgets/app_reviews_card.dart';
+import 'package:foxora/core/data/models/instructor_details.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/instructor_details/widgets/instructor_details_about_card.dart';
+import 'package:foxora/features/instructor_details/widgets/instructor_details_skills_card.dart';
+import 'package:foxora/features/instructor_details/widgets/instructor_details_stats_card.dart';
 
 class InstructorDetailsAboutTab extends StatelessWidget {
-  const InstructorDetailsAboutTab({super.key, required this.details});
+  const InstructorDetailsAboutTab({required this.details, super.key});
 
   final InstructorDetails details;
 
@@ -25,18 +24,17 @@ class InstructorDetailsAboutTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: ThemeConstants.spacing16,
+      spacing: AppSpacing.s4,
       children: [
         InstructorDetailsStatsCard(details: details),
         InstructorDetailsAboutCard(about: details.about),
         InstructorDetailsSkillsCard(skills: details.skills),
-        CourseDetailsReviewsCard(
+        AppReviewsCard(
           rating: details.rating,
           reviewsCount: details.reviewsCount,
           ratingBars: details.ratingBars,
           reviews: details.reviews,
-          onViewAll: () =>
-              Get.toNamed(AppRoutes.ratingsReviews, arguments: details),
+          onViewAll: () => AppNavigator.openInstructorReviews(details),
         ),
       ],
     );

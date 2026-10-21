@@ -1,88 +1,75 @@
 // ────────────────────────────────────────────────────────────────
 // NotificationsScreen
-// What the "Notifications" row on the Profile tab opens: a pinned white top
-// bar above a scrolling list of notification cards, on the Primary/Fixed page
-// background.
+// What the "Notifications" row on the Profile tab opens.
+// Layout: pinned white top bar → a lazy list of notification cards 12 apart,
+// on the Primary/Fixed page background; an empty state when there are none.
+// Local state: the loaded notifications, the error flag and the request id.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:foxora/commons/widgets/app_empty_state.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_scaffold.dart';
+import 'package:foxora/commons/widgets/app_scroll_body.dart';
+import 'package:foxora/commons/widgets/app_top_bar.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/notifications/models/notification_item.dart';
+import 'package:foxora/features/notifications/repositories/data_repository.dart';
+import 'package:foxora/features/notifications/widgets/notification_card.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/back_top_bar.dart';
-import '../../../commons/widgets/fade_slide_in.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../models/notification_item.dart';
-import '../repositories/data_repository.dart';
-import '../widgets/notification_card.dart';
-
-class NotificationsScreen extends StatelessWidget {
+class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 
-  static const NotificationsRepository _repository = NotificationsRepository();
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // Dark status bar icons over the white top bar (light ones in dark mode,
-    // where that bar is dark).
-    final overlayStyle = theme.brightness == Brightness.dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return FigmaTextTheme(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: overlayStyle.copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(
-          // Sits on Primary/Fixed, not the theme's plain surface.
-          backgroundColor: theme.colorScheme.primaryFixed,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              BackTopBar(title: LabelKeys.notificationsTitle.tr),
-              Expanded(
-                child: _List(notifications: _repository.getNotifications()),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
-// Figma's "List": 16 padding all round, the cards 12 apart.
-class _List extends StatelessWidget {
-  const _List({required this.notifications});
+class _NotificationsScreenState extends State<NotificationsScreen> {
+  static const NotificationsRepository _repository = NotificationsRepository();
 
-  final List<NotificationItem> notifications;
+  List<NotificationItem>? _notifications;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final notifications = await _repository.fetchNotifications();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _notifications = notifications);
+    } on Object {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // No bottom bar here, so the list scrolls clear of the system navigation
-    // inset instead of ending under it.
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    return SingleChildScrollView(
-      child: FadeSlideIn(
-        child: HomeContentWidth(
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: ThemeConstants.spacing16,
-              top: ThemeConstants.spacing16,
-              end: ThemeConstants.spacing16,
-              bottom: ThemeConstants.spacing16 + bottomInset,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ThemeConstants.spacing12,
-              children: [
-                for (final item in notifications) NotificationCard(item: item),
-              ],
-            ),
-          ),
+    return AppScaffold(
+      topBar: AppTopBar(title: AppStrings.notificationsTitle.tr),
+      body: AppLoadState<List<NotificationItem>>(
+        data: _notifications,
+        hasError: _hasError,
+        onRetry: _load,
+        isEmpty: (items) => items.isEmpty,
+        empty: AppEmptyState(
+          title: AppStrings.notificationsEmptyTitle.tr,
+          message: AppStrings.notificationsEmptyMessage.tr,
+        ),
+        builder: (context, items) => AppScrollBody.builder(
+          itemCount: items.length,
+          spacing: AppSpacing.s3,
+          itemBuilder: (context, index) => NotificationCard(item: items[index]),
         ),
       ),
     );

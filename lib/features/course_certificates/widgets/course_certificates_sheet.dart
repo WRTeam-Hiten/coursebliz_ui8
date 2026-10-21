@@ -1,117 +1,108 @@
 // ────────────────────────────────────────────────────────────────
 // CourseCertificatesSheet
-// Figma's "Chapter Details" bottom sheet, opened by the Course Info tab's
-// "Course Certificates" row: a heading ("Get Certificates" and a close button)
-// over the certificate preview, and the disabled "Complete Lesson to Unlock"
-// pill on its own bar at the foot, which sends you back to the lessons by
-// closing the sheet. The preview is Course Details' (the same Figma component).
+// The bottom sheet the Course Info tab's "Course Certificates" row opens.
+// Layout: heading ("Get Certificates" and a close button) → the certificate
+// preview (it scrolls when a short screen leaves it too little room) → the
+// "Complete Lesson to Unlock" pill on its own bar at the foot, grayed out and
+// disabled (no taps, read as a disabled button) until the lessons are done.
+// The sheet is white, 24 round at the top and as high as its content (Figma's
+// frame is 416), plus the system navigation inset, which the bottom bar's own
+// background covers. AppSheetFrame is not used: its heading has a subtitle
+// line and its frame a fixed height, and this sheet has neither.
+// Local state: the loaded certificate, the error flag and the id of the
+// latest load.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_bottom_sheet.dart';
+import 'package:foxora/commons/widgets/app_certificate.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_load_state.dart';
+import 'package:foxora/commons/widgets/app_pill_button.dart';
+import 'package:foxora/commons/widgets/app_sheet_bottom_action.dart';
+import 'package:foxora/commons/widgets/app_sheet_close_button.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/course_certificates/models/course_certificate.dart';
+import 'package:foxora/features/course_certificates/repositories/data_repository.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/spring_bottom_sheet.dart';
-import '../../../commons/widgets/figma_text_theme.dart';
-import '../../../commons/widgets/sheet_bottom_action.dart';
-import '../../../commons/widgets/sheet_close_button.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../course_details/widgets/course_details_certificate.dart';
-import '../../course_details/widgets/course_details_pill.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../constants/course_certificates_constants.dart';
-import '../models/course_certificate.dart';
-import '../repositories/data_repository.dart';
-
-class CourseCertificatesSheet extends StatelessWidget {
+class CourseCertificatesSheet extends StatefulWidget {
   const CourseCertificatesSheet({super.key});
 
+  /// Shows the sheet; completes when it is closed.
+  static Future<void> show() {
+    return AppBottomSheet.show<void>(const CourseCertificatesSheet());
+  }
+
+  @override
+  State<CourseCertificatesSheet> createState() =>
+      _CourseCertificatesSheetState();
+}
+
+class _CourseCertificatesSheetState extends State<CourseCertificatesSheet> {
   static const CourseCertificatesRepository _repository =
       CourseCertificatesRepository();
 
-  static void show() {
-    SpringBottomSheet.show(const CourseCertificatesSheet());
+  // The preview's height: the 220 certificate with 16 above and below. The
+  // loader and the error take the same room, so the sheet keeps its height.
+  static const double _bodyHeight = 252;
+
+  CourseCertificate? _certificate;
+  bool _hasError = false;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final requestId = ++_requestId;
+    if (_hasError) setState(() => _hasError = false);
+    try {
+      final certificate = await _repository.fetchCertificate();
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _certificate = certificate);
+    } on Exception {
+      if (!mounted || requestId != _requestId) return;
+      setState(() => _hasError = true);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // The sheet is built under the route, outside the screen's own text theme.
-    return FigmaTextTheme(
-      child: HomeContentWidth(
-        shrinkWrapHeight: true,
-        child: _Frame(certificate: _repository.getCertificate()),
-      ),
-    );
-  }
-}
-
-// The white sheet, 24 round at the top, as high as its content (Figma's frame
-// is 416) plus the system navigation inset, which the bottom bar's own
-// background covers. The preview scrolls when a short screen leaves it too
-// little room.
-class _Frame extends StatelessWidget {
-  const _Frame({required this.certificate});
-
-  final CourseCertificate certificate;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceBright,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(ThemeConstants.radius24),
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const _Heading(),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsetsDirectional.all(
-                ThemeConstants.spacing16,
-              ),
-              child: CourseDetailsCertificate(title: certificate.title),
-            ),
+    return AppContentWidth(
+      shrinkWrapHeight: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceBright,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppRadius.xxl),
           ),
-          const _BottomAction(),
-        ],
-      ),
-    );
-  }
-}
-
-// Figma's "Heading Bottomsheet": 16 padding, the title and the close button 10
-// apart. The title is centered in the 48 box beside the 34 close button, which
-// sits at the top.
-class _Heading extends StatelessWidget {
-  const _Heading();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return SizedBox(
-      height: CourseCertificatesConstants.headingHeight,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: ThemeConstants.spacing10,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  LabelKeys.courseCertificatesTitle.tr,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurface,
+            const _Heading(),
+            Flexible(
+              child: SizedBox(
+                height: _bodyHeight,
+                child: AppLoadState<CourseCertificate>(
+                  data: _certificate,
+                  hasError: _hasError,
+                  onRetry: () => unawaited(_load()),
+                  builder: (context, certificate) => SingleChildScrollView(
+                    padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
+                    child: AppCertificate(title: certificate.title),
                   ),
                 ),
               ),
             ),
-            const SheetCloseButton(),
+            const _BottomAction(),
           ],
         ),
       ),
@@ -119,8 +110,47 @@ class _Heading extends StatelessWidget {
   }
 }
 
+// Figma's "Heading Bottomsheet": 16 padding, the title and the close button 10
+// apart. The title is centered in a box at least 48 high beside the 34 close
+// button, which sits at the top; large text grows the box.
+class _Heading extends StatelessWidget {
+  const _Heading();
+
+  static const double _titleMinHeight = 48;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.s2Half,
+        children: [
+          Expanded(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: _titleMinHeight),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  AppStrings.courseCertificatesTitle.tr,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const AppSheetCloseButton(),
+        ],
+      ),
+    );
+  }
+}
+
 // Figma's "Bottom Action": the "Complete Lesson to Unlock" pill, grayed out as
-// in Figma.
+// in Figma. It is disabled: it takes no taps and reads as a disabled button.
 class _BottomAction extends StatelessWidget {
   const _BottomAction();
 
@@ -128,12 +158,15 @@ class _BottomAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return SheetBottomAction(
-      child: CourseDetailsPill(
-        label: LabelKeys.courseCertificatesUnlock.tr,
-        color: colorScheme.surfaceDim,
-        labelColor: colorScheme.onSurfaceVariant,
-        onTap: Get.back,
+    return AppSheetBottomAction(
+      child: Semantics(
+        button: true,
+        enabled: false,
+        child: AppPillButton(
+          label: AppStrings.courseCertificatesUnlock.tr,
+          color: colorScheme.surfaceDim,
+          labelColor: colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }

@@ -1,32 +1,27 @@
 // ────────────────────────────────────────────────────────────────
 // OnboardingScreen
 // PageView of 3 slides > illustration + info texts > dot indicator
-// > Get Started button. Auto-advances between slides on a timer. On a short
+// > Get Started button, in the platform font. Auto-advances between slides on a timer. On a short
 // screen (a phone on its side) a slide puts the texts beside the illustration
 // instead of under it, since there is no height for both.
+// Local state: the page in view and the auto-advance timer.
 // ────────────────────────────────────────────────────────────────
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:foxora/commons/widgets/app_button.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_gap.dart';
+import 'package:foxora/commons/widgets/app_image.dart';
+import 'package:foxora/commons/widgets/app_page_indicator.dart';
+import 'package:foxora/commons/widgets/app_platform_text_theme.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_routes.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/screen_size.dart';
 import 'package:get/get.dart';
-
-import '../../../commons/utils/screen_size.dart';
-import '../../../commons/widgets/spring_press.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_brand.dart';
-import '../../../core/theme/color_tokens.dart';
-import '../../home/widgets/home_content_width.dart';
-
-// Figma resolves this screen's Primary/Fixed variables to the Boby (blue)
-// brand mode, not the app's default brand — see splash_screen.dart.
-ColorScheme _onboardingColorScheme(BuildContext context) {
-  return Theme.of(context).brightness == Brightness.dark
-      ? ColorTokens.darkScheme(AppBrand.boby)
-      : ColorTokens.lightScheme(AppBrand.boby);
-}
 
 class _OnboardingPageData {
   const _OnboardingPageData({
@@ -42,19 +37,19 @@ class _OnboardingPageData {
 
 const List<_OnboardingPageData> _pages = [
   _OnboardingPageData(
-    image: 'assets/images/onboarding_1.svg',
-    titleKey: LabelKeys.onboardingTitle1,
-    subtitleKey: LabelKeys.onboardingSubtitle1,
+    image: AppAssets.onboarding1,
+    titleKey: AppStrings.onboardingTitle1,
+    subtitleKey: AppStrings.onboardingSubtitle1,
   ),
   _OnboardingPageData(
-    image: 'assets/images/onboarding_2.svg',
-    titleKey: LabelKeys.onboardingTitle2,
-    subtitleKey: LabelKeys.onboardingSubtitle2,
+    image: AppAssets.onboarding2,
+    titleKey: AppStrings.onboardingTitle2,
+    subtitleKey: AppStrings.onboardingSubtitle2,
   ),
   _OnboardingPageData(
-    image: 'assets/images/onboarding_3.svg',
-    titleKey: LabelKeys.onboardingTitle3,
-    subtitleKey: LabelKeys.onboardingSubtitle3,
+    image: AppAssets.onboarding3,
+    titleKey: AppStrings.onboardingTitle3,
+    subtitleKey: AppStrings.onboardingSubtitle3,
   ),
 ];
 
@@ -67,6 +62,7 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _autoScrollInterval = Duration(seconds: 3);
+  static const _slideDuration = Duration(milliseconds: 400);
 
   final PageController _pageController = PageController();
   int _currentPage = 0;
@@ -84,7 +80,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final nextPage = (_currentPage + 1) % _pages.length;
       _pageController.animateToPage(
         nextPage,
-        duration: const Duration(milliseconds: 400),
+        duration: _slideDuration,
         curve: Curves.easeInOut,
       );
     });
@@ -99,87 +95,71 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = _onboardingColorScheme(context);
-
-    return Scaffold(
-      backgroundColor: colorScheme.surfaceBright,
-      body: SafeArea(
-        child: HomeContentWidth(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                // ── Slides ──
-                Expanded(
-                  child: PageView.builder(
-                    controller: _pageController,
-                    itemCount: _pages.length,
-                    onPageChanged: (index) {
-                      setState(() => _currentPage = index);
-                      _scheduleAutoScroll();
-                    },
-                    itemBuilder: (context, index) =>
-                        _OnboardingPage(data: _pages[index]),
+    return AppPlatformTextTheme(
+      child: Scaffold(
+        backgroundColor: context.colors.surfaceBright,
+        body: SafeArea(
+          child: AppContentWidth(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
+              child: Column(
+                children: [
+                  // ── Slides ──
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _pageController,
+                      itemCount: _pages.length,
+                      onPageChanged: (index) {
+                        setState(() => _currentPage = index);
+                        _scheduleAutoScroll();
+                      },
+                      itemBuilder: (context, index) =>
+                          _OnboardingPage(data: _pages[index]),
+                    ),
                   ),
-                ),
-                // ── Indicator ──
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      _pages.length,
-                      (index) => Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: _Dot(
-                          active: index == _currentPage,
-                          colorScheme: colorScheme,
-                        ),
+                  // ── Indicator ──
+                  Padding(
+                    padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
+                    child: Semantics(
+                      label: AppStrings.onboardingPageIndicator.trParams({
+                        'current': '${_currentPage + 1}',
+                        'total': '${_pages.length}',
+                      }),
+                      child: AppPageIndicator.dots(
+                        count: _pages.length,
+                        position: _currentPage.toDouble(),
+                        tone: AppPageIndicatorTone.brand,
                       ),
                     ),
                   ),
-                ),
-                // ── Button ──
-                SizedBox(
-                  width: double.infinity,
-                  child: SpringPress.builder(
-                    pressedScale: ThemeConstants.pressScaleWide,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(100),
-                      onTap: () => Get.offNamed(AppRoutes.login),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 16,
-                        ),
-                        child: Center(
-                          child: Text(
-                            LabelKeys.onboardingGetStarted.tr,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.15,
-                                  color: colorScheme.onInverseSurface,
-                                ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    builder: (context, pressAmount, inkWell) => Material(
-                      color: SpringPress.pressedFill(
-                        colorScheme.inverseSurface,
-                        pressAmount,
-                      ),
-                      animationDuration: Duration.zero,
-                      borderRadius: BorderRadius.circular(100),
-                      child: inkWell,
-                    ),
-                  ),
-                ),
-              ],
+                  // ── Button ──
+                  const _GetStartedButton(),
+                ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+// The dark Get Started pill, its label in the platform font's bold
+// title/small; it moves on to Login.
+class _GetStartedButton extends StatelessWidget {
+  const _GetStartedButton();
+
+  // Figma's label tracking.
+  static const double _letterSpacing = 0.15;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppButton.dark(
+      label: AppStrings.onboardingGetStarted.tr,
+      onPressed: () => unawaited(Get.offNamed<void>(AppRoutes.login)),
+      labelStyle: context.text.titleSmall?.copyWith(
+        fontWeight: FontWeight.bold,
+        letterSpacing: _letterSpacing,
       ),
     );
   }
@@ -190,30 +170,32 @@ class _OnboardingPage extends StatelessWidget {
 
   final _OnboardingPageData data;
 
+  // Figma's subtitle tracking.
+  static const double _subtitleLetterSpacing = 0.25;
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = _onboardingColorScheme(context);
-    final textTheme = Theme.of(context).textTheme;
-    final illustration = SvgPicture.asset(data.image, fit: BoxFit.contain);
+    final colors = context.colors;
+    final textTheme = context.text;
+    final illustration = AppImage(data.image);
     final texts = Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           data.titleKey.tr,
           textAlign: TextAlign.center,
           style: textTheme.headlineMedium?.copyWith(
-            color: colorScheme.onSurface,
+            color: colors.onSurface,
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 6),
+        const AppGap.s1Half(),
         Text(
           data.subtitleKey.tr,
           textAlign: TextAlign.center,
           style: textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            letterSpacing: 0.25,
+            color: colors.onSurfaceVariant,
+            letterSpacing: _subtitleLetterSpacing,
           ),
         ),
       ],
@@ -223,7 +205,7 @@ class _OnboardingPage extends StatelessWidget {
     // slide's height; otherwise they sit under it.
     if (ScreenSize.isShort(context)) {
       return Row(
-        spacing: 24,
+        spacing: AppSpacing.s6,
         children: [
           Expanded(child: illustration),
           Expanded(child: Center(child: texts)),
@@ -239,26 +221,6 @@ class _OnboardingPage extends StatelessWidget {
         Flexible(child: AspectRatio(aspectRatio: 1, child: illustration)),
         texts,
       ],
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot({required this.active, required this.colorScheme});
-
-  final bool active;
-  final ColorScheme colorScheme;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: active ? 24 : 6,
-      height: 6,
-      decoration: BoxDecoration(
-        color: (active ? colorScheme.primary : colorScheme.primaryFixedDim)
-            .withValues(alpha: 0.8),
-        borderRadius: BorderRadius.circular(16),
-      ),
     );
   }
 }

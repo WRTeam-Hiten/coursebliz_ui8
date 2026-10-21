@@ -2,17 +2,19 @@
 // AllInstructorsPreview
 // Figma's "Preview Media": a 16:9 rounded frame holding the preview image
 // under a 32% dark scrim, with a round play button in the middle.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../constants/all_instructors_constants.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_image.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/all_instructors/constants/all_instructors_constants.dart';
 
 class AllInstructorsPreview extends StatelessWidget {
-  const AllInstructorsPreview({super.key, required this.asset});
+  const AllInstructorsPreview({required this.asset, super.key});
 
+  /// The preview image (an AppAssets path).
   final String asset;
 
   @override
@@ -20,7 +22,7 @@ class AllInstructorsPreview extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(ThemeConstants.radius14),
+      borderRadius: BorderRadius.circular(AppRadius.mdPlus),
       child: AspectRatio(
         aspectRatio: AllInstructorsConstants.previewAspectRatio,
         child: ColoredBox(
@@ -35,7 +37,7 @@ class AllInstructorsPreview extends StatelessWidget {
                 maxHeight: double.infinity,
                 child: AspectRatio(
                   aspectRatio: AllInstructorsConstants.previewImageAspectRatio,
-                  child: Image.asset(asset, fit: BoxFit.cover),
+                  child: AppImage(asset, fit: BoxFit.cover),
                 ),
               ),
               ColoredBox(
@@ -65,10 +67,10 @@ class _PlayButton extends StatelessWidget {
         color: Theme.of(context).colorScheme.surfaceBright,
       ),
       child: const Padding(
-        padding: EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-        child: HomeSvgIcon(
-          AssetsConstants.allInstructorsPlay,
-          size: ThemeConstants.iconSize24,
+        padding: EdgeInsetsDirectional.all(AppSpacing.s2),
+        child: AppIcon(
+          AppAssets.allInstructorsPlay,
+          size: AppIconSize.s24,
         ),
       ),
     );

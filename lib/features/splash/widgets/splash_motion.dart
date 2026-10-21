@@ -19,9 +19,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/physics.dart';
-
-import '../../../commons/utils/drop_bounce.dart';
-import '../constants/splash_constants.dart';
+import 'package:foxora/features/splash/constants/splash_constants.dart';
+import 'package:foxora/utils/drop_bounce.dart';
 
 class SplashFrame {
   const SplashFrame._({

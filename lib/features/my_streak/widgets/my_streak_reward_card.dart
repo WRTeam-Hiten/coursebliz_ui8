@@ -2,46 +2,77 @@
 // MyStreakRewardCard
 // Figma's "Running Course Card" in the rewards: a 14-radius outlined card with
 // the course (photo, title, its discount), a hairline, and the gift beside the
-// reward price and the "Claim Now" button. Tapping it opens the reward sheet.
+// reward price and the "Claim Now" button. Tapping it opens the reward sheet
+// (or, for a reward with no sheet content, shows the demo notice); what is
+// picked there (view the course, claim the reward) is carried out here.
 // ────────────────────────────────────────────────────────────────
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:foxora/commons/widgets/app_button_surface.dart';
+import 'package:foxora/commons/widgets/app_card.dart';
+import 'package:foxora/commons/widgets/app_hairline.dart';
+import 'package:foxora/commons/widgets/app_icon.dart';
+import 'package:foxora/commons/widgets/app_icon_label.dart';
+import 'package:foxora/commons/widgets/app_snackbar.dart';
+import 'package:foxora/commons/widgets/app_thumbnail.dart';
+import 'package:foxora/core/constants/app_assets.dart';
+import 'package:foxora/core/constants/app_strings.dart';
+import 'package:foxora/core/routes/app_navigator.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
+import 'package:foxora/features/my_streak/constants/my_streak_constants.dart';
+import 'package:foxora/features/my_streak/models/streak_reward.dart';
+import 'package:foxora/features/my_streak/models/streak_reward_action.dart';
+import 'package:foxora/features/my_streak/models/streak_reward_details.dart';
+import 'package:foxora/features/my_streak/repositories/data_repository.dart';
+import 'package:foxora/features/my_streak/widgets/streak_reward_sheet.dart';
+import 'package:foxora/utils/extensions/context_extensions.dart';
+import 'package:foxora/utils/formatters.dart';
+import 'package:foxora/utils/tap_feedback.dart';
 import 'package:get/get.dart';
 
-import '../../../commons/widgets/hairline.dart';
-import '../../../core/constants/assets_constants.dart';
-import '../../../core/constants/label_keys.dart';
-import '../../../core/constants/theme_constants.dart';
-import '../../../core/theme/app_color_extension.dart';
-import '../../../utils/number_formatters.dart';
-import '../../home/widgets/home_button_surface.dart';
-import '../../home/widgets/home_card.dart';
-import '../../home/widgets/home_icon_label.dart';
-import '../../home/widgets/home_svg_icon.dart';
-import '../../home/widgets/home_thumbnail.dart';
-import '../constants/my_streak_constants.dart';
-import '../models/streak_reward.dart';
-import 'streak_reward_sheet.dart';
-
 class MyStreakRewardCard extends StatelessWidget {
-  const MyStreakRewardCard({super.key, required this.reward});
+  const MyStreakRewardCard({required this.reward, super.key});
 
   final StreakReward reward;
+
+  static const MyStreakRepository _repository = MyStreakRepository();
+
+  Future<void> _openSheet(StreakRewardDetails details) async {
+    final action = await StreakRewardSheet.show(details);
+    switch (action) {
+      case StreakRewardAction.claim:
+        AppSnackbar.show(AppStrings.myStreakRewardClaimed.tr);
+      case StreakRewardAction.viewCourse:
+        try {
+          final course = await _repository.fetchRewardCourse(details);
+          await AppNavigator.openCourseDetails(course);
+        } on Object {
+          AppSnackbar.show(AppStrings.commonErrorMessage.tr);
+        }
+      case null:
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final details = reward.details;
 
-    return HomeCard(
-      radius: ThemeConstants.radius14,
-      borderColor: context.appColorExtension.outlineDim,
+    return AppCard(
+      radius: AppRadius.mdPlus,
+      borderColor: context.appColors.outlineDim,
       // The whole card, "Claim Now" included, opens the reward sheet.
-      onTap: details == null ? null : () => StreakRewardSheet.show(details),
+      // A reward the backend sent no sheet for says it is a demo instead.
+      onTap: details == null
+          ? showDemoNotice
+          : () => unawaited(_openSheet(details)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ThemeConstants.spacing12,
+        spacing: AppSpacing.s3,
         children: [
           _Course(reward: reward),
-          const Hairline(),
+          const AppHairline(),
           _Claim(reward: reward),
         ],
       ),
@@ -60,9 +91,9 @@ class _Course extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Row(
-      spacing: ThemeConstants.spacing14,
+      spacing: AppSpacing.s3Half,
       children: [
-        HomeThumbnail(
+        AppThumbnail(
           asset: reward.imageAsset,
           size: MyStreakConstants.rewardThumbSize,
         ),
@@ -76,7 +107,7 @@ class _Course extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              spacing: ThemeConstants.spacing8,
+              spacing: AppSpacing.s2,
               children: [
                 Text(
                   reward.title,
@@ -84,15 +115,15 @@ class _Course extends StatelessWidget {
                     color: colorScheme.onSurface,
                   ),
                 ),
-                HomeIconLabel(
-                  icon: AssetsConstants.myStreakDiscount,
-                  label: LabelKeys.myStreakDiscount.trParams({
+                AppIconLabel(
+                  icon: AppAssets.myStreakDiscount,
+                  label: AppStrings.myStreakDiscount.trParams({
                     'count': '${reward.discountPercent}',
                   }),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colorScheme.onSurface,
                   ),
-                  spacing: ThemeConstants.spacing6,
+                  spacing: AppSpacing.s1Half,
                 ),
               ],
             ),
@@ -114,20 +145,20 @@ class _Claim extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Row(
-      spacing: ThemeConstants.spacing12,
+      spacing: AppSpacing.s3,
       children: [
-        HomeButtonSurface(
+        AppButtonSurface(
           color: colorScheme.primaryContainer,
-          padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing8),
-          child: const HomeSvgIcon(
-            AssetsConstants.profileGift,
-            size: ThemeConstants.iconSize24,
+          padding: const EdgeInsetsDirectional.all(AppSpacing.s2),
+          child: const AppIcon(
+            AppAssets.profileGift,
+            size: AppIconSize.s24,
           ),
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: ThemeConstants.spacing2,
+            spacing: AppSpacing.sHalf,
             children: [
               Text(
                 NumberFormatters.price(reward.price),
@@ -147,24 +178,19 @@ class _Claim extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: HomeButtonSurface(
+          child: AppButtonSurface(
             color: colorScheme.primary,
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: ThemeConstants.spacing16,
-              vertical: ThemeConstants.spacing12,
+              horizontal: AppSpacing.s4,
+              vertical: AppSpacing.s3,
             ),
-            // Scales down on a narrow phone or with large text rather than
-            // wrapping inside the button.
+            // Wraps on a narrow phone or with large text.
             child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  LabelKeys.myStreakClaimNow.tr,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: colorScheme.onPrimary,
-                  ),
+              child: Text(
+                AppStrings.myStreakClaimNow.tr,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: colorScheme.onPrimary,
                 ),
               ),
             ),

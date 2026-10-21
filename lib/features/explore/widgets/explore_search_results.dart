@@ -1,25 +1,25 @@
 // ────────────────────────────────────────────────────────────────
 // ExploreSearchResults
-// Figma's results body: "Here is what we found" > the matching course cards,
-// 14 apart, in the same list the category screens use.
+// Figma's results body: "Here is what we found" over the matching course
+// cards, 14 apart, in the same list the category screens use.
+// Local state: none.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../../home/models/home_course.dart';
-import '../../home/widgets/home_content_width.dart';
-import '../../home/widgets/home_course_list.dart';
-import '../../home/widgets/home_section_heading.dart';
+import 'package:foxora/commons/widgets/app_content_width.dart';
+import 'package:foxora/commons/widgets/app_course_grid.dart';
+import 'package:foxora/commons/widgets/app_section_header.dart';
+import 'package:foxora/core/data/models/course.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 
 class ExploreSearchResults extends StatelessWidget {
   const ExploreSearchResults({
-    super.key,
     required this.heading,
     required this.courses,
+    super.key,
   });
 
   final String heading;
-  final List<HomeCourse> courses;
+  final List<Course> courses;
 
   @override
   Widget build(BuildContext context) {
@@ -27,20 +27,20 @@ class ExploreSearchResults extends StatelessWidget {
       // The search layout has no bottom bar, so the list ends clear of the
       // system navigation inset instead of under it.
       padding: EdgeInsetsDirectional.only(
-        top: ThemeConstants.spacing16,
-        bottom: ThemeConstants.spacing16 + MediaQuery.paddingOf(context).bottom,
+        top: AppSpacing.s4,
+        bottom: AppSpacing.s4 + MediaQuery.paddingOf(context).bottom,
       ),
-      child: HomeContentWidth(
+      child: AppContentWidth(
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: ThemeConstants.spacing16,
+            horizontal: AppSpacing.s4,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: ThemeConstants.spacing14,
+            spacing: AppSpacing.s3Half,
             children: [
-              HomeSectionHeading(title: heading, showViewAll: false),
-              HomeCourseList(courses: courses),
+              AppSectionHeader(title: heading, showViewAll: false),
+              AppCourseGrid(courses: courses),
             ],
           ),
         ),

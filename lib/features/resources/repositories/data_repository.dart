@@ -1,37 +1,55 @@
 // ────────────────────────────────────────────────────────────────
 // ResourcesRepository
-// Dummy Resources data, taken from the Figma design (its spelling included).
-// Swapping in a real API only changes this file — the methods keep returning
-// the same models.
+// Demo Resources, laid out like the Figma design. Swapping in a real API only
+// changes this file; the method keeps returning the same models.
 // ────────────────────────────────────────────────────────────────
-import '../models/resources_chapter.dart';
-import '../models/resources_file.dart';
+import 'package:foxora/core/data/app_delays.dart';
+import 'package:foxora/features/resources/models/resources_chapter.dart';
+import 'package:foxora/features/resources/models/resources_file.dart';
 
 class ResourcesRepository {
   const ResourcesRepository();
 
-  List<ResourcesChapter> getChapters() => const [
-    ResourcesChapter(
-      title: 'Making Interactive Elements',
-      isCurrent: true,
-      files: [
-        ResourcesFile(name: 'Glacier Graphs.pdf', size: '1.5 kb'),
-        ResourcesFile(name: 'Univorn-strair.js', size: '1.5 kb'),
-      ],
-    ),
-    ResourcesChapter(
-      title: 'Making Interactive Elements',
-      ordinal: '4th',
-      files: [ResourcesFile(name: 'Glacier Graphs.pdf', size: '1.5 kb')],
-    ),
-    ResourcesChapter(
-      title: 'Making Interactive Elements',
-      ordinal: '5th',
-      files: [
-        ResourcesFile(name: 'Glacier Graphs.pdf', size: '1.5 kb'),
-        ResourcesFile(name: 'Univorn-strair.js', size: '1.5 kb'),
-        ResourcesFile(name: 'Univorn-strair.js', size: '1.5 kb'),
-      ],
-    ),
-  ];
+  static const int _kb = 1024;
+  static const int _mb = _kb * _kb;
+
+  /// The course's chapters that share files, the current one first, after
+  /// the network delay. An empty list means no chapter shares a file yet.
+  /// Throws when the server cannot be reached.
+  Future<List<ResourcesChapter>> fetchChapters() async {
+    await Future<void>.delayed(AppDelays.network);
+    return const [
+      ResourcesChapter(
+        title: 'Making Interactive Elements',
+        number: 4,
+        isCurrent: true,
+        files: [
+          ResourcesFile(name: 'Glacier Graphs.pdf', sizeBytes: _mb * 3 ~/ 2),
+          ResourcesFile(name: 'unicorn-stair.js', sizeBytes: 18 * _kb),
+        ],
+      ),
+      ResourcesChapter(
+        title: 'Prototyping Basics',
+        number: 3,
+        files: [
+          ResourcesFile(
+            name: 'Prototype Flow Kit.fig',
+            sizeBytes: _mb * 62 ~/ 10,
+          ),
+        ],
+      ),
+      ResourcesChapter(
+        title: 'Getting Started with Motion',
+        number: 1,
+        files: [
+          ResourcesFile(
+            name: 'Easing Curves Cheatsheet.pdf',
+            sizeBytes: 840 * _kb,
+          ),
+          ResourcesFile(name: 'hover-states.css', sizeBytes: 6 * _kb),
+          ResourcesFile(name: 'button-press.json', sizeBytes: 92 * _kb),
+        ],
+      ),
+    ];
+  }
 }

@@ -5,15 +5,14 @@
 // the section's content, all 16 apart on 16 padding.
 // ────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-
-import '../../../core/constants/theme_constants.dart';
-import '../constants/checkout_constants.dart';
+import 'package:foxora/core/theme/app_shadows.dart';
+import 'package:foxora/core/theme/app_spacing.dart';
 
 class CheckoutSectionCard extends StatelessWidget {
   const CheckoutSectionCard({
-    super.key,
     required this.title,
     required this.children,
+    super.key,
     this.leading,
     this.trailing,
   });
@@ -22,6 +21,9 @@ class CheckoutSectionCard extends StatelessWidget {
   final List<Widget> children;
   final Widget? leading;
   final Widget? trailing;
+
+  // Figma's heading row height.
+  static const double _headingHeight = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -32,30 +34,22 @@ class CheckoutSectionCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ThemeConstants.radius24),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withValues(
-              alpha: CheckoutConstants.shadowAlpha,
-            ),
-            offset: const Offset(0, CheckoutConstants.shadowOffsetY),
-            blurRadius: CheckoutConstants.shadowBlur,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
+        boxShadow: AppShadows.soft(colorScheme),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.all(ThemeConstants.spacing16),
+        padding: const EdgeInsetsDirectional.all(AppSpacing.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: ThemeConstants.spacing16,
+          spacing: AppSpacing.s4,
           children: [
             Row(
-              spacing: ThemeConstants.spacing10,
+              spacing: AppSpacing.s2Half,
               children: [
                 ?leading,
                 Expanded(
                   child: SizedBox(
-                    height: CheckoutConstants.cardHeadingHeight,
+                    height: _headingHeight,
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: Text(
@@ -72,8 +66,8 @@ class CheckoutSectionCard extends StatelessWidget {
               ],
             ),
             const Divider(
-              height: ThemeConstants.hairlineThickness,
-              thickness: ThemeConstants.hairlineThickness,
+              height: AppStroke.hairline,
+              thickness: AppStroke.hairline,
             ),
             ...children,
           ],
